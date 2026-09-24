@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- plan: tema=pizarron | estructura=simulador de dos barras de chocolate comparadas + 3 desafios en orden | lo central=descubrir fracciones equivalentes pintando partes -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="pizarron">
+<!-- kodu-kit:v1:inicio tema=pizarron -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#24362e","black":"#f1efe6","fondo":"#1d2b25","superficie":"#24362e","tinta":"#f1efe6","suave":"#a9b8ad","linea":"#3a5046","acento":"#f4c95d","acento2":"#8ecae6","exito":"#9bd89a","error":"#f4978e","slate":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"gray":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"zinc":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"neutral":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"stone":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"blue":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"indigo":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"violet":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"purple":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"sky":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"cyan":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"teal":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"yellow":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"amber":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"orange":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"pink":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"rose":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"fuchsia":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"green":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"emerald":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"lime":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"red":{"50":"#31352e","100":"#413e36","200":"#5d4c44","300":"#876259","400":"#bc7c73","500":"#f4978e","600":"#f4978e","700":"#f5a79e","800":"#f6b7ad","900":"#f5c5bb","950":"#f5d2c8"}},"fontFamily":{"display":["Kalam","ui-sans-serif","system-ui","sans-serif"],"body":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(241, 239, 230, 0.06), 0 1px 1px -1px rgba(241, 239, 230, 0.04)","DEFAULT":"0 4px 10px rgba(241, 239, 230, 0.1), 0 2px 4px -2px rgba(241, 239, 230, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#1d2b25;--superficie:#24362e;--tinta:#f1efe6;--suave:#a9b8ad;--linea:#3a5046;--acento:#f4c95d;--acento2:#8ecae6;--exito:#9bd89a;--error:#f4978e;color-scheme:dark}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Kalam,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Fracciones equivalentes</title>
+<style>
+  :root{
+    --choco: #9E6B47;
+    --choco-borde: #C2916A;
+  }
+  button{ font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:focus-visible{ outline: 3px solid var(--acento, #e9c46a); outline-offset: 3px; }
+
+  .barra{
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  }
+  .pieza{
+    height: 76px;
+    padding: 0;
+    border-radius: 14px;
+    border: 2px dashed var(--linea, #7d9a8e);
+    background: transparent;
+    transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+    user-select: none;
+  }
+  .pieza:active{ transform: scale(.96); }
+  .pieza[aria-pressed="true"]{
+    background: var(--choco, #9E6B47);
+    border: 2px solid var(--choco-borde, #C2916A);
+  }
+  @media (max-width: 640px){
+    .barra[data-muchas="1"]{ grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .pieza{ height: 60px; }
+  }
+
+  .marco{
+    padding: 6px;
+    border-radius: 20px;
+    border: 3px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .marco.equiv{ border-color: var(--exito, #57cc99); }
+
+  .frac{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1;
+    min-width: 3.5rem;
+    flex: none;
+  }
+  .frac .raya{ display: block; width: 100%; height: 3px; border-radius: 99px; background: currentColor; }
+  @media (min-width: 640px){
+    .frac{ font-size: 2.75rem; min-width: 4.25rem; }
+  }
+
+  .btn-icono{
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 999px;
+    border: 2px solid var(--linea, #7d9a8e);
+    background: transparent;
+    color: inherit;
+  }
+  .btn-icono:hover:not(:disabled){ background: rgba(125, 154, 142, .22); }
+  .btn-icono:disabled{ opacity: .3; cursor: default; }
+
+  .btn-suave{
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    border-radius: 999px;
+    border: 2px solid var(--linea, #7d9a8e);
+    padding: .5rem 1.1rem;
+    background: transparent;
+    color: inherit;
+    font-size: 1.05rem;
+  }
+  .btn-suave:hover{ background: rgba(125, 154, 142, .22); }
+
+  .divisor{ height: 2px; border-radius: 99px; background: var(--linea, #7d9a8e); opacity: .5; }
+
+  .msg{ min-height: 3.5rem; }
+
+  .desafio{ border-left: 6px solid transparent; padding-left: 1rem; transition: border-color .2s ease; }
+  .desafio.activo{ border-left-color: var(--acento, #e9c46a); }
+  .desafio.hecho{ border-left-color: var(--exito, #57cc99); }
+
+  .badge{
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    border-radius: 999px;
+    border: 2px solid var(--linea, #7d9a8e);
+    font-weight: 700;
+  }
+  .desafio.hecho .badge{ background: var(--exito, #57cc99); border-color: var(--exito, #57cc99); color: var(--fondo, #12332a); }
+</style>
+</head>
+<body class="bg-fondo text-tinta">
+<main class="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+
+  <h1 class="font-display text-3xl leading-tight sm:text-4xl">Fracciones equivalentes</h1>
+  <p class="mt-2 text-lg text-suave sm:text-xl">Pintá partes de las dos barras y compará cuánto chocolate tienen.</p>
+
+  <section class="mt-7 sm:mt-9" aria-label="Barras de chocolate">
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3 sm:flex-nowrap sm:gap-x-8">
+      <div class="w-full min-w-0 sm:w-auto sm:flex-1">
+        <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span class="text-lg font-semibold sm:text-xl">Barra 1</span>
+          <span class="text-lg text-suave sm:text-xl">Partes:</span>
+          <button type="button" id="menos-1" class="btn-icono" aria-label="Una parte menos en la barra 1">
+            <i data-lucide="minus" class="h-7 w-7"></i>
+          </button>
+          <span id="n-1" class="w-8 text-center text-3xl font-bold">2</span>
+          <button type="button" id="mas-1" class="btn-icono" aria-label="Una parte más en la barra 1">
+            <i data-lucide="plus" class="h-7 w-7"></i>
+          </button>
+        </div>
+        <div class="marco" id="marco-1">
+          <div class="barra" id="barra-1" role="group" aria-label="Barra 1"></div>
+        </div>
+      </div>
+      <div class="frac ml-auto sm:ml-0" id="frac-1" role="img" aria-label="1 de 2 partes">
+        <span id="num-1">1</span>
+        <span class="raya" aria-hidden="true"></span>
+        <span id="den-1">2</span>
+      </div>
+    </div>
+
+    <div class="divisor my-7" aria-hidden="true"></div>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3 sm:flex-nowrap sm:gap-x-8">
+      <div class="w-full min-w-0 sm:w-auto sm:flex-1">
+        <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span class="text-lg font-semibold sm:text-xl">Barra 2</span>
+          <span class="text-lg text-suave sm:text-xl">Partes:</span>
+          <button type="button" id="menos-2" class="btn-icono" aria-label="Una parte menos en la barra 2">
+            <i data-lucide="minus" class="h-7 w-7"></i>
+          </button>
+          <span id="n-2" class="w-8 text-center text-3xl font-bold">4</span>
+          <button type="button" id="mas-2" class="btn-icono" aria-label="Una parte más en la barra 2">
+            <i data-lucide="plus" class="h-7 w-7"></i>
+          </button>
+        </div>
+        <div class="marco" id="marco-2">
+          <div class="barra" id="barra-2" role="group" aria-label="Barra 2"></div>
+        </div>
+      </div>
+      <div class="frac ml-auto sm:ml-0" id="frac-2" role="img" aria-label="2 de 4 partes">
+        <span id="num-2">2</span>
+        <span class="raya" aria-hidden="true"></span>
+        <span id="den-2">4</span>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="msg mt-7 flex items-center gap-3 text-xl font-semibold sm:text-2xl" role="status" aria-live="polite">
+    <span id="ic-check" class="hidden"><i data-lucide="check" class="h-8 w-8 text-exito"></i></span>
+    <span id="ic-info"><i data-lucide="info" class="h-8 w-8 text-suave"></i></span>
+    <p id="msg" class="text-suave"></p>
+  </div>
+
+  <div class="mt-3 flex justify-end">
+    <button type="button" id="reiniciar" class="btn-suave">
+      <i data-lucide="rotate-ccw" class="h-5 w-5"></i>
+      <span>Reiniciar barras</span>
+    </button>
+  </div>
+
+  <section class="mt-9" aria-labelledby="titulo-desafios">
+    <h2 id="titulo-desafios" class="font-display text-2xl sm:text-3xl">Desafíos</h2>
+
+    <ol class="mt-4 space-y-5">
+      <li class="desafio" id="desafio-0">
+        <div class="flex items-start gap-4">
+          <span class="badge">
+            <span class="num text-xl">1</span>
+            <span class="ic hidden"><i data-lucide="check" class="h-6 w-6"></i></span>
+          </span>
+          <div class="min-w-0">
+            <p class="titulo text-xl sm:text-2xl">Encontrá una fracción equivalente a <b>1/2</b> con denominador 6.</p>
+            <p class="fb hidden mt-1 text-lg text-exito sm:text-xl"></p>
+          </div>
+        </div>
+      </li>
+
+      <li class="desafio" id="desafio-1">
+        <div class="flex items-start gap-4">
+          <span class="badge">
+            <span class="num text-xl">2</span>
+            <span class="ic hidden"><i data-lucide="check" class="h-6 w-6"></i></span>
+          </span>
+          <div class="min-w-0">
+            <p class="titulo text-xl sm:text-2xl">Encontrá una fracción equivalente a <b>3/4</b> con denominador 8.</p>
+            <p class="fb hidden mt-1 text-lg text-exito sm:text-xl"></p>
+          </div>
+        </div>
+      </li>
+
+      <li class="desafio" id="desafio-2">
+        <div class="flex items-start gap-4">
+          <span class="badge">
+            <span class="num text-xl">3</span>
+            <span class="ic hidden"><i data-lucide="check" class="h-6 w-6"></i></span>
+          </span>
+          <div class="min-w-0">
+            <p class="titulo text-xl sm:text-2xl">Encontrá una fracción equivalente a <b>2/3</b> que no tenga denominador 3.</p>
+            <p class="fb hidden mt-1 text-lg text-exito sm:text-xl"></p>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div id="final" class="hidden">
+      <div class="mt-6 flex items-center gap-3 text-2xl font-semibold text-exito">
+        <i data-lucide="trophy" class="h-9 w-9"></i>
+        <p>¡Resolviste los tres desafíos!</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var barras = {
+    '1': { n: 2, pintadas: [false, true] },
+    '2': { n: 4, pintadas: [true, true, false, false] }
+  };
+
+  var desafios = [
+    { obj: [1, 2], tipo: 'den', valor: 6 },
+    { obj: [3, 4], tipo: 'den', valor: 8 },
+    { obj: [2, 3], tipo: 'noDen', valor: 3 }
+  ];
+
+  var activo = 0;
+  var hechos = [false, false, false];
+  var festejado = false;
+
+  function $(id){ return document.getElementById(id); }
+
+  function construir(k){
+    var b = barras[k];
+    var el = $('barra-' + k);
+    el.style.setProperty('--n', String(b.n));
+    el.dataset.muchas = b.n > 6 ? '1' : '0';
+    el.innerHTML = '';
+
+    for (var i = 0; i < b.n; i++){
+      (function(i){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pieza';
+        btn.setAttribute('aria-pressed', b.pintadas[i] ? 'true' : 'false');
+        btn.setAttribute('aria-label', 'Parte ' + (i + 1) + ' de ' + b.n);
+        btn.addEventListener('click', function(){
+          b.pintadas[i] = !b.pintadas[i];
+          btn.setAttribute('aria-pressed', b.pintadas[i] ? 'true' : 'false');
+          actualizar();
+        });
+        el.appendChild(btn);
+      })(i);
+    }
+
+    el.setAttribute('aria-label', 'Barra ' + k + ', dividida en ' + b.n + ' partes');
+    $('n-' + k).textContent = String(b.n);
+    $('menos-' + k).disabled = b.n <= 2;
+    $('mas-' + k).disabled = b.n >= 12;
+  }
+
+  ['1', '2'].forEach(function(k){
+    $('barra-' + k).addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var piezas = Array.prototype.slice.call($('barra-' + k).querySelectorAll('.pieza'));
+      var i = piezas.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      var j = e.key === 'ArrowRight' ? Math.min(piezas.length - 1, i + 1) : Math.max(0, i - 1);
+      piezas[j].focus();
+    });
+  });
+
+  function contarPintadas(b){
+    var c = 0;
+    for (var i = 0; i < b.pintadas.length; i++){ if (b.pintadas[i]) c++; }
+    return c;
+  }
+
+  function cambiarPartes(k, delta){
+    var b = barras[k];
+    var n = Math.max(2, Math.min(12, b.n + delta));
+    if (n === b.n) return;
+    b.n = n;
+    b.pintadas = new Array(n).fill(false);
+    construir(k);
+    actualizar();
+  }
+
+  function igualA(p, q, num, den){
+    return p * den === q * num;
+  }
+
+  function cumple(i, s){
+    var d = desafios[i];
+    var denOk = (d.tipo === 'den')
+      ? (s.da === d.valor || s.db === d.valor)
+      : (s.da !== d.valor || s.db !== d.valor);
+    return s.eq &&
+      igualA(s.pa, s.da, d.obj[0], d.obj[1]) &&
+      igualA(s.pb, s.db, d.obj[0], d.obj[1]) &&
+      denOk;
+  }
+
+  function frase(i, s){
+    var d = desafios[i];
+    var r;
+    if (d.tipo === 'den'){
+      r = (s.da === d.valor) ? [s.pa, s.da] : [s.pb, s.db];
+    } else {
+      r = (s.da !== d.valor) ? [s.pa, s.da] : [s.pb, s.db];
+    }
+    return r[0] + '/' + r[1] + ' es equivalente a ' + d.obj[0] + '/' + d.obj[1] + '.';
+  }
+
+  function marcarHecho(i, s){
+    var li = $('desafio-' + i);
+    li.classList.add('hecho');
+    li.querySelector('.num').classList.add('hidden');
+    li.querySelector('.ic').classList.remove('hidden');
+    var fb = li.querySelector('.fb');
+    fb.textContent = frase(i, s);
+    fb.classList.remove('hidden');
+  }
+
+  function pintarEstados(){
+    for (var i = 0; i < 3; i++){
+      var li = $('desafio-' + i);
+      li.classList.toggle('activo', i === activo && !hechos[i]);
+      li.querySelector('.titulo').classList.toggle('text-suave', !hechos[i] && i !== activo);
+    }
+  }
+
+  function revisarDesafios(s){
+    var i = activo >= 0 ? activo : 3;
+    while (i < 3 && cumple(i, s)){
+      hechos[i] = true;
+      marcarHecho(i, s);
+      i++;
+    }
+    activo = hechos.indexOf(false);
+    pintarEstados();
+    if (activo === -1 && !festejado){
+      festejado = true;
+      $('final').classList.remove('hidden');
+      festejar();
+    }
+  }
+
+  function festejar(){
+    try{
+      if (typeof confetti !== 'function') return;
+      var cs = getComputedStyle(document.documentElement);
+      var col = function(nombre, alterno){
+        var v = (cs.getPropertyValue(nombre) || '').trim();
+        return v || alterno;
+      };
+      confetti({
+        particleCount: 140,
+        spread: 90,
+        origin: { y: .65 },
+        colors: [col('--acento', '#e9c46a'), col('--acento2', '#f4a261'), col('--exito', '#57cc99'), col('--tinta', '#f4f1de')]
+      });
+    } catch(e){}
+  }
+
+  function actualizar(){
+    var A = barras['1'], B = barras['2'];
+    var pa = contarPintadas(A), pb = contarPintadas(B);
+    var da = A.n, db = B.n;
+
+    $('num-1').textContent = String(pa);
+    $('den-1').textContent = String(da);
+    $('num-2').textContent = String(pb);
+    $('den-2').textContent = String(db);
+    $('frac-1').setAttribute('aria-label', pa + ' de ' + da + ' partes');
+    $('frac-2').setAttribute('aria-label', pb + ' de ' + db + ' partes');
+
+    var ambas = pa > 0 && pb > 0;
+    var eq = ambas && (pa * db === pb * da);
+
+    $('marco-1').classList.toggle('equiv', eq);
+    $('marco-2').classList.toggle('equiv', eq);
+
+    var msg = $('msg');
+    if (eq){
+      $('ic-check').classList.remove('hidden');
+      $('ic-info').classList.add('hidden');
+      msg.classList.remove('text-suave');
+      msg.textContent = 'Son equivalentes: ' + pa + '/' + da + ' = ' + pb + '/' + db + '.';
+    } else if (ambas){
+      $('ic-check').classList.add('hidden');
+      $('ic-info').classList.remove('hidden');
+      msg.classList.add('text-suave');
+      msg.textContent = 'No son equivalentes: ' + pa + '/' + da + ' y ' + pb + '/' + db + '.';
+    } else {
+      $('ic-check').classList.add('hidden');
+      $('ic-info').classList.remove('hidden');
+      msg.classList.add('text-suave');
+      msg.textContent = 'Pintá partes en las dos barras para comparar.';
+    }
+
+    revisarDesafios({ pa: pa, da: da, pb: pb, db: db, eq: eq });
+  }
+
+  $('menos-1').addEventListener('click', function(){ cambiarPartes('1', -1); });
+  $('mas-1').addEventListener('click', function(){ cambiarPartes('1', 1); });
+  $('menos-2').addEventListener('click', function(){ cambiarPartes('2', -1); });
+  $('mas-2').addEventListener('click', function(){ cambiarPartes('2', 1); });
+
+  $('reiniciar').addEventListener('click', function(){
+    barras['1'].n = 2; barras['1'].pintadas = [false, true];
+    barras['2'].n = 4; barras['2'].pintadas = [true, true, false, false];
+    construir('1');
+    construir('2');
+    actualizar();
+  });
+
+  construir('1');
+  construir('2');
+  actualizar();
+})();
+</script>
+</body>
+</html>

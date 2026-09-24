@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- plan: tema=cuaderno | estructura=preguntas una por pantalla con retroalimentación en el lugar | lo central=completar oraciones eligiendo past simple o present perfect -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="kodu-tema" content="cuaderno">
+<!-- kodu-kit:v1:inicio tema=cuaderno -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1f2a44","fondo":"#fbfaf5","superficie":"#ffffff","tinta":"#1f2a44","suave":"#5b6478","linea":"#d9dff0","acento":"#2446c7","acento2":"#f2c230","exito":"#258747","error":"#c43c32","slate":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"gray":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"zinc":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"neutral":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"stone":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"blue":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"indigo":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"violet":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"purple":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"sky":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"cyan":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"teal":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"yellow":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"amber":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"orange":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"pink":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"rose":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"fuchsia":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"green":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"emerald":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"lime":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"red":{"50":"#f8e8e1","100":"#f6d9d1","200":"#f0c0b5","300":"#e69b8e","400":"#d66f61","500":"#c43c32","600":"#c43c32","700":"#a63e3a","800":"#883d3f","900":"#6e3a42","950":"#573744"}},"fontFamily":{"display":["Andika","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(31, 42, 68, 0.06), 0 1px 1px -1px rgba(31, 42, 68, 0.04)","DEFAULT":"0 4px 10px rgba(31, 42, 68, 0.1), 0 2px 4px -2px rgba(31, 42, 68, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#fbfaf5;--superficie:#ffffff;--tinta:#1f2a44;--suave:#5b6478;--linea:#d9dff0;--acento:#2446c7;--acento2:#f2c230;--exito:#258747;--error:#c43c32;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Andika,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Past Simple vs Present Perfect</title>
+<style>
+  body { min-height: 100vh; }
+  .option {
+    transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+    cursor: pointer;
+  }
+  .option:not(:disabled):hover { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 8%, var(--superficie)); }
+  .option:not(:disabled):active { transform: scale(.98); }
+  .option:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .opt-correct { background: var(--exito) !important; border-color: var(--exito) !important; color: #ffffff !important; }
+  .opt-wrong { background: var(--error) !important; border-color: var(--error) !important; color: #ffffff !important; }
+  .blank {
+    display: inline-block;
+    min-width: 6ch;
+    text-align: center;
+    border-bottom: 4px solid var(--acento);
+    color: var(--suave);
+  }
+  .blank-ok { color: var(--exito); border-color: var(--exito); }
+  .blank-no { color: var(--error); border-color: var(--error); }
+  .fade { animation: fade .25s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .shake { animation: shake .3s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--acento); color: var(--superficie);
+    border-radius: .75rem; padding: .85rem 1.6rem;
+    font-size: 1.15rem; font-weight: 600;
+  }
+  .btn-primary:focus-visible { outline: 3px solid var(--acento2); outline-offset: 3px; }
+</style>
+</head>
+<body class="bg-fondo text-tinta font-sans antialiased">
+
+<div class="max-w-4xl mx-auto px-5 py-6 md:py-10 flex flex-col min-h-screen">
+
+  <header class="mb-6">
+    <div class="flex items-baseline justify-between gap-4 mb-3">
+      <h1 class="font-display text-2xl md:text-3xl">Past Simple vs Present Perfect</h1>
+      <span id="counter" class="font-display text-lg md:text-xl text-suave">1 / 10</span>
+    </div>
+    <div class="h-1.5 w-full rounded-full bg-linea overflow-hidden" role="presentation">
+      <div id="bar" class="h-full bg-acento transition-all duration-300" style="width:0%"></div>
+    </div>
+    <p class="mt-3 text-suave text-base md:text-lg">Completá cada oración eligiendo la forma verbal correcta.</p>
+  </header>
+
+  <main id="quiz" class="flex-1 flex flex-col">
+    <p id="sentence" class="font-display text-3xl md:text-5xl leading-tight mb-8"></p>
+    <div id="options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4"></div>
+    <div id="feedback" class="mt-6 min-h-[4.5rem] text-lg md:text-xl leading-snug" role="status" aria-live="polite"></div>
+    <div class="mt-2">
+      <button id="nextBtn" class="btn-primary hidden">Siguiente<i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+    </div>
+  </main>
+
+  <section id="results" class="hidden">
+    <div class="text-center">
+      <i data-lucide="trophy" class="w-14 h-14 mx-auto text-acento"></i>
+      <h2 class="font-display text-4xl md:text-5xl mt-4"><span id="finalScore">0</span> / <span id="finalTotal">10</span></h2>
+      <p id="finalMsg" class="mt-3 text-xl text-suave"></p>
+    </div>
+    <div id="recap" class="mt-8 space-y-4"></div>
+    <div class="mt-10 text-center">
+      <button id="restart" class="btn-primary">Volver a empezar<i data-lucide="rotate-ccw" class="w-5 h-5"></i></button>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+const QUESTIONS = [
+  {
+    before: "I ", after: " my keys yesterday morning.",
+    options: ["lost", "have lost", "loses", "was losing"],
+    correct: "lost",
+    ok: "Bien: \"yesterday\" es tiempo terminado, va past simple.",
+    no: "Con \"yesterday\" usamos past simple: lost."
+  },
+  {
+    before: "She ", after: " in Buenos Aires since 2019.",
+    options: ["lived", "has lived", "lives", "is living"],
+    correct: "has lived",
+    ok: "Bien: \"since 2019\" llega hasta hoy, va present perfect.",
+    no: "\"Since 2019\" sigue hasta hoy: has lived."
+  },
+  {
+    before: "We ", after: " that film last night.",
+    options: ["have watched", "watched", "watch", "are watching"],
+    correct: "watched",
+    ok: "Bien: \"last night\" ya terminó, va past simple.",
+    no: "\"Last night\" terminó: watched."
+  },
+  {
+    before: "Look! Someone ", after: " the window.",
+    options: ["broke", "has broken", "breaks", "is breaking"],
+    correct: "has broken",
+    ok: "Bien: la acción pasada deja un resultado ahora.",
+    no: "El resultado está en el presente: has broken."
+  },
+  {
+    before: "They ", after: " to the museum three times this year.",
+    options: ["went", "go", "have gone", "were going"],
+    correct: "have gone",
+    ok: "Bien: experiencia acumulada en un período abierto.",
+    no: "Experiencia con \"this year\": have gone."
+  },
+  {
+    before: "My brother ", after: " his homework two hours ago.",
+    options: ["has finished", "finished", "finishes", "is finishing"],
+    correct: "finished",
+    ok: "Bien: \"two hours ago\" es un momento terminado.",
+    no: "\"Two hours ago\" es momento terminado: finished."
+  },
+  {
+    before: "I ", after: " never  \u00a0\u00a0 to New York.",
+    options: ["have / been", "did / be", "have / be", "was / been"],
+    correct: "have / been",
+    ok: "Bien: \"never\" habla de experiencia, sin tiempo pasado.",
+    no: "\"Never\" + experiencia: have been."
+  },
+  {
+    before: "It ", after: " raining, so we can go out now.",
+    options: ["stopped", "has stopped", "stops", "is stopping"],
+    correct: "has stopped",
+    ok: "Bien: importa que ahora ya no llueve.",
+    no: "Hay un resultado ahora: has stopped."
+  },
+  {
+    before: "When ", after: " you get your first bicycle?",
+    options: ["did", "have", "does", "were"],
+    correct: "did",
+    ok: "Bien: \"when\" pregunta por un momento pasado concreto.",
+    no: "\"When\" pide un momento pasado: did."
+  },
+  {
+    before: "He ", after: " his leg, so he can't play today.",
+    options: ["broke", "breaks", "has broken", "was breaking"],
+    correct: "has broken",
+    ok: "Bien: la consecuencia sigue hasta hoy.",
+    no: "La consecuencia sigue hoy: has broken."
+  }
+];
+
+let order = [];
+let idx = 0;
+let score = 0;
+let answered = false;
+let missed = [];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startGame() {
+  order = shuffled(QUESTIONS.map((q, i) => i));
+  order.forEach((qi) => { QUESTIONS[qi].shuffledOptions = shuffled(QUESTIONS[qi].options); });
+  idx = 0;
+  score = 0;
+  missed = [];
+  $("results").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  renderQuestion();
+}
+
+function sentenceHTML(q, filledText, filledClass) {
+  const inner = filledText !== null && filledText !== undefined
+    ? '<span class="blank ' + (filledClass || "") + '">' + esc(filledText) + "</span>"
+    : '<span class="blank" id="blank">?</span>';
+  return esc(q.before) + inner + esc(q.after);
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = QUESTIONS[order[idx]];
+
+  $("counter").textContent = (idx + 1) + " / " + QUESTIONS.length;
+  $("bar").style.width = ((idx) / QUESTIONS.length * 100) + "%";
+  $("sentence").innerHTML = sentenceHTML(q, null, null);
+
+  const box = $("options");
+  box.innerHTML = "";
+  q.shuffledOptions.forEach((opt) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option text-left rounded-xl border-2 border-linea bg-superficie px-5 py-4 text-xl md:text-2xl min-h-[4rem]";
+    b.textContent = opt;
+    b.dataset.value = opt;
+    b.setAttribute("aria-label", "Opción: " + opt);
+    b.addEventListener("click", () => answer(opt, b));
+    box.appendChild(b);
+  });
+
+  const fb = $("feedback");
+  fb.innerHTML = "";
+  fb.style.borderLeft = "none";
+  fb.style.paddingLeft = "0";
+  $("nextBtn").classList.add("hidden");
+  $("nextBtn").innerHTML = (idx === QUESTIONS.length - 1 ? "Ver resultados" : "Siguiente") + '<i data-lucide="arrow-right" class="w-5 h-5"></i>';
+  drawIcons();
+}
+
+function answer(choice, btn) {
+  if (answered) return;
+  answered = true;
+  const q = QUESTIONS[order[idx]];
+  const isRight = choice === q.correct;
+  if (isRight) score++;
+  else missed.push({ q: q, chosen: choice });
+
+  [...$("options").children].forEach((b) => {
+    b.disabled = true;
+    if (b.dataset.value === q.correct) b.classList.add("opt-correct");
+    else if (b === btn) b.classList.add("opt-wrong");
+  });
+  if (!isRight) {
+    btn.classList.add("shake");
+  }
+
+  const blank = $("blank");
+  if (blank) {
+    blank.textContent = q.correct;
+    blank.classList.add(isRight ? "blank-ok" : "blank-no");
+  }
+
+  const fb = $("feedback");
+  fb.classList.add("fade");
+  fb.classList.remove("fade");
+  void fb.offsetWidth;
+  fb.classList.add("fade");
+  fb.style.borderLeft = "6px solid " + (isRight ? "var(--exito)" : "var(--error)");
+  fb.style.paddingLeft = "1rem";
+  fb.innerHTML =
+    '<span class="inline-flex items-center gap-2 font-display">' +
+      '<i data-lucide="' + (isRight ? "check" : "x") + '" class="w-6 h-6" style="color: var(--' + (isRight ? "exito" : "error") + ')"></i>' +
+      (isRight ? "Correcto" : "Casi") +
+    "</span>" +
+    '<p class="mt-1">' + esc(isRight ? q.ok : q.no) + "</p>";
+
+  $("bar").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+  $("nextBtn").classList.remove("hidden");
+  drawIcons();
+  setTimeout(() => $("nextBtn").focus(), 60);
+}
+
+$("nextBtn").addEventListener("click", () => {
+  if (idx < QUESTIONS.length - 1) {
+    idx++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+function showResults() {
+  $("quiz").classList.add("hidden");
+  const res = $("results");
+  res.classList.remove("hidden");
+  $("finalScore").textContent = score;
+  $("finalTotal").textContent = QUESTIONS.length;
+
+  let msg;
+  if (score === QUESTIONS.length) msg = "Perfecto: distinguís los dos tiempos.";
+  else if (score >= 7) msg = "Muy bien. Repasá las que fallaron.";
+  else msg = "Buen intento. Mirá los marcadores de tiempo.";
+
+  if (score >= Math.ceil(QUESTIONS.length * 0.6)) {
+    launchConfetti();
+  }
+  $("finalMsg").textContent = msg;
+
+  const recap = $("recap");
+  recap.innerHTML = "";
+  if (missed.length === 0) {
+    recap.innerHTML = '<p class="text-center text-lg text-suave">No hubo errores para repasar.</p>';
+  } else {
+    missed.forEach((m) => {
+      const q = m.q;
+      const wrap = document.createElement("div");
+      wrap.className = "border-l-4 pl-4";
+      wrap.style.borderColor = "var(--error)";
+      wrap.innerHTML =
+        '<p class="text-lg md:text-xl">' + sentenceHTML(q, q.correct, "blank-ok") + "</p>" +
+        '<p class="text-suave mt-1">Elegiste: ' + esc(m.chosen) + "</p>";
+      recap.appendChild(wrap);
+    });
+  }
+  drawIcons();
+}
+
+function launchConfetti() {
+  if (typeof confetti !== "function") return;
+  const cs = getComputedStyle(document.documentElement);
+  const colors = ["--acento", "--acento2", "--exito"].map((v) => cs.getPropertyValue(v).trim()).filter(Boolean);
+  confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: colors.length ? colors : undefined });
+}
+
+$("restart").addEventListener("click", startGame);
+
+document.addEventListener("keydown", (e) => {
+  if ($("quiz").classList.contains("hidden")) return;
+  if (!answered) {
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4) {
+      const b = $("options").children[n - 1];
+      if (b) { e.preventDefault(); b.click(); }
+    }
+  } else if (e.key === "Enter") {
+    $("nextBtn").click();
+  }
+});
+
+function drawIcons() {
+  if (typeof lucide !== "undefined" && lucide.createIcons) lucide.createIcons();
+}
+
+startGame();
+</script>
+</body>
+</html>

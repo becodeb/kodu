@@ -1,0 +1,27 @@
+{
+  "carpeta": "D2-osmosis__none",
+  "evaluadoEn": "2026-09-24T04:11:26.746Z",
+  "cargaOk": true,
+  "errorCarga": null,
+  "consoleErrorsAntes": [],
+  "consoleErrorsDespues": [],
+  "pageErrorsAntes": [],
+  "pageErrorsDespues": [
+    "Cannot read properties of null (reading 'setAttribute')",
+    "Cannot read properties of null (reading 'setAttribute')"
+  ],
+  "requestsFallidos": [],
+  "interaccion": {
+    "rangesEncontrados": 2,
+    "rangesMovidos": 2,
+    "botonesEncontrados": 7,
+    "botonesClickeados": 7,
+    "canvasSvgEncontrados": 9,
+    "tapsRealizados": 4
+  },
+  "capturas": {
+    "escritorio": "captura-escritorio.png",
+    "tablet": "captura-tablet.png",
+    "interaccion": "captura-interaccion.png"
+  }
+}

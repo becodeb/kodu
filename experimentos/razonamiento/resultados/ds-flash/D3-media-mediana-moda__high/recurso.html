@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<!-- plan: tema=pizarron | estructura=recta numérica con puntos arrastrables + panel de estadísticas en vivo + desafío autocorregido | lo central=los puntos que se mueven y mueven la media, la mediana y la moda -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="pizarron">
+<!-- kodu-kit:v1:inicio tema=pizarron -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#24362e","black":"#f1efe6","fondo":"#1d2b25","superficie":"#24362e","tinta":"#f1efe6","suave":"#a9b8ad","linea":"#3a5046","acento":"#f4c95d","acento2":"#8ecae6","exito":"#9bd89a","error":"#f4978e","slate":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"gray":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"zinc":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"neutral":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"stone":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"blue":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"indigo":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"violet":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"purple":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"sky":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"cyan":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"teal":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"yellow":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"amber":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"orange":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"pink":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"rose":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"fuchsia":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"green":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"emerald":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"lime":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"red":{"50":"#31352e","100":"#413e36","200":"#5d4c44","300":"#876259","400":"#bc7c73","500":"#f4978e","600":"#f4978e","700":"#f5a79e","800":"#f6b7ad","900":"#f5c5bb","950":"#f5d2c8"}},"fontFamily":{"display":["Kalam","ui-sans-serif","system-ui","sans-serif"],"body":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(241, 239, 230, 0.06), 0 1px 1px -1px rgba(241, 239, 230, 0.04)","DEFAULT":"0 4px 10px rgba(241, 239, 230, 0.1), 0 2px 4px -2px rgba(241, 239, 230, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#1d2b25;--superficie:#24362e;--tinta:#f1efe6;--suave:#a9b8ad;--linea:#3a5046;--acento:#f4c95d;--acento2:#8ecae6;--exito:#9bd89a;--error:#f4978e;color-scheme:dark}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Kalam,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Media, mediana y moda</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<style>
+  [hidden]{ display:none !important; }
+  #plot{ touch-action:none; -webkit-user-select:none; user-select:none; }
+  .axis{ stroke: var(--linea); stroke-width: 2; }
+  .tick-label{ font-size:19px; fill: var(--suave); }
+  .pt{ fill: var(--tinta); stroke: var(--fondo); stroke-width: 3; cursor: grab; }
+  .pt:hover{ stroke: var(--acento); }
+  .pt:focus{ outline: none; stroke: var(--acento); stroke-width: 4; }
+  .pt.active{ stroke: var(--acento); stroke-width: 4; cursor: grabbing; }
+  .mk{ stroke-width: 3; stroke-dasharray: 9 7; opacity: .9; }
+  .mk-label{ font-size: 20px; font-weight: 700; paint-order: stroke; stroke: var(--fondo); stroke-width: 6px; stroke-linejoin: round; }
+  .tip{ font-size: 24px; font-weight: 700; fill: var(--tinta); paint-order: stroke; stroke: var(--fondo); stroke-width: 7px; stroke-linejoin: round; }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen">
+<div class="mx-auto max-w-[1440px] px-4 sm:px-8 py-6">
+
+  <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div>
+      <h1 class="font-display text-3xl sm:text-4xl leading-tight">Media, mediana y moda</h1>
+      <p class="text-suave text-lg mt-1 max-w-2xl">Arrastrá los puntos para cambiar las alturas y mirá cómo se mueven la media, la mediana y la moda.</p>
+    </div>
+    <div class="inline-flex rounded-xl border border-linea overflow-hidden" role="group" aria-label="Modo de trabajo">
+      <button id="tab-explorar" type="button" aria-pressed="true">Explorar</button>
+      <button id="tab-desafio" type="button" aria-pressed="false" class="border-l border-linea">Desafío</button>
+    </div>
+  </header>
+
+  <div class="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+
+    <section>
+      <div class="overflow-x-auto">
+        <svg id="plot" viewBox="0 0 1000 330" class="w-full h-auto" style="min-width:600px" role="group"
+             aria-label="Recta numérica de 135 a 175 centímetros con un punto por cada altura. Cada punto se puede arrastrar con el mouse o mover con las flechas del teclado.">
+          <g id="axis"></g>
+          <g id="markers"></g>
+          <g id="points"></g>
+          <g id="tip"></g>
+        </svg>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mt-3">
+        <button id="btn-add" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-linea bg-superficie text-tinta hover:border-acento transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <i data-lucide="plus"></i> Agregar dato
+        </button>
+        <button id="btn-del" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-linea bg-superficie text-tinta hover:border-acento transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <i data-lucide="minus"></i> Quitar dato
+        </button>
+        <button id="btn-reset" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-linea bg-superficie text-tinta hover:border-acento transition">
+          <i data-lucide="rotate-ccw"></i> Reiniciar
+        </button>
+      </div>
+      <p class="text-suave text-sm mt-2">Con el teclado: elegí un punto con Tab y movelo con las flechas.</p>
+
+      <section id="challenge" class="mt-8" hidden>
+        <h2 class="font-display text-2xl mb-4">Desafío</h2>
+        <ol class="space-y-4">
+          <li class="flex items-start gap-3" data-ch="1">
+            <span class="status shrink-0 mt-0.5 text-suave" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+            <div>
+              <p class="text-lg leading-snug">Cambiá un solo dato para que la media suba y la mediana quede igual.</p>
+              <p class="cstext text-sm mt-0.5 text-suave">Pendiente</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3" data-ch="2">
+            <span class="status shrink-0 mt-0.5 text-suave" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+            <div>
+              <p class="text-lg leading-snug">Lográ que el conjunto tenga dos modas.</p>
+              <p class="cstext text-sm mt-0.5 text-suave">Pendiente</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3" data-ch="3">
+            <span class="status shrink-0 mt-0.5 text-suave" aria-hidden="true"><i data-lucide="circle-check"></i></span>
+            <div>
+              <p class="text-lg leading-snug">Lográ que la media sea exactamente 155.</p>
+              <p class="cstext text-sm mt-0.5 text-suave">Pendiente</p>
+            </div>
+          </li>
+        </ol>
+        <p id="done" hidden class="mt-6 flex items-center gap-2 text-exito font-display text-xl">
+          <i data-lucide="trophy"></i> Desafío completo
+        </p>
+      </section>
+    </section>
+
+    <aside class="space-y-6 lg:sticky lg:top-6 lg:self-start">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <span class="flex items-center gap-3 text-lg">
+            <span class="block w-1.5 h-7 rounded-full" style="background:var(--acento)"></span> Media
+          </span>
+          <span id="v-media" class="font-display text-3xl tabular-nums">–</span>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <span class="flex items-center gap-3 text-lg">
+            <span class="block w-1.5 h-7 rounded-full" style="background:var(--acento2)"></span> Mediana
+          </span>
+          <span id="v-mediana" class="font-display text-3xl tabular-nums">–</span>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <span class="flex items-center gap-3 text-lg">
+            <span class="block w-1.5 h-7 rounded-full" style="background:var(--exito)"></span> Moda
+          </span>
+          <span id="v-moda" class="font-display text-3xl">–</span>
+        </div>
+      </div>
+
+      <p class="text-suave">Suma: <span id="v-suma" class="tabular-nums">–</span> cm entre <span id="v-n" class="tabular-nums">–</span> datos</p>
+
+      <div>
+        <div class="max-h-72 overflow-y-auto">
+          <table class="w-full text-lg">
+            <caption class="text-left text-suave text-sm pb-2">Alturas y cuántas veces aparecen</caption>
+            <thead>
+              <tr class="text-suave text-sm">
+                <th scope="col" class="text-left font-medium pb-1">Altura (cm)</th>
+                <th scope="col" class="text-right font-medium pb-1">Cuántos</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var NS='http://www.w3.org/2000/svg';
+  var BASE=[148,150,152,155,155,158,160,162,165,168,170];
+  var V={W:1000,H:330,padL:62,padR:62,min:135,max:175,axisY:278,laneBase:250,laneStep:32,lanes:5,r:11};
+  var MAXN=14, MINN=3;
+
+  var data=BASE.slice();
+  var active=-1;
+  var laneOf=[];
+  var drag=null;
+  var mode='explorar';
+  var states=[false,false,false];
+  var allDone=false;
+
+  var svg=document.getElementById('plot');
+  var pointsG=document.getElementById('points');
+  var markersG=document.getElementById('markers');
+  var tipG=document.getElementById('tip');
+  var announce=document.getElementById('announce');
+
+  function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function xScale(v){return V.padL+(v-V.min)/(V.max-V.min)*(V.W-V.padL-V.padR);}
+  function xInv(px){return V.min+(px-V.padL)/(V.W-V.padL-V.padR)*(V.max-V.min);}
+  function laneY(l){return V.laneBase-l*V.laneStep;}
+  function fmt(v){return Number.isInteger(v)?String(v):v.toFixed(1).replace('.',',');}
+
+  function stats(arr){
+    var n=arr.length;
+    var sum=0,i;
+    for(i=0;i<n;i++){sum+=arr[i];}
+    var mean=sum/n;
+    var sorted=arr.slice().sort(function(a,b){return a-b;});
+    var median=n%2 ? sorted[(n-1)/2] : (sorted[n/2-1]+sorted[n/2])/2;
+    var freq=new Map();
+    arr.forEach(function(v){freq.set(v,(freq.get(v)||0)+1);});
+    var maxF=0;
+    freq.forEach(function(f){ if(f>maxF) maxF=f; });
+    var modes=[];
+    if(maxF>=2){ freq.forEach(function(f,v){ if(f===maxF) modes.push(v); }); modes.sort(function(a,b){return a-b;}); }
+    return {n:n,sum:sum,mean:mean,sorted:sorted,median:median,freq:freq,maxF:maxF,modes:modes};
+  }
+  var REF=stats(BASE);
+
+  function buildAxis(){
+    var g=document.getElementById('axis');
+    g.innerHTML='';
+    g.appendChild(el('line',{x1:V.padL-24,y1:V.axisY,x2:V.W-V.padR+24,y2:V.axisY,'class':'axis'}));
+    for(var v=V.min;v<=V.max;v+=5){
+      var x=xScale(v);
+      g.appendChild(el('line',{x1:x,y1:V.axisY,x2:x,y2:V.axisY+10,'class':'axis'}));
+      var t=el('text',{x:x,y:V.axisY+38,'class':'tick-label','text-anchor':'middle'});
+      t.textContent=v;
+      g.appendChild(t);
+    }
+    var u=el('text',{x:V.padL-24,y:30,'class':'tick-label','text-anchor':'start'});
+    u.textContent='altura (cm)';
+    g.appendChild(u);
+  }
+
+  function buildPoints(){
+    pointsG.innerHTML='';
+    data.forEach(function(v,i){
+      var c=el('circle',{r:V.r,'class':'pt',tabindex:'0',role:'slider','aria-label':'Dato '+(i+1)+': '+v+' centímetros','aria-valuemin':V.min,'aria-valuemax':V.max,'aria-valuenow':v});
+      c.dataset.i=i;
+      c.addEventListener('keydown',onKey);
+      c.addEventListener('focus',function(){ active=+c.dataset.i; update(); });
+      c.addEventListener('blur',function(){ if(active===+c.dataset.i){ active=-1; update(); } });
+      pointsG.appendChild(c);
+    });
+  }
+
+  function onKey(ev){
+    var step=ev.shiftKey?5:1;
+    var d=0;
+    if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){ d=step; }
+    else if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){ d=-step; }
+    else { return; }
+    ev.preventDefault();
+    var i=+ev.currentTarget.dataset.i;
+    data[i]=clamp(data[i]+d,V.min,V.max);
+    active=i;
+    update();
+  }
+
+  function valueFromClientX(cx){
+    var rect=svg.getBoundingClientRect();
+    if(!rect.width) return V.min;
+    var sx=(cx-rect.left)*(V.W/rect.width);
+    return clamp(Math.round(xInv(sx)),V.min,V.max);
+  }
+
+  svg.addEventListener('pointerdown',function(e){
+    var t=e.target;
+    var c=(t&&t.closest)?t.closest('circle.pt'):null;
+    if(!c) return;
+    drag={i:+c.dataset.i,id:e.pointerId};
+    try{ c.setPointerCapture(e.pointerId); }catch(err){}
+    try{ c.focus({preventScroll:true}); }catch(err){ c.focus(); }
+    active=drag.i;
+    e.preventDefault();
+    update();
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var v=valueFromClientX(e.clientX);
+    if(v!==data[drag.i]){ data[drag.i]=v; update(); }
+    e.preventDefault();
+  });
+  function endDrag(e){
+    if(!drag) return;
+    if(e && e.pointerId!==drag.id) return;
+    drag=null;
+    update();
+  }
+  svg.addEventListener('pointerup',endDrag);
+  svg.addEventListener('pointercancel',endDrag);
+
+  function renderMarkers(s){
+    markersG.innerHTML='';
+    var items=[{v:s.mean,c:'var(--acento)',n:'media'},{v:s.median,c:'var(--acento2)',n:'mediana'}];
+    s.modes.forEach(function(v){ items.push({v:v,c:'var(--exito)',n:'moda'}); });
+    var sorted=items.slice().sort(function(a,b){ return a.v-b.v; });
+    var rowY=[26,58,90];
+    var lastX=[-1e9,-1e9,-1e9];
+    sorted.forEach(function(it){
+      var x=xScale(it.v);
+      var r=0;
+      while(r<2 && x-lastX[r]<118){ r++; }
+      lastX[r]=x;
+      markersG.appendChild(el('line',{x1:x,y1:14,x2:x,y2:V.axisY,'class':'mk',style:'stroke:'+it.c}));
+      var t=el('text',{x:x,y:rowY[r],'class':'mk-label','text-anchor':'middle',style:'fill:'+it.c});
+      t.textContent=it.n+' '+fmt(it.v);
+      markersG.appendChild(t);
+    });
+  }
+
+  function renderStats(s){
+    document.getElementById('v-media').textContent=fmt(s.mean);
+    document.getElementById('v-mediana').textContent=fmt(s.median);
+    document.getElementById('v-moda').textContent = s.modes.length ? s.modes.map(fmt).join(' y ') : 'no hay';
+    document.getElementById('v-suma').textContent=s.sum;
+    document.getElementById('v-n').textContent=s.n;
+  }
+
+  function renderTable(s){
+    var tb=document.getElementById('tbody');
+    tb.innerHTML='';
+    var keys=[];
+    s.freq.forEach(function(f,v){ keys.push(v); });
+    keys.sort(function(a,b){ return a-b; });
+    keys.forEach(function(v){
+      var tr=document.createElement('tr');
+      tr.className='border-t border-linea';
+      var td1=document.createElement('td');
+      td1.className='py-2 tabular-nums';
+      td1.textContent=v;
+      var td2=document.createElement('td');
+      td2.className='py-2 text-right tabular-nums';
+      var f=s.freq.get(v);
+      td2.textContent=f;
+      if(s.maxF>=2 && f===s.maxF){ td2.className+=' text-exito font-bold'; }
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderTip(){
+    tipG.innerHTML='';
+    if(active<0||active>=data.length||!laneOf.length) return;
+    var x=xScale(data[active]);
+    var base=laneY(laneOf[active]);
+    var y=(laneOf[active]>=3)? base+40 : base-30;
+    y=Math.max(y,20);
+    var t=el('text',{x:clamp(x,60,V.W-60),y:y,'class':'tip','text-anchor':'middle'});
+    t.textContent=data[active];
+    tipG.appendChild(t);
+  }
+
+  function setChallenge(i,ok){
+    var li=document.querySelector('[data-ch="'+(i+1)+'"]');
+    if(!li) return;
+    var st=li.querySelector('.status');
+    var tx=li.querySelector('.cstext');
+    if(ok){
+      st.classList.remove('text-suave'); st.classList.add('text-exito');
+      tx.textContent='Cumplida';
+      tx.className='cstext text-sm mt-0.5 text-exito';
+    }else{
+      st.classList.add('text-suave'); st.classList.remove('text-exito');
+      tx.textContent='Pendiente';
+      tx.className='cstext text-sm mt-0.5 text-suave';
+    }
+  }
+
+  function checkChallenges(s){
+    var changed=0;
+    if(data.length===BASE.length){
+      for(var k=0;k<data.length;k++){ if(data[k]!==BASE[k]) changed++; }
+    }else{ changed=-1; }
+    var c1 = changed===1 && s.mean>REF.mean+1e-9 && Math.abs(s.median-REF.median)<1e-9;
+
+    var fs=[]; s.freq.forEach(function(f){ fs.push(f); });
+    var mf=0; fs.forEach(function(f){ if(f>mf) mf=f; });
+    var eq=0; fs.forEach(function(f){ if(f===mf) eq++; });
+    var c2 = mf>=2 && eq===2;
+
+    var c3 = Math.abs(s.sum-155*s.n)<1e-9;
+
+    var now=[c1,c2,c3];
+    for(var i=0;i<3;i++){
+      if(now[i]!==states[i]){
+        states[i]=now[i];
+        setChallenge(i,now[i]);
+        announce.textContent='Consigna '+(i+1)+(now[i]?' cumplida.':' pendiente.');
+      }
+    }
+    var done=c1&&c2&&c3;
+    if(done&&!allDone){ allDone=true; celebrate(); }
+    if(!done){ allDone=false; }
+  }
+
+  function celebrate(){
+    document.getElementById('done').hidden=false;
+    try{
+      var cs=getComputedStyle(document.documentElement);
+      var cols=['--acento','--acento2','--exito'].map(function(n){ return cs.getPropertyValue(n).trim()||'#ffffff'; });
+      if(window.confetti){
+        confetti({particleCount:100,spread:75,origin:{y:.65},colors:cols});
+        setTimeout(function(){ confetti({particleCount:60,spread:95,origin:{x:.3,y:.7},colors:cols}); },250);
+        setTimeout(function(){ confetti({particleCount:60,spread:95,origin:{x:.7,y:.7},colors:cols}); },450);
+      }
+    }catch(e){}
+  }
+
+  function update(){
+    var s=stats(data);
+
+    var order=data.map(function(v,i){ return {v:v,i:i}; }).sort(function(a,b){ return (a.v-b.v)||(a.i-b.i); });
+    var last=new Array(V.lanes);
+    for(var j=0;j<V.lanes;j++){ last[j]=-1e9; }
+    laneOf=new Array(data.length);
+    order.forEach(function(o){
+      var ln=0;
+      while(ln<V.lanes-1 && o.v-last[ln]<1.8){ ln++; }
+      laneOf[o.i]=ln;
+      last[ln]=o.v;
+    });
+
+    var circles=pointsG.querySelectorAll('circle.pt');
+    for(var i=0;i<circles.length;i++){
+      var c=circles[i];
+      c.setAttribute('cx',xScale(data[i]));
+      c.setAttribute('cy',laneY(laneOf[i]));
+      c.setAttribute('aria-valuenow',data[i]);
+      c.setAttribute('aria-valuetext',data[i]+' centímetros');
+      c.setAttribute('aria-label','Dato '+(i+1)+': '+data[i]+' centímetros');
+      if(i===active){ c.classList.add('active'); } else { c.classList.remove('active'); }
+    }
+
+    renderMarkers(s);
+    renderStats(s);
+    renderTable(s);
+    renderTip();
+    checkChallenges(s);
+
+    document.getElementById('btn-add').disabled = data.length>=MAXN;
+    document.getElementById('btn-del').disabled = data.length<=MINN;
+  }
+
+  function resetAll(){
+    data=BASE.slice();
+    active=-1;
+    for(var i=0;i<3;i++){ states[i]=false; setChallenge(i,false); }
+    allDone=false;
+    document.getElementById('done').hidden=true;
+    announce.textContent='';
+    buildPoints();
+    update();
+  }
+
+  function applyTabs(){
+    var base='px-5 py-2.5 text-base font-medium transition-colors';
+    var on=' bg-acento text-fondo';
+    var off=' text-suave hover:text-tinta';
+    var be=document.getElementById('tab-explorar');
+    var bd=document.getElementById('tab-desafio');
+    be.className=base+(mode==='explorar'?on:off);
+    bd.className=base+' border-l border-linea'+(mode==='desafio'?on:off);
+    be.setAttribute('aria-pressed', mode==='explorar'?'true':'false');
+    bd.setAttribute('aria-pressed', mode==='desafio'?'true':'false');
+    document.getElementById('challenge').hidden = mode!=='desafio';
+  }
+
+  function setMode(m){
+    mode=m;
+    applyTabs();
+    if(m==='desafio'){ resetAll(); }
+  }
+
+  document.getElementById('tab-explorar').addEventListener('click',function(){ setMode('explorar'); });
+  document.getElementById('tab-desafio').addEventListener('click',function(){ setMode('desafio'); });
+  document.getElementById('btn-reset').addEventListener('click',resetAll);
+  document.getElementById('btn-add').addEventListener('click',function(){
+    if(data.length>=MAXN) return;
+    var m=stats(data).mean;
+    data.push(clamp(Math.round(m),V.min,V.max));
+    buildPoints();
+    update();
+  });
+  document.getElementById('btn-del').addEventListener('click',function(){
+    if(data.length<=MINN) return;
+    data.pop();
+    if(active>=data.length) active=-1;
+    buildPoints();
+    update();
+  });
+
+  buildAxis();
+  buildPoints();
+  applyTabs();
+  update();
+  try{ if(window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }catch(e){}
+})();
+</script>
+</body>
+</html>

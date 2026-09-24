@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!-- plan: tema=plano | estructura=simulador (lienzo 70% + controles al costado) con desafío de embocar en un blanco | lo central=la trayectoria dibujada en canvas con cañón, ángulo, velocidad y blanco móvil por niveles -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="kodu-tema" content="plano">
+<!-- kodu-kit:v1:inicio tema=plano -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#17467e","black":"#f2f6ff","fondo":"#123a6b","superficie":"#17467e","tinta":"#f2f6ff","suave":"#b3c6e6","linea":"#3a6aa6","acento":"#7fe0d0","acento2":"#ffd166","exito":"#93e6a8","error":"#ffa093","slate":{"50":"#1b4171","100":"#244877","200":"#31537f","300":"#46648e","400":"#6882a5","500":"#899ebc","600":"#a6b7cf","700":"#c2cee1","800":"#d5deed","900":"#e3eaf6","950":"#ebf0fa"},"gray":{"50":"#1b4171","100":"#244877","200":"#31537f","300":"#46648e","400":"#6882a5","500":"#899ebc","600":"#a6b7cf","700":"#c2cee1","800":"#d5deed","900":"#e3eaf6","950":"#ebf0fa"},"zinc":{"50":"#1b4171","100":"#244877","200":"#31537f","300":"#46648e","400":"#6882a5","500":"#899ebc","600":"#a6b7cf","700":"#c2cee1","800":"#d5deed","900":"#e3eaf6","950":"#ebf0fa"},"neutral":{"50":"#1b4171","100":"#244877","200":"#31537f","300":"#46648e","400":"#6882a5","500":"#899ebc","600":"#a6b7cf","700":"#c2cee1","800":"#d5deed","900":"#e3eaf6","950":"#ebf0fa"},"stone":{"50":"#1b4171","100":"#244877","200":"#31537f","300":"#46648e","400":"#6882a5","500":"#899ebc","600":"#a6b7cf","700":"#c2cee1","800":"#d5deed","900":"#e3eaf6","950":"#ebf0fa"},"blue":{"50":"#1b4a75","100":"#22567e","200":"#306d8c","300":"#468da0","400":"#62b6b8","500":"#7fe0d0","600":"#7fe0d0","700":"#97e4d8","800":"#ace8e1","900":"#bfece8","950":"#ceefef"},"indigo":{"50":"#1b4a75","100":"#22567e","200":"#306d8c","300":"#468da0","400":"#62b6b8","500":"#7fe0d0","600":"#7fe0d0","700":"#97e4d8","800":"#ace8e1","900":"#bfece8","950":"#ceefef"},"violet":{"50":"#1b4a75","100":"#22567e","200":"#306d8c","300":"#468da0","400":"#62b6b8","500":"#7fe0d0","600":"#7fe0d0","700":"#97e4d8","800":"#ace8e1","900":"#bfece8","950":"#ceefef"},"purple":{"50":"#1b4a75","100":"#22567e","200":"#306d8c","300":"#468da0","400":"#62b6b8","500":"#7fe0d0","600":"#7fe0d0","700":"#97e4d8","800":"#ace8e1","900":"#bfece8","950":"#ceefef"},"sky":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"cyan":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"teal":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"yellow":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"amber":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"orange":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"pink":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"rose":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"fuchsia":{"50":"#2b4a6f","100":"#3d5672","200":"#5c6b75","300":"#8a8977","400":"#c3ad73","500":"#ffd166","600":"#ffd166","700":"#fdd887","800":"#fbdfa4","900":"#f9e5bc","950":"#f7ead0"},"green":{"50":"#1c4b73","100":"#255878","200":"#366f82","300":"#4f918f","400":"#70bb9c","500":"#93e6a8","600":"#93e6a8","700":"#a6e9b8","800":"#b7ecc8","900":"#c6efd6","950":"#d3f1e2"},"emerald":{"50":"#1c4b73","100":"#255878","200":"#366f82","300":"#4f918f","400":"#70bb9c","500":"#93e6a8","600":"#93e6a8","700":"#a6e9b8","800":"#b7ecc8","900":"#c6efd6","950":"#d3f1e2"},"lime":{"50":"#1c4b73","100":"#255878","200":"#366f82","300":"#4f918f","400":"#70bb9c","500":"#93e6a8","600":"#93e6a8","700":"#a6e9b8","800":"#b7ecc8","900":"#c6efd6","950":"#d3f1e2"},"red":{"50":"#2e4571","100":"#414e75","200":"#605d7c","300":"#8e7184","400":"#c5898d","500":"#ffa093","600":"#ffa093","700":"#ffb0a6","800":"#fdc0ba","900":"#fccecb","950":"#f9dada"}},"fontFamily":{"display":["\"Barlow Condensed\"","ui-sans-serif","system-ui","sans-serif"],"body":["Barlow","ui-sans-serif","system-ui","sans-serif"],"sans":["Barlow","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(242, 246, 255, 0.06), 0 1px 1px -1px rgba(242, 246, 255, 0.04)","DEFAULT":"0 4px 10px rgba(242, 246, 255, 0.1), 0 2px 4px -2px rgba(242, 246, 255, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#123a6b;--superficie:#17467e;--tinta:#f2f6ff;--suave:#b3c6e6;--linea:#3a6aa6;--acento:#7fe0d0;--acento2:#ffd166;--exito:#93e6a8;--error:#ffa093;color-scheme:dark}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Barlow,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Tiro oblicuo — embocá el blanco</title>
+<style>
+  :root{
+    --fondo:#0d2340;
+    --superficie:#123055;
+    --tinta:#eaf2fb;
+    --suave:#9db8d6;
+    --linea:#2b5079;
+    --acento:#ff9f1c;
+    --acento2:#4cc9f0;
+    --exito:#3ddc97;
+    --error:#ff6b6b;
+  }
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+  }
+  .marco{display:grid;grid-template-columns:1fr 320px;gap:18px;padding:18px;min-height:100vh;box-sizing:border-box;}
+  @media (max-width:900px){.marco{grid-template-columns:1fr;}}
+  canvas{width:100%;height:100%;display:block;border-radius:10px;background:#08182c;touch-action:none;}
+  .lienzo{position:relative;min-height:340px;border:1px solid var(--linea);border-radius:12px;overflow:hidden;}
+  .panel{display:flex;flex-direction:column;gap:14px;}
+  .grupo{background:var(--superficie);border:1px solid var(--linea);border-radius:12px;padding:14px;}
+  label{display:block;font-size:.95rem;color:var(--suave);margin-bottom:6px;}
+  input[type=range]{width:100%;accent-color:var(--acento);height:28px;}
+  .val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--tinta);font-size:1.15rem;}
+  .fila{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  button{
+    font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:1px solid var(--linea);
+    background:#0a1f39;color:var(--tinta);padding:12px 14px;min-height:48px;
+  }
+  button:hover{background:#12395f;}
+  button:focus-visible{outline:3px solid var(--acento2);outline-offset:2px;}
+  .principal{background:var(--acento);color:#0d2340;border-color:var(--acento);}
+  .principal:hover{background:#ffb347;}
+  .botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .nivel{font-size:1.05rem;color:var(--suave);}
+  .nivel b{color:var(--tinta);}
+  .aviso{min-height:52px;border-radius:10px;padding:10px 12px;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px;}
+  .aviso.ok{background:rgba(61,220,151,.15);color:var(--exito);border:1px solid var(--exito);}
+  .aviso.no{background:rgba(255,107,107,.13);color:var(--error);border:1px solid var(--error);}
+  .aviso.neutro{background:rgba(76,201,240,.1);color:var(--acento2);border:1px solid var(--linea);}
+  .datos{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.95rem;color:var(--suave);}
+  .datos b{color:var(--tinta);font-variant-numeric:tabular-nums;}
+  .tira{height:10px;background:#0a1f39;border-radius:99px;overflow:hidden;border:1px solid var(--linea);}
+  .tira>i{display:block;height:100%;width:0;background:var(--acento2);transition:width .25s;}
+  .pistas{font-size:.9rem;color:var(--suave);line-height:1.45;}
+  .pistas b{color:var(--tinta);}
+</style>
+</head>
+<body>
+<div class="marco">
+  <section class="lienzo">
+    <canvas id="cv" aria-label="Simulación de tiro oblicuo: cañón, trayectoria y blanco"></canvas>
+  </section>
+
+  <aside class="panel">
+    <div class="grupo">
+      <div class="hud">
+        <div class="nivel">Nivel <b id="nivel">1</b> de 5 · <span id="nombreNivel">Tiro libre</span></div>
+        <div class="nivel">Aciertos <b id="aciertos">0</b>/<b id="total">5</b></div>
+      </div>
+      <div class="tira" style="margin-top:10px;"><i id="barra"></i></div>
+    </div>
+
+    <div class="grupo">
+      <div class="fila"><label for="ang">Ángulo</label><span class="val"><span id="angVal">45</span>°</span></div>
+      <input id="ang" type="range" min="5" max="85" step="1" value="45" aria-label="Ángulo de disparo en grados">
+      <div class="fila" style="margin-top:10px;"><label for="vel">Velocidad inicial</label><span class="val"><span id="velVal">30</span> m/s</span></div>
+      <input id="vel" type="range" min="10" max="60" step="1" value="30" aria-label="Velocidad inicial en metros por segundo">
+    </div>
+
+    <div class="grupo">
+      <div class="botones">
+        <button id="disparar" class="principal" aria-label="Disparar">Disparar</button>
+        <button id="reiniciar" aria-label="Reiniciar intento">Reiniciar</button>
+      </div>
+      <div id="aviso" class="aviso neutro" role="status" aria-live="polite" style="margin-top:12px;">Ajustá ángulo y velocidad, y tocá Disparar.</div>
+    </div>
+
+    <div class="grupo">
+      <div class="datos">
+        <div>Alcance: <b id="dAlcance">—</b></div>
+        <div>Altura máx: <b id="dAltura">—</b></div>
+        <div>Tiempo vuelo: <b id="dTiempo">—</b></div>
+        <div>Distancia al blanco: <b id="dBlanco">—</b></div>
+      </div>
+    </div>
+
+    <div class="grupo pistas">
+      <b>Cómo se calcula</b><br>
+      x = v·cos(θ)·t &nbsp;·&nbsp; y = v·sen(θ)·t − ½·g·t²<br>
+      Alcance = v²·sen(2θ)/g &nbsp;·&nbsp; g = 9,8 m/s²
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const G = 9.8;
+
+  const el = {
+    ang: document.getElementById('ang'),
+    vel: document.getElementById('vel'),
+    angVal: document.getElementById('angVal'),
+    velVal: document.getElementById('velVal'),
+    disparar: document.getElementById('disparar'),
+    reiniciar: document.getElementById('reiniciar'),
+    aviso: document.getElementById('aviso'),
+    nivel: document.getElementById('nivel'),
+    nombreNivel: document.getElementById('nombreNivel'),
+    aciertos: document.getElementById('aciertos'),
+    total: document.getElementById('total'),
+    barra: document.getElementById('barra'),
+    dAlcance: document.getElementById('dAlcance'),
+    dAltura: document.getElementById('dAltura'),
+    dTiempo: document.getElementById('dTiempo'),
+    dBlanco: document.getElementById('dBlanco')
+  };
+
+  const CSS = getComputedStyle(document.documentElement);
+  const c = n => CSS.getPropertyValue(n).trim() || '#fff';
+
+  // Niveles: distancia del blanco, radio del blanco, radio del cañón, nombre
+  const NIVELES = [
+    {dist: 60,  rBlanco: 3.2, rCanon: 1.2, nombre:'Tiro libre'},
+    {dist: 90,  rBlanco: 2.6, rCanon: 1.0, nombre:'Más lejos'},
+    {dist: 120, rBlanco: 2.0, rCanon: 0.9, nombre:'Precisión'},
+    {dist: 150, rBlanco: 1.5, rCanon: 0.8, nombre:'Francotirador'},
+    {dist: 180, rBlanco: 1.2, rCanon: 0.7, nombre:'Imposible... ¿o no?'}
+  ];
+
+  let nivel = 0, aciertos = 0;
+  let animando = false, tiro = null, t = 0, raf = null;
+  let traza = [];
+  let ultimoResultado = null;
+
+  // Escala: se recalcula según el alcance máximo posible del nivel
+  let esc = {ox: 40, oy: 0, k: 1};
+
+  function nivelActual(){ return NIVELES[nivel]; }
+
+  function alcanceMaximo(){
+    // alcance teórico máximo con la velocidad tope (60) a 45°
+    return (60*60)/G;
+  }
+
+  function ajustarEscala(){
+    const W = cv.width, H = cv.height;
+    const alcMax = Math.max(alcanceMaximo(), nivelActual().dist * 1.15);
+    const altMax = (60*60)/(2*G);
+    const kx = (W - 70) / alcMax;
+    const ky = (H - 60) / altMax;
+    const k = Math.min(kx, ky);
+    esc = { ox: 45, oy: H - 40, k: k };
+  }
+
+  function X(x){ return esc.ox + x * esc.k; }
+  function Y(y){ return esc.oy - y * esc.k; }
+
+  function redimensionar(){
+    const r = cv.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(320, Math.floor(r.width * dpr));
+    cv.height = Math.max(280, Math.floor(r.height * dpr));
+    ctx.setTransform(1,0,0,1,0,0);
+    ajustarEscala();
+    dibujar();
+  }
+
+  function estadoInicial(){
+    t = 0;
+    traza = [];
+    const v = +el.vel.value, a = (+el.ang.value) * Math.PI/180;
+    tiro = { v0:v, ang:a, vx:v*Math.cos(a), vy:v*Math.sin(a), x:0, y:0, vivo:true, resultado:null };
+    ultimoResultado = null;
+  }
+
+  function paso(dt){
+    if(!tiro || !tiro.vivo) return;
+    const n = 6;
+    const h = dt/n;
+    for(let i=0;i<n;i++){
+      tiro.vy -= G*h;
+      tiro.x += tiro.vx*h;
+      tiro.y += tiro.vy*h;
+      if(tiro.y <= 0){ tiro.y = 0; tiro.vivo = false; break; }
+    }
+    t += dt;
+    traza.push({x:tiro.x, y:tiro.y});
+    if(traza.length > 4000) traza.shift();
+    evaluar();
+  }
+
+  function evaluar(){
+    const nv = nivelActual();
+    const dx = tiro.x - nv.dist;
+    if(Math.hypot(dx, tiro.y) <= nv.rBlanco && tiro.resultado === null){
+      tiro.resultado = 'ok';
+      tiro.vivo = false;
+      ultimoResultado = 'ok';
+      aciertos++;
+      mostrarAviso('ok','¡En el blanco! Cayó a ' + tiro.x.toFixed(1) + ' m del cañón.');
+      actualizarHUD();
+      if(typeof confetti === 'function') confetti({particleCount:90, spread:70, origin:{y:.7}});
+    }
+    if(!tiro.vivo && tiro.resultado === null){
+      tiro.resultado = 'no';
+      ultimoResultado = 'no';
+      const dif = tiro.x - nv.dist;
+      let msg;
+      if(dif < 0) msg = 'Quedó ' + Math.abs(dif).toFixed(1) + ' m corto. Probá más velocidad o más ángulo.';
+      else msg = 'Pasó ' + dif.toFixed(1) + ' m de largo. Probá menos velocidad o menos ángulo.';
+      mostrarAviso('no', msg);
+      actualizarHUD();
+    }
+  }
+
+  function mostrarAviso(tipo, texto){
+    el.aviso.className = 'aviso ' + tipo;
+    el.aviso.textContent = texto;
+  }
+
+  function actualizarHUD(){
+    el.nivel.textContent = nivel + 1;
+    el.nombreNivel.textContent = nivelActual().nombre;
+    el.aciertos.textContent = aciertos;
+    el.total.textContent = NIVELES.length;
+    el.barra.style.width = (aciertos / NIVELES.length * 100) + '%';
+    el.dBlanco.textContent = nivelActual().dist + ' m';
+  }
+
+  function datos(){
+    const v = +el.vel.value, a = (+el.ang.value) * Math.PI/180;
+    const alc = (v*v*Math.sin(2*a))/G;
+    const alt = (v*v*Math.sin(a)*Math.sin(a))/(2*G);
+    const tv = (2*v*Math.sin(a))/G;
+    el.dAlcance.textContent = alc.toFixed(1) + ' m';
+    el.dAltura.textContent = alt.toFixed(1) + ' m';
+    el.dTiempo.textContent = tv.toFixed(2) + ' s';
+  }
+
+  function dibujar(){
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0,0,W,H);
+
+    // cielo / fondo
+    ctx.fillStyle = '#08182c';
+    ctx.fillRect(0,0,W,H);
+
+    // grilla
+    ctx.strokeStyle = 'rgba(76,201,240,.13)';
+    ctx.lineWidth = 1;
+    const pasoM = esc.k > 3 ? 10 : 20;
+    for(let x=0; x<=alcanceMaximo()+40; x+=pasoM){
+      ctx.beginPath(); ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), 0); ctx.stroke();
+    }
+    const altMax = (60*60)/(2*G);
+    for(let y=0; y<=altMax; y+=pasoM){
+      ctx.beginPath(); ctx.moveTo(X(0), Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke();
+    }
+
+    // suelo
+    ctx.strokeStyle = c('--linea');
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
+
+    // marcas de distancia
+    ctx.fillStyle = c('--suave');
+    ctx.font = Math.round(12*(window.devicePixelRatio||1)) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    for(let x=0; x<=alcanceMaximo()+40; x+=pasoM){
+      ctx.fillText(x + ' m', X(x), Y(0) + 18);
+    }
+
+    const nv = nivelActual();
+
+    // blanco
+    const bx = X(nv.dist), by = Y(0);
+    const rb = Math.max(10, nv.rBlanco * esc.k);
+    ctx.beginPath();
+    ctx.arc(bx, by, rb, Math.PI, 0);
+    ctx.fillStyle = tiro && tiro.resultado === 'ok' ? 'rgba(61,220,151,.45)' : 'rgba(255,159,28,.22)';
+    ctx.fill();
+    ctx.strokeStyle = tiro && tiro.resultado === 'ok' ? c('--exito') : c('--acento');
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(bx, by); ctx.lineTo(bx, by - rb*1.6);
+    ctx.strokeStyle = c('--acento2'); ctx.lineWidth = 2; ctx.stroke();
+
+    // cañón
+    const cx = X(0), cy = Y(0);
+    const ang = (+el.ang.value) * Math.PI/180;
+    const largo = 46 * (window.devicePixelRatio||1);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(ang)*largo, cy - Math.sin(ang)*largo);
+    ctx.strokeStyle = c('--tinta');
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 9, 0, Math.PI*2);
+    ctx.fillStyle = c('--tinta');
+    ctx.fill();
+
+    // trayectoria teórica (punteada)
+    const v0 = +el.vel.value, a = ang;
+    ctx.setLineDash([6,7]);
+    ctx.strokeStyle = 'rgba(157,184,214,.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    let primero = true;
+    for(let tt=0; tt<=60; tt+=0.05){
+      const px = v0*Math.cos(a)*tt;
+      const py = v0*Math.sin(a)*tt - 0.5*G*tt*tt;
+      if(py < 0) break;
+      if(primero){ ctx.moveTo(X(px), Y(py)); primero = false; }
+      else ctx.lineTo(X(px), Y(py));
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // traza real
+    if(traza.length > 1){
+      ctx.beginPath();
+      ctx.moveTo(X(traza[0].x), Y(traza[0].y));
+      for(let i=1;i<traza.length;i++) ctx.lineTo(X(traza[i].x), Y(traza[i].y));
+      ctx.strokeStyle = c('--acento');
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+    }
+
+    // proyectil
+    if(tiro && tiro.vivo){
+      ctx.beginPath();
+      ctx.arc(X(tiro.x), Y(tiro.y), 7, 0, Math.PI*2);
+      ctx.fillStyle = c('--acento2');
+      ctx.fill();
+    }
+  }
+
+  let ultimo = 0;
+  function loop(ts){
+    if(!ultimo) ultimo = ts;
+    const dt = Math.min((ts - ultimo)/1000, 0.05);
+    ultimo = ts;
+    if(animando){
+      paso(dt * 1.6);
+      if(tiro && !tiro.vivo){
+        animando = false;
+        setTimeout(() => {
+          if(ultimoResultado === 'ok'){ siguienteNivel(); }
+        }, 900);
+      }
+    }
+    dibujar();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function disparar(){
+    if(animando) return;
+    estadoInicial();
+    animando = true;
+    ultimo = 0;
+    mostrarAviso('neutro','Volando...');
+  }
+
+  function siguienteNivel(){
+    if(nivel < NIVELES.length - 1){
+      nivel++;
+      actualizarHUD();
+      mostrarAviso('neutro','Nivel ' + (nivel+1) + ': ' + nivelActual().nombre + '. Distancia ' + nivelActual().dist + ' m.');
+      tiro = null; traza = [];
+      ajustarEscala();
+    } else {
+      mostrarAviso('ok','¡Completaste los 5 niveles con ' + aciertos + ' aciertos!');
+      if(typeof confetti === 'function') confetti({particleCount:180, spread:100, origin:{y:.6}});
+    }
+  }
+
+  function reiniciar(){
+    animando = false;
+    tiro = null; traza = []; ultimoResultado = null;
+    mostrarAviso('neutro','Ajustá ángulo y velocidad, y tocá Disparar.');
+    dibujar();
+  }
+
+  el.ang.addEventListener('input', () => { el.angVal.textContent = el.ang.value; datos(); dibujar(); });
+  el.vel.addEventListener('input', () => { el.velVal.textContent = el.vel.value; datos(); dibujar(); });
+  el.disparar.addEventListener('click', disparar);
+  el.reiniciar.addEventListener('click', reiniciar);
+  window.addEventListener('resize', redimensionar);
+  window.addEventListener('keydown', e => {
+    if(e.code === 'Space'){ e.preventDefault(); disparar(); }
+  });
+
+  el.angVal.textContent = el.ang.value;
+  el.velVal.textContent = el.vel.value;
+  actualizarHUD();
+  datos();
+  redimensionar();
+  requestAnimationFrame(loop);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</body>
+</html>

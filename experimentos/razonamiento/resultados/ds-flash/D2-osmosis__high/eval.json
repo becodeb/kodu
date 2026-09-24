@@ -1,0 +1,24 @@
+{
+  "carpeta": "D2-osmosis__high",
+  "evaluadoEn": "2026-09-24T04:39:30.524Z",
+  "cargaOk": true,
+  "errorCarga": null,
+  "consoleErrorsAntes": [],
+  "consoleErrorsDespues": [],
+  "pageErrorsAntes": [],
+  "pageErrorsDespues": [],
+  "requestsFallidos": [],
+  "interaccion": {
+    "rangesEncontrados": 2,
+    "rangesMovidos": 2,
+    "botonesEncontrados": 5,
+    "botonesClickeados": 3,
+    "canvasSvgEncontrados": 4,
+    "tapsRealizados": 4
+  },
+  "capturas": {
+    "escritorio": "captura-escritorio.png",
+    "tablet": "captura-tablet.png",
+    "interaccion": "captura-interaccion.png"
+  }
+}

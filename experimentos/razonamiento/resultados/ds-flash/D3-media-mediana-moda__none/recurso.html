@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!-- plan: tema=pizarron | estructura=simulador (recta numérica arrastrable + tabla + panel de datos) con modo desafío | lo central=los puntos sobre la recta numérica que se arrastran y recalculan media/mediana/moda en vivo -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="kodu-tema" content="pizarron">
+<!-- kodu-kit:v1:inicio tema=pizarron -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#24362e","black":"#f1efe6","fondo":"#1d2b25","superficie":"#24362e","tinta":"#f1efe6","suave":"#a9b8ad","linea":"#3a5046","acento":"#f4c95d","acento2":"#8ecae6","exito":"#9bd89a","error":"#f4978e","slate":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"gray":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"zinc":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"neutral":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"stone":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"blue":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"indigo":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"violet":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"purple":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"sky":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"cyan":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"teal":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"yellow":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"amber":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"orange":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"pink":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"rose":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"fuchsia":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"green":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"emerald":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"lime":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"red":{"50":"#31352e","100":"#413e36","200":"#5d4c44","300":"#876259","400":"#bc7c73","500":"#f4978e","600":"#f4978e","700":"#f5a79e","800":"#f6b7ad","900":"#f5c5bb","950":"#f5d2c8"}},"fontFamily":{"display":["Kalam","ui-sans-serif","system-ui","sans-serif"],"body":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(241, 239, 230, 0.06), 0 1px 1px -1px rgba(241, 239, 230, 0.04)","DEFAULT":"0 4px 10px rgba(241, 239, 230, 0.1), 0 2px 4px -2px rgba(241, 239, 230, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#1d2b25;--superficie:#24362e;--tinta:#f1efe6;--suave:#a9b8ad;--linea:#3a5046;--acento:#f4c95d;--acento2:#8ecae6;--exito:#9bd89a;--error:#f4978e;color-scheme:dark}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Kalam,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Media, mediana y moda</title>
+<style>
+  :root{ --punto: 30px; }
+  html,body{ height:100%; }
+  body{ margin:0; }
+  .num{ font-variant-numeric: tabular-nums; }
+  .punto-handle{
+    position:absolute; width:var(--punto); height:var(--punto);
+    border-radius:9999px; transform:translate(-50%,-50%);
+    cursor:grab; touch-action:none; border:3px solid var(--superficie, #fff);
+    box-shadow:0 2px 6px rgba(0,0,0,.35); transition:box-shadow .15s ease, transform .05s ease;
+  }
+  .punto-handle:focus-visible{ outline:3px solid var(--acento2,#ffd166); outline-offset:3px; }
+  .punto-handle.activo{ cursor:grabbing; box-shadow:0 0 0 6px rgba(255,255,255,.25), 0 3px 10px rgba(0,0,0,.4); }
+  .marca-linea{ position:absolute; top:0; bottom:0; width:0; border-left-width:4px; border-left-style:dashed; transform:translateX(-50%); pointer-events:none; }
+  .marca-tag{ position:absolute; transform:translateX(-50%); pointer-events:none; white-space:nowrap; }
+  .scroll-x{ overflow-x:auto; }
+  table{ border-collapse:collapse; }
+  th,td{ padding:.35rem .6rem; }
+  tbody tr:nth-child(odd){ background:rgba(255,255,255,.04); }
+  .btn{ display:inline-flex; align-items:center; gap:.5rem; }
+  .consigna{ border-left:5px solid var(--linea,#3d5a4a); }
+  .consigna.ok{ border-left-color: var(--exito,#4ade80); }
+  .consigna.no{ border-left-color: var(--error,#f87171); }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen">
+
+<div class="max-w-6xl mx-auto px-4 py-5 md:py-8">
+
+  <header class="flex flex-wrap items-end justify-between gap-4 mb-5">
+    <div>
+      <h1 class="font-display text-3xl md:text-4xl">Media, mediana y moda</h1>
+      <p class="text-suave mt-1">Arrastrá los puntos y mirá cómo cambian los tres valores.</p>
+    </div>
+    <div class="flex gap-2">
+      <button id="btnExplorar" class="btn px-4 py-2 rounded-lg bg-acento text-superficie font-semibold" aria-pressed="true">
+        <i data-lucide="move-horizontal" class="w-5 h-5"></i> Explorar
+      </button>
+      <button id="btnDesafio" class="btn px-4 py-2 rounded-lg border border-linea text-tinta font-semibold" aria-pressed="false">
+        <i data-lucide="target" class="w-5 h-5"></i> Desafío
+      </button>
+    </div>
+  </header>
+
+  <!-- MODO EXPLORAR -->
+  <section id="vistaExplorar">
+    <div class="grid lg:grid-cols-[1fr_320px] gap-6">
+
+      <!-- Recta numérica -->
+      <div class="bg-superficie rounded-2xl p-4 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="font-display text-xl">Los datos</h2>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnAgregar" class="btn px-3 py-2 rounded-lg border border-linea font-semibold text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i> Agregar dato
+            </button>
+            <button id="btnQuitar" class="btn px-3 py-2 rounded-lg border border-linea font-semibold text-sm">
+              <i data-lucide="minus" class="w-4 h-4"></i> Quitar dato
+            </button>
+            <button id="btnReiniciar" class="btn px-3 py-2 rounded-lg border border-linea font-semibold text-sm">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <div id="rectaWrap" class="relative select-none" style="height:250px;">
+          <svg id="rectaSvg" width="100%" height="250" aria-hidden="true"></svg>
+          <div id="capasPuntos" class="absolute inset-0"></div>
+          <div id="capasMarcas" class="absolute inset-0"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-3 text-sm">
+          <span class="flex items-center gap-2"><span class="inline-block w-5 h-1.5 rounded" style="background:var(--acento)"></span> Media</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-5 h-1.5 rounded" style="background:var(--acento2)"></span> Mediana</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-5 h-1.5 rounded" style="background:var(--exito)"></span> Moda</span>
+        </div>
+        <p class="text-suave text-sm mt-2">Usá las flechas del teclado para mover el punto seleccionado.</p>
+      </div>
+
+      <!-- Panel derecho -->
+      <div class="flex flex-col gap-6">
+
+        <div class="bg-superficie rounded-2xl p-5">
+          <h2 class="font-display text-xl mb-3">Resumen</h2>
+          <dl class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <dt class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-full" style="background:var(--acento)"></span> Media</dt>
+              <dd id="valMedia" class="num text-2xl font-bold">—</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-full" style="background:var(--acento2)"></span> Mediana</dt>
+              <dd id="valMediana" class="num text-2xl font-bold">—</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-full" style="background:var(--exito)"></span> Moda</dt>
+              <dd id="valModa" class="num text-2xl font-bold">—</dd>
+            </div>
+          </dl>
+          <p id="notaModa" class="text-suave text-sm mt-3"></p>
+        </div>
+
+        <div class="bg-superficie rounded-2xl p-5">
+          <h2 class="font-display text-xl mb-3">Tabla de valores</h2>
+          <div class="scroll-x max-h-64 overflow-y-auto">
+            <table class="w-full text-left">
+              <thead class="text-suave text-sm">
+                <tr><th>#</th><th>Altura (cm)</th></tr>
+              </thead>
+              <tbody id="tablaCuerpo" class="num"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODO DESAFÍO -->
+  <section id="vistaDesafio" class="hidden">
+    <div class="grid lg:grid-cols-[1fr_360px] gap-6">
+
+      <div class="bg-superficie rounded-2xl p-4 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="font-display text-xl">Los datos</h2>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnAgregar2" class="btn px-3 py-2 rounded-lg border border-linea font-semibold text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i> Agregar dato
+            </button>
+            <button id="btnQuitar2" class="btn px-3 py-2 rounded-lg border border-linea font-semibold text-sm">
+              <i data-lucide="minus" class="w-4 h-4"></i> Quitar dato
+            </button>
+            <button id="btnReiniciar2" class="btn px-3 py-2 rounded-lg border border-linea font-semibold text-sm">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <div id="rectaWrap2" class="relative select-none" style="height:250px;">
+          <svg id="rectaSvg2" width="100%" height="250" aria-hidden="true"></svg>
+          <div id="capasPuntos2" class="absolute inset-0"></div>
+          <div id="capasMarcas2" class="absolute inset-0"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-3 text-sm">
+          <span class="flex items-center gap-2"><span class="inline-block w-5 h-1.5 rounded" style="background:var(--acento)"></span> Media</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-5 h-1.5 rounded" style="background:var(--acento2)"></span> Mediana</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-5 h-1.5 rounded" style="background:var(--exito)"></span> Moda</span>
+        </div>
+        <p class="text-suave text-sm mt-2">Usá las flechas del teclado para mover el punto seleccionado.</p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-full" style="background:var(--acento)"></span> Media</span>
+            <span id="valMedia2" class="num text-2xl font-bold">—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-full" style="background:var(--acento2)"></span> Mediana</span>
+            <span id="valMediana2" class="num text-2xl font-bold">—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-full" style="background:var(--exito)"></span> Moda</span>
+            <span id="valModa2" class="num text-2xl font-bold">—</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="flex flex-col gap-4">
+        <h2 class="font-display text-xl">Tres consignas</h2>
+
+        <div id="c1" class="consigna bg-superficie rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <i data-lucide="circle" id="ic1" class="w-6 h-6 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="font-semibold">1. Media sube, mediana igual</p>
+              <p class="text-suave text-sm">Movés un solo dato y la media sube, pero la mediana queda igual.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="c2" class="consigna bg-superficie rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <i data-lucide="circle" id="ic2" class="w-6 h-6 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="font-semibold">2. Dos modas</p>
+              <p class="text-suave text-sm">Lográs que el conjunto tenga dos valores con la misma frecuencia máxima.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="c3" class="consigna bg-superficie rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <i data-lucide="circle" id="ic3" class="w-6 h-6 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="font-semibold">3. Media exacta 155</p>
+              <p class="text-suave text-sm">La media tiene que dar exactamente 155 cm.</p>
+            </div>
+          </div>
+        </div>
+
+        <p id="mensajeDesafio" class="text-sm text-suave" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- utilidades de tema ---------- */
+  function cssVar(name, fallback){
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return (v && v.trim()) ? v.trim() : fallback;
+  }
+  var C = {
+    tinta: cssVar('--tinta', '#e8f0e8'),
+    suave: cssVar('--suave', '#9fb3a6'),
+    linea: cssVar('--linea', '#3d5a4a'),
+    acento: cssVar('--acento', '#7dd3a0'),
+    acento2: cssVar('--acento2', '#ffd166'),
+    exito: cssVar('--exito', '#4ade80'),
+    error: cssVar('--error', '#f87171')
+  };
+
+  /* ---------- estado ---------- */
+  var MIN = 135, MAX = 175;      // rango visible de la recta
+  var PASO = 1;                  // los datos son enteros en cm
+  var EJEMPLO = [148, 152, 155, 158, 160, 162, 165, 168, 170, 155, 143];
+
+  var estado = {
+    datos: EJEMPLO.slice(),
+    seleccionado: 0,
+    modo: 'explorar',
+    inicial: EJEMPLO.slice(),
+    resueltos: { c1:false, c2:false, c3:false },
+    confetti: false
+  };
+
+  /* ---------- estadística ---------- */
+  function ordenar(a){ return a.slice().sort(function(x,y){ return x-y; }); }
+  function media(a){ var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return s/a.length; }
+  function mediana(a){
+    var s = ordenar(a), n = s.length;
+    if(n === 0) return NaN;
+    var m = Math.floor(n/2);
+    return (n % 2) ? s[m] : (s[m-1] + s[m]) / 2;
+  }
+  function frecuencias(a){
+    var f = {};
+    for(var i=0;i<a.length;i++){ f[a[i]] = (f[a[i]]||0)+1; }
+    return f;
+  }
+  function modas(a){
+    if(a.length === 0) return [];
+    var f = frecuencias(a), max = 0, k;
+    for(k in f){ if(f[k] > max) max = f[k]; }
+    if(max <= 1) return [];               // sin repeticiones: no hay moda
+    var res = [];
+    for(k in f){ if(f[k] === max) res.push(Number(k)); }
+    return res.sort(function(x,y){ return x-y; });
+  }
+  function fmt(n){
+    if(!isFinite(n)) return '—';
+    var r = Math.round(n*100)/100;
+    return (Math.abs(r - Math.round(r)) < 1e-9) ? String(Math.round(r)) : r.toFixed(2).replace('.',',');
+  }
+
+  /* ---------- geometría de la recta ---------- */
+  var wrap, svg, capasPuntos, capasMarcas;
+  var wrap2, svg2, capasPuntos2, capasMarcas2;
+
+  function xDeValor(v, ancho){
+    var pad = 34;
+    return pad + (v - MIN) / (MAX - MIN) * (ancho - 2*pad);
+  }
+  function valorDeX(x, ancho){
+    var pad = 34;
+    var v = MIN + (x - pad) / (ancho - 2*pad) * (MAX - MIN);
+    return Math.round(v / PASO) * PASO;
+  }
+  function limitar(v){ return Math.max(MIN, Math.min(MAX, v)); }
+
+  function dibujarRecta(svgEl, ancho){
+    var alto = 250, pad = 34;
+    var yBase = 205;                       // línea de la recta
+    var partes = [];
+    // eje
+    partes.push('<line x1="'+pad+'" y1="'+yBase+'" x2="'+(ancho-pad)+'" y2="'+yBase+'" stroke="'+C.linea+'" stroke-width="3"/>');
+    // marcas cada 5 cm
+    for(var v=MIN; v<=MAX; v+=5){
+      var x = xDeValor(v, ancho);
+      var alto5 = (v % 10 === 0) ? 14 : 8;
+      partes.push('<line x1="'+x+'" y1="'+yBase+'" x2="'+x+'" y2="'+(yBase+alto5)+'" stroke="'+C.linea+'" stroke-width="2"/>');
+      if(v % 10 === 0){
+        partes.push('<text x="'+x+'" y="'+(yBase+34)+'" fill="'+C.suave+'" font-size="16" text-anchor="middle">'+v+'</text>');
+      }
+    }
+    svgEl.innerHTML = partes.join('');
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var esDesafio = (estado.modo === 'desafio');
+    var w = esDesafio ? wrap2 : wrap;
+    var ancho = w.clientWidth || 600;
+    var yPunto = 150;
+
+    var svgEl = esDesafio ? svg2 : svg;
+    var cp = esDesafio ? capasPuntos2 : capasPuntos;
+    var cm = esDesafio ? capasMarcas2 : capasMarcas;
+
+    dibujarRecta(svgEl, ancho);
+
+    var m = media(estado.datos);
+    var med = mediana(estado.datos);
+    var mods = modas(estado.datos);
+
+    // marcas verticales
+    var marcas = [];
+    function marca(valor, color, etiqueta, offsetY){
+      if(!isFinite(valor)) return;
+      var x = xDeValor(valor, ancho);
+      marcas.push('<div class="marca-linea" style="left:'+x+'px;border-left-color:'+color+'"></div>');
+      marcas.push('<div class="marca-tag" style="left:'+x+'px;top:'+offsetY+'px;color:'+color+'">'
+        + '<span class="px-2 py-0.5 rounded font-bold text-sm" style="background:var(--superficie);border:2px solid '+color+'">'
+        + etiqueta + ' ' + fmt(valor) + '</span></div>');
+    }
+    marca(m, C.acento, 'Media', 4);
+    marca(med, C.acento2, 'Mediana', 40);
+    if(mods.length === 1){ marca(mods[0], C.exito, 'Moda', 76); }
+    else if(mods.length > 1){ marca(mods[0], C.exito, 'Modas', 76); }
+    cm.innerHTML = marcas.join('');
+
+    // puntos
+    var html = '';
+    for(var i=0;i<estado.datos.length;i++){
+      var x = xDeValor(estado.datos[i], ancho);
+      var esSel = (i === estado.seleccionado);
+      var color = esSel ? C.acento2 : C.tinta;
+      html += '<button class="punto-handle" data-i="'+i+'" style="left:'+x+'px;top:'+yPunto+'px;background:'+color+'" '
+           +  'aria-label="Dato '+(i+1)+': '+estado.datos[i]+' centímetros. Arrastrá o usá las flechas para moverlo.">'
+           +  '<span class="num" style="position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--fondo)">'
+           +  estado.datos[i] + '</span></button>';
+    }
+    cp.innerHTML = html;
+
+    // valores en pantalla
+    var vMedia = esDesafio ? document.getElementById('valMedia2') : document.getElementById('valMedia');
+    var vMed   = esDesafio ? document.getElementById('valMediana2') : document.getElementById('valMediana');
+    var vMod   = esDesafio ? document.getElementById('valModa2') : document.getElementById('valModa');
+    vMedia.textContent = fmt(m);
+    vMed.textContent = fmt(med);
+    vMod.textContent = mods.length ? mods.map(fmt).join(' · ') : 'sin moda';
+
+    // tabla (solo en explorar)
+    if(!esDesafio){
+      var ord = ordenar(estado.datos);
+      var filas = '';
+      for(var j=0;j<ord.length;j++){
+        filas += '<tr><td class="text-suave">'+(j+1)+'</td><td class="font-semibold">'+ord[j]+'</td></tr>';
+      }
+      document.getElementById('tablaCuerpo').innerHTML = filas;
+      var nModa = document.getElementById('notaModa');
+      if(mods.length === 0){
+        nModa.textContent = 'Ningún valor se repite: no hay moda.';
+      } else if(mods.length === 1){
+        nModa.textContent = 'El valor que más se repite es ' + mods[0] + ' cm.';
+      } else {
+        nModa.textContent = 'Hay ' + mods.length + ' valores que se repiten igual: ' + mods.map(fmt).join(', ') + ' cm.';
+      }
+    }
+
+    if(esDesafio) chequearDesafios();
+  }
+
+  /* ---------- interacción con los puntos ---------- */
+  function activarArrastre(contenedor, getAncho){
+    var arrastrando = -1;
+
+    function indiceDesdeEvento(ev){
+      var t = ev.target.closest ? ev.target.closest('.punto-handle') : null;
+      return t ? Number(t.dataset.i) : -1;
+    }
+
+    contenedor.addEventListener('pointerdown', function(ev){
+      var i = indiceDesdeEvento(ev);
+      if(i < 0) return;
+      arrastrando = i;
+      estado.seleccionado = i;
+      ev.target.closest('.punto-handle').classList.add('activo');
+      if(ev.target.closest('.punto-handle').setPointerCapture){
+        ev.target.closest('.punto-handle').setPointerCapture(ev.pointerId);
+      }
+      render();
+    });
+
+    contenedor.addEventListener('pointermove', function(ev){
+      if(arrastrando < 0) return;
+      var rect = contenedor.getBoundingClientRect();
+      var x = ev.clientX - rect.left;
+      var v = limitar(valorDeX(x, getAncho()));
+      if(v !== estado.datos[arrastrando]){
+        estado.datos[arrastrando] = v;
+        render();
+      }
+    });
+
+    function soltar(ev){
+      if(arrastrando < 0) return;
+      var h = contenedor.querySelector('.punto-handle.activo');
+      if(h) h.classList.remove('activo');
+      arrastrando = -1;
+    }
+    contenedor.addEventListener('pointerup', soltar);
+    contenedor.addEventListener('pointercancel', soltar);
+    contenedor.addEventListener('pointerleave', function(ev){ if(ev.buttons === 0) soltar(ev); });
+
+    // teclado
+    contenedor.addEventListener('keydown', function(ev){
+      var i = indiceDesdeEvento(ev);
+      if(i < 0) return;
+      var d = 0;
+      if(ev.key === 'ArrowLeft') d = -PASO;
+      else if(ev.key === 'ArrowRight') d = PASO;
+      else if(ev.key === 'ArrowUp') d = 5;
+      else if(ev.key === 'ArrowDown') d = -5;
+      else return;
+      ev.preventDefault();
+      estado.datos[i] = limitar(estado.datos[i] + d);
+      estado.seleccionado = i;
+      render();
+      var nuevo = contenedor.querySelector('.punto-handle[data-i="'+i+'"]');
+      if(nuevo) nuevo.focus();
+    });
+
+    contenedor.addEventListener('focusin', function(ev){
+      var i = indiceDesdeEvento(ev);
+      if(i >= 0){ estado.seleccionado = i; render(); }
+    });
+  }
+
+  /* ---------- desafíos ---------- */
+  function chequearDesafios(){
+    var datos = estado.datos;
+    var m = media(datos), med = mediana(datos), mods = modas(datos);
+
+    // 1) media sube y mediana igual respecto del conjunto inicial
+    var m0 = media(estado.inicial), med0 = mediana(estado.inicial);
+    var c1 = (m > m0 + 1e-9) && (Math.abs(med - med0) < 1e-9) && (datos.length === estado.inicial.length);
+
+    // 2) dos modas
+    var c2 = (mods.length === 2);
+
+    // 3) media exactamente 155
+    var c3 = (Math.abs(m - 155) < 1e-9);
+
+    estado.resueltos.c1 = c1;
+    estado.resueltos.c2 = c2;
+    estado.resueltos.c3 = c3;
+
+    pintarConsigna('c1','ic1', c1, c1 ? 'Cumplida' : 'Pendiente');
+    pintarConsigna('c2','ic2', c2, c2 ? 'Cumplida' : 'Pendiente');
+    pintarConsigna('c3','ic3', c3, c3 ? 'Cumplida' : 'Pendiente');
+
+    var msg = document.getElementById('mensajeDesafio');
+    var total = (c1?1:0)+(c2?1:0)+(c3?1:0);
+    if(total === 3){
+      msg.textContent = 'Las tres consignas están cumplidas.';
+      if(!estado.confetti){
+        estado.confetti = true;
+        lanzarConfetti();
+      }
+    } else {
+      estado.confetti = false;
+      msg.textContent = 'Media actual: ' + fmt(m) + ' cm · mediana: ' + fmt(med) + ' cm · modas: ' + (mods.length ? mods.map(fmt).join(', ') : 'ninguna') + '.';
+    }
+  }
+
+  function pintarConsigna(idBox, idIcon, ok, texto){
+    var box = document.getElementById(idBox);
+    var ic = document.getElementById(idIcon);
+    box.classList.toggle('ok', ok);
+    box.classList.toggle('no', !ok);
+    if(ic){
+      ic.setAttribute('data-lucide', ok ? 'circle-check' : 'circle');
+      ic.style.color = ok ? C.exito : C.suave;
+      if(window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    }
+  }
+
+  function lanzarConfetti(){
+    if(typeof confetti !== 'function') return;
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+  }
+
+  /* ---------- botones ---------- */
+  function agregarDato(){
+    if(estado.datos.length >= 20) return;
+    var m = Math.round(media(estado.datos));
+    var nuevo = limitar(m);
+    estado.datos.push(nuevo);
+    estado.seleccionado = estado.datos.length - 1;
+    render();
+  }
+  function quitarDato(){
+    if(estado.datos.length <= 3) return;
+    estado.datos.splice(estado.seleccionado, 1);
+    if(estado.seleccionado >= estado.datos.length) estado.seleccionado = estado.datos.length - 1;
+    render();
+  }
+  function reiniciar(){
+    estado.datos = estado.inicial.slice();
+    estado.seleccionado = 0;
+    estado.confetti = false;
+    render();
+  }
+
+  function cambiarModo(modo){
+    estado.modo = modo;
+    var ex = document.getElementById('vistaExplorar');
+    var de = document.getElementById('vistaDesafio');
+    var bE = document.getElementById('btnExplorar');
+    var bD = document.getElementById('btnDesafio');
+    if(modo === 'desafio'){
+      ex.classList.add('hidden'); de.classList.remove('hidden');
+      bD.className = 'btn px-4 py-2 rounded-lg bg-acento text-superficie font-semibold';
+      bE.className = 'btn px-4 py-2 rounded-lg border border-linea text-tinta font-semibold';
+      bD.setAttribute('aria-pressed','true'); bE.setAttribute('aria-pressed','false');
+    } else {
+      de.classList.add('hidden'); ex.classList.remove('hidden');
+      bE.className = 'btn px-4 py-2 rounded-lg bg-acento text-superficie font-semibold';
+      bD.className = 'btn px-4 py-2 rounded-lg border border-linea text-tinta font-semibold';
+      bE.setAttribute('aria-pressed','true'); bD.setAttribute('aria-pressed','false');
+    }
+    render();
+  }
+
+  /* ---------- init ---------- */
+  function init(){
+    wrap = document.getElementById('rectaWrap');
+    svg = document.getElementById('rectaSvg');
+    capasPuntos = document.getElementById('capasPuntos');
+    capasMarcas = document.getElementById('capasMarcas');
+
+    wrap2 = document.getElementById('rectaWrap2');
+    svg2 = document.getElementById('rectaSvg2');
+    capasPuntos2 = document.getElementById('capasPuntos2');
+    capasMarcas2 = document.getElementById('capasMarcas2');
+
+    activarArrastre(capasPuntos, function(){ return wrap.clientWidth; });
+    activarArrastre(capasPuntos2, function(){ return wrap2.clientWidth; });
+
+    document.getElementById('btnAgregar').addEventListener('click', agregarDato);
+    document.getElementById('btnQuitar').addEventListener('click', quitarDato);
+    document.getElementById('btnReiniciar').addEventListener('click', reiniciar);
+    document.getElementById('btnAgregar2').addEventListener('click', agregarDato);
+    document.getElementById('btnQuitar2').addEventListener('click', quitarDato);
+    document.getElementById('btnReiniciar2').addEventListener('click', reiniciar);
+
+    document.getElementById('btnExplorar').addEventListener('click', function(){ cambiarModo('explorar'); });
+    document.getElementById('btnDesafio').addEventListener('click', function(){ cambiarModo('desafio'); });
+
+    window.addEventListener('resize', render);
+    render();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</body>
+</html>

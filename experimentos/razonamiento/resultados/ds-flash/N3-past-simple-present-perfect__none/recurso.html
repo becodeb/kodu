@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!-- plan: tema=cuaderno | estructura=preguntas una por pantalla con hueco para completar | lo central=oraciones con verbo en pasado simple vs present perfect, feedback explicativo -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="kodu-tema" content="cuaderno">
+<!-- kodu-kit:v1:inicio tema=cuaderno -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1f2a44","fondo":"#fbfaf5","superficie":"#ffffff","tinta":"#1f2a44","suave":"#5b6478","linea":"#d9dff0","acento":"#2446c7","acento2":"#f2c230","exito":"#258747","error":"#c43c32","slate":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"gray":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"zinc":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"neutral":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"stone":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"blue":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"indigo":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"violet":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"purple":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"sky":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"cyan":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"teal":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"yellow":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"amber":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"orange":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"pink":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"rose":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"fuchsia":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"green":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"emerald":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"lime":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"red":{"50":"#f8e8e1","100":"#f6d9d1","200":"#f0c0b5","300":"#e69b8e","400":"#d66f61","500":"#c43c32","600":"#c43c32","700":"#a63e3a","800":"#883d3f","900":"#6e3a42","950":"#573744"}},"fontFamily":{"display":["Andika","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(31, 42, 68, 0.06), 0 1px 1px -1px rgba(31, 42, 68, 0.04)","DEFAULT":"0 4px 10px rgba(31, 42, 68, 0.1), 0 2px 4px -2px rgba(31, 42, 68, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#fbfaf5;--superficie:#ffffff;--tinta:#1f2a44;--suave:#5b6478;--linea:#d9dff0;--acento:#2446c7;--acento2:#f2c230;--exito:#258747;--error:#c43c32;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Andika,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Past Simple vs Present Perfect</title>
+<style>
+  body { -webkit-tap-highlight-color: transparent; }
+  .opcion { transition: background-color .15s, border-color .15s, transform .1s; }
+  .opcion:active { transform: scale(.99); }
+  .opcion:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  .fade-in { animation: fadeIn .25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen flex flex-col">
+
+<main class="w-full max-w-4xl mx-auto px-4 sm:px-8 py-6 flex-1 flex flex-col">
+
+  <!-- Barra de progreso -->
+  <header class="w-full">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-sm sm:text-base text-suave font-medium">Past simple / Present perfect</span>
+      <span id="contador" class="text-sm sm:text-base text-suave font-medium" aria-live="polite">1 / 10</span>
+    </div>
+    <div class="w-full h-3 rounded-full bg-linea overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="barra">
+      <div id="barraFill" class="h-full bg-acento rounded-full transition-all duration-300" style="width:10%"></div>
+    </div>
+  </header>
+
+  <!-- Zona de juego -->
+  <section id="juego" class="flex-1 flex flex-col justify-center py-6">
+    <p id="contexto" class="text-base sm:text-lg text-suave mb-3"></p>
+    <h1 id="oracion" class="font-display text-2xl sm:text-4xl leading-snug mb-8"></h1>
+
+    <div id="opciones" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4" role="group" aria-label="Opciones de respuesta"></div>
+
+    <div id="feedback" class="mt-6 min-h-[5rem]" aria-live="polite"></div>
+  </section>
+
+  <!-- Cierre -->
+  <section id="cierre" class="hidden flex-1 flex-col justify-center items-center text-center py-6">
+    <i data-lucide="trophy" class="w-16 h-16 text-acento mb-4"></i>
+    <h2 id="tituloCierre" class="font-display text-3xl sm:text-4xl mb-3">Terminaste</h2>
+    <p id="puntaje" class="text-xl sm:text-2xl mb-6"></p>
+    <button id="reiniciar" class="px-8 py-4 rounded-xl bg-acento text-superficie text-lg font-semibold hover:opacity-90 focus-visible:outline focus-visible:outline-4 focus-visible:outline-acento2">
+      Jugar de nuevo
+    </button>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  const PREGUNTAS = [
+    {
+      contexto: "Ayer",
+      antes: "I ",
+      despues: " my homework before dinner.",
+      opciones: ["finished", "have finished"],
+      correcta: 0,
+      exito: "Correcto: 'yesterday' es tiempo pasado terminado, va past simple.",
+      error: "'Yesterday' marca un momento pasado y cerrado: corresponde past simple, 'finished'."
+    },
+    {
+      contexto: "Experiencia de vida",
+      antes: "She ",
+      despues: " never been to Japan.",
+      opciones: ["was", "has"],
+      correcta: 1,
+      exito: "Correcto: 'never' con experiencia de vida pide present perfect, 'has been'.",
+      error: "Habla de una experiencia sin fecha: va present perfect, 'has never been'."
+    },
+    {
+      contexto: "Esta semana",
+      antes: "We ",
+      despues: " three exams so far this week.",
+      opciones: ["had", "have had"],
+      correcta: 1,
+      exito: "Correcto: 'so far this week' es un período que sigue abierto, present perfect.",
+      error: "El período todavía no terminó ('so far this week'): va present perfect, 'have had'."
+    },
+    {
+      contexto: "En 2019",
+      antes: "They ",
+      despues: " to Italy in 2019.",
+      opciones: ["travelled", "have travelled"],
+      correcta: 0,
+      exito: "Correcto: 'in 2019' es un año terminado, past simple.",
+      error: "La fecha 'in 2019' ya pasó: corresponde past simple, 'travelled'."
+    },
+    {
+      contexto: "Recién ahora",
+      antes: "I ",
+      despues: " just lost my keys!",
+      opciones: ["lost", "have lost"],
+      correcta: 1,
+      exito: "Correcto: 'just' con una acción reciente va en present perfect.",
+      error: "Con 'just' se usa present perfect: 'have lost', porque el efecto es ahora."
+    },
+    {
+      contexto: "Cuando era chico",
+      antes: "When I was a child, I ",
+      despues: " in Buenos Aires.",
+      opciones: ["lived", "have lived"],
+      correcta: 0,
+      exito: "Correcto: 'when I was a child' es un período pasado cerrado, past simple.",
+      error: "'When I was a child' es un tiempo terminado: va past simple, 'lived'."
+    },
+    {
+      contexto: "Pregunta",
+      antes: "",
+      despues: " you ever eaten sushi?",
+      opciones: ["Did", "Have"],
+      correcta: 1,
+      exito: "Correcto: 'ever' en preguntas de experiencia pide present perfect, 'Have'.",
+      error: "Pregunta por una experiencia sin fecha: 'Have you ever eaten...?'"
+    },
+    {
+      contexto: "Anoche",
+      antes: "He ",
+      despues: " the film last night.",
+      opciones: ["saw", "has seen"],
+      correcta: 0,
+      exito: "Correcto: 'last night' es un momento pasado concreto, past simple.",
+      error: "'Last night' es un momento pasado terminado: va past simple, 'saw'."
+    },
+    {
+      contexto: "Hasta ahora",
+      antes: "They ",
+      despues: " here since 2020.",
+      opciones: ["are", "have been"],
+      correcta: 1,
+      exito: "Correcto: 'since 2020' indica algo que empezó antes y sigue, present perfect.",
+      error: "Con 'since' la situación continúa hasta hoy: va present perfect, 'have been'."
+    },
+    {
+      contexto: "La semana pasada",
+      antes: "We ",
+      despues: " that film last week.",
+      opciones: ["watched", "have watched"],
+      correcta: 0,
+      exito: "Correcto: 'last week' es pasado terminado, past simple.",
+      error: "'Last week' ya terminó: corresponde past simple, 'watched'."
+    }
+  ];
+
+  let indice = 0;
+  let aciertos = 0;
+  let bloqueado = false;
+
+  const elContexto = document.getElementById('contexto');
+  const elOracion = document.getElementById('oracion');
+  const elOpciones = document.getElementById('opciones');
+  const elFeedback = document.getElementById('feedback');
+  const elContador = document.getElementById('contador');
+  const elBarra = document.getElementById('barra');
+  const elBarraFill = document.getElementById('barraFill');
+  const elJuego = document.getElementById('juego');
+  const elCierre = document.getElementById('cierre');
+  const elPuntaje = document.getElementById('puntaje');
+  const elTituloCierre = document.getElementById('tituloCierre');
+
+  function render() {
+    bloqueado = false;
+    const p = PREGUNTAS[indice];
+    elContexto.textContent = p.contexto;
+    elOracion.innerHTML = p.antes + '<span class="text-acento2 font-semibold">_____</span>' + p.despues;
+    elFeedback.innerHTML = '';
+    elOpciones.innerHTML = '';
+
+    p.opciones.forEach(function (op, i) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opcion w-full text-left px-5 py-5 rounded-xl border-2 border-linea bg-superficie text-lg sm:text-2xl font-medium hover:border-acento';
+      btn.textContent = op;
+      btn.setAttribute('aria-label', 'Opción: ' + op);
+      btn.addEventListener('click', function () { responder(i, btn); });
+      elOpciones.appendChild(btn);
+    });
+
+    elContador.textContent = (indice + 1) + ' / ' + PREGUNTAS.length;
+    elBarra.setAttribute('aria-valuenow', String(indice + 1));
+    elBarraFill.style.width = (((indice + 1) / PREGUNTAS.length) * 100) + '%';
+    elOracion.classList.remove('fade-in');
+    void elOracion.offsetWidth;
+    elOracion.classList.add('fade-in');
+  }
+
+  function responder(elegida, btn) {
+    if (bloqueado) return;
+    bloqueado = true;
+    const p = PREGUNTAS[indice];
+    const botones = Array.from(elOpciones.querySelectorAll('button'));
+    botones.forEach(function (b) { b.disabled = true; b.classList.add('cursor-default'); });
+
+    const esCorrecta = elegida === p.correcta;
+    if (esCorrecta) {
+      aciertos++;
+      btn.classList.remove('border-linea', 'bg-superficie');
+      btn.classList.add('border-exito', 'bg-exito');
+      btn.style.color = 'var(--superficie)';
+    } else {
+      btn.classList.remove('border-linea', 'bg-superficie');
+      btn.classList.add('border-error', 'bg-error');
+      btn.style.color = 'var(--superficie)';
+      btn.classList.add('shake');
+      botones[p.correcta].classList.remove('border-linea');
+      botones[p.correcta].classList.add('border-exito');
+    }
+
+    const icono = esCorrecta ? 'check' : 'x';
+    const texto = esCorrecta ? p.exito : p.error;
+    const color = esCorrecta ? 'text-exito' : 'text-error';
+    elFeedback.innerHTML =
+      '<div class="fade-in flex items-start gap-3 text-left">' +
+        '<i data-lucide="' + icono + '" class="w-7 h-7 shrink-0 ' + color + '"></i>' +
+        '<p class="text-lg sm:text-xl leading-snug">' + texto + '</p>' +
+      '</div>' +
+      '<div class="mt-4 text-right">' +
+        '<button id="siguiente" class="px-7 py-3 rounded-xl bg-acento text-superficie text-lg font-semibold hover:opacity-90 focus-visible:outline focus-visible:outline-4 focus-visible:outline-acento2">' +
+          (indice === PREGUNTAS.length - 1 ? 'Ver resultado' : 'Siguiente') +
+        '</button>' +
+      '</div>';
+    if (window.lucide) window.lucide.createIcons();
+
+    const sig = document.getElementById('siguiente');
+    sig.addEventListener('click', avanzar);
+    sig.focus();
+  }
+
+  function avanzar() {
+    indice++;
+    if (indice < PREGUNTAS.length) {
+      render();
+    } else {
+      mostrarCierre();
+    }
+  }
+
+  function mostrarCierre() {
+    elJuego.classList.add('hidden');
+    elCierre.classList.remove('hidden');
+    elCierre.classList.add('flex');
+    elPuntaje.textContent = 'Acertaste ' + aciertos + ' de ' + PREGUNTAS.length + ' oraciones.';
+    if (aciertos === PREGUNTAS.length) {
+      elTituloCierre.textContent = 'Perfecto';
+    } else if (aciertos >= PREGUNTAS.length * 0.6) {
+      elTituloCierre.textContent = 'Muy bien';
+    } else {
+      elTituloCierre.textContent = 'Seguí practicando';
+    }
+    if (window.lucide) window.lucide.createIcons();
+    if (window.confetti && aciertos >= PREGUNTAS.length * 0.6) {
+      window.confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+    }
+    document.getElementById('reiniciar').focus();
+  }
+
+  document.getElementById('reiniciar').addEventListener('click', function () {
+    indice = 0;
+    aciertos = 0;
+    elCierre.classList.add('hidden');
+    elCierre.classList.remove('flex');
+    elJuego.classList.remove('hidden');
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

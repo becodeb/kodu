@@ -1,0 +1,84 @@
+[
+  {
+    "id": "N1-tiro-oblicuo",
+    "tipo": "normal",
+    "materia": "Física, 4.º año secundaria",
+    "logica": true,
+    "texto": "necesito un simulador de tiro oblicuo para 4to año donde los chicos puedan cambiar el angulo y la velocidad y ver la trayectoria. que sea tipo juego, que tengan que embocar en un blanco",
+    "checklist": [
+      "Se puede cambiar el ángulo y la velocidad inicial",
+      "La trayectoria es una parábola coherente con la física (alcance máximo cerca de 45° sin rozamiento)",
+      "Hay un blanco y el juego detecta si se acierta",
+      "El blanco cambia o hay varios niveles o intentos"
+    ]
+  },
+  {
+    "id": "N2-revolucion-de-mayo",
+    "tipo": "normal",
+    "materia": "Ciencias Sociales, 5.º grado",
+    "logica": false,
+    "texto": "quiero algo para trabajar la revolucion de mayo con 5to grado, que sea interactivo y que los chicos tengan que tomar decisiones como si fueran vecinos de buenos aires en 1810",
+    "checklist": [
+      "Plantea situaciones de 1810 desde la mirada de un vecino",
+      "Las decisiones tienen consecuencias visibles",
+      "Los datos históricos son correctos (fechas, Cabildo abierto, Primera Junta)",
+      "El lenguaje es adecuado para chicos de 10 u 11 años"
+    ]
+  },
+  {
+    "id": "N3-past-simple-present-perfect",
+    "tipo": "normal",
+    "materia": "Inglés, 2.º año secundaria (colegio bilingüe)",
+    "logica": false,
+    "texto": "a game for 2nd year secondary to practise past simple vs present perfect, with sentences they have to complete and some feedback when they get it wrong",
+    "checklist": [
+      "Tiene oraciones para completar con past simple o present perfect",
+      "La corrección es gramaticalmente correcta (claves: ago, yesterday, since, for, ever, already)",
+      "Da una explicación cuando la respuesta es incorrecta",
+      "Tiene puntaje o progreso"
+    ]
+  },
+  {
+    "id": "D1-fracciones-equivalentes",
+    "tipo": "detallado",
+    "materia": "Matemática, 4.º grado",
+    "logica": true,
+    "texto": "Para 4to grado, estamos trabajando fracciones equivalentes. Quiero dos barras de chocolate una arriba de la otra. En cada barra el alumno elige en cuántas partes dividirla (de 2 a 12) y toca las partes para pintarlas. Al costado de cada barra se ve la fracción que quedó (por ejemplo 3/4). Cuando las dos barras representan la misma cantidad aparece un mensaje de que son equivalentes y las barras se marcan en verde. Abajo, tres desafíos en orden: 1) encontrá una fracción equivalente a 1/2 con denominador 6, 2) encontrá una equivalente a 3/4 con denominador 8, 3) encontrá una equivalente a 2/3 que no tenga denominador 3. Letras grandes, colores suaves, y que funcione bien en tablet con el dedo.",
+    "checklist": [
+      "Dos barras apiladas, divisibles de 2 a 12 partes",
+      "Tocar una parte la pinta o despinta y la fracción se actualiza",
+      "Detecta la equivalencia con aritmética correcta (no por aproximación visual)",
+      "Los tres desafíos existen, van en orden y se validan bien (3/6, 6/8, y 4/6, 6/9 u 8/12)",
+      "Botones y partes cómodos para el dedo"
+    ]
+  },
+  {
+    "id": "D2-osmosis",
+    "tipo": "detallado",
+    "materia": "Biología, 1.º año secundaria",
+    "logica": true,
+    "texto": "Para 1er año de secundaria, en biología estamos viendo difusión y ósmosis. Quiero una simulación con un recipiente dividido por una membrana en el medio. Las partículas de agua (azules, chiquitas) y de soluto (naranjas, más grandes) se mueven al azar. Con dos sliders el alumno elige cuánto soluto hay de cada lado, y con un interruptor decide si la membrana deja pasar el soluto o solo el agua. Mostrá un contador de partículas de cada lado y un gráfico simple que vaya mostrando cómo cambia la cantidad de agua de cada lado con el tiempo. Botones de pausa y reiniciar. Antes de arrancar, que aparezca una pregunta de predicción: ¿hacia qué lado va a pasar más agua?, y después de 20 segundos de simulación que le diga si acertó.",
+    "checklist": [
+      "Partículas de dos tipos con movimiento aleatorio",
+      "Sliders de soluto por lado e interruptor de permeabilidad que funcionan",
+      "Con la membrana semipermeable, el agua pasa en neto hacia el lado de más soluto",
+      "Contadores y gráfico que se actualizan en el tiempo",
+      "Pregunta de predicción antes y verificación a los 20 segundos",
+      "Pausa y reinicio funcionan"
+    ]
+  },
+  {
+    "id": "D3-media-mediana-moda",
+    "tipo": "detallado",
+    "materia": "Matemática, 1.º año secundaria",
+    "logica": true,
+    "texto": "Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.",
+    "checklist": [
+      "11 datos de ejemplo entre 140 y 170",
+      "Los puntos se arrastran y todo se recalcula en vivo",
+      "Media, mediana y moda calculadas bien (incluye cantidad par de datos y varias modas)",
+      "Agregar y quitar datos funciona",
+      "Los tres desafíos se validan automáticamente y bien"
+    ]
+  }
+]
