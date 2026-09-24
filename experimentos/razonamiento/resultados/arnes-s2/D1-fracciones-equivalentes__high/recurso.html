@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<!-- plan: tema=recreo | estructura=simulador con dos barras de chocolate apiladas + 3 desafíos con barra propia | lo central=comparar el valor pintado en cada barra -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="recreo">
+<!-- kodu-kit:v1:inicio tema=recreo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1b1d3a","fondo":"#fffdf8","superficie":"#ffffff","tinta":"#1b1d3a","suave":"#565a78","linea":"#e7e4ef","acento":"#1f6fe5","acento2":"#ffc233","exito":"#11884b","error":"#d7263d","slate":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"gray":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"zinc":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"neutral":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"stone":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"blue":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"indigo":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"violet":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"purple":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"sky":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"cyan":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"teal":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"yellow":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"amber":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"orange":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"pink":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"rose":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"fuchsia":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"green":{"50":"#eaf1e6","100":"#d9e8d7","200":"#bbd7be","300":"#91c09c","400":"#5ca473","500":"#11884b","600":"#11884b","700":"#1a744b","800":"#1e6049","900":"#204f46","950":"#1f4043"},"emerald":{"50":"#eaf1e6","100":"#d9e8d7","200":"#bbd7be","300":"#91c09c","400":"#5ca473","500":"#11884b","600":"#11884b","700":"#1a744b","800":"#1e6049","900":"#204f46","950":"#1f4043"},"lime":{"50":"#eaf1e6","100":"#d9e8d7","200":"#bbd7be","300":"#91c09c","400":"#5ca473","500":"#11884b","600":"#11884b","700":"#1a744b","800":"#1e6049","900":"#204f46","950":"#1f4043"},"red":{"50":"#ffeae4","100":"#fedbd5","200":"#fbc0ba","300":"#f49995","400":"#e76869","500":"#d7263d","600":"#d7263d","700":"#b32d40","800":"#902f42","900":"#722e41","950":"#582b40"}},"fontFamily":{"display":["\"Baloo 2\"","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(27, 29, 58, 0.06), 0 1px 1px -1px rgba(27, 29, 58, 0.04)","DEFAULT":"0 4px 10px rgba(27, 29, 58, 0.1), 0 2px 4px -2px rgba(27, 29, 58, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#fffdf8;--superficie:#ffffff;--tinta:#1b1d3a;--suave:#565a78;--linea:#e7e4ef;--acento:#1f6fe5;--acento2:#ffc233;--exito:#11884b;--error:#d7263d;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Fracciones equivalentes</title>
+<style>
+  .franja{
+    display:flex; gap:3px; padding:4px; border-radius:14px;
+    background: var(--linea, #dcdcdc);
+    outline: 4px solid transparent; outline-offset: 3px;
+    transition: outline-color .2s;
+  }
+  .franja.equivalente{ outline-color: var(--exito, #16a34a); }
+  .seg{
+    flex:1 1 0; min-width:0; height:3.5rem; padding:0;
+    background: var(--superficie, #ffffff);
+    border:0; border-radius:9px; cursor:pointer;
+    transition: background-color .15s;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seg[aria-pressed="true"]{ background: var(--acento, #b45309); }
+  .seg:focus-visible{ outline:3px solid var(--acento2, #1d4ed8); outline-offset:2px; }
+  .fraccion{ display:flex; flex-direction:column; align-items:center; min-width:3.25rem; line-height:1; }
+  .fraccion .raya{ display:block; width:100%; height:4px; margin:4px 0; border-radius:2px; background: var(--tinta, #1f2937); }
+  .btn-icono svg{ width:1.5rem; height:1.5rem; }
+  .btn-icono:disabled{ opacity:.35; cursor:default; }
+  @media (max-width:640px){ .seg{ height:2.5rem; } }
+</style>
+</head>
+<body class="bg-fondo text-tinta">
+<main class="max-w-5xl mx-auto px-4 py-6 sm:px-8 sm:py-10 space-y-10">
+
+  <header class="flex flex-wrap items-center gap-4">
+    <h1 class="font-display text-3xl sm:text-4xl">Fracciones equivalentes</h1>
+    <button id="reiniciar" type="button" class="btn-icono ml-auto flex items-center gap-2 text-lg px-4 py-2 rounded-full border-2 border-linea">
+      <i data-lucide="rotate-ccw"></i>
+      <span>Reiniciar</span>
+    </button>
+  </header>
+
+  <section class="space-y-6" aria-labelledby="titulo-barras">
+    <h2 id="titulo-barras" class="sr-only">Barras de chocolate</h2>
+    <p class="text-xl sm:text-2xl">Pintá partes en las dos barras hasta que tengan la misma cantidad.</p>
+    <div id="barras" class="space-y-6"></div>
+    <p id="mensaje" aria-live="polite" class="text-xl sm:text-2xl font-display min-h-[2rem]"></p>
+  </section>
+
+  <section class="space-y-8" aria-labelledby="titulo-desafios">
+    <h2 id="titulo-desafios" class="font-display text-2xl sm:text-3xl">Desafíos</h2>
+
+    <div class="space-y-3">
+      <p class="text-xl sm:text-2xl"><span class="font-display">1.</span> Encontrá una fracción equivalente a 1/2 con denominador 6.</p>
+      <div data-reto="0"></div>
+      <p data-feedback="0" class="text-lg sm:text-xl min-h-[1.75rem]" aria-live="polite"></p>
+    </div>
+
+    <div class="space-y-3">
+      <p class="text-xl sm:text-2xl"><span class="font-display">2.</span> Encontrá una fracción equivalente a 3/4 con denominador 8.</p>
+      <div data-reto="1"></div>
+      <p data-feedback="1" class="text-lg sm:text-xl min-h-[1.75rem]" aria-live="polite"></p>
+    </div>
+
+    <div class="space-y-3">
+      <p class="text-xl sm:text-2xl"><span class="font-display">3.</span> Encontrá una fracción equivalente a 2/3 que no tenga denominador 3.</p>
+      <div data-reto="2"></div>
+      <p data-feedback="2" class="text-lg sm:text-xl min-h-[1.75rem]" aria-live="polite"></p>
+    </div>
+
+    <p id="cierre" hidden class="text-2xl font-display text-exito flex items-center gap-3">
+      <i data-lucide="trophy"></i> Completaste los tres desafíos.
+    </p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+  const MINP = 2, MAXP = 12;
+
+  const contBarras = document.getElementById('barras');
+  const msg = document.getElementById('mensaje');
+  const cierre = document.getElementById('cierre');
+  const BASE_MSG = 'text-xl sm:text-2xl font-display min-h-[2rem]';
+
+  let estado, wBarras = [], wRetos = [], celebrado = false;
+
+  function nuevoEstado(){
+    return {
+      barras: [ {partes:4, pint:new Set()}, {partes:6, pint:new Set()} ],
+      retos:  [ {partes:6, pint:new Set()}, {partes:8, pint:new Set()}, {partes:4, pint:new Set()} ]
+    };
+  }
+
+  function cancelarPendientes(){
+    if(window.kodu && window.kodu.cancelarTemporizadores) window.kodu.cancelarTemporizadores();
+  }
+  function despues(ms, fn){
+    if(window.kodu && window.kodu.despues) return window.kodu.despues(ms, fn);
+    return setTimeout(fn, ms);
+  }
+
+  function botonIcono(nombre, etiqueta){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-icono p-2 rounded-full border-2 border-linea hover:bg-superficie';
+    b.setAttribute('aria-label', etiqueta);
+    const i = document.createElement('i');
+    i.setAttribute('data-lucide', nombre);
+    b.appendChild(i);
+    return b;
+  }
+
+  // Widget reutilizable: control de partes + barra pintable + fracción
+  function crearWidget(cfg){
+    const est = cfg.estado;
+    const fijo = cfg.fijo || null;
+    const etiqueta = cfg.etiqueta || 'Barra';
+    const cambio = cfg.onCambio || function(){};
+    const minP = cfg.min || MINP, maxP = cfg.max || MAXP;
+
+    const raiz = document.createElement('div');
+    raiz.className = 'flex flex-wrap items-center gap-3 sm:gap-5';
+
+    let menos = null, mas = null, valPartes = null;
+
+    if(!fijo){
+      const ctrl = document.createElement('div');
+      ctrl.className = 'flex items-center gap-1 shrink-0';
+      const rotulo = document.createElement('span');
+      rotulo.className = 'hidden sm:inline text-base text-suave mr-1';
+      rotulo.textContent = 'Partes';
+      menos = botonIcono('minus', 'Menos partes');
+      mas = botonIcono('plus', 'Más partes');
+      valPartes = document.createElement('span');
+      valPartes.className = 'text-3xl font-display w-10 text-center';
+      valPartes.setAttribute('aria-live', 'polite');
+      ctrl.append(rotulo, menos, valPartes, mas);
+      raiz.appendChild(ctrl);
+    }
+
+    const franja = document.createElement('div');
+    franja.className = 'franja w-full sm:w-auto sm:flex-1';
+    franja.setAttribute('role', 'group');
+
+    const num = document.createElement('span');
+    num.className = 'text-3xl font-display';
+    const raya = document.createElement('span');
+    raya.className = 'raya';
+    const den = document.createElement('span');
+    den.className = 'text-3xl font-display';
+    const frac = document.createElement('div');
+    frac.className = 'fraccion shrink-0';
+    frac.append(num, raya, den);
+
+    raiz.append(franja, frac);
+
+    function refrescar(){
+      const n = est.partes, p = est.pint.size;
+      num.textContent = p;
+      den.textContent = n;
+      if(valPartes) valPartes.textContent = n;
+      franja.setAttribute('aria-label', etiqueta + ': ' + n + ' partes, ' + p + ' pintadas');
+      if(menos) menos.disabled = n <= minP;
+      if(mas) mas.disabled = n >= maxP;
+    }
+
+    function dibujar(){
+      franja.innerHTML = '';
+      const n = est.partes;
+      for(let i = 0; i < n; i++){
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seg';
+        b.setAttribute('aria-pressed', est.pint.has(i) ? 'true' : 'false');
+        b.setAttribute('aria-label', 'Parte ' + (i+1) + ' de ' + n);
+        b.addEventListener('click', function(){
+          if(est.pint.has(i)) est.pint.delete(i); else est.pint.add(i);
+          b.setAttribute('aria-pressed', est.pint.has(i) ? 'true' : 'false');
+          refrescar();
+          cambio();
+        });
+        franja.appendChild(b);
+      }
+      refrescar();
+    }
+
+    function cambiarPartes(d){
+      const n = est.partes + d;
+      if(n < minP || n > maxP) return;
+      est.partes = n;
+      est.pint.clear();
+      dibujar();
+      cambio();
+    }
+
+    function marcar(v){ franja.classList.toggle('equivalente', v); }
+
+    if(menos) menos.addEventListener('click', function(){ cambiarPartes(-1); });
+    if(mas) mas.addEventListener('click', function(){ cambiarPartes(1); });
+
+    return { raiz:raiz, est:est, dibujar:dibujar, marcar:marcar, refrescar:refrescar };
+  }
+
+  function construir(){
+    contBarras.innerHTML = '';
+    wBarras = []; wRetos = [];
+
+    estado.barras.forEach(function(b, i){
+      const w = crearWidget({ estado:b, etiqueta:'Barra ' + (i+1), onCambio:actualizar });
+      wBarras.push(w);
+      contBarras.appendChild(w.raiz);
+      w.dibujar();
+    });
+
+    estado.retos.forEach(function(r, i){
+      const cont = document.querySelector('[data-reto="' + i + '"]');
+      cont.innerHTML = '';
+      const w = crearWidget({
+        estado: r,
+        fijo: i < 2 ? r.partes : null,
+        etiqueta: 'Barra del desafío ' + (i+1),
+        onCambio: actualizar
+      });
+      wRetos.push(w);
+      cont.appendChild(w.raiz);
+      w.dibujar();
+    });
+  }
+
+  function evaluarReto(i){
+    const r = estado.retos[i];
+    const p = r.pint.size;
+    const fb = document.querySelector('[data-feedback="' + i + '"]');
+    let texto = '', clase = 'text-suave', ok = false;
+
+    if(i === 0){
+      ok = r.partes === 6 && p === 3;
+      if(ok){ texto = 'Correcto: 3/6 es equivalente a 1/2.'; clase = 'text-exito font-semibold'; }
+      else if(p > 0){ texto = 'Todavía no: tiene que quedar la mitad de la barra.'; clase = 'text-error font-semibold'; }
+      else { texto = 'Pintá partes de la barra de 6.'; }
+    } else if(i === 1){
+      ok = r.partes === 8 && p === 6;
+      if(ok){ texto = 'Correcto: 6/8 es equivalente a 3/4.'; clase = 'text-exito font-semibold'; }
+      else if(p > 0){ texto = 'Todavía no: tres de cada cuatro partes son 6 de 8.'; clase = 'text-error font-semibold'; }
+      else { texto = 'Pintá partes de la barra de 8.'; }
+    } else {
+      const vale = p > 0 && p * 3 === r.partes * 2;
+      ok = vale && r.partes !== 3;
+      if(ok){ texto = 'Correcto: ' + p + '/' + r.partes + ' es equivalente a 2/3.'; clase = 'text-exito font-semibold'; }
+      else if(vale){ texto = 'El 3 no sirve como denominador: probá con otro.'; clase = 'text-error font-semibold'; }
+      else if(p > 0){ texto = 'Todavía no: el valor tiene que ser igual a 2/3.'; clase = 'text-error font-semibold'; }
+      else { texto = 'Elegí en cuántas partes dividir y pintá.'; }
+    }
+
+    fb.textContent = texto;
+    fb.className = 'text-lg sm:text-xl min-h-[1.75rem] ' + clase;
+    return ok;
+  }
+
+  function lanzarConfeti(){
+    if(typeof confetti !== 'function') return;
+    confetti({ particleCount: 140, spread: 75, origin: { y: 0.65 } });
+  }
+
+  function actualizar(){
+    cancelarPendientes();
+
+    const A = estado.barras[0], B = estado.barras[1];
+    const pA = A.pint.size, pB = B.pint.size;
+    const equiv = pA > 0 && pB > 0 && pA * B.partes === pB * A.partes;
+
+    wBarras.forEach(function(w){ w.marcar(equiv); });
+
+    if(equiv){
+      msg.textContent = 'Son equivalentes: las dos barras tienen la misma cantidad pintada.';
+      msg.className = BASE_MSG + ' text-exito';
+    } else if(pA > 0 || pB > 0){
+      msg.textContent = 'Todavía no coinciden: ajustá las partes pintadas.';
+      msg.className = BASE_MSG + ' text-suave';
+    } else {
+      msg.textContent = '';
+      msg.className = BASE_MSG;
+    }
+
+    let todos = true;
+    for(let i = 0; i < 3; i++){
+      if(!evaluarReto(i)) todos = false;
+    }
+
+    cierre.hidden = !todos;
+
+    if(todos && !celebrado){
+      celebrado = true;
+      despues(300, lanzarConfeti);
+    }
+  }
+
+  function reiniciar(){
+    cancelarPendientes();
+    celebrado = false;
+    estado = nuevoEstado();
+    msg.textContent = '';
+    msg.className = BASE_MSG;
+    cierre.hidden = true;
+    construir();
+    actualizar();
+  }
+
+  document.getElementById('reiniciar').addEventListener('click', reiniciar);
+
+  estado = nuevoEstado();
+  construir();
+  actualizar();
+</script>
+</body>
+</html>

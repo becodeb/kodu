@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<!-- plan: tema=laboratorio | estructura=simulador: lienzo grande + panel de controles | lo central=ajustar ángulo y velocidad para embocar el blanco -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="laboratorio">
+<!-- kodu-kit:v1:inicio tema=laboratorio -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#111b2b","fondo":"#f5f7f9","superficie":"#ffffff","tinta":"#111b2b","suave":"#536175","linea":"#d6dde6","acento":"#c2410c","acento2":"#1d5bd8","exito":"#13865a","error":"#b42318","slate":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"gray":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"zinc":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"neutral":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"stone":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"blue":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"indigo":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"violet":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"purple":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"sky":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"cyan":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"teal":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"yellow":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"amber":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"orange":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"pink":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"rose":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"fuchsia":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"green":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"emerald":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"lime":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"red":{"50":"#f2e3e2","100":"#eed3d0","200":"#e8b8b1","300":"#dc9185","400":"#ca6052","500":"#b42318","600":"#b42318","700":"#952923","800":"#782a29","900":"#5e292b","950":"#48272c"}},"fontFamily":{"display":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"],"body":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(17, 27, 43, 0.06), 0 1px 1px -1px rgba(17, 27, 43, 0.04)","DEFAULT":"0 4px 10px rgba(17, 27, 43, 0.1), 0 2px 4px -2px rgba(17, 27, 43, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#f5f7f9;--superficie:#ffffff;--tinta:#111b2b;--suave:#536175;--linea:#d6dde6;--acento:#c2410c;--acento2:#1d5bd8;--exito:#13865a;--error:#b42318;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Tiro oblicuo</title>
+<style>
+  #lienzo { display:block; width:100%; aspect-ratio: 1.7 / 1; touch-action: manipulation; user-select:none; -webkit-user-select:none; }
+  input[type="range"] { width:100%; height:2.5rem; accent-color: var(--acento, #e8590c); cursor:pointer; }
+  input[type="range"]:disabled { opacity:.45; cursor:default; }
+  input[type="range"]:focus-visible { outline:3px solid var(--acento, #e8590c); outline-offset:4px; border-radius:8px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body class="min-h-screen bg-fondo text-tinta antialiased">
+
+<main class="mx-auto w-full max-w-6xl px-4 py-5 md:px-6 md:py-8">
+
+  <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+    <div>
+      <h1 class="font-display text-3xl leading-none md:text-4xl">Tiro oblicuo</h1>
+      <p class="mt-1.5 text-suave">Cambiá el ángulo y la velocidad hasta pegarle al blanco.</p>
+    </div>
+    <div class="flex items-center gap-7">
+      <div>
+        <p class="text-sm text-suave">Nivel</p>
+        <p id="nivelTxt" class="tabular font-display text-2xl leading-none">1 / 5</p>
+      </div>
+      <div>
+        <p class="text-sm text-suave">Puntos</p>
+        <p id="puntosTxt" class="tabular font-display text-2xl leading-none">0</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-linea">
+    <div id="progreso" class="h-full w-0 rounded-full bg-acento"></div>
+  </div>
+
+  <div class="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+
+    <section class="min-w-0">
+      <div class="overflow-hidden rounded-2xl border border-linea bg-superficie">
+        <canvas id="lienzo" role="img" aria-label="Trayectoria del proyectil y blanco a embocar"></canvas>
+      </div>
+
+      <div class="mt-3 space-y-2">
+        <p id="feedback" hidden class="flex items-start gap-2 text-lg font-semibold leading-snug md:text-xl">
+          <span id="fbIcono" class="mt-0.5 shrink-0" aria-hidden="true"><i data-lucide="check" class="h-6 w-6"></i></span>
+          <span id="fbTexto"></span>
+        </p>
+        <p id="pista" hidden class="flex items-start gap-2 text-base text-suave">
+          <span class="mt-0.5 shrink-0" aria-hidden="true"><i data-lucide="lightbulb" class="h-5 w-5"></i></span>
+          <span id="pistaTexto"></span>
+        </p>
+        <dl id="datos" hidden class="flex flex-wrap gap-x-7 gap-y-1 text-sm text-suave">
+          <div class="flex items-baseline gap-1.5">
+            <dt>Alcanzó</dt><dd id="dAlcance" class="tabular font-semibold text-tinta">0 m</dd>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <dt>Altura máxima</dt><dd id="dAltura" class="tabular font-semibold text-tinta">0 m</dd>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <dt>Tiempo de vuelo</dt><dd id="dTiempo" class="tabular font-semibold text-tinta">0 s</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <aside class="space-y-4 lg:sticky lg:top-6">
+      <div class="space-y-5 rounded-2xl border border-linea bg-superficie p-4 md:p-5">
+        <p class="flex items-center gap-2 text-suave">
+          <i data-lucide="target" class="h-5 w-5 shrink-0"></i>
+          <span id="blancoTxt">Blanco a 40 m</span>
+        </p>
+
+        <div>
+          <label for="angulo" class="flex items-baseline justify-between gap-3">
+            <span class="font-semibold">Ángulo</span>
+            <span class="tabular font-display text-2xl leading-none"><span id="angTxt">45</span>°</span>
+          </label>
+          <input id="angulo" type="range" min="5" max="85" step="1" value="45" aria-label="Ángulo de lanzamiento en grados">
+        </div>
+
+        <div>
+          <label for="velocidad" class="flex items-baseline justify-between gap-3">
+            <span class="font-semibold">Velocidad</span>
+            <span class="tabular font-display text-2xl leading-none"><span id="velTxt">25</span> m/s</span>
+          </label>
+          <input id="velocidad" type="range" min="15" max="30" step="1" value="25" aria-label="Velocidad inicial en metros por segundo">
+        </div>
+
+        <button id="btnLanzar" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl bg-acento2 px-4 py-3 text-lg font-semibold text-superficie transition active:scale-[0.99] disabled:opacity-40">
+          <i data-lucide="play" class="h-5 w-5"></i> Lanzar
+        </button>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="btnOtra" type="button" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-linea px-3 py-2.5 font-medium transition hover:bg-superficie">
+          <i data-lucide="rotate-ccw" class="h-5 w-5"></i> Otra vez
+        </button>
+        <button id="btnReiniciar" type="button" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-linea px-3 py-2.5 font-medium transition hover:bg-superficie">
+          <i data-lucide="flag" class="h-5 w-5"></i> Reiniciar
+        </button>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- constantes físicas y datos del nivel ---------- */
+  var G = 9.8;
+  var DT = 0.005;          // paso de integración (s)
+  var PASO = 5;            // pasos por cuadro de animación
+  var MUNDO_W = 100;       // ancho del mundo en metros
+  var MUNDO_H = MUNDO_W / 1.7;
+
+  var NIVELES = [
+    { cx: 40, cy: 5,   r: 5,   aereo: false },
+    { cx: 55, cy: 5.5, r: 5.5, aereo: false },
+    { cx: 70, cy: 6,   r: 6,   aereo: false },
+    { cx: 85, cy: 7,   r: 6.5, aereo: false },
+    { cx: 50, cy: 25,  r: 6,   aereo: true  }
+  ];
+  var PISTA_TIERRA = 'Con 45° el proyectil llega más lejos; alejarse de 45° acorta el alcance.';
+  var PISTA_AIRE   = 'Subí el ángulo para que la parábola pase por el aro.';
+
+  /* ---------- estado ---------- */
+  var nivel = 0, puntos = 0, embocados = 0, fallos = 0;
+  var ang = 45, vel = 25;
+  var camino = [], idx = 0, resultado = null, animando = false, terminado = false;
+  var s = 1, gy = 0, FAMILIA = 'sans-serif';
+  var C = {
+    tinta:'#1a1a1a', suave:'#5b6470', linea:'#d8dee6', superficie:'#ffffff',
+    fondo:'#f7f9fb', acento:'#e8590c', acento2:'#1d4ed8', exito:'#15803d', error:'#b91c1c'
+  };
+
+  /* ---------- nodos ---------- */
+  var canvas = document.getElementById('lienzo');
+  var ctx = canvas.getContext('2d');
+  var angInput = document.getElementById('angulo');
+  var velInput = document.getElementById('velocidad');
+  var angTxt = document.getElementById('angTxt');
+  var velTxt = document.getElementById('velTxt');
+  var nivelTxt = document.getElementById('nivelTxt');
+  var puntosTxt = document.getElementById('puntosTxt');
+  var progreso = document.getElementById('progreso');
+  var blancoTxt = document.getElementById('blancoTxt');
+  var feedback = document.getElementById('feedback');
+  var fbIcono = document.getElementById('fbIcono');
+  var fbTexto = document.getElementById('fbTexto');
+  var pista = document.getElementById('pista');
+  var pistaTexto = document.getElementById('pistaTexto');
+  var datos = document.getElementById('datos');
+  var dAlcance = document.getElementById('dAlcance');
+  var dAltura = document.getElementById('dAltura');
+  var dTiempo = document.getElementById('dTiempo');
+  var btnLanzar = document.getElementById('btnLanzar');
+  var btnOtra = document.getElementById('btnOtra');
+  var btnReiniciar = document.getElementById('btnReiniciar');
+
+  /* ---------- temporizadores (usan el kit si está disponible) ---------- */
+  var pendientes = [];
+  function cancelarTodo(){
+    if(window.kodu && window.kodu.cancelarTemporizadores) window.kodu.cancelarTemporizadores();
+    for(var i=0;i<pendientes.length;i++){ clearTimeout(pendientes[i]); clearInterval(pendientes[i]); }
+    pendientes = [];
+  }
+  function despues(ms, fn){
+    if(window.kodu && window.kodu.despues) return window.kodu.despues(ms, fn);
+    var id = setTimeout(fn, ms); pendientes.push(id); return id;
+  }
+  function cada(ms, fn){
+    if(window.kodu && window.kodu.cada) return window.kodu.cada(ms, fn);
+    var id = setInterval(fn, ms); pendientes.push(id); return id;
+  }
+
+  /* ---------- tema ---------- */
+  function leerTema(){
+    var cs = getComputedStyle(document.documentElement);
+    function v(nombre, alt){
+      var val = cs.getPropertyValue(nombre);
+      val = val ? val.trim() : '';
+      return val || alt;
+    }
+    C.tinta = v('--tinta', C.tinta);
+    C.suave = v('--suave', C.suave);
+    C.linea = v('--linea', C.linea);
+    C.superficie = v('--superficie', C.superficie);
+    C.fondo = v('--fondo', C.fondo);
+    C.acento = v('--acento', C.acento);
+    C.acento2 = v('--acento2', C.acento2);
+    C.exito = v('--exito', C.exito);
+    C.error = v('--error', C.error);
+    FAMILIA = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  }
+
+  /* ---------- utilidades ---------- */
+  function X(x){ return x * s; }
+  function Y(y){ return gy - y * s; }
+  function num(v, dec){ return v.toFixed(dec).replace('.', ','); }
+  function rrect(x,y,w,h,rad){
+    ctx.beginPath();
+    ctx.moveTo(x+rad, y);
+    ctx.arcTo(x+w, y, x+w, y+h, rad);
+    ctx.arcTo(x+w, y+h, x, y+h, rad);
+    ctx.arcTo(x, y+h, x, y, rad);
+    ctx.arcTo(x, y, x+w, y, rad);
+    ctx.closePath();
+  }
+
+  /* ---------- interfaz ---------- */
+  function actualizarHUD(){
+    nivelTxt.textContent = Math.min(nivel+1, NIVELES.length) + ' / ' + NIVELES.length;
+    puntosTxt.textContent = puntos;
+    progreso.style.width = (embocados / NIVELES.length * 100) + '%';
+  }
+  function setControles(activos){
+    var on = activos && !terminado;
+    angInput.disabled = !on;
+    velInput.disabled = !on;
+    btnLanzar.disabled = !on;
+  }
+  function limpiarFeedback(){
+    feedback.hidden = true;
+    fbTexto.textContent = '';
+  }
+  function mostrarFeedback(tipo, icono, texto){
+    fbTexto.textContent = texto;
+    feedback.style.color = (tipo === 'exito') ? C.exito : C.error;
+    feedback.hidden = false;
+    try { if(window.kodu && window.kodu.icono) window.kodu.icono(fbIcono, icono); } catch(e){}
+  }
+  function mostrarPista(ver){
+    if(ver){
+      pistaTexto.textContent = NIVELES[nivel].aereo ? PISTA_AIRE : PISTA_TIERRA;
+      pista.hidden = false;
+    } else {
+      pista.hidden = true;
+    }
+  }
+  function mostrarDatos(pts){
+    if(!pts || !pts.length) return;
+    var alc = 0, maxY = 0, t = pts[pts.length-1].t, i;
+    for(i=0;i<pts.length;i++){
+      if(pts[i].x > alc) alc = pts[i].x;
+      if(pts[i].y > maxY) maxY = pts[i].y;
+    }
+    dAlcance.textContent = Math.round(alc) + ' m';
+    dAltura.textContent = Math.round(maxY) + ' m';
+    dTiempo.textContent = num(t, 2) + ' s';
+    datos.hidden = false;
+  }
+
+  /* ---------- niveles ---------- */
+  function cargarNivel(){
+    cancelarTodo();
+    animando = false;
+    camino = []; idx = 0; resultado = null;
+    limpiarFeedback();
+    mostrarPista(false);
+    datos.hidden = true;
+    var L = NIVELES[nivel];
+    blancoTxt.textContent = L.aereo
+      ? ('Blanco a ' + L.cx + ' m de distancia y ' + L.cy + ' m de altura')
+      : ('Blanco a ' + L.cx + ' m');
+    setControles(true);
+    actualizarHUD();
+    dibujar();
+  }
+
+  function reiniciar(){
+    cancelarTodo();
+    animando = false;
+    terminado = false;
+    nivel = 0; puntos = 0; embocados = 0; fallos = 0;
+    ang = 45; vel = 25;
+    angInput.value = '45'; velInput.value = '25';
+    angTxt.textContent = '45'; velTxt.textContent = '25';
+    cargarNivel();
+  }
+
+  function otroTiro(){
+    cancelarTodo();
+    animando = false;
+    camino = []; idx = 0; resultado = null;
+    limpiarFeedback();
+    mostrarPista(false);
+    datos.hidden = true;
+    setControles(true);
+    dibujar();
+  }
+
+  /* ---------- física ---------- */
+  function calcular(){
+    var rad = ang * Math.PI / 180;
+    var vx = vel * Math.cos(rad);
+    var vy = vel * Math.sin(rad);
+    var pts = [], t = 0, i, x, y;
+
+    for(i=0;i<6000;i++){
+      x = vx * t;
+      y = vy * t - 0.5 * G * t * t;
+      pts.push({ x:x, y:y, t:t });
+      if(t > 0 && y <= 0) break;
+      if(x > MUNDO_W) break;
+      t += DT;
+    }
+    var n = pts.length;
+    if(n > 1 && pts[n-1].y < 0){
+      var a = pts[n-2], b = pts[n-1];
+      var f = a.y / ((a.y - b.y) || 1);
+      pts[n-1] = { x: a.x + (b.x - a.x) * f, y: 0, t: a.t + (b.t - a.t) * f };
+    }
+
+    var L = NIVELES[nivel];
+    var iMin = 0, dMin = Infinity;
+    for(i=0;i<pts.length;i++){
+      var dx = pts[i].x - L.cx;
+      var dy = pts[i].y - L.cy;
+      var d = Math.sqrt(dx*dx + dy*dy);
+      if(d < dMin){ dMin = d; iMin = i; }
+    }
+
+    if(dMin <= L.r){
+      var fr = dMin / L.r;
+      var puntaje = fr <= 1/3 ? 100 : (fr <= 2/3 ? 60 : 30);
+      var anillo = fr <= 1/3 ? 'centro' : (fr <= 2/3 ? 'medio' : 'borde');
+      return {
+        tipo: 'hit',
+        pts: pts.slice(0, iMin + 1),
+        i: iMin,
+        puntos: puntaje,
+        anillo: anillo
+      };
+    }
+
+    var ultimo = pts[pts.length - 1];
+    var texto;
+    if(ultimo.x < L.cx){
+      texto = 'Cayó ' + Math.max(1, Math.round(L.cx - ultimo.x)) + ' m antes del blanco.';
+    } else {
+      var yCruce = null;
+      for(i=1;i<pts.length;i++){
+        if(pts[i].x >= L.cx){
+          var p0 = pts[i-1], p1 = pts[i];
+          var f2 = (L.cx - p0.x) / ((p1.x - p0.x) || 1);
+          yCruce = p0.y + (p1.y - p0.y) * f2;
+          break;
+        }
+      }
+      if(yCruce === null){
+        texto = 'Cayó ' + Math.max(1, Math.round(L.cx - ultimo.x)) + ' m antes del blanco.';
+      } else if(yCruce > L.cy){
+        texto = 'Pasó ' + Math.max(1, Math.round(yCruce - L.cy)) + ' m por encima del blanco.';
+      } else {
+        texto = 'Pasó ' + Math.max(1, Math.round(L.cy - yCruce)) + ' m por debajo del blanco.';
+      }
+    }
+    return { tipo:'fallo', pts: pts, i: pts.length - 1, texto: texto };
+  }
+
+  /* ---------- disparo ---------- */
+  function lanzar(){
+    if(animando || terminado) return;
+    cancelarTodo();
+    limpiarFeedback();
+    mostrarPista(false);
+    datos.hidden = true;
+    resultado = calcular();
+    camino = resultado.pts;
+    idx = 0;
+    animando = true;
+    setControles(false);
+    dibujar();
+    cada(16, tick);
+  }
+
+  function tick(){
+    if(!animando) return;
+    var fin = resultado.i;
+    idx = Math.min(fin, idx + PASO);
+    dibujar();
+    if(idx >= fin){
+      animando = false;
+      cancelarTodo();
+      mostrarResultado();
+    }
+  }
+
+  function mostrarResultado(){
+    var r = resultado;
+    mostrarDatos(r.pts);
+    setControles(true);
+
+    if(r.tipo === 'hit'){
+      puntos += r.puntos;
+      embocados++;
+      fallos = 0;
+      actualizarHUD();
+      mostrarPista(false);
+      var etq = r.anillo === 'centro' ? 'En el centro: +100 puntos.'
+              : (r.anillo === 'medio' ? 'En el blanco: +60 puntos.' : 'En el borde: +30 puntos.');
+      mostrarFeedback('exito', 'check', etq);
+      if(nivel < NIVELES.length - 1){
+        despues(1700, function(){ nivel++; cargarNivel(); });
+      } else {
+        despues(1200, ganar);
+      }
+    } else {
+      fallos++;
+      mostrarFeedback('error', 'x', r.texto);
+      mostrarPista(fallos >= 3);
+    }
+  }
+
+  function ganar(){
+    terminado = true;
+    setControles(false);
+    mostrarPista(false);
+    mostrarFeedback('exito', 'trophy', 'Completaste los 5 blancos: ' + puntos + ' puntos. Tocá Reiniciar para jugar otra vez.');
+    confeti();
+  }
+
+  function confeti(){
+    function soltar(){
+      if(!window.confetti) return;
+      window.confetti({ particleCount: 130, spread: 80, origin: { y: 0.55 } });
+      despues(350, function(){
+        window.confetti({ particleCount: 90, spread: 110, origin: { y: 0.45 } });
+      });
+    }
+    if(window.confetti) { soltar(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+    sc.onload = soltar;
+    document.head.appendChild(sc);
+  }
+
+  /* ---------- dibujo ---------- */
+  function dibujar(){
+    var cw = canvas.clientWidth, ch = canvas.clientHeight;
+    if(!cw || !ch) return;
+    var dpr = window.devicePixelRatio || 1;
+    var pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+    if(canvas.width !== pw || canvas.height !== ph){ canvas.width = pw; canvas.height = ph; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s = cw / MUNDO_W;
+    gy = ch - 3;
+
+    ctx.fillStyle = C.superficie;
+    ctx.fillRect(0, 0, cw, ch);
+
+    /* grilla */
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = C.linea;
+    ctx.beginPath();
+    var gx, gyy, px, py;
+    for(gx = 10; gx < MUNDO_W; gx += 10){
+      px = Math.round(X(gx)) + 0.5;
+      ctx.moveTo(px, 0); ctx.lineTo(px, gy);
+    }
+    for(gyy = 10; gyy < MUNDO_H; gyy += 10){
+      py = Math.round(Y(gyy)) + 0.5;
+      ctx.moveTo(0, py); ctx.lineTo(cw, py);
+    }
+    ctx.stroke();
+
+    /* etiquetas de distancia */
+    var fs = Math.max(10, Math.min(15, s * 3));
+    ctx.font = '600 ' + fs.toFixed(1) + 'px ' + FAMILIA;
+    ctx.fillStyle = C.suave;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    for(gx = 20; gx < MUNDO_W; gx += 20){
+      ctx.fillText(gx + ' m', X(gx), gy - 6);
+    }
+
+    /* suelo */
+    ctx.strokeStyle = C.tinta;
+    ctx.lineWidth = Math.max(2, s * 0.3);
+    ctx.beginPath();
+    ctx.moveTo(0, gy);
+    ctx.lineTo(cw, gy);
+    ctx.stroke();
+
+    dibujarBlanco();
+    dibujarTrayectoria();
+    dibujarCanon();
+    dibujarPelota();
+  }
+
+  function dibujarBlanco(){
+    var L = NIVELES[nivel];
+    var cx = X(L.cx), cy = Y(L.cy), rr = L.r * s;
+
+    if(L.cy - L.r > 1.5){
+      ctx.strokeStyle = C.linea;
+      ctx.lineWidth = Math.max(3, s * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(cx, Y(0));
+      ctx.lineTo(cx, cy + rr);
+      ctx.stroke();
+    }
+
+    ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI*2);
+    ctx.fillStyle = C.superficie; ctx.fill();
+    ctx.lineWidth = Math.max(3, s * 0.45);
+    ctx.strokeStyle = C.acento; ctx.stroke();
+
+    ctx.beginPath(); ctx.arc(cx, cy, rr * 2/3, 0, Math.PI*2);
+    ctx.lineWidth = Math.max(2, s * 0.22);
+    ctx.strokeStyle = C.acento; ctx.stroke();
+
+    ctx.beginPath(); ctx.arc(cx, cy, rr / 3, 0, Math.PI*2);
+    ctx.fillStyle = C.acento; ctx.fill();
+  }
+
+  function dibujarTrayectoria(){
+    if(!camino.length) return;
+    var fin = Math.min(idx, camino.length - 1);
+    var i, p;
+    ctx.beginPath();
+    for(i=0;i<=fin;i++){
+      p = camino[i];
+      if(i === 0) ctx.moveTo(X(p.x), Y(p.y));
+      else ctx.lineTo(X(p.x), Y(p.y));
+    }
+    ctx.setLineDash([Math.max(6, s*0.9), Math.max(5, s*0.7)]);
+    ctx.lineWidth = Math.max(3, s * 0.35);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = C.acento2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if(resultado && resultado.tipo === 'fallo'){
+      p = camino[fin];
+      var lx = X(p.x);
+      ctx.strokeStyle = C.error;
+      ctx.lineWidth = Math.max(2, s * 0.25);
+      ctx.beginPath();
+      ctx.moveTo(lx, Y(0));
+      ctx.lineTo(lx, Y(0) - Math.max(10, s * 1.6));
+      ctx.stroke();
+    }
+  }
+
+  function dibujarCanon(){
+    var rad = ang * Math.PI / 180;
+    var largo = 6 * s;
+    var alto = Math.max(8, 1.5 * s);
+    ctx.save();
+    ctx.translate(X(0), Y(0));
+    ctx.rotate(-rad);
+    ctx.fillStyle = C.acento2;
+    rrect(0, -alto/2, largo, alto, alto * 0.45);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(X(0), Y(0), Math.max(6, s * 1.1), 0, Math.PI*2);
+    ctx.fillStyle = C.tinta;
+    ctx.fill();
+  }
+
+  function dibujarPelota(){
+    if(!camino.length) return;
+    var p = camino[Math.min(idx, camino.length - 1)];
+    var bx = X(p.x), by = Y(p.y);
+    var brad = Math.max(6, s * 0.8);
+    ctx.beginPath();
+    ctx.arc(bx, by, brad, 0, Math.PI*2);
+    ctx.fillStyle = C.acento2;
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, s * 0.2);
+    ctx.strokeStyle = C.superficie;
+    ctx.stroke();
+  }
+
+  /* ---------- eventos ---------- */
+  angInput.addEventListener('input', function(){
+    if(animando || terminado) return;
+    ang = parseInt(angInput.value, 10);
+    angTxt.textContent = ang;
+    dibujar();
+  });
+  velInput.addEventListener('input', function(){
+    if(animando || terminado) return;
+    vel = parseInt(velInput.value, 10);
+    velTxt.textContent = vel;
+    dibujar();
+  });
+  btnLanzar.addEventListener('click', lanzar);
+  btnOtra.addEventListener('click', otroTiro);
+  btnReiniciar.addEventListener('click', reiniciar);
+
+  window.addEventListener('keydown', function(e){
+    if(e.key === ' ' || e.key === 'Enter'){
+      if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) return;
+      e.preventDefault();
+      lanzar();
+    }
+  });
+
+  var rId = null;
+  window.addEventListener('resize', function(){
+    if(rId) clearTimeout(rId);
+    rId = setTimeout(dibujar, 80);
+  });
+
+  /* ---------- inicio ---------- */
+  leerTema();
+  cargarNivel();
+})();
+</script>
+</body>
+</html>

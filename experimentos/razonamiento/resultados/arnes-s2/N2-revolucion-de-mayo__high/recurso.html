@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<!-- plan: tema=atlas | estructura=simulador de decisiones, una escena por pantalla con el dibujo del Cabildo y la plaza | lo central=la escena en SVG (el gentío crece con cada decisión) y la elección del vecino -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="kodu-tema" content="atlas">
+<!-- kodu-kit:v1:inicio tema=atlas -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#f8f9f3","black":"#23291f","fondo":"#eef0e6","superficie":"#f8f9f3","tinta":"#23291f","suave":"#56604e","linea":"#cdd4c1","acento":"#0f7478","acento2":"#b8741a","exito":"#3a7f35","error":"#b3402c","slate":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"gray":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"zinc":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"neutral":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"stone":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"blue":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"indigo":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"violet":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"purple":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"sky":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"cyan":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"teal":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"yellow":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"amber":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"orange":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"pink":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"rose":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"fuchsia":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"green":{"50":"#dce5d4","100":"#cddbc5","200":"#b4cbac","300":"#91b589","400":"#679a60","500":"#3a7f35","600":"#3a7f35","700":"#376f32","800":"#345e2e","900":"#30512b","950":"#2d4528"},"emerald":{"50":"#dce5d4","100":"#cddbc5","200":"#b4cbac","300":"#91b589","400":"#679a60","500":"#3a7f35","600":"#3a7f35","700":"#376f32","800":"#345e2e","900":"#30512b","950":"#2d4528"},"lime":{"50":"#dce5d4","100":"#cddbc5","200":"#b4cbac","300":"#91b589","400":"#679a60","500":"#3a7f35","600":"#3a7f35","700":"#376f32","800":"#345e2e","900":"#30512b","950":"#2d4528"},"red":{"50":"#eadfd3","100":"#e7d1c4","200":"#e1b9a9","300":"#d69784","400":"#c66d59","500":"#b3402c","600":"#b3402c","700":"#983e2b","800":"#7e3b29","900":"#673827","950":"#533425"}},"fontFamily":{"display":["Alegreya","ui-sans-serif","system-ui","sans-serif"],"body":["\"Alegreya Sans\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Alegreya Sans\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(35, 41, 31, 0.06), 0 1px 1px -1px rgba(35, 41, 31, 0.04)","DEFAULT":"0 4px 10px rgba(35, 41, 31, 0.1), 0 2px 4px -2px rgba(35, 41, 31, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#eef0e6;--superficie:#f8f9f3;--tinta:#23291f;--suave:#56604e;--linea:#cdd4c1;--acento:#0f7478;--acento2:#b8741a;--exito:#3a7f35;--error:#b3402c;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Alegreya Sans",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Alegreya,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Vecinos de Buenos Aires, 1810</title>
+<style>
+  [hidden] { display: none !important; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: .6rem; }
+
+  .opcion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    padding: 1rem 1.15rem;
+    border: 2px solid var(--linea);
+    border-radius: .9rem;
+    background: var(--superficie);
+    color: var(--tinta);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: border-color .15s ease, opacity .2s ease;
+  }
+  @media (min-width: 640px) { .opcion { font-size: 1.25rem; } }
+  .opcion:hover:not(:disabled) { border-color: var(--acento); }
+  .opcion:disabled { cursor: default; }
+  .opcion .marca {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 2px solid var(--linea);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .opcion .marca svg { width: 22px; height: 22px; }
+  .opcion.es-correcta, .opcion.es-clave { border-color: var(--exito); }
+  .opcion.es-correcta .marca, .opcion.es-clave .marca {
+    border-color: var(--exito);
+    color: var(--exito);
+    font-weight: 700;
+  }
+  .opcion.es-error { border-color: var(--error); }
+  .opcion.es-error .marca { border-color: var(--error); color: var(--error); }
+  .opcion.atenuada { opacity: .5; }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .animar { animation: aparecer .45s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .animar { animation: none; } }
+
+  #devolucion { border-left: 5px solid var(--linea); }
+  #devolucion.ok { border-color: var(--exito); }
+  #devolucion.no { border-color: var(--error); }
+</style>
+</head>
+<body class="bg-fondo text-tinta">
+<div class="min-h-screen flex flex-col">
+
+  <header class="border-b border-linea">
+    <div class="mx-auto w-full max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <h1 class="font-display text-xl sm:text-2xl">Vecinos de Buenos Aires, 1810</h1>
+      <div class="flex items-center gap-4">
+        <p id="progresoTexto" class="text-sm sm:text-base text-suave">Decisión 1 de 5</p>
+        <button id="btnReiniciar" type="button"
+                class="inline-flex items-center gap-2 rounded-full border-2 border-linea px-4 py-2 text-sm font-semibold">
+          <i data-lucide="rotate-ccw"></i><span>Reiniciar</span>
+        </button>
+      </div>
+    </div>
+    <div class="h-1.5 w-full bg-linea">
+      <div id="progresoBarra" class="h-full bg-acento transition-all duration-500" style="width:0%"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 mx-auto w-full max-w-6xl px-4 py-6">
+
+    <div id="juego" class="grid gap-8 lg:grid-cols-2 lg:items-start">
+
+      <div class="lg:sticky lg:top-6">
+        <div class="overflow-hidden rounded-2xl border border-linea bg-superficie">
+          <svg viewBox="0 0 800 420" class="block h-auto w-full" role="img" aria-labelledby="ttlPlaza">
+            <title id="ttlPlaza">El Cabildo de Buenos Aires frente a la Plaza de la Victoria, con vecinos reunidos.</title>
+            <rect width="800" height="420" fill="var(--suave)" opacity="0.28"/>
+            <circle cx="694" cy="66" r="32" fill="var(--acento2)" opacity="0.8"/>
+            <rect x="24" y="196" width="96" height="114" fill="var(--tinta)" opacity="0.13"/>
+            <rect x="676" y="176" width="104" height="134" fill="var(--tinta)" opacity="0.13"/>
+
+            <g stroke="var(--tinta)" stroke-width="3" stroke-linejoin="round">
+              <rect x="180" y="104" width="440" height="206" fill="#f5ecd8"/>
+              <rect x="170" y="88" width="460" height="16" fill="var(--acento2)"/>
+              <rect x="366" y="36" width="68" height="68" fill="#f5ecd8"/>
+              <path d="M356 38 L400 8 L444 38 Z" fill="var(--acento)"/>
+              <circle cx="400" cy="64" r="15" fill="var(--tinta)" opacity="0.75"/>
+              <line x1="400" y1="64" x2="400" y2="54" stroke="var(--acento2)" stroke-width="3"/>
+              <line x1="400" y1="64" x2="408" y2="64" stroke="var(--acento2)" stroke-width="3"/>
+              <rect x="368" y="150" width="64" height="12" fill="var(--acento)"/>
+            </g>
+
+            <g fill="var(--tinta)" opacity="0.55">
+              <path d="M205 310 L205 250 A29 29 0 0 1 263 250 L263 310 Z"/>
+              <path d="M288 310 L288 250 A29 29 0 0 1 346 250 L346 310 Z"/>
+              <path d="M371 310 L371 250 A29 29 0 0 1 429 250 L429 310 Z"/>
+              <path d="M454 310 L454 250 A29 29 0 0 1 512 250 L512 310 Z"/>
+              <path d="M537 310 L537 250 A29 29 0 0 1 595 250 L595 310 Z"/>
+            </g>
+
+            <rect x="0" y="310" width="800" height="110" fill="var(--tinta)" opacity="0.10"/>
+            <g id="gentio"></g>
+          </svg>
+        </div>
+        <p id="fecha" class="mt-3 text-center text-base sm:text-lg text-suave"></p>
+      </div>
+
+      <div>
+        <h2 id="titulo" class="font-display text-3xl sm:text-4xl leading-tight"></h2>
+        <p id="relato" class="mt-4 text-lg sm:text-xl leading-relaxed"></p>
+        <p id="preguntaTexto" class="mt-6 text-xl sm:text-2xl font-semibold"></p>
+
+        <div id="opciones" class="mt-4 space-y-3" role="group" aria-labelledby="preguntaTexto"></div>
+
+        <div id="devolucion" role="status" aria-live="polite" hidden class="mt-6 pl-4 text-lg sm:text-xl"></div>
+
+        <button id="continuar" type="button" hidden
+                class="mt-6 inline-flex items-center gap-2 rounded-full bg-acento px-7 py-3 text-lg font-semibold text-superficie">
+          <span>Siguiente decisión</span>
+        </button>
+      </div>
+    </div>
+
+    <section id="final" hidden class="mx-auto max-w-3xl py-4">
+      <h2 class="font-display text-3xl sm:text-4xl">Terminaste el recorrido de mayo</h2>
+      <p class="mt-4 text-xl sm:text-2xl">
+        Tomaste <strong id="puntaje">0</strong> de 5 decisiones como los vecinos de 1810.
+      </p>
+      <p id="cierre" class="mt-2 text-lg sm:text-xl text-suave"></p>
+      <ul id="resumen" class="mt-7 space-y-3 text-lg sm:text-xl"></ul>
+      <p class="mt-7 text-lg sm:text-xl leading-relaxed">
+        La Primera Junta gobernó en nombre del rey Fernando VII, pero tomó decisiones propias: invitó a
+        las provincias a elegir diputados, habilitó el comercio con otros países y creó La Gazeta de Buenos Ayres.
+      </p>
+      <button id="btnReiniciar2" type="button"
+              class="mt-7 inline-flex items-center gap-2 rounded-full bg-acento px-7 py-3 text-lg font-semibold text-superficie">
+        <i data-lucide="rotate-ccw"></i><span>Volver a empezar</span>
+      </button>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var K = window.kodu || {};
+  if (typeof K.cancelarTemporizadores !== "function") K.cancelarTemporizadores = function () {};
+  if (typeof K.despues !== "function") K.despues = function (ms, fn) { return setTimeout(fn, ms); };
+
+  var ESCENAS = [
+    {
+      fecha: "18 de mayo de 1810",
+      titulo: "Llega la noticia",
+      relato: "Un barco inglés trae novedades de España: las tropas de Napoleón entraron en Sevilla y la Junta Central ya no gobierna. En Buenos Aires, de golpe, nadie sabe quién manda.",
+      pregunta: "Sos vecino de Buenos Aires. ¿Qué hacés?",
+      vecinos: 4,
+      opciones: [
+        { t: "Esperar en casa hasta que España mande nuevas órdenes.", ok: false,
+          fb: "Esperar dejaba todo igual. Los vecinos pensaron que, si en España no había autoridad, alguien tenía que gobernar acá." },
+        { t: "Reunirte con otros vecinos para decidir quién debe gobernar.", ok: true,
+          fb: "Fue el primer paso: se juntaron en casas, en el Consulado y en el Cabildo para discutir qué gobierno necesitaba el virreinato." },
+        { t: "Seguir con tu vida normal, porque acá no cambió nada.", ok: false,
+          fb: "La noticia lo cambió todo: sin autoridad en España, los vecinos se sintieron con derecho a decidir por su cuenta." }
+      ],
+      resumen: "18 de mayo: llegó la noticia de que Sevilla había caído y en España ya no había autoridad."
+    },
+    {
+      fecha: "21 de mayo de 1810",
+      titulo: "Un pedido al virrey",
+      relato: "El virrey Cisneros pide que el pueblo le jure fidelidad. Un grupo de vecinos, con Belgrano y Saavedra, quiere que convoque a un Cabildo Abierto para que los vecinos más importantes puedan opinar.",
+      pregunta: "¿Cómo conseguís que el virrey convoque al Cabildo?",
+      vecinos: 9,
+      opciones: [
+        { t: "Juntar firmas y pedirle al virrey que convoque al Cabildo Abierto.", ok: true,
+          fb: "Los vecinos presentaron su pedido y el virrey aceptó: el 22 de mayo se reunió el Cabildo Abierto." },
+        { t: "Dejar que el virrey decida solo, como siempre.", ok: false,
+          fb: "Si el virrey decidía solo, todo seguía igual. Los vecinos querían que el pueblo tuviera voz." },
+        { t: "Entrar a la fuerza al fuerte y sacar al virrey esa misma noche.", ok: false,
+          fb: "Se buscó un camino pacífico y legal: primero, que el Cabildo escuchara a los vecinos." }
+      ],
+      resumen: "21 de mayo: los vecinos pidieron un Cabildo Abierto y el virrey tuvo que convocarlo."
+    },
+    {
+      fecha: "22 de mayo de 1810",
+      titulo: "El Cabildo Abierto",
+      relato: "Unos 250 vecinos se reúnen en el Cabildo. La pregunta es una sola: el virrey, ¿sigue en el mando o no?",
+      pregunta: "¿Qué votás?",
+      vecinos: 14,
+      opciones: [
+        { t: "Que el virrey siga, porque lo nombró el rey de España.", ok: false,
+          fb: "El rey estaba preso en Francia, así que ya no podía nombrar autoridades en América. La mayoría votó que no." },
+        { t: "Que el virrey deje el mando y el pueblo elija a quién gobernar.", ok: true,
+          fb: "Ese fue el voto ganador: el poder volvía al pueblo de Buenos Aires, que elegiría a las nuevas autoridades." },
+        { t: "Que decida Napoleón, que ahora manda en España.", ok: false,
+          fb: "Nadie quería que un emperador extranjero decidiera por los americanos." }
+      ],
+      resumen: "22 de mayo: el Cabildo Abierto votó que el virrey dejara el mando."
+    },
+    {
+      fecha: "24 de mayo de 1810",
+      titulo: "Una Junta con el virrey adentro",
+      relato: "El Cabildo armó una Junta de gobierno, pero puso a Cisneros como presidente. Muchos vecinos no están de acuerdo con que el virrey siga mandando.",
+      pregunta: "¿Qué hacés?",
+      vecinos: 19,
+      opciones: [
+        { t: "Aceptar, porque es mejor una Junta con el virrey que nada.", ok: false,
+          fb: "Esa Junta duró un día: el pueblo y los jefes militares no aceptaron que el virrey siguiera en el gobierno." },
+        { t: "Rechazarla y exigir que el virrey quede afuera del gobierno.", ok: true,
+          fb: "Con el apoyo de la gente en la plaza y de los jefes militares, la Junta con Cisneros se disolvió." },
+        { t: "No opinar, porque es un tema que decide el Cabildo.", ok: false,
+          fb: "Sin la presión del pueblo en la plaza y en el Cabildo, la Junta con el virrey se mantenía." }
+      ],
+      resumen: "24 de mayo: el pueblo rechazó la Junta presidida por Cisneros."
+    },
+    {
+      fecha: "25 de mayo de 1810",
+      titulo: "La mañana del 25",
+      relato: "El Cabildo convoca a los vecinos y anuncia una nueva Junta: la Primera Junta, presidida por Cornelio Saavedra, con el virrey afuera. La plaza está llena de gente esperando.",
+      pregunta: "¿Qué hacés en la Plaza de la Victoria?",
+      vecinos: 24,
+      opciones: [
+        { t: "Volver a casa, porque ya está todo decidido.", ok: false,
+          fb: "El pueblo se quedó en la plaza: su presencia fue lo que sostuvo la decisión del Cabildo." },
+        { t: "Quedarte en la plaza y acompañar a los demás vecinos.", ok: true,
+          fb: "La plaza se llenó de vecinos que apoyaron a la nueva Junta. El 25 de mayo nació el primer gobierno propio." },
+        { t: "Pedir que vuelva Cisneros y que todo siga como antes.", ok: false,
+          fb: "Fue lo contrario: el pueblo pidió que el virrey se fuera y que gobernara la Junta." }
+      ],
+      resumen: "25 de mayo: se formó la Primera Junta, presidida por Cornelio Saavedra."
+    }
+  ];
+
+  var TOTAL = ESCENAS.length;
+  var paso = 0;
+  var aciertos = 0;
+  var respondido = false;
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var elProgTexto = $("#progresoTexto");
+  var elProgBarra = $("#progresoBarra");
+  var elOpciones = $("#opciones");
+  var elDevolucion = $("#devolucion");
+  var elContinuar = $("#continuar");
+
+  function dibujarGentio(n) {
+    var g = $("#gentio");
+    if (!g) return;
+    g.innerHTML = "";
+    if (!n) return;
+    var total = Math.min(n, 24);
+    var x0 = 60, x1 = 740;
+    var sep = (x1 - x0) / total;
+    var colores = ["var(--tinta)", "var(--acento)", "var(--acento2)"];
+    for (var i = 0; i < total; i++) {
+      var x = x0 + sep * (i + 0.5);
+      var jitter = ((i * 53) % 9) - 4;
+      var escala = (0.85 + ((i * 29) % 7) * 0.05).toFixed(2);
+      g.insertAdjacentHTML("beforeend",
+        '<g transform="translate(' + x.toFixed(1) + "," + (414 + jitter) + ") scale(" + escala + ')" ' +
+        'fill="' + colores[i % 3] + '" opacity="0.9">' +
+        '<circle cx="0" cy="-48" r="11"/>' +
+        '<path d="M -14 0 L -12 -34 Q 0 -42 12 -34 L 14 0 Z"/>' +
+        "</g>");
+    }
+    g.classList.remove("animar");
+    void g.getBoundingClientRect();
+    g.classList.add("animar");
+  }
+
+  function render() {
+    K.cancelarTemporizadores();
+    respondido = false;
+    var e = ESCENAS[paso];
+
+    $("#fecha").textContent = e.fecha;
+    $("#titulo").textContent = e.titulo;
+    $("#relato").textContent = e.relato;
+    $("#preguntaTexto").textContent = e.pregunta;
+
+    elProgTexto.textContent = "Decisión " + (paso + 1) + " de " + TOTAL;
+    elProgBarra.style.width = (paso / TOTAL * 100) + "%";
+
+    elOpciones.innerHTML = "";
+    e.opciones.forEach(function (op, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcion";
+      b.setAttribute("aria-label", "Opción " + ("ABC"[i]) + ": " + op.t);
+      var marca = document.createElement("span");
+      marca.className = "marca";
+      marca.setAttribute("aria-hidden", "true");
+      marca.textContent = "ABC"[i];
+      var texto = document.createElement("span");
+      texto.textContent = op.t;
+      b.appendChild(marca);
+      b.appendChild(texto);
+      b.addEventListener("click", function () { responder(i); });
+      elOpciones.appendChild(b);
+    });
+
+    elDevolucion.hidden = true;
+    elDevolucion.className = "mt-6 pl-4 text-lg sm:text-xl";
+    elDevolucion.innerHTML = "";
+    elContinuar.hidden = true;
+    elContinuar.querySelector("span").textContent =
+      (paso === TOTAL - 1) ? "Ver el resultado" : "Siguiente decisión";
+
+    dibujarGentio(e.vecinos);
+  }
+
+  function responder(i) {
+    if (respondido) return;
+    respondido = true;
+    var e = ESCENAS[paso];
+    var op = e.opciones[i];
+    var botones = Array.prototype.slice.call(elOpciones.querySelectorAll(".opcion"));
+
+    botones.forEach(function (b, j) {
+      b.disabled = true;
+      if (j === i) {
+        b.classList.add(op.ok ? "es-correcta" : "es-error");
+        b.querySelector(".marca").innerHTML =
+          '<i data-lucide="' + (op.ok ? "check" : "x") + '"></i>';
+      } else {
+        b.classList.add("atenuada");
+      }
+    });
+
+    if (op.ok) {
+      aciertos++;
+    } else {
+      var idx = -1;
+      e.opciones.forEach(function (o, j) { if (o.ok) idx = j; });
+      if (idx > -1) {
+        botones[idx].classList.remove("atenuada");
+        botones[idx].classList.add("es-clave");
+        botones[idx].querySelector(".marca").innerHTML = '<i data-lucide="check"></i>';
+      }
+    }
+
+    elProgBarra.style.width = ((paso + 1) / TOTAL * 100) + "%";
+
+    elDevolucion.hidden = false;
+    elDevolucion.className = "animar mt-6 pl-4 text-lg sm:text-xl " + (op.ok ? "ok" : "no");
+    var fila = document.createElement("div");
+    fila.className = "flex items-start gap-3";
+    var ic = document.createElement("span");
+    ic.className = "shrink-0";
+    ic.innerHTML = '<i data-lucide="' + (op.ok ? "check" : "info") + '"></i>';
+    var txt = document.createElement("p");
+    txt.textContent = op.fb;
+    fila.appendChild(ic);
+    fila.appendChild(txt);
+    elDevolucion.appendChild(fila);
+
+    elContinuar.hidden = false;
+    elContinuar.focus({ preventScroll: true });
+  }
+
+  function mostrarFinal() {
+    K.cancelarTemporizadores();
+    $("#juego").hidden = true;
+    var f = $("#final");
+    f.hidden = false;
+    elProgTexto.textContent = "Recorrido completo";
+    elProgBarra.style.width = "100%";
+
+    $("#puntaje").textContent = String(aciertos);
+    $("#cierre").textContent = (aciertos === TOTAL)
+      ? "Tus decisiones fueron las mismas que tomaron los vecinos de mayo."
+      : "Algunas decisiones fueron distintas de las que se tomaron en 1810. Repasá el camino recorrido.";
+
+    var ul = $("#resumen");
+    ul.innerHTML = "";
+    ESCENAS.forEach(function (e) {
+      var li = document.createElement("li");
+      li.className = "flex items-start gap-3";
+      var ic = document.createElement("span");
+      ic.className = "shrink-0 mt-1";
+      ic.innerHTML = '<i data-lucide="check"></i>';
+      var sp = document.createElement("span");
+      sp.textContent = e.resumen;
+      li.appendChild(ic);
+      li.appendChild(sp);
+      ul.appendChild(li);
+    });
+
+    if (typeof window.confetti === "function") {
+      K.despues(150, function () {
+        window.confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 }, disableForReducedMotion: true });
+      });
+    }
+    $("#btnReiniciar2").focus({ preventScroll: true });
+  }
+
+  function reiniciar() {
+    K.cancelarTemporizadores();
+    paso = 0;
+    aciertos = 0;
+    respondido = false;
+    $("#final").hidden = true;
+    $("#juego").hidden = false;
+    render();
+  }
+
+  elContinuar.addEventListener("click", function () {
+    if (paso < TOTAL - 1) {
+      paso++;
+      render();
+    } else {
+      mostrarFinal();
+    }
+  });
+
+  document.getElementById("btnReiniciar").addEventListener("click", reiniciar);
+  document.getElementById("btnReiniciar2").addEventListener("click", reiniciar);
+
+  document.addEventListener("keydown", function (ev) {
+    if ($("#juego").hidden) return;
+    var n = parseInt(ev.key, 10);
+    if (!isNaN(n) && n >= 1 && n <= ESCENAS[paso].opciones.length && !respondido) {
+      responder(n - 1);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

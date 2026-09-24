@@ -1,0 +1,20 @@
+{
+  "carpeta": "N3-past-simple-present-perfect__high",
+  "evaluadoEn": "2026-09-24T17:10:31.815Z",
+  "cargaOk": false,
+  "errorCarga": "page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"file:///home/opencode/projects/kodu/experimentos/razonamiento/resultados/arnes-s2/N3-past-simple-present-perfect__high/recurso.html\", waiting until \"load\"\u001b[22m\n",
+  "consoleErrorsAntes": [],
+  "consoleErrorsDespues": [],
+  "pageErrorsAntes": [],
+  "pageErrorsDespues": [],
+  "requestsFallidos": [],
+  "interaccion": {
+    "rangesEncontrados": 0,
+    "rangesMovidos": 0,
+    "botonesEncontrados": 0,
+    "botonesClickeados": 0,
+    "canvasSvgEncontrados": 0,
+    "tapsRealizados": 0
+  },
+  "capturas": null
+}

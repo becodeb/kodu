@@ -1,0 +1,86 @@
+{
+ "N1-tiro-oblicuo__low": {
+  "funciona": 0,
+  "cumple": 0,
+  "logica": 0,
+  "ui": 1,
+  "nota": "Roto: el radio del blanco quedó guardado como función, nunca se acierta y el aro no se dibuja."
+ },
+ "N1-tiro-oblicuo__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos: física exacta, blancos elevados, pista tras dos fallos, controles bloqueados en vuelo."
+ },
+ "N2-revolucion-de-mayo__low": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Datos correctos y buen diseño, pero la respuesta correcta es siempre la primera opción."
+ },
+ "N2-revolucion-de-mayo__high": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Dice que la Reconquista fue en 1807 (fue en 1806); mismo final para todos."
+ },
+ "N3-past-simple-present-perfect__low": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos: diez ítems correctos, explicaciones y reinicio bien."
+ },
+ "N3-past-simple-present-perfect__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos: diez ítems correctos, sin doble conteo."
+ },
+ "D1-fracciones-equivalentes__low": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Los desafíos se recalculan en vivo y con dos barras nunca quedan los tres resueltos."
+ },
+ "D1-fracciones-equivalentes__high": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Sin chocolate; marca 3/4 y 3/4 como no equivalentes."
+ },
+ "D2-osmosis__low": {
+  "funciona": 1,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Física correcta; controles y veredicto quedan debajo de la pantalla."
+ },
+ "D2-osmosis__high": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Física correcta, pausa y reinicio bien; cambiar la permeabilidad reinicia la corrida."
+ },
+ "D3-media-mediana-moda__low": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Doble manejador de teclado (cada flecha mueve 2) y punto vecino robado."
+ },
+ "D3-media-mediana-moda__high": {
+  "funciona": 1,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Teclado de kodu.arrastrar sin efecto al redondear, desafíos trabados, íconos de Lucide con referencias viejas."
+ }
+}

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<!-- plan: tema=cuaderno | estructura=simulador de dos barras comparables + tres desafíos en orden | lo central=comparar fracciones equivalentes dividiendo y pintando barras táctiles -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="cuaderno">
+<!-- kodu-kit:v1:inicio tema=cuaderno -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1f2a44","fondo":"#fbfaf5","superficie":"#ffffff","tinta":"#1f2a44","suave":"#5b6478","linea":"#d9dff0","acento":"#2446c7","acento2":"#f2c230","exito":"#258747","error":"#c43c32","slate":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"gray":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"zinc":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"neutral":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"stone":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"blue":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"indigo":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"violet":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"purple":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"sky":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"cyan":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"teal":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"yellow":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"amber":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"orange":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"pink":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"rose":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"fuchsia":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"green":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"emerald":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"lime":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"red":{"50":"#f8e8e1","100":"#f6d9d1","200":"#f0c0b5","300":"#e69b8e","400":"#d66f61","500":"#c43c32","600":"#c43c32","700":"#a63e3a","800":"#883d3f","900":"#6e3a42","950":"#573744"}},"fontFamily":{"display":["Andika","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(31, 42, 68, 0.06), 0 1px 1px -1px rgba(31, 42, 68, 0.04)","DEFAULT":"0 4px 10px rgba(31, 42, 68, 0.1), 0 2px 4px -2px rgba(31, 42, 68, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#fbfaf5;--superficie:#ffffff;--tinta:#1f2a44;--suave:#5b6478;--linea:#d9dff0;--acento:#2446c7;--acento2:#f2c230;--exito:#258747;--error:#c43c32;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Andika,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Fracciones equivalentes</title>
+<style>
+  *{box-sizing:border-box}
+  .barra{transition:border-color .2s}
+  .segs{
+    display:flex;
+    height:4.75rem;
+    border:3px solid var(--linea,#cfd8e3);
+    border-radius:.85rem;
+    overflow:hidden;
+    background:var(--superficie,#fff);
+    transition:border-color .25s, box-shadow .25s;
+  }
+  @media (min-width:640px){ .segs{height:6rem} }
+  .seg{
+    flex:1 1 0;
+    min-width:0;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-right:2px solid var(--linea,#cfd8e3);
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    transition:background .15s;
+  }
+  .seg:last-child{border-right:0}
+  .seg[aria-pressed="true"]{background:var(--acento,#2b6cb0)}
+  .seg:focus-visible{outline:3px solid var(--acento2,#e0a72c);outline-offset:-3px}
+  .barra.equiv .segs{border-color:var(--exito,#2f855a)}
+  .barra.equiv .seg[aria-pressed="true"]{background:var(--exito,#2f855a)}
+  .barra.equiv .frac{color:var(--exito,#2f855a)}
+
+  .frac{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    font-weight:700;
+    line-height:1;
+    color:var(--tinta,#22303f);
+    transition:color .2s;
+  }
+  .frac .fnum,.frac .fden{font-size:2rem}
+  @media (min-width:640px){ .frac .fnum,.frac .fden{font-size:2.4rem} }
+  .frac .flinea{display:block;width:2.1rem;height:4px;border-radius:2px;background:currentColor;margin:.3rem 0}
+
+  .chip{
+    min-width:2.85rem;
+    height:2.85rem;
+    padding:0 .5rem;
+    border-radius:.7rem;
+    border:2px solid var(--linea,#cfd8e3);
+    background:var(--superficie,#fff);
+    color:inherit;
+    font:inherit;
+    font-size:1.15rem;
+    font-weight:600;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--acento,#2b6cb0);
+    border-color:var(--acento,#2b6cb0);
+    color:var(--superficie,#fff);
+  }
+  .chip:focus-visible{outline:3px solid var(--acento2,#e0a72c);outline-offset:2px}
+
+  @keyframes aparecer{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .msg{
+    display:flex;
+    gap:.75rem;
+    align-items:center;
+    padding:.85rem 1rem;
+    border-radius:.85rem;
+    border:2px solid var(--linea,#cfd8e3);
+    animation:aparecer .25s ease-out;
+  }
+  .msg.ok{border-color:var(--exito,#2f855a)}
+  .msg.no{border-color:var(--linea,#cfd8e3);color:var(--suave,#5a6b7b)}
+  .msg .ico{
+    flex:none;
+    display:grid;
+    place-items:center;
+    width:2.35rem;
+    height:2.35rem;
+    border-radius:9999px;
+    background:var(--exito,#2f855a);
+    color:var(--superficie,#fff);
+  }
+  .msg .msg-sub{display:block;font-size:1rem;color:var(--suave,#5a6b7b);margin-top:.15rem}
+
+  #lista-desafios{list-style:none;margin:0;padding:0}
+  .desafio{
+    display:flex;
+    gap:.9rem;
+    align-items:flex-start;
+    padding:.9rem 1rem;
+    border:2px solid var(--linea,#cfd8e3);
+    border-radius:.9rem;
+    transition:border-color .2s;
+  }
+  .desafio.actual{border-color:var(--acento,#2b6cb0)}
+  .desafio.ok{border-color:var(--exito,#2f855a)}
+  .desafio .num{
+    flex:none;
+    display:grid;
+    place-items:center;
+    width:2.35rem;
+    height:2.35rem;
+    border-radius:9999px;
+    border:2px solid var(--linea,#cfd8e3);
+    color:var(--suave,#5a6b7b);
+    font-weight:700;
+    font-size:1.15rem;
+  }
+  .desafio.actual .num{border-color:var(--acento,#2b6cb0);color:var(--acento,#2b6cb0)}
+  .desafio.ok .num{border-color:var(--exito,#2f855a);background:var(--exito,#2f855a);color:var(--superficie,#fff)}
+  .desafio .txt{font-size:1.15rem;line-height:1.35}
+  @media (min-width:640px){ .desafio .txt{font-size:1.3rem} }
+  .desafio .fb{margin-top:.35rem;font-size:1rem;color:var(--suave,#5a6b7b)}
+  .desafio strong{font-weight:700}
+
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen">
+<main class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8 sm:py-10">
+
+  <h1 class="font-display text-3xl sm:text-4xl leading-tight">Fracciones equivalentes</h1>
+  <p class="mt-2 text-lg sm:text-xl text-suave">Dividí cada barra y pintá partes hasta que las dos muestren la misma cantidad.</p>
+
+  <section class="mt-8 space-y-8">
+    <div class="barra" data-idx="0">
+      <div class="flex items-center gap-3 sm:gap-6">
+        <div class="min-w-0 flex-1">
+          <div class="mb-1.5 text-base sm:text-lg font-semibold text-suave">Barra 1</div>
+          <div class="segs" role="group" aria-label="Partes de la barra 1"></div>
+        </div>
+        <div class="shrink-0 w-16 sm:w-24 text-center">
+          <div class="frac" aria-hidden="true"></div>
+          <div class="fracsimple mt-1 text-base text-suave"></div>
+          <span class="visually-hidden fraccion-a11y"></span>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="mr-1 text-base font-semibold text-suave">Partes</span>
+        <div class="chips flex flex-wrap gap-2" role="group" aria-label="Cantidad de partes de la barra 1"></div>
+      </div>
+    </div>
+
+    <div class="barra" data-idx="1">
+      <div class="flex items-center gap-3 sm:gap-6">
+        <div class="min-w-0 flex-1">
+          <div class="mb-1.5 text-base sm:text-lg font-semibold text-suave">Barra 2</div>
+          <div class="segs" role="group" aria-label="Partes de la barra 2"></div>
+        </div>
+        <div class="shrink-0 w-16 sm:w-24 text-center">
+          <div class="frac" aria-hidden="true"></div>
+          <div class="fracsimple mt-1 text-base text-suave"></div>
+          <span class="visually-hidden fraccion-a11y"></span>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="mr-1 text-base font-semibold text-suave">Partes</span>
+        <div class="chips flex flex-wrap gap-2" role="group" aria-label="Cantidad de partes de la barra 2"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="mensaje" class="mt-6" role="status" aria-live="polite"></div>
+
+  <section class="mt-10">
+    <h2 class="font-display text-2xl sm:text-3xl">Desafíos</h2>
+    <ol id="lista-desafios" class="mt-4 space-y-3"></ol>
+    <div id="completo" class="msg ok mt-4" hidden>
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h2a2 2 0 0 1 0 5h-2"/><path d="M7 5H5a2 2 0 0 0 0 5h2"/></svg>
+      </span>
+      <span class="text-lg">Completaste los tres desafíos.</span>
+    </div>
+  </section>
+
+  <div class="mt-10 flex justify-end">
+    <button id="reiniciar" type="button" class="inline-flex items-center gap-2 rounded-xl border-2 border-linea px-5 py-3 text-lg font-semibold hover:border-acento">
+      <i data-lucide="rotate-ccw"></i> Reiniciar
+    </button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var SVG_CHECK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  var CONFIG_INICIAL = [{partes:2, pintadas:0}, {partes:4, pintadas:0}];
+  var MIN_PARTES = 2, MAX_PARTES = 12;
+
+  var barras = CONFIG_INICIAL.map(function(b){ return {partes:b.partes, pintadas:b.pintadas}; });
+  var completos = [false, false, false];
+  var feedbacks = ['', '', ''];
+  var festejado = false;
+  var claveMensaje = '';
+
+  var DESAFIOS = [
+    {
+      texto: 'Encontrá una fracción equivalente a <strong>1/2</strong> con denominador <strong>6</strong>.',
+      test: function(){ return barras.some(function(b){ return b.partes === 6 && b.pintadas > 0 && b.pintadas * 2 === b.partes; }); }
+    },
+    {
+      texto: 'Encontrá una fracción equivalente a <strong>3/4</strong> con denominador <strong>8</strong>.',
+      test: function(){ return barras.some(function(b){ return b.partes === 8 && b.pintadas > 0 && b.pintadas * 4 === b.partes * 3; }); }
+    },
+    {
+      texto: 'Encontrá una fracción equivalente a <strong>2/3</strong>, con un denominador que no sea 3.',
+      test: function(){ return barras.some(function(b){ return b.partes !== 3 && b.pintadas > 0 && b.pintadas * 3 === b.partes * 2; }); }
+    }
+  ];
+
+  var refs = Array.prototype.map.call(document.querySelectorAll('.barra'), function(raiz, i){
+    return {
+      raiz: raiz,
+      segs: raiz.querySelector('.segs'),
+      frac: raiz.querySelector('.frac'),
+      simple: raiz.querySelector('.fracsimple'),
+      a11y: raiz.querySelector('.fraccion-a11y'),
+      chips: raiz.querySelector('.chips')
+    };
+  });
+
+  /* ---------- utilidades ---------- */
+
+  function mcd(a, b){
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+
+  function textoFraccion(b){ return b.pintadas + '/' + b.partes; }
+
+  function sonEquivalentes(){
+    var A = barras[0], B = barras[1];
+    if (A.pintadas === 0 || B.pintadas === 0) return false;
+    if (A.pintadas === B.pintadas && A.partes === B.partes) return false;
+    return A.pintadas * B.partes === B.pintadas * A.partes;
+  }
+
+  /* ---------- construcción ---------- */
+
+  function construirSegmentos(i){
+    var b = barras[i], r = refs[i];
+    r.segs.textContent = '';
+    for (var k = 0; k < b.partes; k++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seg';
+      btn.setAttribute('aria-label', 'Parte ' + (k + 1) + ' de ' + b.partes + ' de la barra ' + (i + 1));
+      btn.setAttribute('aria-pressed', 'false');
+      (function(indice){
+        btn.addEventListener('click', function(){
+          var n = indice + 1;
+          b.pintadas = (n <= b.pintadas) ? indice : n;
+          actualizar();
+        });
+      })(k);
+      r.segs.appendChild(btn);
+    }
+  }
+
+  function construirChips(){
+    refs.forEach(function(r, i){
+      for (var n = MIN_PARTES; n <= MAX_PARTES; n++) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.textContent = n;
+        chip.setAttribute('aria-label', 'Dividir la barra ' + (i + 1) + ' en ' + n + ' partes');
+        chip.setAttribute('aria-pressed', 'false');
+        (function(valor){
+          chip.addEventListener('click', function(){
+            if (barras[i].partes === valor) return;
+            barras[i].partes = valor;
+            barras[i].pintadas = 0;
+            actualizar();
+          });
+        })(n);
+        r.chips.appendChild(chip);
+      }
+    });
+  }
+
+  /* ---------- pintado ---------- */
+
+  function pintarSegmentos(i){
+    var b = barras[i];
+    Array.prototype.forEach.call(refs[i].segs.children, function(el, k){
+      el.setAttribute('aria-pressed', k < b.pintadas ? 'true' : 'false');
+    });
+  }
+
+  function pintarChips(i){
+    var partes = barras[i].partes;
+    Array.prototype.forEach.call(refs[i].chips.children, function(el){
+      el.setAttribute('aria-pressed', Number(el.textContent) === partes ? 'true' : 'false');
+    });
+  }
+
+  function pintarFraccion(i){
+    var b = barras[i], r = refs[i];
+    r.frac.innerHTML = '<span class="fnum">' + b.pintadas + '</span><span class="flinea"></span><span class="fden">' + b.partes + '</span>';
+    var g = mcd(b.pintadas, b.partes);
+    var seSimplifica = b.pintadas > 0 && b.pintadas !== b.partes && g > 1;
+    r.simple.textContent = seSimplifica ? '= ' + (b.pintadas / g) + '/' + (b.partes / g) : '';
+    r.a11y.textContent = 'Barra ' + (i + 1) + ': ' + b.pintadas + ' de ' + b.partes + ' partes pintadas';
+  }
+
+  function actualizarMensaje(equivalen){
+    var el = document.getElementById('mensaje');
+    var A = barras[0], B = barras[1];
+    var html = '', clave = '';
+
+    if (equivalen) {
+      clave = 'ok:' + textoFraccion(A) + '-' + textoFraccion(B);
+      html = '<div class="msg ok">'
+        + '<span class="ico" aria-hidden="true">' + SVG_CHECK + '</span>'
+        + '<span><strong class="text-lg">' + textoFraccion(A) + ' = ' + textoFraccion(B) + '</strong>'
+        + '<span class="msg-sub">Las dos barras pintan la misma cantidad.</span></span>'
+        + '</div>';
+    } else if (A.pintadas > 0 && B.pintadas > 0) {
+      clave = 'no';
+      html = '<div class="msg no"><span class="text-lg">Todavía no: las barras no pintan la misma cantidad.</span></div>';
+    }
+
+    if (clave === claveMensaje) return;
+    claveMensaje = clave;
+    el.innerHTML = html;
+  }
+
+  function revisarDesafios(){
+    var i = completos.indexOf(false);
+    if (i < 0) return;
+    if (!sonEquivalentes()) return;
+    if (!DESAFIOS[i].test()) return;
+    completos[i] = true;
+    feedbacks[i] = textoFraccion(barras[0]) + ' y ' + textoFraccion(barras[1]) + ' pintan la misma cantidad.';
+    if (completos.every(Boolean) && !festejado) {
+      festejado = true;
+      lanzarConfeti();
+    }
+  }
+
+  function pintarDesafios(){
+    var ol = document.getElementById('lista-desafios');
+    var actual = completos.indexOf(false);
+    ol.innerHTML = DESAFIOS.map(function(d, i){
+      var ok = completos[i];
+      var cls = ok ? 'desafio ok' : (i === actual ? 'desafio actual' : 'desafio');
+      return '<li class="' + cls + '">'
+        + '<span class="num" aria-hidden="true">' + (ok ? SVG_CHECK : (i + 1)) + '</span>'
+        + '<div><p class="txt">' + d.texto + '</p>'
+        + (ok && feedbacks[i] ? '<p class="fb">' + feedbacks[i] + '</p>' : '')
+        + '</div></li>';
+    }).join('');
+    document.getElementById('completo').hidden = !completos.every(Boolean);
+  }
+
+  function lanzarConfeti(){
+    if (typeof confetti !== 'function') return;
+    confetti({ particleCount: 120, spread: 75, origin: { y: 0.65 }, disableForReducedMotion: true });
+  }
+
+  function actualizar(){
+    for (var i = 0; i < barras.length; i++) {
+      if (refs[i].segs.children.length !== barras[i].partes) construirSegmentos(i);
+      pintarSegmentos(i);
+      pintarChips(i);
+      pintarFraccion(i);
+    }
+    var equivalen = sonEquivalentes();
+    refs.forEach(function(r){ r.raiz.classList.toggle('equiv', equivalen); });
+    actualizarMensaje(equivalen);
+    revisarDesafios();
+    pintarDesafios();
+  }
+
+  function reiniciar(){
+    barras = CONFIG_INICIAL.map(function(b){ return {partes:b.partes, pintadas:b.pintadas}; });
+    completos = [false, false, false];
+    feedbacks = ['', '', ''];
+    festejado = false;
+    claveMensaje = '';
+    document.getElementById('mensaje').innerHTML = '';
+    construirSegmentos(0);
+    construirSegmentos(1);
+    actualizar();
+  }
+
+  /* ---------- inicio ---------- */
+
+  construirChips();
+  construirSegmentos(0);
+  construirSegmentos(1);
+  document.getElementById('reiniciar').addEventListener('click', reiniciar);
+  actualizar();
+})();
+</script>
+</body>
+</html>

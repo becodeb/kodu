@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<!-- plan: tema=laboratorio | estructura=simulador (recipiente en canvas + gráfico a la izquierda, panel de control a la derecha) con tira de predicción y devolución arriba | lo central=el vaso dividido por la membrana con partículas de agua y soluto moviéndose, y el gráfico del agua de cada lado en el tiempo -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="laboratorio">
+<!-- kodu-kit:v1:inicio tema=laboratorio -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#111b2b","fondo":"#f5f7f9","superficie":"#ffffff","tinta":"#111b2b","suave":"#536175","linea":"#d6dde6","acento":"#c2410c","acento2":"#1d5bd8","exito":"#13865a","error":"#b42318","slate":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"gray":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"zinc":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"neutral":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"stone":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"blue":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"indigo":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"violet":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"purple":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"sky":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"cyan":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"teal":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"yellow":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"amber":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"orange":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"pink":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"rose":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"fuchsia":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"green":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"emerald":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"lime":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"red":{"50":"#f2e3e2","100":"#eed3d0","200":"#e8b8b1","300":"#dc9185","400":"#ca6052","500":"#b42318","600":"#b42318","700":"#952923","800":"#782a29","900":"#5e292b","950":"#48272c"}},"fontFamily":{"display":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"],"body":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(17, 27, 43, 0.06), 0 1px 1px -1px rgba(17, 27, 43, 0.04)","DEFAULT":"0 4px 10px rgba(17, 27, 43, 0.1), 0 2px 4px -2px rgba(17, 27, 43, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#f5f7f9;--superficie:#ffffff;--tinta:#111b2b;--suave:#536175;--linea:#d6dde6;--acento:#c2410c;--acento2:#1d5bd8;--exito:#13865a;--error:#b42318;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Ósmosis en la membrana</title>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.55rem 1rem; border:2px solid var(--linea,#cbd5e1); border-radius:.6rem; background:var(--superficie,#fff); color:var(--tinta,#1e293b); font-weight:600; font-size:1rem; cursor:pointer; transition:border-color .15s, background .15s; }
+  .btn:hover { border-color:var(--acento2,#1d4ed8); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .btn:focus-visible { outline:3px solid var(--acento2,#1d4ed8); outline-offset:2px; }
+  .btn svg { width:1.15rem; height:1.15rem; }
+  .btnOp { display:block; padding:.7rem 1.1rem; border:2px solid var(--linea,#cbd5e1); border-radius:.6rem; background:var(--superficie,#fff); color:var(--tinta,#1e293b); font-weight:600; font-size:1.05rem; text-align:left; cursor:pointer; transition:border-color .15s, background .15s; }
+  .btnOp:hover { border-color:var(--acento2,#1d4ed8); background:var(--fondo,#f8fafc); }
+  .btnOp:focus-visible { outline:3px solid var(--acento2,#1d4ed8); outline-offset:2px; }
+  .btnOp.elegida { border-color:var(--acento2,#1d4ed8); background:var(--fondo,#f8fafc); }
+  input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:2.6rem; background:transparent; cursor:pointer; }
+  input[type=range]::-webkit-slider-runnable-track{ height:.6rem; border-radius:.3rem; background:var(--linea,#cbd5e1); }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:1.7rem; height:1.7rem; margin-top:-.55rem; border-radius:50%; background:var(--acento,#e8730c); border:3px solid var(--superficie,#fff); }
+  input[type=range]::-moz-range-track{ height:.6rem; border-radius:.3rem; background:var(--linea,#cbd5e1); }
+  input[type=range]::-moz-range-thumb{ width:1.4rem; height:1.4rem; border-radius:50%; background:var(--acento,#e8730c); border:3px solid var(--superficie,#fff); }
+  input[type=range]:focus-visible{ outline:3px solid var(--acento2,#1d4ed8); outline-offset:2px; border-radius:.6rem; }
+  .sw { position:relative; flex:0 0 auto; width:3.6rem; height:2rem; border-radius:999px; border:2px solid var(--linea,#cbd5e1); background:var(--superficie,#fff); transition:background .15s, border-color .15s; }
+  .sw > span { position:absolute; top:.22rem; left:.25rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--acento,#e8730c); transition:transform .15s, background .15s; }
+  .sw.on { background:var(--acento,#e8730c); border-color:var(--acento,#e8730c); }
+  .sw.on > span { transform:translateX(1.5rem); background:var(--fondo,#fff); }
+  input:focus-visible + .sw { outline:3px solid var(--acento2,#1d4ed8); outline-offset:2px; }
+  canvas { touch-action:manipulation; }
+</style>
+</head>
+<body class="bg-fondo text-tinta">
+<main class="mx-auto max-w-6xl px-4 py-5 md:px-6 md:py-7">
+
+  <h1 class="font-display text-3xl md:text-4xl">Ósmosis en la membrana</h1>
+
+  <section id="tira" aria-live="polite" class="mt-4 rounded-lg border-2 border-linea bg-superficie px-4 py-4">
+    <div id="ePrediccion">
+      <h2 class="font-display text-xl md:text-2xl">¿Hacia qué lado va a pasar más agua?</h2>
+      <p class="mt-1 text-suave">Podés ajustar el soluto de cada lado antes de responder.</p>
+      <div class="mt-3 flex flex-wrap gap-3">
+        <button class="btnOp" data-pred="mas">Al lado con más soluto</button>
+        <button class="btnOp" data-pred="menos">Al lado con menos soluto</button>
+        <button class="btnOp" data-pred="igual">Igual para los dos lados</button>
+      </div>
+    </div>
+
+    <div id="eProceso" hidden>
+      <p id="tituloProceso" class="font-display text-xl md:text-2xl">Simulación en curso</p>
+      <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-linea">
+        <div id="barra" class="h-full w-0 rounded-full bg-acento2"></div>
+      </div>
+      <p class="mt-2 text-suave"><span id="reloj">0</span> de 20 segundos de simulación</p>
+    </div>
+
+    <div id="eResultado" hidden>
+      <div class="flex items-center gap-3">
+        <span id="iconoRes" class="shrink-0"><i data-lucide="check" aria-hidden="true"></i></span>
+        <p id="tituloRes" class="font-display text-xl md:text-2xl"></p>
+      </div>
+      <p id="detalleRes" class="mt-2 text-lg"></p>
+      <p id="datosRes" class="mt-1 text-suave"></p>
+      <button id="btnOtra" class="btn mt-3"><i data-lucide="rotate-ccw" aria-hidden="true"></i>Probar otra vez</button>
+    </div>
+  </section>
+
+  <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_310px]">
+
+    <section class="min-w-0">
+      <canvas id="vaso" class="block w-full" role="img" aria-label="Recipiente con dos compartimentos separados por una membrana en el medio, con partículas de agua y de soluto moviéndose"></canvas>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
+        <span class="inline-flex items-center gap-2"><span class="inline-block h-3.5 w-3.5 rounded-full bg-acento2"></span>Agua</span>
+        <span class="inline-flex items-center gap-2"><span class="inline-block h-5 w-5 rounded-full bg-acento"></span>Soluto</span>
+      </div>
+
+      <canvas id="grafico" class="mt-2 block w-full" role="img" aria-label="Gráfico de la cantidad de agua de cada lado a lo largo del tiempo"></canvas>
+    </section>
+
+    <aside class="rounded-lg border-2 border-linea bg-superficie p-4">
+      <div>
+        <div class="flex items-baseline justify-between gap-3">
+          <label for="sA" class="font-semibold">Soluto lado A</label>
+          <span id="valA" class="font-display text-xl">4</span>
+        </div>
+        <input id="sA" type="range" min="0" max="20" step="1" value="4" aria-describedby="cuentaA">
+        <p id="cuentaA" class="text-suave">Agua <span id="aguaA" class="font-semibold text-tinta">60</span> · Soluto <span id="solutoA" class="font-semibold text-tinta">4</span></p>
+      </div>
+
+      <div class="mt-3 border-t border-linea pt-3">
+        <div class="flex items-baseline justify-between gap-3">
+          <label for="sB" class="font-semibold">Soluto lado B</label>
+          <span id="valB" class="font-display text-xl">16</span>
+        </div>
+        <input id="sB" type="range" min="0" max="20" step="1" value="16" aria-describedby="cuentaB">
+        <p id="cuentaB" class="text-suave">Agua <span id="aguaB" class="font-semibold text-tinta">60</span> · Soluto <span id="solutoB" class="font-semibold text-tinta">16</span></p>
+      </div>
+
+      <div class="mt-4 border-t border-linea pt-4">
+        <label class="flex cursor-pointer items-start gap-3">
+          <input id="permToggle" type="checkbox" class="peer sr-only">
+          <span id="swTrack" class="sw" aria-hidden="true"><span></span></span>
+          <span class="pt-1">
+            <span class="block font-semibold">La membrana deja pasar el soluto</span>
+            <span id="estadoMembrana" class="block text-suave">Apagado: solo pasa el agua.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button id="btnPausa" class="btn" disabled><i data-lucide="pause" aria-hidden="true"></i><span id="txtPausa">Pausa</span></button>
+        <button id="btnReiniciar" class="btn"><i data-lucide="rotate-ccw" aria-hidden="true"></i>Reiniciar</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- colores del tema ---------- */
+  var COL = {};
+  function leerColores(){
+    var s = getComputedStyle(document.documentElement);
+    function g(n, fb){ var x = (s.getPropertyValue(n) || '').trim(); return x || fb; }
+    COL = {
+      fondo: g('--fondo','#f7f9fc'),
+      superficie: g('--superficie','#ffffff'),
+      tinta: g('--tinta','#1f2a37'),
+      suave: g('--suave','#8b9bb0'),
+      linea: g('--linea','#cfd8e3'),
+      acento: g('--acento','#e8730c'),
+      acento2: g('--acento2','#1d4ed8'),
+      exito: g('--exito','#15803d'),
+      error: g('--error','#b91c1c')
+    };
+  }
+  leerColores();
+
+  function conAlfa(c, a){
+    var r = 30, gg = 100, b = 200;
+    if (c && c.charAt(0) === '#'){
+      var h = c.slice(1);
+      if (h.length === 3){ r = parseInt(h.charAt(0)+h.charAt(0),16); gg = parseInt(h.charAt(1)+h.charAt(1),16); b = parseInt(h.charAt(2)+h.charAt(2),16); }
+      else { r = parseInt(h.slice(0,2),16); gg = parseInt(h.slice(2,4),16); b = parseInt(h.slice(4,6),16); }
+    } else if (c){
+      var m = c.match(/[\d.]+/g);
+      if (m && m.length >= 3){ r = +m[0]; gg = +m[1]; b = +m[2]; }
+    }
+    if (isNaN(r) || isNaN(gg) || isNaN(b)){ r = 30; gg = 100; b = 200; }
+    return 'rgba(' + r + ',' + gg + ',' + b + ',' + a + ')';
+  }
+
+  /* ---------- geometría del recipiente ---------- */
+  var W = 720, H = 480, MARG = 30;
+  var VX0 = MARG, VY0 = MARG, VX1 = W - MARG, VY1 = H - MARG;
+  var CX = (VX0 + VX1) / 2, MT = 5;
+  var LIM_A = { x0: VX0, x1: CX - MT }, LIM_B = { x0: CX + MT, x1: VX1 };
+  var ALTO = VY1 - VY0;
+  var TOTAL_AGUA = 120;
+  var R_AGUA = 5, R_SOLUTO = 9;
+  var VEL_AGUA = 150, VEL_SOLUTO = 105;
+  var H_PASO = 1/120;
+  var SEG_EVAL = 20;
+  var GW = 720, GH = 170;
+
+  var canvas = document.getElementById('vaso');
+  var canvasG = document.getElementById('grafico');
+  var ctx = null, ctxG = null;
+
+  /* ---------- estado ---------- */
+  var particulas = [];
+  var objA = 4, objB = 16;
+  var permSoluto = false;
+  var iniciada = false;      // la simulación arrancó (se respondió la predicción)
+  var corriendo = false;
+  var evaluado = false;
+  var simTime = 0, acumFis = 0, acumMues = 0;
+  var intervaloMuestra = 0.25;
+  var muestras = [];
+  var pred = null;
+  var inicio = { wA: 60, wB: 60, sA: 4, sB: 16, cA: 0, cB: 0 };
+
+  var sAEl = document.getElementById('sA');
+  var sBEl = document.getElementById('sB');
+  var valA = document.getElementById('valA');
+  var valB = document.getElementById('valB');
+  var permToggle = document.getElementById('permToggle');
+  var swTrack = document.getElementById('swTrack');
+  var estadoMembrana = document.getElementById('estadoMembrana');
+  var aguaAEl = document.getElementById('aguaA'), aguaBEl = document.getElementById('aguaB');
+  var solutoAEl = document.getElementById('solutoA'), solutoBEl = document.getElementById('solutoB');
+  var ePrediccion = document.getElementById('ePrediccion');
+  var eProceso = document.getElementById('eProceso');
+  var eResultado = document.getElementById('eResultado');
+  var tituloProceso = document.getElementById('tituloProceso');
+  var barra = document.getElementById('barra');
+  var reloj = document.getElementById('reloj');
+  var iconoRes = document.getElementById('iconoRes');
+  var tituloRes = document.getElementById('tituloRes');
+  var detalleRes = document.getElementById('detalleRes');
+  var datosRes = document.getElementById('datosRes');
+  var btnPausa = document.getElementById('btnPausa');
+  var txtPausa = document.getElementById('txtPausa');
+  var btnReiniciar = document.getElementById('btnReiniciar');
+  var btnOtra = document.getElementById('btnOtra');
+
+  function icono(el, nombre){
+    if (window.kodu && kodu.icono){ kodu.icono(el, nombre); return; }
+    var i = el.querySelector('[data-lucide]');
+    if (i) i.setAttribute('data-lucide', nombre);
+  }
+
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+
+  /* ---------- partículas ---------- */
+  function nivelPx(aguaLado){ return ALTO * aguaLado / TOTAL_AGUA; }
+
+  function cabe(lado, aguaDestino, y, r){
+    var top = VY1 - nivelPx(aguaDestino);
+    return y > top + r;
+  }
+
+  function crearParticula(tipo, lim, top){
+    var r = (tipo === 'agua') ? R_AGUA : R_SOLUTO;
+    top = Math.min(top, VY1 - 2*r - 4);
+    var xMin = lim.x0 + r + 2, xMax = lim.x1 - r - 2;
+    var yMin = top + r + 2, yMax = VY1 - r - 3;
+    if (yMax < yMin) yMax = yMin;
+    particulas.push({
+      tipo: tipo,
+      r: r,
+      x: xMin + Math.random() * Math.max(1, xMax - xMin),
+      y: yMin + Math.random() * Math.max(1, yMax - yMin),
+      ang: Math.random() * Math.PI * 2
+    });
+  }
+
+  function esLadoA(p){ return p.x < CX; }
+
+  function conteo(){
+    var wA = 0, wB = 0, sA = 0, sB = 0;
+    for (var i = 0; i < particulas.length; i++){
+      var p = particulas[i];
+      if (p.tipo === 'agua'){ if (p.x < CX) wA++; else wB++; }
+      else { if (p.x < CX) sA++; else sB++; }
+    }
+    return { wA: wA, wB: wB, sA: sA, sB: sB };
+  }
+
+  function contarLado(lado, tipo){
+    var izq = (lado === 'A'), n = 0;
+    for (var i = 0; i < particulas.length; i++){
+      var p = particulas[i];
+      if (p.tipo === tipo && ((p.x < CX) === izq)) n++;
+    }
+    return n;
+  }
+
+  function quitarLado(lado, tipo){
+    var izq = (lado === 'A');
+    for (var i = particulas.length - 1; i >= 0; i--){
+      var p = particulas[i];
+      if (p.tipo === tipo && ((p.x < CX) === izq)){ particulas.splice(i,1); return; }
+    }
+  }
+
+  function ajustarSoluto(){
+    ['A','B'].forEach(function(lado){
+      var objetivo = (lado === 'A') ? objA : objB;
+      var lim = (lado === 'A') ? LIM_A : LIM_B;
+      var n = contarLado(lado, 'soluto');
+      while (n > objetivo){ quitarLado(lado, 'soluto'); n--; }
+      while (n < objetivo){
+        var c = conteo();
+        var aguaLado = (lado === 'A') ? c.wA : c.wB;
+        crearParticula('soluto', lim, VY1 - nivelPx(aguaLado));
+        n++;
+      }
+    });
+  }
+
+  /* ---------- física ---------- */
+  function pasoFisica(dt){
+    var C = conteo();
+    var wA = C.wA, wB = C.wB, sA = C.sA, sB = C.sB;
+    var cA = sA / Math.max(wA, 1), cB = sB / Math.max(wB, 1);
+
+    var pAB = clamp(0.5 + 0.44 * Math.tanh((cB - cA) / 0.2), 0.05, 0.95);
+    var pBA = 1 - pAB;
+    var dS = (sB - sA) / (sA + sB + 1);
+    var qAB = clamp(0.5 + 0.45 * dS, 0.05, 0.95);
+    var qBA = 1 - qAB;
+
+    for (var i = 0; i < particulas.length; i++){
+      var p = particulas[i];
+      p.ang += (Math.random() - 0.5) * 0.5;
+      var vel = (p.tipo === 'agua') ? VEL_AGUA : VEL_SOLUTO;
+      p.x += Math.cos(p.ang) * vel * dt;
+      p.y += Math.sin(p.ang) * vel * dt;
+
+      if (p.x < VX0 + p.r){ p.x = VX0 + p.r; if (Math.cos(p.ang) < 0) p.ang = Math.PI - p.ang; }
+      if (p.x > VX1 - p.r){ p.x = VX1 - p.r; if (Math.cos(p.ang) > 0) p.ang = Math.PI - p.ang; }
+      if (p.y < VY0 + p.r){ p.y = VY0 + p.r; if (Math.sin(p.ang) < 0) p.ang = -p.ang; }
+      if (p.y > VY1 - p.r){ p.y = VY1 - p.r; if (Math.sin(p.ang) > 0) p.ang = -p.ang; }
+
+      var izq = (p.x < CX);
+      var nivel = VY1 - nivelPx(izq ? wA : wB);
+      if (p.y < nivel + p.r){ p.y = nivel + p.r; if (Math.sin(p.ang) < 0) p.ang = -p.ang; }
+
+      if (izq){
+        if (p.x + p.r > CX - MT && Math.cos(p.ang) > 0){
+          var pasa;
+          if (p.tipo === 'agua') pasa = (Math.random() < pAB) && cabe('B', wB + 1, p.y, p.r);
+          else pasa = permSoluto && (Math.random() < qAB) && cabe('B', wB, p.y, p.r);
+          if (pasa){ p.x = CX + MT + p.r + 1; if (p.tipo === 'agua'){ wA--; wB++; } else { sA--; sB++; } }
+          else { p.x = CX - MT - p.r; p.ang = Math.PI - p.ang; }
+        }
+      } else {
+        if (p.x - p.r < CX + MT && Math.cos(p.ang) < 0){
+          var pasa2;
+          if (p.tipo === 'agua') pasa2 = (Math.random() < pBA) && cabe('A', wA + 1, p.y, p.r);
+          else pasa2 = permSoluto && (Math.random() < qBA) && cabe('A', wA, p.y, p.r);
+          if (pasa2){ p.x = CX - MT - p.r - 1; if (p.tipo === 'agua'){ wB--; wA++; } else { sB--; sA++; } }
+          else { p.x = CX + MT + p.r; p.ang = Math.PI - p.ang; }
+        }
+      }
+    }
+  }
+
+  function separar(){
+    for (var i = 0; i < particulas.length; i++){
+      var a = particulas[i];
+      for (var j = i + 1; j < particulas.length; j++){
+        var b = particulas[j];
+        var dx = b.x - a.x, dy = b.y - a.y;
+        var d2 = dx*dx + dy*dy, rr = a.r + b.r;
+        if (d2 < rr*rr && d2 > 0.0001){
+          var d = Math.sqrt(d2);
+          var emp = (rr - d) * 0.5;
+          var ux = dx/d, uy = dy/d;
+          a.x -= ux*emp; a.y -= uy*emp;
+          b.x += ux*emp; b.y += uy*emp;
+        }
+      }
+    }
+  }
+
+  /* ---------- dibujo del recipiente ---------- */
+  function redondear(g, x, y, w, h, r){
+    r = Math.min(r, Math.abs(w)/2, Math.abs(h)/2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function dibujarAgua(g, lim, aguaLado){
+    var alto = nivelPx(aguaLado);
+    if (alto < 1) return;
+    var y = VY1 - alto;
+    g.fillStyle = conAlfa(COL.acento2, 0.16);
+    g.fillRect(lim.x0, y, lim.x1 - lim.x0, alto);
+    g.fillStyle = conAlfa(COL.acento2, 0.55);
+    g.fillRect(lim.x0, y, lim.x1 - lim.x0, 2.5);
+  }
+
+  function dibujarMembrana(g){
+    var barra1 = permSoluto ? 4 : 9;
+    var hueco = permSoluto ? 9 : 4;
+    g.fillStyle = conAlfa(COL.tinta, 0.8);
+    for (var y = VY0 + 4; y < VY1 - 5; ){
+      var hh = Math.min(barra1, VY1 - 4 - y);
+      if (hh > 0.6){ redondear(g, CX - MT, y, MT*2, hh, 2); g.fill(); }
+      y += barra1 + hueco;
+    }
+  }
+
+  function etiqueta(g, cx, cy, txt){
+    g.font = '600 20px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    var w = g.measureText(txt).width + 26;
+    redondear(g, cx - w/2, cy - 17, w, 34, 17);
+    g.fillStyle = conAlfa(COL.fondo, 0.88);
+    g.fill();
+    g.fillStyle = conAlfa(COL.tinta, 0.85);
+    g.fillText(txt, cx, cy + 1);
+  }
+
+  function dibujarVaso(){
+    var g = ctx;
+    if (!g) return;
+    var c = conteo();
+    g.clearRect(0, 0, W, H);
+
+    redondear(g, VX0, VY0, VX1 - VX0, VY1 - VY0, 16);
+    g.fillStyle = conAlfa(COL.acento2, 0.05);
+    g.fill();
+
+    g.save();
+    redondear(g, VX0, VY0, VX1 - VX0, VY1 - VY0, 16);
+    g.clip();
+    dibujarAgua(g, LIM_A, c.wA);
+    dibujarAgua(g, LIM_B, c.wB);
+    g.restore();
+
+    dibujarMembrana(g);
+
+    g.beginPath();
+    for (var i = 0; i < particulas.length; i++){
+      var p = particulas[i];
+      if (p.tipo === 'agua'){ g.moveTo(p.x + p.r, p.y); g.arc(p.x, p.y, p.r, 0, 6.2832); }
+    }
+    g.fillStyle = COL.acento2;
+    g.fill();
+
+    g.beginPath();
+    for (var j = 0; j < particulas.length; j++){
+      var q = particulas[j];
+      if (q.tipo === 'soluto'){ g.moveTo(q.x + q.r, q.y); g.arc(q.x, q.y, q.r, 0, 6.2832); }
+    }
+    g.fillStyle = COL.acento;
+    g.fill();
+
+    redondear(g, VX0, VY0, VX1 - VX0, VY1 - VY0, 16);
+    g.lineWidth = 6;
+    g.strokeStyle = conAlfa(COL.tinta, 0.75);
+    g.stroke();
+
+    etiqueta(g, (LIM_A.x0 + LIM_A.x1)/2, 58, 'Lado A');
+    etiqueta(g, (LIM_B.x0 + LIM_B.x1)/2, 58, 'Lado B');
+  }
+
+  /* ---------- gráfico ---------- */
+  function dibujarGrafico(){
+    var g = ctxG;
+    if (!g) return;
+    g.clearRect(0, 0, GW, GH);
+
+    var L = 54, R = 16, T = 14, B = 28;
+    var ancho = GW - L - R, alto = GH - T - B;
+    var tMax = Math.max(20, Math.ceil(simTime / 5) * 5);
+    var px = function(t){ return L + (Math.min(t, tMax) / tMax) * ancho; };
+    var py = function(v){ return T + alto - (v / TOTAL_AGUA) * alto; };
+
+    g.lineWidth = 1;
+    g.strokeStyle = conAlfa(COL.linea, 0.9);
+    g.fillStyle = COL.suave;
+    g.font = '500 14px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.textAlign = 'right';
+    g.textBaseline = 'middle';
+    var marcas = [0, 30, 60, 90, 120];
+    for (var i = 0; i < marcas.length; i++){
+      var y = py(marcas[i]);
+      g.beginPath(); g.moveTo(L, y); g.lineTo(L + ancho, y); g.stroke();
+      g.fillText(String(marcas[i]), L - 8, y);
+    }
+
+    g.setLineDash([5, 5]);
+    g.strokeStyle = conAlfa(COL.tinta, 0.3);
+    g.beginPath(); g.moveTo(L, py(60)); g.lineTo(L + ancho, py(60)); g.stroke();
+    g.setLineDash([]);
+
+    var paso = (tMax > 40) ? 10 : 5;
+    g.textAlign = 'center';
+    g.textBaseline = 'top';
+    g.strokeStyle = conAlfa(COL.linea, 0.9);
+    for (var t = 0; t <= tMax; t += paso){
+      var x = px(t);
+      g.beginPath(); g.moveTo(x, py(0)); g.lineTo(x, py(0) + 4); g.stroke();
+      g.fillText(String(t), x, py(0) + 7);
+    }
+    g.textAlign = 'right';
+    g.fillStyle = COL.suave;
+    g.fillText('segundos', L + ancho, py(0) + 7);
+
+    g.save();
+    g.translate(14, T + alto / 2);
+    g.rotate(-Math.PI / 2);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('agua por lado', 0, 0);
+    g.restore();
+
+    function trazo(clave, color){
+      if (muestras.length < 1) return;
+      g.beginPath();
+      for (var k = 0; k < muestras.length; k++){
+        var m = muestras[k];
+        var xx = px(m.t), yy = py(m[clave]);
+        if (k === 0) g.moveTo(xx, yy); else g.lineTo(xx, yy);
+      }
+      g.strokeStyle = color;
+      g.lineWidth = 3.5;
+      g.lineJoin = 'round';
+      g.lineCap = 'round';
+      g.stroke();
+      var u = muestras[muestras.length - 1];
+      g.beginPath();
+      g.arc(px(u.t), py(u[clave]), 4.5, 0, 6.2832);
+      g.fillStyle = color;
+      g.fill();
+    }
+    trazo('a', COL.acento2);
+    trazo('b', COL.tinta);
+
+    g.font = '600 15px system-ui, -apple-system, Segoe UI, sans-serif';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    var lx = L + ancho - 172, ly = T + 10;
+    g.strokeStyle = COL.acento2;
+    g.lineWidth = 3.5;
+    g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + 22, ly); g.stroke();
+    g.fillStyle = COL.tinta;
+    g.fillText('Lado A', lx + 28, ly);
+    var lx2 = lx + 92;
+    g.strokeStyle = COL.tinta;
+    g.beginPath(); g.moveTo(lx2, ly); g.lineTo(lx2 + 22, ly); g.stroke();
+    g.fillStyle = COL.tinta;
+    g.fillText('Lado B', lx2 + 28, ly);
+  }
+
+  /* ---------- interfaz ---------- */
+  function actualizarBotonPausa(){
+    var etiquetaBtn = corriendo ? 'Pausa' : (pred === null ? 'Pausa' : 'Reanudar');
+    txtPausa.textContent = etiquetaBtn;
+    icono(btnPausa, (corriendo || pred === null) ? 'pause' : 'play');
+    btnPausa.disabled = (pred === null);
+  }
+
+  function actualizarContadores(){
+    var c = conteo();
+    aguaAEl.textContent = c.wA;
+    aguaBEl.textContent = c.wB;
+    solutoAEl.textContent = c.sA;
+    solutoBEl.textContent = c.sB;
+  }
+
+  function actualizarProceso(){
+    tituloProceso.textContent = corriendo ? 'Simulación en curso' : 'En pausa';
+    var s = Math.min(SEG_EVAL, Math.floor(simTime));
+    reloj.textContent = s;
+    barra.style.width = Math.min(100, simTime / SEG_EVAL * 100) + '%';
+  }
+
+  /* ---------- flujo ---------- */
+  function responderPrediccion(op, boton){
+    pred = op;
+    var c = conteo();
+    inicio = {
+      wA: c.wA, wB: c.wB, sA: c.sA, sB: c.sB,
+      cA: c.sA / Math.max(c.wA, 1), cB: c.sB / Math.max(c.wB, 1)
+    };
+    simTime = 0; acumFis = 0; acumMues = 0; evaluado = false;
+    intervaloMuestra = 0.25;
+    var cc = conteo();
+    muestras = [{ t: 0, a: cc.wA, b: cc.wB }];
+    var ops = ePrediccion.querySelectorAll('.btnOp');
+    for (var i = 0; i < ops.length; i++) ops[i].classList.remove('elegida');
+    if (boton) boton.classList.add('elegida');
+
+    ePrediccion.hidden = true;
+    eResultado.hidden = true;
+    eProceso.hidden = false;
+    actualizarProceso();
+    actualizarBotonPausa();
+    corriendo = true;
+  }
+
+  function evaluar(){
+    var c = conteo();
+    var iguales = Math.abs(inicio.cA - inicio.cB) < 0.01;
+    var correcta = iguales ? 'igual' : 'mas';
+    var acerto = (pred === correcta);
+    var ladoMayor = (inicio.cA >= inicio.cB) ? 'izquierdo' : 'derecho';
+
+    iconoRes.style.color = acerto ? COL.exito : COL.error;
+    icono(iconoRes, acerto ? 'check' : 'x');
+    tituloRes.textContent = acerto ? 'Tu predicción fue correcta' : 'Tu predicción no fue correcta';
+
+    var det;
+    if (correcta === 'igual'){
+      det = 'Los dos lados tenían la misma concentración de soluto, así que no hubo movimiento neto de agua.';
+    } else {
+      det = 'El agua pasó al lado ' + ladoMayor + ', el de mayor concentración de soluto.';
+    }
+    if (permSoluto){
+      det += ' La membrana deja pasar el soluto, así que con el tiempo las concentraciones se igualan.';
+    }
+    detalleRes.textContent = det;
+
+    datosRes.textContent = 'Soluto: izquierda ' + inicio.sA + ' · derecha ' + inicio.sB +
+      '. Agua: izquierda de ' + inicio.wA + ' a ' + c.wA + ' · derecha de ' + inicio.wB + ' a ' + c.wB + '.';
+
+    eProceso.hidden = true;
+    eResultado.hidden = false;
+  }
+
+  function reiniciar(){
+    if (window.kodu && kodu.cancelarTemporizadores) kodu.cancelarTemporizadores();
+
+    pred = null; iniciada = false; corriendo = false; evaluado = false;
+    simTime = 0; acumFis = 0; acumMues = 0; intervaloMuestra = 0.25;
+
+    objA = 4; objB = 16;
+    sAEl.value = 4; sBEl.value = 16;
+    valA.textContent = '4'; valB.textContent = '16';
+
+    permToggle.checked = false; permSoluto = false;
+    swTrack.classList.remove('on');
+    estadoMembrana.textContent = 'Apagado: solo pasa el agua.';
+
+    particulas = [];
+    var mitad = VY1 - ALTO / 2;
+    for (var i = 0; i < 60; i++) crearParticula('agua', LIM_A, mitad);
+    for (var j = 0; j < 60; j++) crearParticula('agua', LIM_B, mitad);
+    ajustarSoluto();
+
+    var c = conteo();
+    inicio = {
+      wA: c.wA, wB: c.wB, sA: c.sA, sB: c.sB,
+      cA: c.sA / Math.max(c.wA, 1), cB: c.sB / Math.max(c.wB, 1)
+    };
+    muestras = [{ t: 0, a: c.wA, b: c.wB }];
+
+    ePrediccion.hidden = false;
+    eProceso.hidden = true;
+    eResultado.hidden = true;
+    var ops = ePrediccion.querySelectorAll('.btnOp');
+    for (var k = 0; k < ops.length; k++) ops[k].classList.remove('elegida');
+
+    actualizarContadores();
+    actualizarBotonPausa();
+  }
+
+  /* ---------- lienzos y bucle ---------- */
+  function prepararLienzo(cv, LW, LH){
+    var rect = cv.getBoundingClientRect();
+    var ancho = Math.max(280, Math.round(rect.width || LW));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(ancho * dpr);
+    cv.height = Math.round(ancho * dpr * LH / LW);
+    var g = cv.getContext('2d');
+    var s = cv.width / LW;
+    g.setTransform(s, 0, 0, s, 0, 0);
+    return g;
+  }
+
+  function ajustarLienzos(){
+    ctx = prepararLienzo(canvas, W, H);
+    ctxG = prepararLienzo(canvasG, GW, GH);
+  }
+
+  var ultimo = 0;
+  function bucle(now){
+    if (!ultimo) ultimo = now;
+    var dt = (now - ultimo) / 1000;
+    ultimo = now;
+    dt = Math.min(dt, 0.05);
+
+    if (corriendo){
+      acumFis += dt;
+      while (acumFis >= H_PASO){
+        pasoFisica(H_PASO);
+        acumFis -= H_PASO;
+        simTime += H_PASO;
+        acumMues += H_PASO;
+        if (acumMues >= intervaloMuestra){
+          acumMues -= intervaloMuestra;
+          var cm = conteo();
+          muestras.push({ t: simTime, a: cm.wA, b: cm.wB });
+          if (muestras.length > 2000){
+            var nueva = [];
+            for (var i = 0; i < muestras.length; i += 2) nueva.push(muestras[i]);
+            muestras = nueva;
+            intervaloMuestra *= 2;
+          }
+        }
+      }
+      if (!evaluado && simTime >= SEG_EVAL){ evaluado = true; evaluar(); }
+      if (!evaluado) actualizarProceso();
+    }
+
+    separar();
+    dibujarVaso();
+    dibujarGrafico();
+    actualizarContadores();
+
+    requestAnimationFrame(bucle);
+  }
+
+  /* ---------- eventos ---------- */
+  sAEl.addEventListener('input', function(){
+    objA = parseInt(sAEl.value, 10);
+    valA.textContent = objA;
+    ajustarSoluto();
+  });
+  sBEl.addEventListener('input', function(){
+    objB = parseInt(sBEl.value, 10);
+    valB.textContent = objB;
+    ajustarSoluto();
+  });
+
+  permToggle.addEventListener('change', function(){
+    permSoluto = permToggle.checked;
+    swTrack.classList.toggle('on', permSoluto);
+    estadoMembrana.textContent = permSoluto ? 'Encendido: pasan el agua y el soluto.' : 'Apagado: solo pasa el agua.';
+  });
+
+  var ops = ePrediccion.querySelectorAll('.btnOp');
+  for (var i = 0; i < ops.length; i++){
+    ops[i].addEventListener('click', function(ev){
+      responderPrediccion(ev.currentTarget.getAttribute('data-pred'), ev.currentTarget);
+    });
+  }
+
+  btnPausa.addEventListener('click', function(){
+    if (pred === null) return;
+    corriendo = !corriendo;
+    actualizarBotonPausa();
+    actualizarProceso();
+  });
+
+  btnReiniciar.addEventListener('click', function(){ reiniciar(); });
+  btnOtra.addEventListener('click', function(){ reiniciar(); });
+
+  var tResize = null;
+  window.addEventListener('resize', function(){
+    if (tResize) clearTimeout(tResize);
+    tResize = setTimeout(function(){ ajustarLienzos(); }, 120);
+  });
+  window.addEventListener('load', function(){
+    leerColores();
+    ajustarLienzos();
+  });
+
+  reiniciar();
+  ajustarLienzos();
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<!-- plan: tema=pizarron | estructura=simulador (recta numérica con puntos arrastrables al 70% + panel de lectura estadística, tabla y desafíos al 30%) | lo central=los puntos arrastrables y el recálculo en vivo de media, mediana y moda con líneas de color y sus valores -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="pizarron">
+<!-- kodu-kit:v1:inicio tema=pizarron -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#24362e","black":"#f1efe6","fondo":"#1d2b25","superficie":"#24362e","tinta":"#f1efe6","suave":"#a9b8ad","linea":"#3a5046","acento":"#f4c95d","acento2":"#8ecae6","exito":"#9bd89a","error":"#f4978e","slate":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"gray":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"zinc":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"neutral":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"stone":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"blue":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"indigo":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"violet":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"purple":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"sky":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"cyan":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"teal":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"yellow":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"amber":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"orange":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"pink":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"rose":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"fuchsia":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"green":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"emerald":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"lime":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"red":{"50":"#31352e","100":"#413e36","200":"#5d4c44","300":"#876259","400":"#bc7c73","500":"#f4978e","600":"#f4978e","700":"#f5a79e","800":"#f6b7ad","900":"#f5c5bb","950":"#f5d2c8"}},"fontFamily":{"display":["Kalam","ui-sans-serif","system-ui","sans-serif"],"body":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(241, 239, 230, 0.06), 0 1px 1px -1px rgba(241, 239, 230, 0.04)","DEFAULT":"0 4px 10px rgba(241, 239, 230, 0.1), 0 2px 4px -2px rgba(241, 239, 230, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#1d2b25;--superficie:#24362e;--tinta:#f1efe6;--suave:#a9b8ad;--linea:#3a5046;--acento:#f4c95d;--acento2:#8ecae6;--exito:#9bd89a;--error:#f4978e;color-scheme:dark}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Kalam,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Media, mediana y moda</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  #plano text { user-select: none; }
+  .punto { cursor: grab; }
+  .punto:active { cursor: grabbing; }
+  .punto:focus { outline: none; }
+  .punto:focus .aro, .punto:focus-visible .aro { stroke: var(--acento); }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen p-4 sm:p-6">
+<div class="mx-auto max-w-[1500px] flex flex-col gap-5">
+
+  <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+    <h1 class="font-display text-3xl">Alturas del aula</h1>
+    <p class="text-suave text-xl">Arrastrá los puntos: la media, la mediana y la moda se recalculan solas.</p>
+  </header>
+
+  <main class="grid gap-6 lg:grid-cols-[minmax(0,2.2fr)_minmax(320px,1fr)] items-start">
+
+    <section class="flex flex-col gap-3">
+      <div class="rounded-2xl border border-linea bg-superficie p-2">
+        <svg id="plano" viewBox="0 0 900 440" class="block w-full h-auto touch-none select-none" role="img"
+             aria-label="Recta numérica de 130 a 178 centímetros con once puntos arrastrables que representan las alturas del curso">
+          <g id="g-marcas" style="pointer-events:none"></g>
+          <line id="eje"></line>
+          <g id="g-ticks" style="pointer-events:none"></g>
+          <g id="g-puntos"></g>
+        </svg>
+      </div>
+
+      <p id="eco" class="text-suave text-lg min-h-[1.7em]" aria-live="polite"></p>
+
+      <div class="flex flex-wrap gap-3">
+        <button id="btn-mas" class="inline-flex items-center gap-2 rounded-xl border border-linea bg-superficie px-4 py-2 text-lg focus-visible:border-acento disabled:opacity-40">
+          <i data-lucide="plus"></i> Agregar dato
+        </button>
+        <button id="btn-menos" class="inline-flex items-center gap-2 rounded-xl border border-linea bg-superficie px-4 py-2 text-lg focus-visible:border-acento disabled:opacity-40">
+          <i data-lucide="minus"></i> Quitar dato
+        </button>
+        <button id="btn-reset" class="inline-flex items-center gap-2 rounded-xl border border-linea bg-superficie px-4 py-2 text-lg focus-visible:border-acento">
+          <i data-lucide="rotate-ccw"></i> Reiniciar
+        </button>
+      </div>
+    </section>
+
+    <aside class="flex flex-col gap-6">
+      <section>
+        <h2 class="font-display text-2xl mb-2">Lectura</h2>
+        <ul class="flex flex-col gap-2">
+          <li class="flex items-center gap-3 text-xl">
+            <span id="sw-media" class="h-1.5 w-8 rounded-full"></span>
+            <span class="text-suave w-24">media</span>
+            <b id="v-media" class="text-2xl">&ndash;</b>
+          </li>
+          <li class="flex items-center gap-3 text-xl">
+            <span id="sw-mediana" class="h-1.5 w-8 rounded-full"></span>
+            <span class="text-suave w-24">mediana</span>
+            <b id="v-mediana" class="text-2xl">&ndash;</b>
+          </li>
+          <li class="flex items-center gap-3 text-xl">
+            <span id="sw-moda" class="h-1.5 w-8 rounded-full"></span>
+            <span class="text-suave w-24">moda</span>
+            <b id="v-moda" class="text-2xl">&ndash;</b>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl mb-2">Datos (<span id="n-datos">0</span>)</h2>
+        <div class="max-h-[290px] overflow-auto rounded-xl border border-linea">
+          <table class="w-full text-lg">
+            <thead class="text-suave text-base">
+              <tr>
+                <th class="p-2 text-left font-normal">#</th>
+                <th class="p-2 text-left font-normal">Altura (cm)</th>
+                <th class="p-2 text-left font-normal">Marca</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="font-display text-2xl">Desafíos</h2>
+        <p id="logro" class="text-lg" hidden></p>
+        <ul id="lista-desafios" class="flex flex-col gap-3"></ul>
+      </section>
+    </aside>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // ---- datos del tema, declarados una sola vez ----
+  var REF   = [142,148,150,155,155,158,160,163,165,168,170];
+  var MINV  = 130, MAXV = 178;      // rango de la recta (cm)
+  var LIM_I = 132, LIM_S = 176;     // límites de arrastre
+  var X0 = 40, X1 = 860, EJE_Y = 356, Y0 = 344, DY = 20;
+  var MAXN = 13, MINN = 3;
+
+  var FB = { fondo:'#0f2a1d', superficie:'#16382a', tinta:'#eaf3ec', suave:'#a8c3b3', linea:'#2f6047',
+             acento:'#f2c14e', acento2:'#5ec8e8', exito:'#7bd88f', error:'#f08a7a' };
+  var COL = {};
+
+  var datos = REF.slice();
+  var nodos = [];
+  var prev = null;
+  var festejado = false;
+
+  var svg, gPuntos, gMarcas, gTicks, eje, ecoEl, cuerpoTabla, logroEl, btnMas, btnMenos;
+
+  // ---- utilidades ----
+  function leerColores(){
+    var cs = getComputedStyle(document.documentElement);
+    Object.keys(FB).forEach(function(k){
+      var v = (cs.getPropertyValue('--' + k) || '').trim();
+      COL[k] = v || FB[k];
+      document.documentElement.style.setProperty('--' + k, COL[k]);
+    });
+  }
+  function sinTemporizadores(){
+    if (window.kodu && kodu.cancelarTemporizadores) kodu.cancelarTemporizadores();
+  }
+  function ponerIcono(el, nombre){
+    if (window.kodu && kodu.icono) kodu.icono(el, nombre);
+  }
+  function xy(a, b){
+    if (a && typeof a === 'object') return { x: a.x, y: a.y };
+    if (typeof a === 'number') return { x: a, y: b };
+    return null;
+  }
+  function xDe(v){ return X0 + (v - MINV) / (MAXV - MINV) * (X1 - X0); }
+  function vDeX(px){
+    var p = Math.max(X0, Math.min(X1, px));
+    return MINV + (p - X0) / (X1 - X0) * (MAXV - MINV);
+  }
+  function yDe(i){ return Y0 - i * DY; }
+  function fmt(v){
+    var r = Math.round(v * 100) / 100;
+    return Number.isInteger(r) ? String(r) : String(r).replace('.', ',');
+  }
+
+  // ---- estadística ----
+  function estadisticas(arr){
+    var n = arr.length, orden = arr.slice().sort(function(a,b){ return a-b; });
+    var suma = arr.reduce(function(a,b){ return a+b; }, 0);
+    var media = suma / n;
+    var mediana = (n % 2) ? orden[(n-1)/2] : (orden[n/2 - 1] + orden[n/2]) / 2;
+    var freq = {}, maxF = 0;
+    arr.forEach(function(v){ freq[v] = (freq[v] || 0) + 1; if (freq[v] > maxF) maxF = freq[v]; });
+    var modas = [];
+    if (maxF > 1){
+      Object.keys(freq).forEach(function(k){ if (freq[k] === maxF) modas.push(Number(k)); });
+      modas.sort(function(a,b){ return a-b; });
+    }
+    return { n:n, orden:orden, suma:suma, media:media, mediana:mediana, modas:modas, maxF:maxF };
+  }
+  var REFE = estadisticas(REF);
+
+  // ---- consignas autocorregidas ----
+  function unSoloCambio(){
+    if (datos.length !== REF.length) return false;
+    var d = 0;
+    for (var i = 0; i < REF.length; i++) if (datos[i] !== REF[i]) d++;
+    return d === 1;
+  }
+  var DESAFIOS = [
+    { texto:'Mové un solo dato para que la media suba y la mediana quede igual.',
+      ok:function(st){ return unSoloCambio() && st.media > REFE.media + 1e-9 && Math.abs(st.mediana - REFE.mediana) < 1e-9; } },
+    { texto:'Lográ que el conjunto tenga dos modas.',
+      ok:function(st){ return st.modas.length === 2; } },
+    { texto:'Lográ que la media sea exactamente 155 cm.',
+      ok:function(st){ return st.suma === 155 * st.n; } }
+  ];
+
+  // ---- eje ----
+  function pintarEje(){
+    eje.setAttribute('x1', X0); eje.setAttribute('x2', X1);
+    eje.setAttribute('y1', EJE_Y); eje.setAttribute('y2', EJE_Y);
+    eje.setAttribute('stroke', COL.tinta);
+    eje.setAttribute('stroke-width', '3');
+    eje.setAttribute('opacity', '0.55');
+    gTicks.innerHTML = '';
+    for (var v = MINV; v <= MAXV; v++){
+      var mayor = (v % 5 === 0);
+      var l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', xDe(v)); l.setAttribute('x2', xDe(v));
+      l.setAttribute('y1', EJE_Y); l.setAttribute('y2', EJE_Y + (mayor ? 12 : 6));
+      l.setAttribute('stroke', COL.tinta);
+      l.setAttribute('stroke-width', mayor ? '3' : '2');
+      l.setAttribute('opacity', mayor ? '0.7' : '0.35');
+      gTicks.appendChild(l);
+      if (mayor){
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', xDe(v)); t.setAttribute('y', EJE_Y + 40);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '20');
+        t.setAttribute('fill', COL.suave);
+        t.textContent = v;
+        gTicks.appendChild(t);
+      }
+    }
+  }
+
+  // ---- puntos ----
+  function posicionar(){
+    nodos.forEach(function(g, i){
+      var x = xDe(datos[i]), y = yDe(i);
+      var t = 'translate(' + x + ',' + y + ')';
+      g.setAttribute('transform', t);
+      g.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      g.setAttribute('aria-valuenow', String(datos[i]));
+      g.setAttribute('aria-label', 'Altura ' + datos[i] + ' centímetros');
+    });
+  }
+
+  function crearNodos(){
+    gPuntos.innerHTML = '';
+    nodos = [];
+    datos.forEach(function(v, i){
+      var g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'punto');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'slider');
+      g.setAttribute('aria-valuemin', String(LIM_I));
+      g.setAttribute('aria-valuemax', String(LIM_S));
+
+      var hit = document.createElementNS(NS, 'circle');
+      hit.setAttribute('r', '24'); hit.setAttribute('fill', 'transparent');
+      var aro = document.createElementNS(NS, 'circle');
+      aro.setAttribute('class', 'aro'); aro.setAttribute('r', '16');
+      aro.setAttribute('fill', 'none'); aro.setAttribute('stroke', 'none'); aro.setAttribute('stroke-width', '4');
+      var cuerpo = document.createElementNS(NS, 'circle');
+      cuerpo.setAttribute('r', '11'); cuerpo.setAttribute('fill', COL.tinta);
+
+      g.appendChild(hit); g.appendChild(aro); g.appendChild(cuerpo);
+      gPuntos.appendChild(g);
+      nodos.push(g);
+
+      conectar(g, i);
+
+      g.addEventListener('keydown', function(ev){
+        var paso = ev.shiftKey ? 5 : 1, d = 0;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') d = paso;
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') d = -paso;
+        else return;
+        ev.preventDefault();
+        sinTemporizadores();
+        var nv = Math.max(LIM_I, Math.min(LIM_S, datos[i] + d));
+        moverPunto(i, xDe(nv));
+        terminar();
+      });
+      g.addEventListener('pointerdown', sinTemporizadores);
+    });
+    posicionar();
+  }
+
+  function conectar(el, i){
+    if (window.kodu && kodu.arrastrar){
+      kodu.arrastrar(el, {
+        area: svg,
+        mover: function(a, b){ var p = xy(a, b); if (p) moverPunto(i, p.x); },
+        soltar: function(a, b){ var p = xy(a, b); if (p) moverPunto(i, p.x); terminar(); }
+      });
+      return;
+    }
+    // respaldo por si el kit todavía no cargó
+    var activo = false;
+    function pxDe(ev){
+      var r = svg.getBoundingClientRect();
+      return (ev.clientX - r.left) / r.width * 900;
+    }
+    el.addEventListener('pointerdown', function(ev){
+      activo = true;
+      if (el.setPointerCapture) el.setPointerCapture(ev.pointerId);
+      moverPunto(i, pxDe(ev));
+      ev.preventDefault();
+    });
+    el.addEventListener('pointermove', function(ev){ if (activo) moverPunto(i, pxDe(ev)); });
+    el.addEventListener('pointerup', function(ev){
+      if (!activo) return;
+      activo = false;
+      moverPunto(i, pxDe(ev));
+      terminar();
+    });
+    el.addEventListener('pointercancel', function(){ if (activo){ activo = false; terminar(); } });
+  }
+
+  function moverPunto(i, px){
+    if (i < 0 || i >= datos.length) return;
+    var nv = Math.max(LIM_I, Math.min(LIM_S, Math.round(vDeX(px))));
+    if (nv === datos[i]) return;
+    datos[i] = nv;
+    posicionar();
+    render();
+  }
+
+  // ---- dibujo de las marcas ----
+  function dibujarMarcas(st){
+    gMarcas.innerHTML = '';
+    function linea(x, color, label, ly){
+      var l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', x); l.setAttribute('x2', x);
+      l.setAttribute('y1', '92'); l.setAttribute('y2', EJE_Y);
+      l.setAttribute('stroke', color);
+      l.setAttribute('stroke-width', '3');
+      l.setAttribute('stroke-dasharray', '9 7');
+      l.setAttribute('opacity', '0.95');
+      gMarcas.appendChild(l);
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', x); t.setAttribute('y', ly);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size', '22');
+      t.setAttribute('font-weight', '700');
+      t.setAttribute('fill', color);
+      t.setAttribute('stroke', COL.fondo);
+      t.setAttribute('stroke-width', '6');
+      t.setAttribute('paint-order', 'stroke');
+      t.textContent = label;
+      gMarcas.appendChild(t);
+    }
+    linea(xDe(st.media),   COL.acento,  'media ' + fmt(st.media),     26);
+    linea(xDe(st.mediana), COL.acento2, 'mediana ' + fmt(st.mediana), 54);
+    st.modas.forEach(function(m){ linea(xDe(m), COL.exito, 'moda ' + fmt(m), 80); });
+  }
+
+  // ---- panel y tabla ----
+  function pintarPanel(st){
+    document.getElementById('v-media').textContent   = fmt(st.media);
+    document.getElementById('v-mediana').textContent = fmt(st.mediana);
+    document.getElementById('v-moda').textContent    = st.modas.length ? st.modas.map(fmt).join(' y ') : 'sin moda';
+    document.getElementById('n-datos').textContent   = st.n;
+    btnMas.disabled = st.n >= MAXN;
+    btnMenos.disabled = st.n <= MINN;
+  }
+
+  function pintarTabla(st){
+    var posMediana = (st.n % 2) ? [(st.n - 1) / 2] : [st.n / 2 - 1, st.n / 2];
+    var html = '';
+    st.orden.forEach(function(v, j){
+      var chips = '';
+      if (posMediana.indexOf(j) !== -1){
+        chips += '<span class="rounded-full border px-2 text-base" style="border-color:' + COL.acento2 + ';color:' + COL.acento2 + '">mediana</span>';
+      }
+      if (st.modas.indexOf(v) !== -1){
+        chips += '<span class="rounded-full border px-2 text-base" style="border-color:' + COL.exito + ';color:' + COL.exito + '">moda</span>';
+      }
+      html += '<tr style="border-top:1px solid ' + COL.linea + '">' +
+                '<td class="p-2 text-suave">' + (j + 1) + '</td>' +
+                '<td class="p-2"><b>' + fmt(v) + '</b></td>' +
+                '<td class="p-2"><span class="inline-flex flex-wrap gap-1">' + chips + '</span></td>' +
+              '</tr>';
+    });
+    cuerpoTabla.innerHTML = html;
+  }
+
+  function render(){
+    var st = estadisticas(datos);
+    dibujarMarcas(st);
+    pintarPanel(st);
+    pintarTabla(st);
+  }
+
+  // ---- desafíos ----
+  function desafiosConstruir(){
+    var ul = document.getElementById('lista-desafios');
+    DESAFIOS.forEach(function(d){
+      var li = document.createElement('li');
+      li.className = 'flex items-start gap-3 rounded-xl border p-3';
+      li.style.borderColor = COL.linea;
+      li.innerHTML = '<span class="ic shrink-0 mt-1" aria-hidden="true"><i data-lucide="circle"></i></span>' +
+                     '<div><p class="text-lg">' + d.texto + '</p><p class="estado text-base"></p></div>';
+      ul.appendChild(li);
+      d.el = li;
+      d.ic = li.querySelector('.ic');
+      d.estadoEl = li.querySelector('.estado');
+      d.logrado = false;
+    });
+  }
+
+  function pintarDesafios(){
+    DESAFIOS.forEach(function(d){
+      d.estadoEl.textContent = d.logrado ? 'logrado' : 'pendiente';
+      d.estadoEl.style.color = d.logrado ? COL.exito : COL.suave;
+      d.el.style.borderColor = d.logrado ? COL.exito : COL.linea;
+      ponerIcono(d.ic, d.logrado ? 'check' : 'circle');
+    });
+  }
+
+  function evaluar(){
+    var st = estadisticas(datos);
+    DESAFIOS.forEach(function(d){ d.logrado = !!d.ok(st); });
+    pintarDesafios();
+    var todos = DESAFIOS.every(function(d){ return d.logrado; });
+    logroEl.hidden = !todos;
+    if (todos){
+      logroEl.textContent = 'Los tres desafíos quedaron resueltos.';
+      logroEl.style.color = COL.exito;
+      if (!festejado){
+        festejado = true;
+        if (window.confetti) confetti({ particleCount: 160, spread: 90, origin: { y: 0.65 } });
+      }
+    } else {
+      festejado = false;
+    }
+  }
+
+  // ---- cierre de un arrastre ----
+  function terminar(){
+    render();
+    var st = estadisticas(datos);
+    var dm = st.media - prev.media, dmed = st.mediana - prev.mediana;
+    var partes = [];
+    partes.push(Math.abs(dm) < 1e-9 ? 'la media no cambió' : 'la media ' + (dm > 0 ? 'subió' : 'bajó') + ' a ' + fmt(st.media));
+    partes.push(Math.abs(dmed) < 1e-9 ? 'la mediana no cambió' : 'la mediana ' + (dmed > 0 ? 'subió' : 'bajó') + ' a ' + fmt(st.mediana));
+    ecoEl.textContent = partes.join(' · ') + '.';
+    prev = st;
+    evaluar();
+  }
+
+  // ---- acciones ----
+  function reiniciar(){
+    sinTemporizadores();
+    datos = REF.slice();
+    festejado = false;
+    DESAFIOS.forEach(function(d){ d.logrado = false; });
+    crearNodos();
+    ecoEl.textContent = '';
+    logroEl.hidden = true;
+    render();
+    prev = estadisticas(datos);
+    evaluar();
+  }
+
+  function cambioEstructural(){
+    sinTemporizadores();
+    crearNodos();
+    ecoEl.textContent = '';
+    render();
+    prev = estadisticas(datos);
+    evaluar();
+  }
+
+  function init(){
+    leerColores();
+    svg = document.getElementById('plano');
+    gPuntos = document.getElementById('g-puntos');
+    gMarcas = document.getElementById('g-marcas');
+    gTicks = document.getElementById('g-ticks');
+    eje = document.getElementById('eje');
+    ecoEl = document.getElementById('eco');
+    cuerpoTabla = document.getElementById('cuerpo-tabla');
+    logroEl = document.getElementById('logro');
+    btnMas = document.getElementById('btn-mas');
+    btnMenos = document.getElementById('btn-menos');
+
+    document.getElementById('sw-media').style.background = COL.acento;
+    document.getElementById('sw-mediana').style.background = COL.acento2;
+    document.getElementById('sw-moda').style.background = COL.exito;
+
+    pintarEje();
+    desafiosConstruir();
+
+    btnMas.addEventListener('click', function(){
+      sinTemporizadores();
+      if (datos.length >= MAXN) return;
+      datos.push(Math.round(estadisticas(datos).mediana));
+      cambioEstructural();
+    });
+    btnMenos.addEventListener('click', function(){
+      sinTemporizadores();
+      if (datos.length <= MINN) return;
+      datos.pop();
+      cambioEstructural();
+    });
+    document.getElementById('btn-reset').addEventListener('click', reiniciar);
+
+    reiniciar();
+    pintarDesafios();
+  }
+
+  var intentos = 0;
+  function arrancar(){
+    if (!window.kodu && intentos < 40){ intentos++; setTimeout(arrancar, 50); return; }
+    init();
+  }
+  if (document.readyState === 'complete') arrancar();
+  else window.addEventListener('load', arrancar);
+})();
+</script>
+</body>
+</html>

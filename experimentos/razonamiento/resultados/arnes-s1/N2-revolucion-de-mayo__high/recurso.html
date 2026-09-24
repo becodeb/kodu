@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<!-- plan: tema=atlas | estructura=una decisión por pantalla con progreso fino, opciones grandes y devolución en el lugar | lo central=la Revolución de Mayo vivida como decisiones de un vecino porteño en 1810 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="atlas">
+<!-- kodu-kit:v1:inicio tema=atlas -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#f8f9f3","black":"#23291f","fondo":"#eef0e6","superficie":"#f8f9f3","tinta":"#23291f","suave":"#56604e","linea":"#cdd4c1","acento":"#0f7478","acento2":"#b8741a","exito":"#3a7f35","error":"#b3402c","slate":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"gray":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"zinc":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"neutral":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"stone":{"50":"#e5e7dd","100":"#dcded4","200":"#ced1c7","300":"#b8bbb1","400":"#969a8f","500":"#777b71","600":"#5d6258","700":"#464c41","800":"#383e33","900":"#2d3329","950":"#282e24"},"blue":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"indigo":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"violet":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"purple":{"50":"#dae3db","100":"#c9d9d1","200":"#adc7c2","300":"#85aeac","400":"#549191","500":"#0f7478","600":"#0f7478","700":"#1c6667","800":"#225856","900":"#254c48","950":"#25413c"},"sky":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"cyan":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"teal":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"yellow":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"amber":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"orange":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"pink":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"rose":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"fuchsia":{"50":"#e9e4d3","100":"#e5dac4","200":"#dfc8aa","300":"#d4b085","400":"#c69256","500":"#b8741a","600":"#b8741a","700":"#9b6621","800":"#7f5824","900":"#674c25","950":"#534224"},"green":{"50":"#dce5d4","100":"#cddbc5","200":"#b4cbac","300":"#91b589","400":"#679a60","500":"#3a7f35","600":"#3a7f35","700":"#376f32","800":"#345e2e","900":"#30512b","950":"#2d4528"},"emerald":{"50":"#dce5d4","100":"#cddbc5","200":"#b4cbac","300":"#91b589","400":"#679a60","500":"#3a7f35","600":"#3a7f35","700":"#376f32","800":"#345e2e","900":"#30512b","950":"#2d4528"},"lime":{"50":"#dce5d4","100":"#cddbc5","200":"#b4cbac","300":"#91b589","400":"#679a60","500":"#3a7f35","600":"#3a7f35","700":"#376f32","800":"#345e2e","900":"#30512b","950":"#2d4528"},"red":{"50":"#eadfd3","100":"#e7d1c4","200":"#e1b9a9","300":"#d69784","400":"#c66d59","500":"#b3402c","600":"#b3402c","700":"#983e2b","800":"#7e3b29","900":"#673827","950":"#533425"}},"fontFamily":{"display":["Alegreya","ui-sans-serif","system-ui","sans-serif"],"body":["\"Alegreya Sans\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Alegreya Sans\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(35, 41, 31, 0.06), 0 1px 1px -1px rgba(35, 41, 31, 0.04)","DEFAULT":"0 4px 10px rgba(35, 41, 31, 0.1), 0 2px 4px -2px rgba(35, 41, 31, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#eef0e6;--superficie:#f8f9f3;--tinta:#23291f;--suave:#56604e;--linea:#cdd4c1;--acento:#0f7478;--acento2:#b8741a;--exito:#3a7f35;--error:#b3402c;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Alegreya Sans",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Alegreya,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Decisiones de Mayo</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  html, body { min-height: 100%; }
+  .escena { pointer-events: none; }
+  .escena svg { width: 100%; height: auto; max-height: 220px; display: block; }
+  .opcion { transition: border-color .15s ease, background-color .15s ease; }
+  .opcion:hover:not(:disabled) { border-color: var(--acento); }
+  .opcion:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  .opcion:disabled { cursor: default; }
+  .opcion-ok { border-color: var(--exito) !important; }
+  .opcion-mal { border-color: var(--error) !important; }
+  #barra { transition: width .35s ease; }
+</style>
+</head>
+<body class="bg-fondo text-tinta font-sans">
+
+<main class="min-h-screen flex flex-col">
+
+  <header class="w-full px-5 pt-6">
+    <div class="mx-auto max-w-3xl flex items-center gap-4">
+      <div class="flex-1 h-2 rounded-full bg-linea overflow-hidden">
+        <div id="barra" class="h-full bg-acento" style="width:0%"></div>
+      </div>
+      <span id="contador" class="text-base text-suave tabular-nums whitespace-nowrap"></span>
+      <button id="btn-reiniciar-top" class="text-suave hover:text-tinta shrink-0" hidden aria-label="Reiniciar la actividad" title="Reiniciar">
+        <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex items-center justify-center px-5 py-8">
+    <div class="w-full max-w-3xl">
+
+      <!-- INICIO -->
+      <section id="pantalla-inicio" class="text-center">
+        <div class="escena mx-auto max-w-sm mb-6" id="escena-inicio" aria-hidden="true"></div>
+        <h1 class="font-display text-4xl sm:text-5xl mb-4">Decisiones de Mayo</h1>
+        <p class="text-xl sm:text-2xl text-suave max-w-xl mx-auto mb-9">Sos vecino de Buenos Aires en 1810. En cada momento, elegís qué hace el pueblo.</p>
+        <button id="btn-inicio" class="bg-acento text-superficie text-xl sm:text-2xl font-display px-10 py-4 rounded-2xl hover:opacity-90 focus-visible:outline focus-visible:outline-4">Comenzar</button>
+      </section>
+
+      <!-- JUEGO -->
+      <section id="pantalla-juego" hidden>
+        <p id="fecha" class="text-center text-base sm:text-lg text-acento font-semibold mb-4"></p>
+        <div class="escena mx-auto max-w-xs mb-6" id="escena" aria-hidden="true"></div>
+        <h2 id="situacion" class="font-display text-2xl sm:text-3xl text-center leading-snug max-w-2xl mx-auto mb-8"></h2>
+        <div id="opciones" class="grid gap-3 max-w-2xl mx-auto"></div>
+        <div id="devolucion" class="mt-6 max-w-2xl mx-auto bg-superficie rounded-2xl px-5 py-4 flex items-start gap-3" hidden>
+          <span id="caja-echo" class="shrink-0 mt-0.5"><i data-lucide="check" class="w-7 h-7"></i></span>
+          <div>
+            <p id="titulo-devolucion" class="font-display text-lg mb-1"></p>
+            <p id="texto-devolucion" class="text-lg sm:text-xl leading-snug"></p>
+          </div>
+        </div>
+        <div class="mt-7 flex justify-center">
+          <button id="btn-siguiente" class="bg-acento text-superficie text-lg sm:text-xl font-display px-9 py-3 rounded-2xl hover:opacity-90 focus-visible:outline focus-visible:outline-4" hidden>Siguiente</button>
+        </div>
+      </section>
+
+      <!-- FINAL -->
+      <section id="pantalla-final" hidden class="text-center">
+        <div class="escena mx-auto max-w-xs mb-5" id="escena-final" aria-hidden="true"></div>
+        <h2 class="font-display text-3xl sm:text-4xl mb-4">25 de mayo de 1810</h2>
+        <p class="text-xl sm:text-2xl text-suave max-w-2xl mx-auto mb-7">Buenos Aires tuvo su primer gobierno propio: los vecinos decidieron sin esperar a España.</p>
+        <p id="resumen-conteo" class="text-lg sm:text-xl mb-5"></p>
+        <ul id="resumen" class="grid gap-2 max-w-2xl mx-auto text-left mb-9"></ul>
+        <button id="btn-reiniciar" class="bg-acento text-superficie text-xl font-display px-9 py-4 rounded-2xl hover:opacity-90 focus-visible:outline focus-visible:outline-4">Volver a empezar</button>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Dibujos ---------- */
+  function svg(inner) {
+    return '<svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">' + inner + '</svg>';
+  }
+
+  function gente(xs, y) {
+    return xs.map(function (x) {
+      return '<g><circle cx="' + x + '" cy="' + (y - 15) + '" r="6" fill="var(--tinta)"/>' +
+             '<path d="M' + (x - 8) + ' ' + y + ' A8 8 0 0 1 ' + (x + 8) + ' ' + y + ' Z" fill="var(--tinta)"/></g>';
+    }).join('');
+  }
+
+  var CABILDO = '<line x1="0" y1="120" x2="320" y2="120" stroke="var(--linea)" stroke-width="3"/>' +
+    '<rect x="146" y="16" width="28" height="38" rx="2" fill="var(--superficie)" stroke="var(--tinta)" stroke-width="3"/>' +
+    '<path d="M141 16 L160 1 L179 16 Z" fill="var(--acento)"/>' +
+    '<rect x="154" y="26" width="12" height="12" fill="var(--tinta)" opacity="0.55"/>' +
+    '<rect x="78" y="52" width="164" height="14" fill="var(--superficie)" stroke="var(--tinta)" stroke-width="3"/>' +
+    '<rect x="78" y="66" width="164" height="54" fill="var(--superficie)" stroke="var(--tinta)" stroke-width="3"/>' +
+    [0, 1, 2, 3, 4].map(function (i) {
+      var x = 92 + i * 29;
+      return '<path d="M' + x + ' 118 L' + x + ' 98 A9 9 0 0 1 ' + (x + 18) + ' 98 L' + (x + 18) + ' 118 Z" fill="var(--tinta)" opacity="0.8"/>';
+    }).join('');
+
+  function barco(tx, ty) {
+    return '<g transform="translate(' + tx + ',' + ty + ')">' +
+      '<path d="M0 40 h60 l-11 15 h-38 z" fill="var(--tinta)"/>' +
+      '<rect x="28" y="0" width="3" height="42" fill="var(--tinta)"/>' +
+      '<path d="M31 3 l26 34 h-26 z" fill="var(--superficie)" stroke="var(--tinta)" stroke-width="3"/>' +
+      '<path d="M28 3 l-22 34 h22 z" fill="var(--superficie)" stroke="var(--tinta)" stroke-width="3"/>' +
+      '</g>';
+  }
+
+  var ESCENAS = {
+    barcos: svg(
+      '<rect x="0" y="98" width="320" height="52" fill="var(--acento)" opacity="0.22"/>' +
+      '<line x1="0" y1="98" x2="320" y2="98" stroke="var(--acento)" stroke-width="3"/>' +
+      barco(58, 52) + barco(196, 68) +
+      '<circle cx="272" cy="34" r="16" fill="var(--acento2)"/>'
+    ),
+    corona: svg(
+      '<path d="M100 78 L100 40 L130 62 L160 24 L190 62 L220 40 L220 78 Z" fill="var(--acento2)" stroke="var(--tinta)" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="94" y="78" width="132" height="20" rx="6" fill="var(--acento2)" stroke="var(--tinta)" stroke-width="3"/>' +
+      '<g fill="var(--tinta)" opacity="0.75">' +
+        '<rect x="108" y="18" width="6" height="100" rx="3"/>' +
+        '<rect x="140" y="18" width="6" height="100" rx="3"/>' +
+        '<rect x="172" y="18" width="6" height="100" rx="3"/>' +
+        '<rect x="204" y="18" width="6" height="100" rx="3"/>' +
+        '<rect x="92" y="14" width="134" height="8" rx="4"/>' +
+        '<rect x="92" y="114" width="134" height="8" rx="4"/>' +
+      '</g>'
+    ),
+    cabildo: svg(CABILDO + gente([46, 70, 94, 118, 142, 166, 190, 214, 238, 262], 134)),
+    plaza: svg(
+      '<rect x="22" y="48" width="4" height="86" fill="var(--tinta)"/>' +
+      '<path d="M26 52 L74 62 L26 72 Z" fill="var(--acento)"/>' +
+      CABILDO +
+      gente([50, 74, 98, 122, 146, 170, 194, 218, 242, 266], 134)
+    ),
+    sol: svg(
+      '<circle cx="258" cy="42" r="20" fill="var(--acento2)" opacity="0.85"/>' +
+      '<g stroke="var(--acento2)" stroke-width="4" stroke-linecap="round">' +
+        '<line x1="258" y1="10" x2="258" y2="4"/>' +
+        '<line x1="258" y1="74" x2="258" y2="80"/>' +
+        '<line x1="226" y1="42" x2="220" y2="42"/>' +
+        '<line x1="290" y1="42" x2="296" y2="42"/>' +
+        '<line x1="235" y1="19" x2="231" y2="15"/>' +
+        '<line x1="281" y1="65" x2="285" y2="69"/>' +
+        '<line x1="281" y1="19" x2="285" y2="15"/>' +
+        '<line x1="235" y1="65" x2="231" y2="69"/>' +
+      '</g>' +
+      CABILDO +
+      gente([54, 78, 102, 126, 150, 174, 198, 222, 246, 270], 134)
+    )
+  };
+
+  /* ---------- Las decisiones ---------- */
+  var DECISIONES = [
+    {
+      fecha: "1806 · Invasiones inglesas",
+      escena: "barcos",
+      situacion: "Una flota inglesa tomó Buenos Aires y el rey no manda tropas. ¿Qué hacés?",
+      opciones: [
+        { texto: "Esperar a que España nos defienda.", ok: false, fb: "España estaba en guerra y muy lejos: no podía mandar tropas." },
+        { texto: "Armar milicias con los vecinos y recuperar la ciudad.", ok: true, fb: "Con Liniers, las milicias criollas recuperaron la ciudad en 1807." },
+        { texto: "Aceptar el gobierno inglés sin pelear.", ok: false, fb: "Los vecinos no aceptaron: pelearon y recuperaron Buenos Aires." }
+      ]
+    },
+    {
+      fecha: "1808 · El rey está preso",
+      escena: "corona",
+      situacion: "Napoleón invadió España y tomó preso al rey Fernando VII. ¿Qué significa eso acá?",
+      opciones: [
+        { texto: "Nada: el rey sigue mandando igual.", ok: false, fb: "Sin el rey libre, ya no había autoridad legítima que obedecer." },
+        { texto: "Sin rey, el poder vuelve al pueblo.", ok: true, fb: "Sin rey, el poder volvió al pueblo: los vecinos empezaron a decidir." },
+        { texto: "Ahora manda Napoleón desde Francia.", ok: false, fb: "Napoleón mandaba en España, no en Buenos Aires." }
+      ]
+    },
+    {
+      fecha: "22 de mayo de 1810 · Cabildo Abierto",
+      escena: "cabildo",
+      situacion: "Se reúne el Cabildo Abierto para votar si el virrey Cisneros sigue en el mando. ¿Qué votás?",
+      opciones: [
+        { texto: "Que el virrey siga gobernando.", ok: false, fb: "No: la mayoría votó que el virrey debía dejar el mando." },
+        { texto: "Que el virrey deje el mando: ya no representa al rey.", ok: true, fb: "Sí: la mayoría votó que el virrey debía cesar en el mando." },
+        { texto: "Que decidan las autoridades de España.", ok: false, fb: "No: los vecinos decidieron acá, sin esperar a España." }
+      ]
+    },
+    {
+      fecha: "24 de mayo de 1810 · La plaza",
+      escena: "plaza",
+      situacion: "El Cabildo armó una junta con Cisneros como presidente. Los vecinos no la aceptan. ¿Qué hacés?",
+      opciones: [
+        { texto: "Aceptar esa junta igual.", ok: false, fb: "No alcanzó: el pueblo exigió una junta sin el virrey." },
+        { texto: "Ir con las milicias a la plaza a pedir otra junta.", ok: true, fb: "Con las milicias en la plaza se impuso una junta sin Cisneros." },
+        { texto: "Esperar unos días a ver qué pasa.", ok: false, fb: "La presión fue inmediata: al día siguiente hubo una junta nueva." }
+      ]
+    },
+    {
+      fecha: "25 de mayo de 1810 · La Primera Junta",
+      escena: "sol",
+      situacion: "Se forma la Primera Junta, presidida por Cornelio Saavedra. ¿Quién manda ahora en Buenos Aires?",
+      opciones: [
+        { texto: "El rey Fernando VII, desde su prisión.", ok: false, fb: "El rey estaba preso en Francia: no podía gobernar." },
+        { texto: "Una junta de vecinos, en nombre del rey.", ok: true, fb: "Así fue: un gobierno propio, en nombre del rey preso." },
+        { texto: "Un nuevo virrey enviado desde España.", ok: false, fb: "No hubo nuevo virrey: la Primera Junta gobernó desde ese día." }
+      ]
+    }
+  ];
+
+  /* ---------- Estado ---------- */
+  var actual = 0;
+  var elecciones = [];
+
+  function $(s) { return document.querySelector(s); }
+
+  function barra(pct, texto) {
+    $("#barra").style.width = pct + "%";
+    $("#contador").textContent = texto;
+  }
+
+  /* ---------- Pantallas ---------- */
+  function reiniciar() {
+    if (window.kodu && window.kodu.cancelarTemporizadores) { window.kodu.cancelarTemporizadores(); }
+    actual = 0;
+    elecciones = [];
+    $("#pantalla-inicio").hidden = false;
+    $("#pantalla-juego").hidden = true;
+    $("#pantalla-final").hidden = true;
+    $("#btn-reiniciar-top").hidden = true;
+    $("#escena-inicio").innerHTML = ESCENAS.sol;
+    barra(0, "");
+  }
+
+  function mostrar() {
+    var d = DECISIONES[actual];
+
+    $("#fecha").textContent = d.fecha;
+    $("#escena").innerHTML = ESCENAS[d.escena];
+    $("#situacion").textContent = d.situacion;
+
+    var fb = $("#devolucion");
+    fb.hidden = true;
+    fb.style.display = "";
+    $("#btn-siguiente").hidden = true;
+
+    var cont = $("#opciones");
+    cont.innerHTML = "";
+    d.opciones.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcion text-left text-xl sm:text-2xl bg-superficie border-2 border-linea rounded-2xl px-6 py-4 flex items-center justify-between gap-4";
+      var span = document.createElement("span");
+      span.textContent = o.texto;
+      var marca = document.createElement("span");
+      marca.className = "shrink-0";
+      b.appendChild(span);
+      b.appendChild(marca);
+      b.addEventListener("click", function () { responder(i, b, marca); });
+      cont.appendChild(b);
+    });
+
+    barra((actual / DECISIONES.length) * 100, "Decisión " + (actual + 1) + " de " + DECISIONES.length);
+  }
+
+  function responder(i, btn, marca) {
+    var d = DECISIONES[actual];
+    var o = d.opciones[i];
+    var botones = Array.prototype.slice.call(document.querySelectorAll("#opciones .opcion"));
+
+    botones.forEach(function (b, j) {
+      b.disabled = true;
+      if (d.opciones[j].ok) {
+        b.classList.add("opcion-ok");
+        var m = b.lastChild;
+        if (m) { m.innerHTML = '<i data-lucide="check" class="w-7 h-7 text-exito"></i>'; }
+      }
+    });
+
+    if (!o.ok) {
+      btn.classList.add("opcion-mal");
+      marca.innerHTML = '<i data-lucide="x" class="w-7 h-7 text-error"></i>';
+    }
+
+    var caja = $("#caja-echo");
+    caja.className = "shrink-0 mt-0.5 " + (o.ok ? "text-exito" : "text-error");
+    caja.innerHTML = '<i data-lucide="' + (o.ok ? "check" : "x") + '" class="w-7 h-7"></i>';
+
+    $("#titulo-devolucion").textContent = o.ok ? "Correcto" : "No era esa";
+    $("#titulo-devolucion").className = "font-display text-lg mb-1 " + (o.ok ? "text-exito" : "text-error");
+    $("#texto-devolucion").textContent = o.fb;
+
+    var fb = $("#devolucion");
+    fb.hidden = false;
+    fb.style.display = "flex";
+
+    var sig = $("#btn-siguiente");
+    sig.textContent = (actual === DECISIONES.length - 1) ? "Ver el final" : "Siguiente";
+    sig.hidden = false;
+
+    elecciones.push({ indice: i, ok: o.ok, texto: o.texto, fecha: d.fecha });
+  }
+
+  function siguiente() {
+    actual++;
+    if (actual >= DECISIONES.length) {
+      finalizar();
+    } else {
+      mostrar();
+    }
+  }
+
+  function finalizar() {
+    $("#pantalla-juego").hidden = true;
+    $("#pantalla-final").hidden = false;
+    $("#escena-final").innerHTML = ESCENAS.sol;
+    $("#btn-reiniciar-top").hidden = true;
+    barra(100, DECISIONES.length + " / " + DECISIONES.length);
+
+    var aciertos = elecciones.filter(function (e) { return e.ok; }).length;
+    $("#resumen-conteo").textContent = "En " + aciertos + " de " + DECISIONES.length + " decisiones elegiste lo que pasó de verdad.";
+
+    var ul = $("#resumen");
+    ul.innerHTML = "";
+    elecciones.forEach(function (e) {
+      var li = document.createElement("li");
+      li.className = "flex items-start gap-3 bg-superficie rounded-xl px-4 py-3";
+      li.innerHTML =
+        '<span class="shrink-0 mt-0.5 ' + (e.ok ? "text-exito" : "text-suave") + '">' +
+          '<i data-lucide="' + (e.ok ? "check" : "x") + '" class="w-5 h-5"></i></span>' +
+        '<span class="min-w-0">' +
+          '<span class="block text-sm text-suave">' + e.fecha + '</span>' +
+          '<span class="block text-base sm:text-lg leading-snug">' + e.texto + '</span>' +
+        '</span>';
+      ul.appendChild(li);
+    });
+
+    if (typeof window.confetti === "function") {
+      window.confetti({ particleCount: 130, spread: 75, origin: { y: 0.65 } });
+    }
+  }
+
+  /* ---------- Arranque ---------- */
+  $("#btn-inicio").addEventListener("click", function () {
+    $("#pantalla-inicio").hidden = true;
+    $("#pantalla-juego").hidden = false;
+    $("#btn-reiniciar-top").hidden = false;
+    actual = 0;
+    elecciones = [];
+    mostrar();
+  });
+  $("#btn-siguiente").addEventListener("click", siguiente);
+  $("#btn-reiniciar").addEventListener("click", reiniciar);
+  $("#btn-reiniciar-top").addEventListener("click", reiniciar);
+
+  reiniciar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "carpeta": "N3-past-simple-present-perfect__low",
+  "evaluadoEn": "2026-09-24T17:09:19.290Z",
+  "cargaOk": true,
+  "errorCarga": null,
+  "consoleErrorsAntes": [],
+  "consoleErrorsDespues": [],
+  "pageErrorsAntes": [],
+  "pageErrorsDespues": [],
+  "requestsFallidos": [],
+  "interaccion": {
+    "rangesEncontrados": 0,
+    "rangesMovidos": 0,
+    "botonesEncontrados": 4,
+    "botonesClickeados": 2,
+    "canvasSvgEncontrados": 2,
+    "tapsRealizados": 0
+  },
+  "capturas": {
+    "escritorio": "captura-escritorio.png",
+    "tablet": "captura-tablet.png",
+    "interaccion": "captura-interaccion.png"
+  }
+}

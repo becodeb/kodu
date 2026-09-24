@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<!-- plan: tema=laboratorio | estructura=simulador (lienzo 70% + controles al costado) | lo central=cañón que dispara con ángulo y velocidad para embocar en un aro -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="laboratorio">
+<!-- kodu-kit:v1:inicio tema=laboratorio -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#111b2b","fondo":"#f5f7f9","superficie":"#ffffff","tinta":"#111b2b","suave":"#536175","linea":"#d6dde6","acento":"#c2410c","acento2":"#1d5bd8","exito":"#13865a","error":"#b42318","slate":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"gray":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"zinc":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"neutral":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"stone":{"50":"#ebedf0","100":"#e0e3e7","200":"#d1d4d9","300":"#b7bcc3","400":"#9097a0","500":"#6d7581","600":"#515967","700":"#374150","800":"#273141","900":"#1c2636","950":"#162030"},"blue":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"indigo":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"violet":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"purple":{"50":"#f3e6e3","100":"#f0d8d1","200":"#ebbfb2","300":"#e29c87","400":"#d37152","500":"#c2410c","600":"#c2410c","700":"#a03d20","800":"#7f3829","900":"#63332c","950":"#4b2d2d"},"sky":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"cyan":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"teal":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"yellow":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"amber":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"orange":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"pink":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"rose":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"fuchsia":{"50":"#dfe8f8","100":"#cddcf6","200":"#afc7f3","300":"#84a9ed","400":"#5284e3","500":"#1d5bd8","600":"#1d5bd8","700":"#1c4fb6","800":"#1a4495","900":"#183979","950":"#173161"},"green":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"emerald":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"lime":{"50":"#e1ece8","100":"#d1e2db","200":"#b5d2c4","300":"#8cbca4","400":"#5aa17e","500":"#13865a","600":"#13865a","700":"#177152","800":"#195d4a","900":"#184c43","950":"#173d3c"},"red":{"50":"#f2e3e2","100":"#eed3d0","200":"#e8b8b1","300":"#dc9185","400":"#ca6052","500":"#b42318","600":"#b42318","700":"#952923","800":"#782a29","900":"#5e292b","950":"#48272c"}},"fontFamily":{"display":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"],"body":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"IBM Plex Sans\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(17, 27, 43, 0.06), 0 1px 1px -1px rgba(17, 27, 43, 0.04)","DEFAULT":"0 4px 10px rgba(17, 27, 43, 0.1), 0 2px 4px -2px rgba(17, 27, 43, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#f5f7f9;--superficie:#ffffff;--tinta:#111b2b;--suave:#536175;--linea:#d6dde6;--acento:#c2410c;--acento2:#1d5bd8;--exito:#13865a;--error:#b42318;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Tiro oblicuo</title>
+<style>
+  input[type=range]{ accent-color: var(--acento, #ea580c); height: 2.4rem; width: 100%; cursor: pointer; }
+  input[type=range]:disabled{ opacity: .5; cursor: not-allowed; }
+  input[type=range]:focus-visible, button:focus-visible{ outline: 3px solid var(--acento2, #1d4ed8); outline-offset: 3px; border-radius: 6px; }
+  canvas{ display: block; }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen">
+<div class="mx-auto max-w-6xl px-4 md:px-6 py-5">
+
+  <header class="flex flex-wrap items-end justify-between gap-4 mb-4">
+    <h1 class="font-display text-2xl md:text-3xl">Tiro oblicuo</h1>
+    <div class="flex items-center gap-6 text-lg md:text-xl">
+      <span class="flex items-center gap-2"><i data-lucide="target" class="w-5 h-5"></i>Aciertos <b id="aciertos" class="font-display">0</b> / 5</span>
+      <span class="flex items-center gap-2"><i data-lucide="flag" class="w-5 h-5"></i>Ronda <b id="ronda" class="font-display">1</b> / 5</span>
+    </div>
+  </header>
+
+  <div class="grid lg:grid-cols-[1fr_300px] gap-6 items-start">
+
+    <div>
+      <p id="datosBlanco" class="text-lg text-suave mb-2">Aro a 60 m de distancia y 12 m de altura.</p>
+      <div class="rounded-xl border border-linea bg-superficie overflow-hidden">
+        <canvas id="lienzo" style="aspect-ratio:16/10; width:100%" role="img" aria-label="Simulación del lanzamiento del proyectil"></canvas>
+      </div>
+      <p id="feedback" class="mt-4 text-xl md:text-2xl min-h-[3.5rem] flex items-center gap-3 text-suave" aria-live="polite">
+        <span id="fbIcono" class="shrink-0"><i data-lucide="info" class="w-7 h-7"></i></span>
+        <span id="fbTexto">Ajustá el ángulo y la velocidad para embocar en el aro.</span>
+      </p>
+    </div>
+
+    <aside class="space-y-5">
+      <div>
+        <div class="flex items-baseline justify-between">
+          <label for="angulo" class="text-lg">Ángulo</label>
+          <output id="anguloVal" class="font-display text-2xl">45°</output>
+        </div>
+        <input id="angulo" type="range" min="10" max="80" step="1" value="45">
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between">
+          <label for="velocidad" class="text-lg">Velocidad inicial</label>
+          <output id="velVal" class="font-display text-2xl">25 m/s</output>
+        </div>
+        <input id="velocidad" type="range" min="8" max="35" step="1" value="25">
+      </div>
+
+      <button id="btnLanzar" class="w-full rounded-lg bg-acento text-tinta text-xl py-3 font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="play"></i><span>Lanzar</span>
+      </button>
+
+      <button id="btnSiguiente" hidden class="w-full rounded-lg bg-acento2 text-superficie text-xl py-3 font-semibold flex items-center justify-center gap-2">
+        <span id="icoSiguiente" class="shrink-0"><i data-lucide="chevron-right"></i></span><span id="txtSiguiente">Siguiente blanco</span>
+      </button>
+
+      <button id="btnReiniciar" class="w-full rounded-lg border border-linea text-lg py-3 flex items-center justify-center gap-2">
+        <i data-lucide="rotate-ccw"></i><span>Reiniciar</span>
+      </button>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+(function(){
+  // ---------- constantes físicas y de juego ----------
+  const G = 9.8;
+  const RONDAS = 5;
+  const WORLD_W = 140;          // metros que entran a lo ancho
+  const V_MIN = 8, V_MAX = 35;
+  const A_MIN = 10, A_MAX = 80;
+  const R_ARO = 4;              // radio del aro en metros
+
+  // ---------- referencias ----------
+  const lienzo = document.getElementById('lienzo');
+  const ctx = lienzo.getContext('2d');
+  const elAngulo = document.getElementById('angulo');
+  const elVel = document.getElementById('velocidad');
+  const outAngulo = document.getElementById('anguloVal');
+  const outVel = document.getElementById('velVal');
+  const btnLanzar = document.getElementById('btnLanzar');
+  const btnSiguiente = document.getElementById('btnSiguiente');
+  const btnReiniciar = document.getElementById('btnReiniciar');
+  const icoSiguiente = document.getElementById('icoSiguiente');
+  const txtSiguiente = document.getElementById('txtSiguiente');
+  const fbIcono = document.getElementById('fbIcono');
+  const fbTexto = document.getElementById('fbTexto');
+  const elFeedback = document.getElementById('feedback');
+  const elAciertos = document.getElementById('aciertos');
+  const elRonda = document.getElementById('ronda');
+  const elDatos = document.getElementById('datosBlanco');
+
+  let cw = 0, ch = 0, escala = 1, px0 = 0, py0 = 0, py1 = 0;
+
+  const col = {};
+  function leerColores(){
+    const cs = getComputedStyle(document.documentElement);
+    const g = (n, f) => (cs.getPropertyValue('--' + n).trim() || f);
+    col.fondo      = g('fondo', '#ffffff');
+    col.superficie = g('superficie', '#f8fafc');
+    col.tinta      = g('tinta', '#0f172a');
+    col.suave      = g('suave', '#64748b');
+    col.linea      = g('linea', '#cbd5e1');
+    col.acento     = g('acento', '#ea580c');
+    col.acento2    = g('acento2', '#1d4ed8');
+    col.exito      = g('exito', '#15803d');
+    col.error      = g('error', '#b91c1c');
+  }
+
+  // ---------- helpers del kit (con respaldo) ----------
+  let miTimer = null;
+  function arrancarTimer(ms, fn){
+    if (window.kodu && typeof window.kodu.cada === 'function') miTimer = window.kodu.cada(ms, fn);
+    else miTimer = setInterval(fn, ms);
+  }
+  function pararTimers(){
+    if (miTimer !== null){ clearInterval(miTimer); miTimer = null; }
+    if (window.kodu && typeof window.kodu.cancelarTemporizadores === 'function') window.kodu.cancelarTemporizadores();
+  }
+  function pintarIcono(cont, nombre){
+    if (window.kodu && typeof window.kodu.icono === 'function') window.kodu.icono(cont, nombre);
+  }
+  function mostrar(el, si){ el.hidden = !si; }
+
+  // ---------- física ----------
+  function trayectoria(v, angDeg){
+    const a = angDeg * Math.PI / 180;
+    const vx = v * Math.cos(a), vy = v * Math.sin(a);
+    const tf = 2 * vy / G;
+    const n = Math.max(40, Math.ceil(tf / 0.008));
+    const pts = [];
+    for (let i = 0; i <= n; i++){
+      const t = tf * i / n;
+      pts.push({ x: vx * t, y: vy * t - 0.5 * G * t * t });
+    }
+    return pts;
+  }
+
+  function esPosible(d, h){
+    for (let v = V_MIN; v <= V_MAX; v += 1){
+      for (let a = A_MIN; a <= A_MAX; a += 2){
+        const pts = trayectoria(v, a);
+        for (let i = 0; i < pts.length; i++){
+          const dx = pts[i].x - d, dy = pts[i].y - h;
+          if (dx * dx + dy * dy < 6.25) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function nuevoBlanco(){
+    for (let k = 0; k < 40; k++){
+      const d = 25 + Math.random() * 75;
+      const h = 5 + Math.random() * 13;
+      if (esPosible(d, h)) return { d: Math.round(d), h: Math.round(h), r: R_AOR() };
+    }
+    return { d: 60, h: 12, r: R_AOR() };
+  }
+  function R_AOR(){ return R_AOR_; }
+  const R_AOR_ = R_AOR;
+
+  // ---------- estado ----------
+  const S = {
+    ronda: 1, aciertos: 0, fin: false,
+    angulo: 45, velocidad: 25,
+    blanco: { d: 60, h: 12, r: R_AOR },
+    intentos: [],
+    animando: false, resuelto: false,
+    vuelo: null, pelota: null
+  };
+
+  // ---------- vista ----------
+  function calcularVista(){
+    const padL = cw * 0.05, padR = cw * 0.985;
+    py0 = ch * 0.07; py1 = ch * 0.90;
+    escala = (padR - padL) / WORLD_W;
+    px0 = padL;
+  }
+  function X(x){ return px0 + x * escala; }
+  function Y(y){ return py1 - y * escala; }
+  function alturaMundo(){ return (py1 - py0) / escala; }
+
+  function fuentes(extra){
+    const fs = Math.max(10, Math.min(16, cw * 0.015));
+    ctx.font = (extra || '500 ') + fs + 'px ui-sans-serif, system-ui, sans-serif';
+    return fs;
+  }
+
+  // ---------- dibujo ----------
+  function dibujar(){
+    if (!cw || !ch) return;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = col.superficie;
+    ctx.fillRect(0, 0, cw, ch);
+    dibujarGrilla();
+    dibujarBlanco();
+    dibujarIntentos();
+    dibujarCanon();
+    dibujarVuelo();
+  }
+
+  function dibujarGrilla(){
+    const fs = fuentes('500 ');
+    const am = alturaMundo();
+
+    ctx.strokeStyle = col.linea;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= WORLD_W; x += 10){
+      ctx.beginPath(); ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(am)); ctx.stroke();
+    }
+    for (let y = 10; y <= am; y += 10){
+      ctx.beginPath(); ctx.moveTo(X(0), Y(y)); ctx.lineTo(X(WORLD_W), Y(y)); ctx.stroke();
+    }
+
+    ctx.fillStyle = col.suave;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'center';
+    for (let x = 20; x <= WORLD_W - 10; x += 20){
+      if (Math.abs(x - S.blanco.d) < 14) continue;
+      ctx.fillText(x + ' m', X(x), Y(0) + 7);
+    }
+    ctx.textAlign = 'left';
+    for (let y = 20; y <= am - 6; y += 20){
+      ctx.fillText(y + ' m', X(0) + 5, Y(y) - fs * 0.55);
+    }
+
+    ctx.strokeStyle = col.tinta;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(WORLD_W), Y(0)); ctx.stroke();
+  }
+
+  function dibujarBlanco(){
+    if (!S.blanco) return;
+    const b = S.blanco;
+    const x = X(b.d), y = Y(b.h), r = b.r * escala;
+    const fs = fuentes('700 ');
+
+    ctx.save();
+    ctx.setLineDash([7, 7]);
+    ctx.strokeStyle = col.suave;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, Y(0)); ctx.lineTo(x, y); ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = col.acento2;
+    ctx.lineWidth = Math.max(4, 0.8 * escala);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = col.acento2;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(2.5, 0.4 * escala), 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = col.acento2;
+    ctx.textBaseline = 'bottom';
+    ctx.textAlign = 'left';
+    ctx.font = '700 ' + (fs * 1.15) + 'px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(b.h + ' m', x + 9, y - 6);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(b.d + ' m', x, Y(0) + 7);
+  }
+
+  function dibujarIntentos(){
+    S.intentos.forEach(function(it, k){
+      const ultimo = (k === S.intentos.length - 1);
+      if (it.hit){
+        ctx.strokeStyle = col.exito;
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([]);
+      } else if (ultimo){
+        ctx.strokeStyle = col.acento2;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 6]);
+      } else {
+        ctx.strokeStyle = col.linea;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 6]);
+      }
+      ctx.beginPath();
+      it.pts.forEach(function(p, i){
+        const sx = X(p.x), sy = Y(p.y);
+        if (i) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+  }
+
+  function dibujarVuelo(){
+    if (S.vuelo && S.animando){
+      ctx.strokeStyle = col.acento;
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      for (let i = 0; i <= S.vuelo.idx; i++){
+        const p = S.vuelo.pts[i];
+        const sx = X(p.x), sy = Y(p.y);
+        if (i) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy);
+      }
+      ctx.stroke();
+    }
+    if (S.pelota){
+      ctx.fillStyle = col.acento;
+      ctx.beginPath();
+      ctx.arc(X(S.pelota.x), Y(S.pelota.y), Math.max(7, 1.0 * escala), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function dibujarCanon(){
+    const bx = X(0), by = Y(0);
+    const a = S.angulo * Math.PI / 180;
+    const L = 6 * escala;
+    const w = Math.max(8, 1.4 * escala);
+
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(-a);
+    ctx.fillStyle = col.tinta;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-w * 0.5, -w / 2, L + w, w, w / 2);
+    else ctx.rect(-w * 0.5, -w / 2, L + w, w);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = col.tinta;
+    ctx.beginPath();
+    ctx.arc(bx, by, Math.max(6, 1.2 * escala), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---------- interfaz ----------
+  const FB_BASE = 'mt-4 text-xl md:text-2xl min-h-[3.5rem] flex items-center gap-3 ';
+  function textoFb(tipo, icono, txt){
+    elFeedback.className = FB_BASE + (tipo === 'exito' ? 'text-exito' : tipo === 'error' ? 'text-error' : 'text-suave');
+    pintarIcono(fbIcono, icono);
+    fbTexto.textContent = txt;
+  }
+
+  function actualizarMarcadores(){
+    elAciertos.textContent = S.aciertos;
+    elRonda.textContent = S.ronda;
+  }
+
+  function actualizarEtiquetas(){
+    outAngulo.textContent = S.angulo + '°';
+    outVel.textContent = S.velocidad + ' m/s';
+  }
+
+  function setControles(activos){
+    elAngulo.disabled = !activos;
+    elVel.disabled = !activos;
+  }
+
+  function actualizarDatos(){
+    elDatos.textContent = 'Aro a ' + S.blanco.d + ' m de distancia y ' + S.blanco.h + ' m de altura.';
+  }
+
+  // ---------- rondas ----------
+  function nuevaRonda(){
+    pararTimers();
+    S.blanco = nuevoBlanco();
+    S.intentos = [];
+    S.animando = false;
+    S.resuelto = false;
+    S.vuelo = null;
+    S.pelota = null;
+    btnLanzar.disabled = false;
+    mostrar(btnSiguiente, false);
+    setControles(true);
+    actualizarMarcadores();
+    actualizarDatos();
+    textoFb('info', 'info', 'Ajustá el ángulo y la velocidad para embocar en el aro.');
+    dibujar();
+  }
+
+  function reiniciar(){
+    pararTimers();
+    S.ronda = 1;
+    S.aciertos = 0;
+    S.fin = false;
+    S.angulo = 45;
+    S.velocidad = 25;
+    elAngulo.value = '45';
+    elVel.value = '25';
+    actualizarEtiquetas();
+    txtSiguiente.textContent = 'Siguiente blanco';
+    pintarIcono(icoSiguiente, 'chevron-right');
+    nuevaRonda();
+  }
+
+  // ---------- disparo ----------
+  function lanzar(){
+    if (S.animando || S.resuelto || S.fin) return;
+    pararTimers();
+
+    const v = S.velocidad, ang = S.angulo;
+    const pts = trayectoria(v, ang);
+    const tf = 2 * v * Math.sin(ang * Math.PI / 180) / G;
+
+    S.animando = true;
+    S.vuelo = { pts: pts, idx: 0 };
+    S.pelota = { x: 0, y: 0 };
+    btnLanzar.disabled = true;
+    setControles(false);
+
+    const t0 = performance.now();
+    const dur = Math.max(700, Math.min(2200, tf * 320));
+
+    arrancarTimer(16, function(){
+      const p = Math.min(1, (performance.now() - t0) / dur);
+      const idx = Math.round(p * (pts.length - 1));
+      let golpe = null;
+
+      for (let j = S.vuelo.idx; j <= idx; j++){
+        const q = pts[j];
+        const dx = q.x - S.blanco.d, dy = q.y - S.blanco.h;
+        if (dx * dx + dy * dy <= S.blanco.r * S.blanco.r){ golpe = q; break; }
+      }
+
+      if (golpe){
+        S.vuelo.idx = idx;
+        S.pelota = { x: golpe.x, y: golpe.y };
+        dibujar();
+        terminar(true);
+        return;
+      }
+
+      S.vuelo.idx = idx;
+      S.pelota = { x: pts[idx].x, y: pts[idx].y };
+      dibujar();
+      if (p >= 1) terminar(false);
+    });
+  }
+
+  function terminar(hit){
+    pararTimers();
+    S.animando = false;
+    S.resuelto = true;
+    S.intentos.push({ pts: S.vuelo.pts.slice(0, S.vuelo.idx + 1), hit: hit });
+    if (hit) S.aciertos++;
+    actualizarMarcadores();
+    setControles(true);
+    btnLanzar.disabled = true;
+    dibujar();
+    devolucion(hit);
+
+    if (S.ronda < RONDAS){
+      mostrar(btnSiguiente, true);
+    } else {
+      S.fin = true;
+      txtSiguiente.textContent = 'Jugar de nuevo';
+      pintarIcono(icoSiguiente, 'rotate-ccw');
+      mostrar(btnSiguiente, true);
+      const bueno = S.aciertos >= 4;
+      elFeedback.className = FB_BASE + (bueno ? 'text-exito' : 'text-suave');
+      pintarIcono(fbIcono, 'trophy');
+      fbTexto.textContent = 'Terminaste: ' + S.aciertos + ' de ' + RONDAS + ' aciertos.';
+      if (bueno && typeof confetti === 'function'){
+        confetti({ particleCount: 120, spread: 85, origin: { y: 0.35 } });
+      }
+    }
+  }
+
+  function devolucion(hit){
+    if (hit){
+      textoFb('exito', 'check', '¡Embocaste! La pelota entró en el aro.');
+      return;
+    }
+    const b = S.blanco;
+    const pts = S.intentos[S.intentos.length - 1].pts;
+    const aterrizaje = pts[pts.length - 1].x;
+    let yEnD = null;
+    for (let i = 0; i < pts.length; i++){
+      if (pts[i].x >= b.d){ yEnD = pts[i].y; break; }
+    }
+    let txt;
+    if (aterrizaje < b.d - b.r){
+      txt = 'Cayó ' + Math.round(b.d - aterrizaje) + ' m antes del aro. Probá con más velocidad.';
+      textoFb('error', 'x', txt);
+    } else if (aterrizaje > b.d + b.r){
+      txt = 'Pasó ' + Math.round(aterrizaje - b.d) + ' m de largo. Probá con menos velocidad.';
+      textoFb('error', 'x', txt);
+    } else if (yEnD !== null && yEnD > b.h + b.r){
+      textoFb('error', 'x', 'Pasó por encima del aro. Bajá el ángulo.');
+    } else {
+      textoFb('error', 'x', 'Pasó por debajo del aro. Subí el ángulo.');
+    }
+  }
+
+  // ---------- eventos ----------
+  elAngulo.addEventListener('input', function(){
+    S.angulo = parseInt(elAngulo.value, 10);
+    outAngulo.textContent = S.angulo + '°';
+    dibujar();
+  });
+  elVel.addEventListener('input', function(){
+    S.velocidad = parseInt(elVel.value, 10);
+    outVel.textContent = S.velocidad + ' m/s';
+  });
+  btnLanzar.addEventListener('click', lanzar);
+  btnReiniciar.addEventListener('click', reiniciar);
+  btnSiguiente.addEventListener('click', function(){
+    if (S.fin){ reiniciar(); return; }
+    S.ronda++;
+    nuevaRonda();
+  });
+
+  // ---------- tamaño ----------
+  function ajustar(){
+    const rect = lienzo.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cw = rect.width; ch = rect.height;
+    lienzo.width = Math.max(1, Math.round(cw * dpr));
+    lienzo.height = Math.max(1, Math.round(ch * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    calcularVista();
+    dibujar();
+  }
+  if (window.ResizeObserver) new ResizeObserver(ajustar).observe(lienzo);
+  window.addEventListener('resize', ajustar);
+
+  // ---------- arranque ----------
+  leerColores();
+  ajustar();
+  actualizarEtiquetas();
+  reiniciar();
+  window.addEventListener('load', function(){
+    leerColores();
+    ajustar();
+  });
+})();
+</script>
+</body>
+</html>

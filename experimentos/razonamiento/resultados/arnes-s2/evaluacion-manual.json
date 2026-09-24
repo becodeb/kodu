@@ -1,0 +1,44 @@
+{
+ "N1-tiro-oblicuo__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos: física exacta, cinco niveles, reinicio completo."
+ },
+ "N2-revolucion-de-mayo__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Sin errores históricos; el confeti sale aunque el alumno saque 0 de 5 y sigue al reiniciar."
+ },
+ "N3-past-simple-present-perfect__high": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Confeti que tapa la primera pregunta al reiniciar; un ítem sin marcador temporal."
+ },
+ "D1-fracciones-equivalentes__high": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Lógica perfecta y reinicio completo; solo le falta el aspecto de chocolate."
+ },
+ "D2-osmosis__high": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 1,
+  "nota": "El botón de pausa arranca con la etiqueta invertida y el soluto casi no cruza."
+ },
+ "D3-media-mediana-moda__high": {
+  "funciona": 0,
+  "cumple": 0,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Usa mal kodu.arrastrar (trata el objeto como número): arrastrar deja el dato en NaN."
+ }
+}

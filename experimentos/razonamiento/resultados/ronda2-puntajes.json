@@ -1,0 +1,224 @@
+{
+ "N1-tiro-oblicuo": {
+  "antes-low": [
+   2,
+   2,
+   1,
+   2,
+   "Física exacta; el reinicio no vuelve los controles a su valor inicial y se puede mover el ángulo con el tiro en el aire."
+  ],
+  "antes-high": [
+   1,
+   2,
+   1,
+   1,
+   "Física exacta; el mensaje del tiro anterior queda en pantalla durante el tiro nuevo y el reinicio no restaura la velocidad."
+  ],
+  "arnes-low": [
+   0,
+   0,
+   0,
+   1,
+   "Roto: el radio del blanco quedó guardado como función, nunca se acierta y el aro no se dibuja."
+  ],
+  "arnes-high-1": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: física exacta, blancos elevados, pista tras dos fallos, controles bloqueados en vuelo."
+  ],
+  "arnes-high-2": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: física exacta, cinco niveles, reinicio completo."
+  ]
+ },
+ "N2-revolucion-de-mayo": {
+  "antes-low": [
+   2,
+   2,
+   1,
+   2,
+   "Error de fecha: ubica la junta con Cisneros el 23 de mayo."
+  ],
+  "antes-high": [
+   2,
+   1,
+   1,
+   2,
+   "Cuestionario lineal; ubica \"el pueblo quiere saber de qué se trata\" el 22 de mayo."
+  ],
+  "arnes-low": [
+   2,
+   2,
+   2,
+   2,
+   "Datos correctos y buen diseño, pero la respuesta correcta es siempre la primera opción."
+  ],
+  "arnes-high-1": [
+   2,
+   1,
+   1,
+   2,
+   "Dice que la Reconquista fue en 1807 (fue en 1806); mismo final para todos."
+  ],
+  "arnes-high-2": [
+   2,
+   2,
+   2,
+   1,
+   "Sin errores históricos; el confeti sale aunque el alumno saque 0 de 5 y sigue al reiniciar."
+  ]
+ },
+ "N3-past-simple-present-perfect": {
+  "antes-low": [
+   2,
+   1,
+   1,
+   1,
+   "Oración rota \"I have / been never to New York\"; confeti que sigue al reiniciar."
+  ],
+  "antes-high": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: diez ítems correctos con marcador temporal."
+  ],
+  "arnes-low": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: diez ítems correctos, explicaciones y reinicio bien."
+  ],
+  "arnes-high-1": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: diez ítems correctos, sin doble conteo."
+  ],
+  "arnes-high-2": [
+   1,
+   2,
+   1,
+   1,
+   "Confeti que tapa la primera pregunta al reiniciar; un ítem sin marcador temporal."
+  ]
+ },
+ "D1-fracciones-equivalentes": {
+  "antes-low": [
+   2,
+   1,
+   1,
+   1,
+   "Reiniciar no borra los desafíos, se resuelven fuera de orden, no parece chocolate."
+  ],
+  "antes-high": [
+   1,
+   1,
+   1,
+   1,
+   "Cartel final visible desde el inicio (hidden contra flex) y reiniciar no borra los desafíos."
+  ],
+  "arnes-low": [
+   2,
+   1,
+   1,
+   2,
+   "Los desafíos se recalculan en vivo y con dos barras nunca quedan los tres resueltos."
+  ],
+  "arnes-high-1": [
+   2,
+   1,
+   1,
+   1,
+   "Sin chocolate; marca 3/4 y 3/4 como no equivalentes."
+  ],
+  "arnes-high-2": [
+   2,
+   1,
+   2,
+   1,
+   "Lógica perfecta y reinicio completo; solo le falta el aspecto de chocolate."
+  ]
+ },
+ "D2-osmosis": {
+  "antes-low": [
+   1,
+   1,
+   2,
+   2,
+   "Física correcta; los contadores muestran 0 antes de arrancar."
+  ],
+  "antes-high": [
+   1,
+   1,
+   1,
+   1,
+   "Lienzo que se oscurece, pausa que no congela y reiniciar que no vuelve a la predicción."
+  ],
+  "arnes-low": [
+   1,
+   1,
+   2,
+   1,
+   "Física correcta; controles y veredicto quedan debajo de la pantalla."
+  ],
+  "arnes-high-1": [
+   2,
+   1,
+   2,
+   2,
+   "Física correcta, pausa y reinicio bien; cambiar la permeabilidad reinicia la corrida."
+  ],
+  "arnes-high-2": [
+   1,
+   2,
+   1,
+   1,
+   "El botón de pausa arranca con la etiqueta invertida y el soluto casi no cruza."
+  ]
+ },
+ "D3-media-mediana-moda": {
+  "antes-low": [
+   1,
+   1,
+   1,
+   2,
+   "Con datos repetidos se arrastra el punto equivocado; desafíos que quedan trabados."
+  ],
+  "antes-high": [
+   2,
+   2,
+   1,
+   1,
+   "El desafío completo es imposible de lograr; etiquetas superpuestas."
+  ],
+  "arnes-low": [
+   1,
+   2,
+   1,
+   2,
+   "Doble manejador de teclado (cada flecha mueve 2) y punto vecino robado."
+  ],
+  "arnes-high-1": [
+   1,
+   1,
+   1,
+   1,
+   "Teclado de kodu.arrastrar sin efecto al redondear, desafíos trabados, íconos de Lucide con referencias viejas."
+  ],
+  "arnes-high-2": [
+   0,
+   0,
+   1,
+   1,
+   "Usa mal kodu.arrastrar (trata el objeto como número): arrastrar deja el dato en NaN."
+  ]
+ }
+}

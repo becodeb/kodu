@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!-- plan: tema=cuaderno | estructura=preguntas de a una por pantalla con barra de progreso fina y devolución en el lugar | lo central=oraciones con hueco para elegir past simple o present perfect, con explicación del marcador de tiempo -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="cuaderno">
+<!-- kodu-kit:v1:inicio tema=cuaderno -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1f2a44","fondo":"#fbfaf5","superficie":"#ffffff","tinta":"#1f2a44","suave":"#5b6478","linea":"#d9dff0","acento":"#2446c7","acento2":"#f2c230","exito":"#258747","error":"#c43c32","slate":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"gray":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"zinc":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"neutral":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"stone":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"blue":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"indigo":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"violet":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"purple":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"sky":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"cyan":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"teal":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"yellow":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"amber":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"orange":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"pink":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"rose":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"fuchsia":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"green":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"emerald":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"lime":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"red":{"50":"#f8e8e1","100":"#f6d9d1","200":"#f0c0b5","300":"#e69b8e","400":"#d66f61","500":"#c43c32","600":"#c43c32","700":"#a63e3a","800":"#883d3f","900":"#6e3a42","950":"#573744"}},"fontFamily":{"display":["Andika","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(31, 42, 68, 0.06), 0 1px 1px -1px rgba(31, 42, 68, 0.04)","DEFAULT":"0 4px 10px rgba(31, 42, 68, 0.1), 0 2px 4px -2px rgba(31, 42, 68, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<script>(function () {
+  if (window.kodu) return;
+
+  var contadorSwap = 0;
+  var ATRIBUTOS_PROPIOS_DE_LUCIDE = {
+    'data-lucide': 1, xmlns: 1, width: 1, height: 1, viewbox: 1, fill: 1,
+    stroke: 1, 'stroke-width': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+    class: 1, 'aria-hidden': 1
+  };
+
+  function icono(el, nombre) {
+    try {
+      var nodoIcono = el && el.hasAttribute && el.hasAttribute('data-lucide')
+        ? el
+        : (el && el.querySelector ? el.querySelector('[data-lucide]') : null);
+      var contenedor = nodoIcono ? nodoIcono.parentNode : el;
+      if (!contenedor) return null;
+
+      var nuevo = document.createElement('i');
+      nuevo.setAttribute('data-lucide', nombre);
+
+      if (nodoIcono) {
+        var clases = [];
+        for (var i = 0; i < nodoIcono.attributes.length; i++) {
+          var attr = nodoIcono.attributes[i];
+          if (ATRIBUTOS_PROPIOS_DE_LUCIDE[attr.name.toLowerCase()]) continue;
+          nuevo.setAttribute(attr.name, attr.value);
+        }
+        var claseOriginal = (nodoIcono.getAttribute('class') || '').split(' ');
+        for (var j = 0; j < claseOriginal.length; j++) {
+          var token = claseOriginal[j];
+          if (token && token !== 'lucide' && token.indexOf('lucide-') !== 0) clases.push(token);
+        }
+        if (clases.length) nuevo.setAttribute('class', clases.join(' '));
+      }
+
+      contadorSwap++;
+      var marca = 'k' + contadorSwap;
+      nuevo.setAttribute('data-kodu-swap', marca);
+
+      if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
+      else contenedor.appendChild(nuevo);
+
+      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
+      // próximo frame): así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior.
+      if (window.lucide && window.lucide.createIcons) {
+        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
+      }
+
+      // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
+      // viaja con él (createIcons copia los atributos del <i> original) y
+      // así lo volvemos a encontrar sin asumir que "nuevo" sigue siendo el
+      // nodo vivo. Si Lucide no cargó, la marca sigue en el propio <i>.
+      var resultado = contenedor.querySelector('[data-kodu-swap="' + marca + '"]') || nuevo;
+      resultado.removeAttribute('data-kodu-swap');
+      return resultado;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function arrastrar(el, opciones) {
+    opciones = opciones || {};
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var areaFija = opciones.area || null;
+    var paso = opciones.paso || 10;
+    var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
+    el.style.userSelect = 'none';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+    var activo = false;
+    var idPuntero = null;
+    var anterior = null;
+
+    function area() {
+      if (areaFija) return areaFija;
+      if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
+      return el.parentElement;
+    }
+
+    function coords(evento) {
+      var a = area();
+      if (a && a.createSVGPoint) {
+        var ctm = a.getScreenCTM();
+        if (ctm) {
+          var punto = a.createSVGPoint();
+          punto.x = evento.clientX;
+          punto.y = evento.clientY;
+          var local = punto.matrixTransform(ctm.inverse());
+          return { x: local.x, y: local.y };
+        }
+      }
+      var caja = (a || document.body).getBoundingClientRect();
+      return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
+    }
+
+    function alBajar(evento) {
+      if (evento.button > 0 || evento.isPrimary === false) return;
+      activo = true;
+      idPuntero = evento.pointerId;
+      anterior = coords(evento);
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+    }
+
+    function alMover(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      var actual = coords(evento);
+      var dx = actual.x - anterior.x;
+      var dy = actual.y - anterior.y;
+      anterior = actual;
+      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
+    }
+
+    function alSoltar(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      activo = false;
+      el.style.cursor = 'grab';
+      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
+    }
+
+    function centroDeEl() {
+      var caja = el.getBoundingClientRect();
+      return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
+    }
+
+    function alTecla(evento) {
+      var dx = 0, dy = 0;
+      if (evento.key === 'ArrowLeft') dx = -paso;
+      else if (evento.key === 'ArrowRight') dx = paso;
+      else if (evento.key === 'ArrowUp') dy = -paso;
+      else if (evento.key === 'ArrowDown') dy = paso;
+      else return;
+      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+      evento.preventDefault();
+      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+      // quedan en las mismas unidades de area que en el camino de puntero
+      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+      // hace saltar el punto a (paso,0) en la primera flecha.
+      var centro = centroDeEl();
+      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
+      mover(p);
+      soltar(p);
+    }
+
+    el.addEventListener('pointerdown', alBajar);
+    el.addEventListener('pointermove', alMover);
+    el.addEventListener('pointerup', alSoltar);
+    el.addEventListener('pointercancel', alSoltar);
+    el.addEventListener('lostpointercapture', alSoltar);
+    el.addEventListener('keydown', alTecla);
+
+    return function () {
+      el.removeEventListener('pointerdown', alBajar);
+      el.removeEventListener('pointermove', alMover);
+      el.removeEventListener('pointerup', alSoltar);
+      el.removeEventListener('pointercancel', alSoltar);
+      el.removeEventListener('lostpointercapture', alSoltar);
+      el.removeEventListener('keydown', alTecla);
+    };
+  }
+
+  var temporizadores = [];
+  function quitarTemporizador(id) {
+    var pos = temporizadores.indexOf(id);
+    if (pos !== -1) temporizadores.splice(pos, 1);
+  }
+  function despues(ms, fn) {
+    var id = setTimeout(function () {
+      quitarTemporizador(id);
+      fn();
+    }, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cada(ms, fn) {
+    var id = setInterval(fn, ms);
+    temporizadores.push(id);
+    return id;
+  }
+  function cancelarTemporizadores() {
+    for (var i = 0; i < temporizadores.length; i++) {
+      clearTimeout(temporizadores[i]);
+      clearInterval(temporizadores[i]);
+    }
+    temporizadores.length = 0;
+  }
+
+  window.kodu = {
+    icono: icono,
+    arrastrar: arrastrar,
+    despues: despues,
+    cada: cada,
+    cancelarTemporizadores: cancelarTemporizadores
+  };
+})();</script>
+<style>:root{--fondo:#fbfaf5;--superficie:#ffffff;--tinta:#1f2a44;--suave:#5b6478;--linea:#d9dff0;--acento:#2446c7;--acento2:#f2c230;--exito:#258747;--error:#c43c32;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Andika,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Past simple o present perfect</title>
+<style>
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .aparece { animation: aparece .22s ease-out; }
+  @keyframes pop { from { transform: scale(.88); } to { transform: scale(1); } }
+  .pop { animation: pop .2s ease-out; }
+  #dev-icono svg { width: 2rem; height: 2rem; }
+  #trofeo svg { width: 3.5rem; height: 3.5rem; }
+  #oracion .hueco { color: var(--acento); }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen">
+<main class="mx-auto w-full max-w-3xl px-5 py-6 md:py-10 flex flex-col min-h-screen">
+
+  <header class="flex items-center gap-4">
+    <div id="progreso" class="h-2.5 flex-1 rounded-full bg-linea overflow-hidden" role="progressbar" aria-label="Progreso del juego" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+      <div id="barra" class="h-full w-0 bg-acento transition-all duration-300"></div>
+    </div>
+    <p id="contador" class="text-suave text-lg tabular-nums whitespace-nowrap">1 / 10</p>
+  </header>
+
+  <p class="mt-6 text-suave text-lg">Elegí la forma correcta para completar la oración.</p>
+
+  <section id="juego" class="flex-1 flex flex-col justify-center gap-8 py-6">
+    <h1 id="oracion" class="font-display text-3xl sm:text-4xl md:text-5xl leading-tight"></h1>
+
+    <div id="opciones" class="grid gap-4 sm:grid-cols-2"></div>
+
+    <div id="devolucion" hidden role="status" aria-live="polite" class="rounded-2xl border-2 border-linea bg-superficie p-5 flex gap-4 items-start">
+      <span id="dev-icono" class="shrink-0 mt-0.5 text-acento"><i data-lucide="check"></i></span>
+      <div>
+        <p id="dev-titulo" class="font-display text-2xl"></p>
+        <p id="dev-texto" class="mt-1 text-lg text-suave"></p>
+      </div>
+    </div>
+
+    <div class="flex justify-end">
+      <button id="siguiente" type="button" hidden class="min-h-[3.5rem] rounded-2xl bg-acento px-8 py-3 font-display text-xl text-superficie transition hover:opacity-90 focus:outline-none focus-visible:ring-4 focus-visible:ring-acento/40">Siguiente</button>
+    </div>
+  </section>
+
+  <section id="final" hidden class="flex-1 flex flex-col justify-center gap-8 py-6 text-center">
+    <div class="flex flex-col items-center gap-3">
+      <span id="trofeo" class="text-acento"><i data-lucide="trophy"></i></span>
+      <h2 class="font-display text-4xl">Terminaste</h2>
+      <p id="final-puntaje" class="font-display text-3xl text-acento">0 / 10</p>
+      <p id="final-msg" class="text-xl text-suave max-w-md"></p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 text-left max-w-2xl mx-auto w-full">
+      <div class="border-l-4 border-acento pl-4">
+        <h3 class="font-display text-xl">Past simple</h3>
+        <p class="text-suave">Tiempo terminado: yesterday, last night, in 2019, ago.</p>
+      </div>
+      <div class="border-l-4 border-acento2 pl-4">
+        <h3 class="font-display text-xl">Present perfect</h3>
+        <p class="text-suave">have / has + participio, sin tiempo terminado: ever, never, just, since, for.</p>
+      </div>
+    </div>
+
+    <div>
+      <button id="repetir" type="button" class="min-h-[3.5rem] rounded-2xl border-2 border-acento px-8 py-3 font-display text-xl text-acento transition hover:bg-acento hover:text-superficie focus:outline-none focus-visible:ring-4 focus-visible:ring-acento/40">Jugar otra vez</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+const PREGUNTAS = [
+  { antes: 'I', despues: 'my homework yesterday.', opciones: ['did', 'have done'], correcta: 0,
+    explic: '"Yesterday" es un tiempo terminado: va past simple, "did".' },
+  { antes: 'She', despues: 'to London three times.', opciones: ['went', 'has been'], correcta: 1,
+    explic: 'No dice cuándo y habla de experiencias hasta hoy: present perfect, "has been".' },
+  { antes: 'We', despues: 'that film last night.', opciones: ['watched', 'have watched'], correcta: 0,
+    explic: '"Last night" marca un momento terminado: past simple, "watched".' },
+  { antes: 'I', despues: 'my phone. Can you call me?', opciones: ['lost', 'have lost'], correcta: 1,
+    explic: 'El resultado importa ahora, no puedo usar el teléfono: present perfect, "have lost".' },
+  { antes: 'He', despues: 'his leg in 2019.', opciones: ['broke', 'has broken'], correcta: 0,
+    explic: '"In 2019" es un año terminado: past simple, "broke".' },
+  { antes: '', despues: 'you ever eaten sushi?', opciones: ['Did', 'Have'], correcta: 1,
+    explic: '"Ever" pregunta por una experiencia de vida: present perfect, "Have".' },
+  { antes: 'I', despues: 'in Buenos Aires since 2020.', opciones: ['lived', 'have lived'], correcta: 1,
+    explic: '"Since 2020" indica que sigue pasando: present perfect, "have lived".' },
+  { antes: 'My parents', despues: 'married twenty years ago.', opciones: ['got', 'have got'], correcta: 0,
+    explic: '"Ago" cuenta desde un momento terminado: past simple, "got".' },
+  { antes: 'Look! Someone', despues: 'the window.', opciones: ['broke', 'has broken'], correcta: 1,
+    explic: 'El resultado se ve ahora mismo: present perfect, "has broken".' },
+  { antes: 'We', despues: 'each other since we were children.', opciones: ['knew', 'have known'], correcta: 1,
+    explic: '"Since" y la relación continúa: present perfect, "have known".' }
+];
+
+const TOTAL = PREGUNTAS.length;
+
+const BTN = 'min-h-[4.5rem] rounded-2xl border-2 border-linea bg-superficie px-6 py-4 font-display text-2xl md:text-3xl text-tinta transition hover:border-acento focus:outline-none focus-visible:ring-4 focus-visible:ring-acento/40 focus-visible:border-acento disabled:cursor-default';
+
+const juego = document.getElementById('juego');
+const final = document.getElementById('final');
+const oracion = document.getElementById('oracion');
+const opciones = document.getElementById('opciones');
+const devolucion = document.getElementById('devolucion');
+const devIcono = document.getElementById('dev-icono');
+const devTitulo = document.getElementById('dev-titulo');
+const devTexto = document.getElementById('dev-texto');
+const siguienteBtn = document.getElementById('siguiente');
+const barra = document.getElementById('barra');
+const contador = document.getElementById('contador');
+const progreso = document.getElementById('progreso');
+const finalPuntaje = document.getElementById('final-puntaje');
+const finalMsg = document.getElementById('final-msg');
+const botonRepetir = document.getElementById('repetir');
+
+let estado;
+
+function mezclar(lista) {
+  const copia = lista.slice();
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+function estadoInicial() {
+  return {
+    idx: 0,
+    correctas: 0,
+    contestada: false,
+    opciones: PREGUNTAS.map(p => mezclar(p.opciones.map((t, i) => ({ texto: t, esCorrecta: i === p.correcta }))))
+  };
+}
+
+function render() {
+  const p = PREGUNTAS[estado.idx];
+  contador.textContent = (estado.idx + 1) + ' / ' + TOTAL;
+  barra.style.width = (estado.idx / TOTAL * 100) + '%';
+  progreso.setAttribute('aria-valuenow', estado.idx + 1);
+
+  oracion.innerHTML = '';
+  if (p.antes) oracion.append(document.createTextNode(p.antes + ' '));
+  const hueco = document.createElement('span');
+  hueco.id = 'hueco';
+  hueco.className = 'hueco inline-block min-w-[6ch] border-b-4 border-acento px-3 text-center';
+  hueco.textContent = '\u00A0';
+  oracion.append(hueco);
+  oracion.append(document.createTextNode(' ' + p.despues));
+
+  opciones.innerHTML = '';
+  estado.opciones[estado.idx].forEach((op, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = BTN;
+    b.textContent = op.texto;
+    b.addEventListener('click', () => responder(i));
+    opciones.append(b);
+  });
+
+  devolucion.hidden = true;
+  devolucion.className = 'rounded-2xl border-2 border-linea bg-superficie p-5 flex gap-4 items-start';
+  siguienteBtn.hidden = true;
+  siguienteBtn.textContent = estado.idx === TOTAL - 1 ? 'Ver resultado' : 'Siguiente';
+  estado.contestada = false;
+}
+
+function responder(i) {
+  if (estado.contestada) return;
+  estado.contestada = true;
+  kodu.cancelarTemporizadores();
+
+  const ops = estado.opciones[estado.idx];
+  const elegida = ops[i];
+  const correcta = ops.find(o => o.esCorrecta);
+  const botones = Array.from(opciones.children);
+
+  botones.forEach((b, j) => {
+    b.disabled = true;
+    if (ops[j].esCorrecta) b.className = BTN + ' border-exito bg-exito/15 text-exito';
+    else if (j === i) b.className = BTN + ' border-error bg-error/15 text-error';
+    else b.className = BTN + ' opacity-40';
+  });
+
+  const hueco = document.getElementById('hueco');
+  hueco.textContent = correcta.texto;
+  hueco.classList.add('pop');
+
+  const ok = elegida.esCorrecta;
+  if (ok) estado.correctas++;
+
+  devolucion.hidden = false;
+  devolucion.className = 'aparece rounded-2xl border-2 p-5 flex gap-4 items-start ' +
+    (ok ? 'border-exito bg-exito/10' : 'border-error bg-error/10');
+  devIcono.className = 'shrink-0 mt-0.5 ' + (ok ? 'text-exito' : 'text-error');
+  kodu.icono(devIcono, ok ? 'check' : 'x');
+  devTitulo.className = 'font-display text-2xl ' + (ok ? 'text-exito' : 'text-error');
+  devTitulo.textContent = ok ? '¡Muy bien!' : 'No es esa';
+  devTexto.textContent = PREGUNTAS[estado.idx].explic;
+
+  siguienteBtn.hidden = false;
+  siguienteBtn.focus();
+}
+
+function siguiente() {
+  if (!estado.contestada) return;
+  if (estado.idx === TOTAL - 1) return mostrarFinal();
+  estado.idx++;
+  render();
+  const primero = opciones.querySelector('button');
+  if (primero) primero.focus();
+}
+
+function mostrarFinal() {
+  kodu.cancelarTemporizadores();
+  juego.hidden = true;
+  final.hidden = false;
+  finalPuntaje.textContent = estado.correctas + ' / ' + TOTAL;
+
+  let msg;
+  if (estado.correctas === TOTAL) msg = 'Perfecto: las diez oraciones correctas.';
+  else if (estado.correctas >= 8) msg = 'Muy bien: ya distinguís los marcadores de tiempo.';
+  else if (estado.correctas >= 6) msg = 'Bien. Repasá las oraciones que fallaron.';
+  else msg = 'Repasá cuándo va cada tiempo y volvé a intentarlo.';
+  finalMsg.textContent = msg;
+
+  if (estado.correctas >= 7 && typeof confetti === 'function') {
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 } });
+  }
+  botonRepetir.focus();
+}
+
+function reiniciar() {
+  kodu.cancelarTemporizadores();
+  estado = estadoInicial();
+  final.hidden = true;
+  juego.hidden = false;
+  render();
+  const primero = opciones.querySelector('button');
+  if (primero) primero.focus();
+}
+
+siguienteBtn.addEventListener('click', siguiente);
+botonRepetir.addEventListener('click', reiniciar);
+
+document.addEventListener('keydown', (e) => {
+  if (juego.hidden) return;
+  if (estado.contestada) {
+    if (e.key === 'Enter' && !siguienteBtn.hidden) { e.preventDefault(); siguiente(); }
+    return;
+  }
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= estado.opciones[estado.idx].length) {
+    e.preventDefault();
+    responder(n - 1);
+  }
+});
+
+estado = estadoInicial();
+render();
+</script>
+</body>
+</html>
