@@ -1,0 +1,122 @@
+{
+ "D3-media-mediana-moda": {
+  "v1-high": [
+   1,
+   1,
+   2,
+   1,
+   "El toque sobre el punto no engancha el arrastre, las flechas sin Shift no mueven y los íconos de los desafíos no cambian."
+  ],
+  "v2-low": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: arrastre correcto con puntos apilados, dedo y teclado; desafíos al soltar y los tres alcanzables."
+  ],
+  "v2-high-1": [
+   2,
+   2,
+   2,
+   1,
+   "Funcionalmente perfecto; los puntos miden 34 px, chicos para el dedo."
+  ],
+  "v2-high-2": [
+   0,
+   1,
+   1,
+   2,
+   "El valor cambia pero el punto no se mueve en pantalla, y el desafío 1 acepta dos datos movidos."
+  ]
+ },
+ "D1-fracciones-equivalentes": {
+  "v1-high": [
+   1,
+   1,
+   1,
+   1,
+   "3/4 y 3/4 marcadas como no equivalentes; el confeti sigue después de reiniciar; no parece chocolate."
+  ],
+  "v2-low": [
+   2,
+   1,
+   2,
+   1,
+   "Lógica perfecta, desafíos en orden y reinicio completo; no parece chocolate."
+  ],
+  "v2-high-1": [
+   2,
+   1,
+   2,
+   1,
+   "Sin defectos funcionales; no parece chocolate."
+  ],
+  "v2-high-2": [
+   1,
+   1,
+   1,
+   1,
+   "Los mensajes de éxito muestran HTML crudo (textContent en lugar de innerHTML); no parece chocolate."
+  ]
+ },
+ "N2-revolucion-de-mayo": {
+  "v1-high": [
+   2,
+   1,
+   1,
+   1,
+   "Reconquista en 1807, respuesta correcta siempre en el medio, confeti con 0 aciertos y que sigue al reiniciar."
+  ],
+  "v2-low": [
+   2,
+   1,
+   2,
+   2,
+   "Sin errores históricos, opciones mezcladas, confeti correcto; es un cuestionario sin ramificación."
+  ],
+  "v2-high-1": [
+   2,
+   2,
+   1,
+   2,
+   "Técnicamente impecable; pone a Moreno como vocal (era secretario)."
+  ],
+  "v2-high-2": [
+   2,
+   1,
+   1,
+   1,
+   "Ubica la junta de Cisneros el 23 de mayo (fue el 24); el hover tapa el color de la opción elegida."
+  ]
+ },
+ "N1-tiro-oblicuo": {
+  "v1-high": [
+   1,
+   2,
+   2,
+   2,
+   "Física exacta; sliders sin bloquear en vuelo y confeti que sigue al reiniciar."
+  ],
+  "v2-low": [
+   1,
+   2,
+   2,
+   1,
+   "Física exacta y reinicio completo; el mensaje del tiro anterior queda durante el vuelo."
+  ],
+  "v2-high-1": [
+   2,
+   2,
+   1,
+   2,
+   "Casi perfecto; el muro dibujado es más ancho que el que choca."
+  ],
+  "v2-high-2": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos: física exacta, controles bloqueados en vuelo, reinicio que corta el confeti."
+  ]
+ }
+}

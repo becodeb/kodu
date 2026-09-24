@@ -1,0 +1,58 @@
+{
+ "D3-media-mediana-moda__low": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos: arrastre correcto con puntos apilados, dedo y teclado; desafíos al soltar y los tres alcanzables."
+ },
+ "D3-media-mediana-moda__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Funcionalmente perfecto; los puntos miden 34 px, chicos para el dedo."
+ },
+ "D1-fracciones-equivalentes__low": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Lógica perfecta, desafíos en orden y reinicio completo; no parece chocolate."
+ },
+ "D1-fracciones-equivalentes__high": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Sin defectos funcionales; no parece chocolate."
+ },
+ "N2-revolucion-de-mayo__low": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin errores históricos, opciones mezcladas, confeti correcto; es un cuestionario sin ramificación."
+ },
+ "N2-revolucion-de-mayo__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Técnicamente impecable; pone a Moreno como vocal (era secretario)."
+ },
+ "N1-tiro-oblicuo__low": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Física exacta y reinicio completo; el mensaje del tiro anterior queda durante el vuelo."
+ },
+ "N1-tiro-oblicuo__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Casi perfecto; el muro dibujado es más ancho que el que choca."
+ }
+}

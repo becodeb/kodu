@@ -1,0 +1,30 @@
+{
+ "D3-media-mediana-moda__high": {
+  "funciona": 0,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 2,
+  "nota": "El valor cambia pero el punto no se mueve en pantalla, y el desafío 1 acepta dos datos movidos."
+ },
+ "D1-fracciones-equivalentes__high": {
+  "funciona": 1,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Los mensajes de éxito muestran HTML crudo (textContent en lugar de innerHTML); no parece chocolate."
+ },
+ "N2-revolucion-de-mayo__high": {
+  "funciona": 2,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Ubica la junta de Cisneros el 23 de mayo (fue el 24); el hover tapa el color de la opción elegida."
+ },
+ "N1-tiro-oblicuo__high": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos: física exacta, controles bloqueados en vuelo, reinicio que corta el confeti."
+ }
+}

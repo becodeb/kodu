@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería — prueba de razonamiento — arnes2-s1</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 0 0 4rem; background: #0f1115; color: #e8e8ea; line-height: 1.5; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid #2a2d36; }
+  header h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+  header p { margin: 0.15rem 0; color: #a7abb8; font-size: 0.92rem; }
+  main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  section.resumen { overflow-x: auto; margin-bottom: 2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid #2a2d36; text-align: left; white-space: nowrap; }
+  th { color: #a7abb8; font-weight: 600; }
+  td.bien { color: #7ee08a; }
+  td.mal { color: #ff8080; font-weight: 600; }
+  section.prompt { margin: 2.5rem 0; padding-top: 1.5rem; border-top: 1px solid #2a2d36; }
+  section.prompt h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+  .etiqueta-tipo { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; background: #2a2d36; color: #a7abb8; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
+  .materia { color: #a7abb8; margin: 0 0 0.5rem; font-size: 0.88rem; }
+  .texto-prompt { font-style: italic; color: #cfd2da; margin: 0 0 0.5rem; }
+  details { margin: 0.4rem 0; font-size: 0.85rem; color: #cfd2da; }
+  details summary { cursor: pointer; color: #a7abb8; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  article.tarjeta { background: #171922; border: 1px solid #2a2d36; border-radius: 10px; padding: 0.9rem; }
+  article.tarjeta h3 { margin: 0 0 0.5rem; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; color: #8fb3ff; }
+  article.tarjeta h4 { margin: 0.6rem 0 0.2rem; font-size: 0.8rem; color: #a7abb8; text-transform: uppercase; letter-spacing: 0.03em; }
+  .capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 0.5rem; }
+  .capturas figure { margin: 0; }
+  .capturas img { width: 100%; border-radius: 6px; border: 1px solid #2a2d36; display: block; background: #0b0c10; }
+  .capturas figcaption { font-size: 0.68rem; color: #7c8091; text-align: center; margin-top: 0.15rem; }
+  a.abrir { color: #8fb3ff; text-decoration: none; font-size: 0.88rem; }
+  a.abrir:hover { text-decoration: underline; }
+  ul.metricas, ul.rubrica { list-style: none; margin: 0.3rem 0; padding: 0; font-size: 0.85rem; }
+  ul.metricas li, ul.rubrica li { padding: 0.12rem 0; }
+  p.aviso { color: #e0b04a; font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .capturas { grid-template-columns: 1fr; }
+    table { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prueba de nivel de razonamiento — arnes2-s1</h1>
+  <p>8 generación(es), 4 prompt(s). Generada el 24/9/2026, 09:25:34.</p>
+  <p>Gasto total (diferencia de saldo del proveedor): USD 0.1200 (de USD 3.8900 a USD 3.7700).</p>
+</header>
+<main>
+  <section class="resumen">
+    <table>
+      <thead><tr><th>Prompt</th><th>Nivel</th><th>Costo</th><th>Tiempo</th><th>Tokens salida</th><th>Errores JS</th><th>Manual (funciona·cumple·lógica·UI)</th></tr></thead>
+      <tbody>
+        <tr>
+    <td>D1-fracciones-equivalentes</td>
+    <td>low</td>
+    <td>USD 0.0112</td>
+    <td>72.5s</td>
+    <td>18.608</td>
+    <td class="bien">0</td>
+    <td>2/2 · 1/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D1-fracciones-equivalentes</td>
+    <td>high</td>
+    <td>USD 0.0154</td>
+    <td>96.4s</td>
+    <td>25.523</td>
+    <td class="bien">0</td>
+    <td>2/2 · 1/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D3-media-mediana-moda</td>
+    <td>low</td>
+    <td>USD 0.0191</td>
+    <td>120.8s</td>
+    <td>31.679</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>D3-media-mediana-moda</td>
+    <td>high</td>
+    <td>USD 0.0365</td>
+    <td>242.9s</td>
+    <td>60.753</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>N1-tiro-oblicuo</td>
+    <td>low</td>
+    <td>USD 0.0149</td>
+    <td>89.1s</td>
+    <td>23.988</td>
+    <td class="bien">0</td>
+    <td>1/2 · 2/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>N1-tiro-oblicuo</td>
+    <td>high</td>
+    <td>USD 0.0280</td>
+    <td>167.0s</td>
+    <td>45.743</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 1/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N2-revolucion-de-mayo</td>
+    <td>low</td>
+    <td>USD 0.0050</td>
+    <td>33.4s</td>
+    <td>8.295</td>
+    <td class="bien">0</td>
+    <td>2/2 · 1/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N2-revolucion-de-mayo</td>
+    <td>high</td>
+    <td>USD 0.0197</td>
+    <td>127.8s</td>
+    <td>32.780</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 1/2 · 2/2</td>
+  </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="prompt">
+    <h2>N1-tiro-oblicuo <span class="etiqueta-tipo">normal</span></h2>
+    <p class="materia">Física, 4.º año secundaria · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“necesito un simulador de tiro oblicuo para 4to año donde los chicos puedan cambiar el angulo y la velocidad y ver la trayectoria. que sea tipo juego, que tengan que embocar en un blanco”</p>
+    <details><summary>Checklist (4)</summary><ul><li>Se puede cambiar el ángulo y la velocidad inicial</li><li>La trayectoria es una parábola coherente con la física (alcance máximo cerca de 45° sin rozamiento)</li><li>Hay un blanco y el juego detecta si se acierta</li><li>El blanco cambia o hay varios niveles o intentos</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>low</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="N1-tiro-oblicuo__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0149</li>
+        <li><strong>Tiempo total:</strong> 89.1s (código a los 76.5s)</li>
+        <li><strong>Tokens:</strong> 4.413 prompt (896 cacheados) + 23.988 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 45.859 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Física exacta y reinicio completo; el mensaje del tiro anterior queda durante el vuelo.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="N1-tiro-oblicuo__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0280</li>
+        <li><strong>Tiempo total:</strong> 167.0s (código a los 147.6s)</li>
+        <li><strong>Tokens:</strong> 4.413 prompt (896 cacheados) + 45.743 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 53.103 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Casi perfecto; el muro dibujado es más ancho que el que choca.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>N2-revolucion-de-mayo <span class="etiqueta-tipo">normal</span></h2>
+    <p class="materia">Ciencias Sociales, 5.º grado</p>
+    <p class="texto-prompt">“quiero algo para trabajar la revolucion de mayo con 5to grado, que sea interactivo y que los chicos tengan que tomar decisiones como si fueran vecinos de buenos aires en 1810”</p>
+    <details><summary>Checklist (4)</summary><ul><li>Plantea situaciones de 1810 desde la mirada de un vecino</li><li>Las decisiones tienen consecuencias visibles</li><li>Los datos históricos son correctos (fechas, Cabildo abierto, Primera Junta)</li><li>El lenguaje es adecuado para chicos de 10 u 11 años</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>low</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="N2-revolucion-de-mayo__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0050</li>
+        <li><strong>Tiempo total:</strong> 33.4s (código a los 20.6s)</li>
+        <li><strong>Tokens:</strong> 4.409 prompt (4.096 cacheados) + 8.295 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 45.045 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin errores históricos, opciones mezcladas, confeti correcto; es un cuestionario sin ramificación.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="N2-revolucion-de-mayo__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0197</li>
+        <li><strong>Tiempo total:</strong> 127.8s (código a los 112.6s)</li>
+        <li><strong>Tokens:</strong> 4.409 prompt (4.096 cacheados) + 32.780 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 48.271 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Técnicamente impecable; pone a Moreno como vocal (era secretario).</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>D1-fracciones-equivalentes <span class="etiqueta-tipo">detallado</span></h2>
+    <p class="materia">Matemática, 4.º grado · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“Para 4to grado, estamos trabajando fracciones equivalentes. Quiero dos barras de chocolate una arriba de la otra. En cada barra el alumno elige en cuántas partes dividirla (de 2 a 12) y toca las partes para pintarlas. Al costado de cada barra se ve la fracción que quedó (por ejemplo 3/4). Cuando las dos barras representan la misma cantidad aparece un mensaje de que son equivalentes y las barras se marcan en verde. Abajo, tres desafíos en orden: 1) encontrá una fracción equivalente a 1/2 con denominador 6, 2) encontrá una equivalente a 3/4 con denominador 8, 3) encontrá una equivalente a 2/3 que no tenga denominador 3. Letras grandes, colores suaves, y que funcione bien en tablet con el dedo.”</p>
+    <details><summary>Checklist (5)</summary><ul><li>Dos barras apiladas, divisibles de 2 a 12 partes</li><li>Tocar una parte la pinta o despinta y la fracción se actualiza</li><li>Detecta la equivalencia con aritmética correcta (no por aproximación visual)</li><li>Los tres desafíos existen, van en orden y se validan bien (3/6, 6/8, y 4/6, 6/9 u 8/12)</li><li>Botones y partes cómodos para el dedo</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>low</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="D1-fracciones-equivalentes__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0112</li>
+        <li><strong>Tiempo total:</strong> 72.5s (código a los 60.7s)</li>
+        <li><strong>Tokens:</strong> 4.567 prompt (4.096 cacheados) + 18.608 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 45.162 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Lógica perfecta, desafíos en orden y reinicio completo; no parece chocolate.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="D1-fracciones-equivalentes__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0154</li>
+        <li><strong>Tiempo total:</strong> 96.4s (código a los 86.4s)</li>
+        <li><strong>Tokens:</strong> 4.567 prompt (4.096 cacheados) + 25.523 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 43.157 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Sin defectos funcionales; no parece chocolate.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>D3-media-mediana-moda <span class="etiqueta-tipo">detallado</span></h2>
+    <p class="materia">Matemática, 1.º año secundaria · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.”</p>
+    <details><summary>Checklist (5)</summary><ul><li>11 datos de ejemplo entre 140 y 170</li><li>Los puntos se arrastran y todo se recalcula en vivo</li><li>Media, mediana y moda calculadas bien (incluye cantidad par de datos y varias modas)</li><li>Agregar y quitar datos funciona</li><li>Los tres desafíos se validan automáticamente y bien</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>low</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="D3-media-mediana-moda__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0191</li>
+        <li><strong>Tiempo total:</strong> 120.8s (código a los 108.0s)</li>
+        <li><strong>Tokens:</strong> 4.566 prompt (4.096 cacheados) + 31.679 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 46.516 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin defectos: arrastre correcto con puntos apilados, dedo y teclado; desafíos al soltar y los tres alcanzables.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <p class="aviso">Todavía no se corrió evaluar.ts para este recurso.</p>
+    <p><a class="abrir" href="D3-media-mediana-moda__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0365</li>
+        <li><strong>Tiempo total:</strong> 242.9s (código a los 228.1s)</li>
+        <li><strong>Tokens:</strong> 4.566 prompt (4.096 cacheados) + 60.753 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 49.693 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Funcionalmente perfecto; los puntos miden 34 px, chicos para el dedo.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

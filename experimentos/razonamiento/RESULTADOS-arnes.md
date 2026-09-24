@@ -69,3 +69,39 @@ con 1.
 
 `chequeo-rapido.mjs` es un chequeo sin IA (errores de JS, éxito visible al inicio, si el reinicio
 vuelve al estado inicial) para usar como filtro barato antes de la evaluación completa.
+
+# Ronda 3: arnés vuelta 2
+
+Fecha: 24/9/2026, 19:30–20:10 UTC. Arnés `feat/arnes-robustez` en 9596dfe: arrastre en unidades del problema,
+íconos dibujados antes del script, `festejar`, `mezclar` y 10 reglas. Solo los pedidos afectados: D3, D1, N2 y N1.
+`high` con 2 muestras y `low` con 1. Referencia a ciegas: el `high` de la vuelta 1. Gasto de DeepSeek: ~USD 0,24.
+Puntajes en `resultados/ronda3-puntajes.json` y clave en `resultados/clave-ciego-ronda3.json`.
+
+| Pedido | vuelta 1 high | vuelta 2 low | vuelta 2 high 1 | vuelta 2 high 2 |
+|---|---|---|---|---|
+| D3 Estadística | 5 | **8** | 7 | 4 |
+| D1 Fracciones | 4 | 6 | 6 | 4 |
+| N2 Revolución de Mayo | 5 | 7 | 7 | 5 |
+| N1 Tiro oblicuo | 7 | 6 | 7 | **8** |
+| **Promedio** | 5,25 | **6,75** | 6,75 | 5,25 |
+
+Promedio de `high` en la vuelta 2: 6,0, contra 5,25 en la vuelta 1. `low` en la vuelta 2: 6,75, a USD 0,013 y 79 s, contra
+USD 0,024 y 152 s de `high`.
+
+## Conclusión
+
+1. **La regresión del arrastre se corrigió.** Estadística pasó de 2 a 8 en `low` y de 4 a 7 en `high`. Los errores que apuntaba la
+   vuelta 2 no volvieron a aparecer en los recursos nuevos: confeti que sigue, respuesta siempre en la misma posición,
+   íconos con referencias viejas, desafíos trabados y teclado doble.
+2. **`low` rindió igual que `high` en esta ronda.** Cuesta la mitad y tarda la mitad. En la ronda 2 había salido roto una
+   vez. Con 4 muestras no alcanza para cambiar el nivel por defecto; hay que confirmarlo con 2 muestras más.
+3. **Defectos que quedan:**
+   - el arrastre en unidades no mueve solo el elemento, y un recurso se olvidó de hacerlo;
+   - `textContent` con HTML adentro;
+   - un `hover` que tapa el color del estado;
+   - puntos de 34 px, chicos para el dedo;
+   - el mensaje anterior que no se borra (la regla 3 no siempre se cumple).
+4. **Ningún recurso de fracciones parece chocolate, en ninguna versión.** Probablemente las reglas de diseño y los tokens
+   del tema le ganan a la metáfora visual que pidió la docente. Es un conflicto del arnés.
+5. **Los errores de contenido persisten:** la junta del 24 que aparece el 23, Moreno como vocal. El arnés no los arregla.
+6. **Revolución de Mayo nunca ramifica:** todas las versiones son un cuestionario con devolución.
