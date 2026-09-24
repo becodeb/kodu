@@ -42,11 +42,11 @@ AI cost per campus and the default configuration follow from this experiment.
 - [x] T1 — Runner, prompts, and evaluation tooling under `experimentos/razonamiento/`,
   dry-run end to end against `e2e/mock-proveedor.ts`. Route: delegated (writer trigger:
   runner + evaluator + gallery are 2+ non-trivial files).
-- [ ] T2 — Paid runs, staged: `none`+`low` for all prompts, then `high`, then `max` on
+- [x] T2 — Paid runs, staged: `none`+`low` for all prompts, then `high`, then `max` on
   the logic-heavy prompts while budget allows. Route: inline (spend control).
-- [ ] T3 — Evaluation: automated battery + manual rubric (works, meets the request,
+- [x] T3 — Evaluation: automated battery + manual rubric (works, meets the request,
   correct logic, UI quality). Route: inline, screenshots read by the orchestrator.
-- [ ] T4 — Report (`experimentos/razonamiento/RESULTADOS.md`) with the conclusion,
+- [x] T4 — Report (`experimentos/razonamiento/RESULTADOS.md`) with the conclusion,
   gallery served on the LAN, instructions to repeat with MiMo. Route: inline.
 
 ## Acceptance criteria
@@ -97,3 +97,23 @@ AI cost per campus and the default configuration follow from this experiment.
   in TokenUsage) — no auto-review/versions triggered for a non-prime DOCENTE with no
   `speed`, so T2 paid runs should cost exactly what's budgeted per generation, with no
   hidden extra calls.
+- 2026-09-24 04:00-04:40 UTC — T2 done (off-peak). 22 paid generations: none/low/high on all
+  6 prompts, max on the 4 logic prompts. Exactly 1 model call each. Spend USD 0.35 by balance
+  difference (4.62 -> 4.27), matching the token-based estimate (0.353). Local provider keys
+  cleared with `--limpiar` (apiKeyCipher=null, providers and models disabled).
+- 2026-09-24 05:00 UTC — T3 done. Automated battery (`evaluar.ts`) on all 22. Blind manual
+  evaluation: resources renamed A-D per prompt at random, one browser-driving evaluator per
+  resource, key kept outside the repo until scoring ended (now in
+  `resultados/ds-flash/clave-ciego.json`). Scores in `evaluacion-manual.json`.
+  Averages /8: none 5.3 (1 flawless), low 6.8 (1), high 7.3 (4), max 7.0 (2 of 4).
+- 2026-09-24 05:10 UTC — T4 done. `experimentos/razonamiento/RESULTADOS.md` written; gallery
+  served at http://192.168.1.37:8765/. Recommendation: `high` for new resources and big
+  changes, `none` for small edits, decided by the system; drop `max`. Six recurring
+  harness-level defects documented (Lucide <i> replaced by <svg>, `hidden` vs Tailwind
+  `flex`, latched achievements, stale timers, overlays blocking pointer events, partial
+  reset). `npm run check` clean.
+
+## Next step
+
+Add the six rules to the base prompt, then repeat low vs high with 2-3 samples per prompt,
+and run the same experiment with MiMo V2.6 Flash / Pro (see `LEEME.md`).

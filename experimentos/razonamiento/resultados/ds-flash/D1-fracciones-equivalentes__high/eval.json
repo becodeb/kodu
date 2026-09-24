@@ -1,0 +1,24 @@
+{
+  "carpeta": "D1-fracciones-equivalentes__high",
+  "evaluadoEn": "2026-09-24T04:39:20.393Z",
+  "cargaOk": true,
+  "errorCarga": null,
+  "consoleErrorsAntes": [],
+  "consoleErrorsDespues": [],
+  "pageErrorsAntes": [],
+  "pageErrorsDespues": [],
+  "requestsFallidos": [],
+  "interaccion": {
+    "rangesEncontrados": 0,
+    "rangesMovidos": 0,
+    "botonesEncontrados": 14,
+    "botonesClickeados": 8,
+    "canvasSvgEncontrados": 10,
+    "tapsRealizados": 4
+  },
+  "capturas": {
+    "escritorio": "captura-escritorio.png",
+    "tablet": "captura-tablet.png",
+    "interaccion": "captura-interaccion.png"
+  }
+}

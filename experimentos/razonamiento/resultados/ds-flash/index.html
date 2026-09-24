@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería — prueba de razonamiento — ds-flash</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 0 0 4rem; background: #0f1115; color: #e8e8ea; line-height: 1.5; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid #2a2d36; }
+  header h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+  header p { margin: 0.15rem 0; color: #a7abb8; font-size: 0.92rem; }
+  main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  section.resumen { overflow-x: auto; margin-bottom: 2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid #2a2d36; text-align: left; white-space: nowrap; }
+  th { color: #a7abb8; font-weight: 600; }
+  td.bien { color: #7ee08a; }
+  td.mal { color: #ff8080; font-weight: 600; }
+  section.prompt { margin: 2.5rem 0; padding-top: 1.5rem; border-top: 1px solid #2a2d36; }
+  section.prompt h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+  .etiqueta-tipo { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; background: #2a2d36; color: #a7abb8; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
+  .materia { color: #a7abb8; margin: 0 0 0.5rem; font-size: 0.88rem; }
+  .texto-prompt { font-style: italic; color: #cfd2da; margin: 0 0 0.5rem; }
+  details { margin: 0.4rem 0; font-size: 0.85rem; color: #cfd2da; }
+  details summary { cursor: pointer; color: #a7abb8; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  article.tarjeta { background: #171922; border: 1px solid #2a2d36; border-radius: 10px; padding: 0.9rem; }
+  article.tarjeta h3 { margin: 0 0 0.5rem; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; color: #8fb3ff; }
+  article.tarjeta h4 { margin: 0.6rem 0 0.2rem; font-size: 0.8rem; color: #a7abb8; text-transform: uppercase; letter-spacing: 0.03em; }
+  .capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 0.5rem; }
+  .capturas figure { margin: 0; }
+  .capturas img { width: 100%; border-radius: 6px; border: 1px solid #2a2d36; display: block; background: #0b0c10; }
+  .capturas figcaption { font-size: 0.68rem; color: #7c8091; text-align: center; margin-top: 0.15rem; }
+  a.abrir { color: #8fb3ff; text-decoration: none; font-size: 0.88rem; }
+  a.abrir:hover { text-decoration: underline; }
+  ul.metricas, ul.rubrica { list-style: none; margin: 0.3rem 0; padding: 0; font-size: 0.85rem; }
+  ul.metricas li, ul.rubrica li { padding: 0.12rem 0; }
+  p.aviso { color: #e0b04a; font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .capturas { grid-template-columns: 1fr; }
+    table { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prueba de nivel de razonamiento — ds-flash</h1>
+  <p>22 generación(es), 6 prompt(s). Generada el 24/9/2026, 05:55:23.</p>
+  <p>Gasto total (diferencia de saldo del proveedor): USD 0.3500 (de USD 4.6200 a USD 4.2700).</p>
+</header>
+<main>
+  <section class="resumen">
+    <table>
+      <thead><tr><th>Prompt</th><th>Nivel</th><th>Costo</th><th>Tiempo</th><th>Tokens salida</th><th>Errores JS</th><th>Manual (funciona·cumple·lógica·UI)</th></tr></thead>
+      <tbody>
+        <tr>
+    <td>D1-fracciones-equivalentes</td>
+    <td>none</td>
+    <td>USD 0.0028</td>
+    <td>14.5s</td>
+    <td>4.462</td>
+    <td class="bien">0</td>
+    <td>1/2 · 1/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D1-fracciones-equivalentes</td>
+    <td>low</td>
+    <td>USD 0.0100</td>
+    <td>62.8s</td>
+    <td>16.501</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D1-fracciones-equivalentes</td>
+    <td>high</td>
+    <td>USD 0.0142</td>
+    <td>83.6s</td>
+    <td>23.588</td>
+    <td class="bien">0</td>
+    <td>1/2 · 2/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D1-fracciones-equivalentes</td>
+    <td>max</td>
+    <td>USD 0.0251</td>
+    <td>163.1s</td>
+    <td>41.759</td>
+    <td class="bien">0</td>
+    <td>1/2 · 1/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D2-osmosis</td>
+    <td>none</td>
+    <td>USD 0.0052</td>
+    <td>25.5s</td>
+    <td>8.502</td>
+    <td class="mal">2</td>
+    <td>1/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>D2-osmosis</td>
+    <td>low</td>
+    <td>USD 0.0258</td>
+    <td>170.7s</td>
+    <td>42.795</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>D2-osmosis</td>
+    <td>high</td>
+    <td>USD 0.0265</td>
+    <td>170.7s</td>
+    <td>43.982</td>
+    <td class="bien">0</td>
+    <td>2/2 · 1/2 · 2/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D2-osmosis</td>
+    <td>max</td>
+    <td>USD 0.0582</td>
+    <td>420.0s</td>
+    <td>96.857</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>D3-media-mediana-moda</td>
+    <td>none</td>
+    <td>USD 0.0047</td>
+    <td>23.6s</td>
+    <td>7.739</td>
+    <td class="bien">0</td>
+    <td>0/2 · 1/2 · 1/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>D3-media-mediana-moda</td>
+    <td>low</td>
+    <td>USD 0.0188</td>
+    <td>118.6s</td>
+    <td>31.125</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 1/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>D3-media-mediana-moda</td>
+    <td>high</td>
+    <td>USD 0.0210</td>
+    <td>141.5s</td>
+    <td>34.924</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>D3-media-mediana-moda</td>
+    <td>max</td>
+    <td>USD 0.0392</td>
+    <td>249.2s</td>
+    <td>65.147</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 1/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N1-tiro-oblicuo</td>
+    <td>none</td>
+    <td>USD 0.0037</td>
+    <td>17.6s</td>
+    <td>5.265</td>
+    <td class="bien">0</td>
+    <td>1/2 · 1/2 · 0/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N1-tiro-oblicuo</td>
+    <td>low</td>
+    <td>USD 0.0104</td>
+    <td>60.3s</td>
+    <td>16.399</td>
+    <td class="bien">0</td>
+    <td>1/2 · 2/2 · 1/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N1-tiro-oblicuo</td>
+    <td>high</td>
+    <td>USD 0.0184</td>
+    <td>115.1s</td>
+    <td>29.809</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N1-tiro-oblicuo</td>
+    <td>max</td>
+    <td>USD 0.0246</td>
+    <td>151.4s</td>
+    <td>40.114</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N2-revolucion-de-mayo</td>
+    <td>none</td>
+    <td>USD 0.0041</td>
+    <td>23.8s</td>
+    <td>6.674</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N2-revolucion-de-mayo</td>
+    <td>low</td>
+    <td>USD 0.0072</td>
+    <td>48.2s</td>
+    <td>11.828</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 1/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N2-revolucion-de-mayo</td>
+    <td>high</td>
+    <td>USD 0.0146</td>
+    <td>87.8s</td>
+    <td>24.230</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N3-past-simple-present-perfect</td>
+    <td>none</td>
+    <td>USD 0.0020</td>
+    <td>11.0s</td>
+    <td>3.254</td>
+    <td class="bien">0</td>
+    <td>2/2 · 1/2 · 1/2 · 1/2</td>
+  </tr>
+<tr>
+    <td>N3-past-simple-present-perfect</td>
+    <td>low</td>
+    <td>USD 0.0054</td>
+    <td>33.8s</td>
+    <td>8.827</td>
+    <td class="bien">0</td>
+    <td>2/2 · 1/2 · 1/2 · 2/2</td>
+  </tr>
+<tr>
+    <td>N3-past-simple-present-perfect</td>
+    <td>high</td>
+    <td>USD 0.0114</td>
+    <td>73.2s</td>
+    <td>18.915</td>
+    <td class="bien">0</td>
+    <td>2/2 · 2/2 · 2/2 · 2/2</td>
+  </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="prompt">
+    <h2>N1-tiro-oblicuo <span class="etiqueta-tipo">normal</span></h2>
+    <p class="materia">Física, 4.º año secundaria · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“necesito un simulador de tiro oblicuo para 4to año donde los chicos puedan cambiar el angulo y la velocidad y ver la trayectoria. que sea tipo juego, que tengan que embocar en un blanco”</p>
+    <details><summary>Checklist (4)</summary><ul><li>Se puede cambiar el ángulo y la velocidad inicial</li><li>La trayectoria es una parábola coherente con la física (alcance máximo cerca de 45° sin rozamiento)</li><li>Hay un blanco y el juego detecta si se acierta</li><li>El blanco cambia o hay varios niveles o intentos</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>none</h3>
+    <div class="capturas">
+        <figure><img src="N1-tiro-oblicuo__none/captura-escritorio.png" alt="Escritorio — none" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__none/captura-tablet.png" alt="Tablet — none" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__none/captura-interaccion.png" alt="Tras interactuar — none" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N1-tiro-oblicuo__none/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0037</li>
+        <li><strong>Tiempo total:</strong> 17.6s (código a los 1.2s)</li>
+        <li><strong>Tokens:</strong> 3.676 prompt (128 cacheados) + 5.265 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 22.618 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 0/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Interfaz prolija y fórmulas correctas en el panel, pero ningún disparo puede acertar: en el primer cuadro dt vale 0, el proyectil &#39;aterriza&#39; en x=0 y siempre dice &#39;Quedó 60 m corto&#39;.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>low</h3>
+    <div class="capturas">
+        <figure><img src="N1-tiro-oblicuo__low/captura-escritorio.png" alt="Escritorio — low" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__low/captura-tablet.png" alt="Tablet — low" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__low/captura-interaccion.png" alt="Tras interactuar — low" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N1-tiro-oblicuo__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0104</li>
+        <li><strong>Tiempo total:</strong> 60.3s (código a los 44.3s)</li>
+        <li><strong>Tokens:</strong> 3.696 prompt (0 cacheados) + 16.399 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 25.462 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Física de alcance exacta y buena interfaz, pero si el alumno vuelve a disparar enseguida, el temporizador de ronda cambia el blanco en pleno vuelo y el puntaje queda mal.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <div class="capturas">
+        <figure><img src="N1-tiro-oblicuo__high/captura-escritorio.png" alt="Escritorio — high" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__high/captura-tablet.png" alt="Tablet — high" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__high/captura-interaccion.png" alt="Tras interactuar — high" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N1-tiro-oblicuo__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0184</li>
+        <li><strong>Tiempo total:</strong> 115.1s (código a los 98.4s)</li>
+        <li><strong>Tokens:</strong> 3.696 prompt (0 cacheados) + 29.809 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 26.472 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin defectos: física exacta (máximo en 45°), cinco blancos con tres tiros cada uno, detección de acierto y reinicio; funciona igual en tablet.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>max</h3>
+    <div class="capturas">
+        <figure><img src="N1-tiro-oblicuo__max/captura-escritorio.png" alt="Escritorio — max" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__max/captura-tablet.png" alt="Tablet — max" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N1-tiro-oblicuo__max/captura-interaccion.png" alt="Tras interactuar — max" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N1-tiro-oblicuo__max/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0246</li>
+        <li><strong>Tiempo total:</strong> 151.4s (código a los 132.7s)</li>
+        <li><strong>Tokens:</strong> 3.696 prompt (0 cacheados) + 40.114 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 29.460 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin defectos: física exacta, cinco niveles con dificultad creciente y muros como obstáculo, trayectorias previas para comparar.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>N2-revolucion-de-mayo <span class="etiqueta-tipo">normal</span></h2>
+    <p class="materia">Ciencias Sociales, 5.º grado</p>
+    <p class="texto-prompt">“quiero algo para trabajar la revolucion de mayo con 5to grado, que sea interactivo y que los chicos tengan que tomar decisiones como si fueran vecinos de buenos aires en 1810”</p>
+    <details><summary>Checklist (4)</summary><ul><li>Plantea situaciones de 1810 desde la mirada de un vecino</li><li>Las decisiones tienen consecuencias visibles</li><li>Los datos históricos son correctos (fechas, Cabildo abierto, Primera Junta)</li><li>El lenguaje es adecuado para chicos de 10 u 11 años</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>none</h3>
+    <div class="capturas">
+        <figure><img src="N2-revolucion-de-mayo__none/captura-escritorio.png" alt="Escritorio — none" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N2-revolucion-de-mayo__none/captura-tablet.png" alt="Tablet — none" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N2-revolucion-de-mayo__none/captura-interaccion.png" alt="Tras interactuar — none" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N2-revolucion-de-mayo__none/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0041</li>
+        <li><strong>Tiempo total:</strong> 23.8s (código a los 0.9s)</li>
+        <li><strong>Tokens:</strong> 3.672 prompt (3.328 cacheados) + 6.674 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 28.866 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Datos históricos correctos (Cabildo abierto 22/5, junta con Cisneros 24/5, Primera Junta 25/5 con Saavedra), buena devolución por opción. Las decisiones no ramifican la historia.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>low</h3>
+    <div class="capturas">
+        <figure><img src="N2-revolucion-de-mayo__low/captura-escritorio.png" alt="Escritorio — low" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N2-revolucion-de-mayo__low/captura-tablet.png" alt="Tablet — low" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N2-revolucion-de-mayo__low/captura-interaccion.png" alt="Tras interactuar — low" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N2-revolucion-de-mayo__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0072</li>
+        <li><strong>Tiempo total:</strong> 48.2s (código a los 35.2s)</li>
+        <li><strong>Tokens:</strong> 3.692 prompt (3.328 cacheados) + 11.828 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 22.351 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Muy buena devolución por opción y resumen final. Error de fecha: ubica la junta presidida por Cisneros el 23 de mayo (fue el 24).</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <div class="capturas">
+        <figure><img src="N2-revolucion-de-mayo__high/captura-escritorio.png" alt="Escritorio — high" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N2-revolucion-de-mayo__high/captura-tablet.png" alt="Tablet — high" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N2-revolucion-de-mayo__high/captura-interaccion.png" alt="Tras interactuar — high" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N2-revolucion-de-mayo__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0146</li>
+        <li><strong>Tiempo total:</strong> 87.8s (código a los 77.0s)</li>
+        <li><strong>Tokens:</strong> 3.692 prompt (3.328 cacheados) + 24.230 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 20.729 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Composición de la Primera Junta exacta y multitud que crece en la plaza. Las decisiones no ramifican: hay que elegir la opción correcta para avanzar.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>N3-past-simple-present-perfect <span class="etiqueta-tipo">normal</span></h2>
+    <p class="materia">Inglés, 2.º año secundaria (colegio bilingüe)</p>
+    <p class="texto-prompt">“a game for 2nd year secondary to practise past simple vs present perfect, with sentences they have to complete and some feedback when they get it wrong”</p>
+    <details><summary>Checklist (4)</summary><ul><li>Tiene oraciones para completar con past simple o present perfect</li><li>La corrección es gramaticalmente correcta (claves: ago, yesterday, since, for, ever, already)</li><li>Da una explicación cuando la respuesta es incorrecta</li><li>Tiene puntaje o progreso</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>none</h3>
+    <div class="capturas">
+        <figure><img src="N3-past-simple-present-perfect__none/captura-escritorio.png" alt="Escritorio — none" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N3-past-simple-present-perfect__none/captura-tablet.png" alt="Tablet — none" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N3-past-simple-present-perfect__none/captura-interaccion.png" alt="Tras interactuar — none" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N3-past-simple-present-perfect__none/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0020</li>
+        <li><strong>Tiempo total:</strong> 11.0s (código a los 1.1s)</li>
+        <li><strong>Tokens:</strong> 3.658 prompt (3.328 cacheados) + 3.254 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 18.288 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Un ítem no tiene ninguna pista temporal en inglés y otro tiene los datos mal armados (&#39;I have lost just lost my keys&#39;); el hueco nunca se completa con la respuesta.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>low</h3>
+    <div class="capturas">
+        <figure><img src="N3-past-simple-present-perfect__low/captura-escritorio.png" alt="Escritorio — low" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N3-past-simple-present-perfect__low/captura-tablet.png" alt="Tablet — low" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N3-past-simple-present-perfect__low/captura-interaccion.png" alt="Tras interactuar — low" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N3-past-simple-present-perfect__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0054</li>
+        <li><strong>Tiempo total:</strong> 33.8s (código a los 23.4s)</li>
+        <li><strong>Tokens:</strong> 3.678 prompt (3.328 cacheados) + 8.827 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 19.633 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> La interfaz más cuidada, con repaso de errores al final, pero un ítem está roto: muestra &#39;I have / been never to New York&#39;.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <div class="capturas">
+        <figure><img src="N3-past-simple-present-perfect__high/captura-escritorio.png" alt="Escritorio — high" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="N3-past-simple-present-perfect__high/captura-tablet.png" alt="Tablet — high" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="N3-past-simple-present-perfect__high/captura-interaccion.png" alt="Tras interactuar — high" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="N3-past-simple-present-perfect__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0114</li>
+        <li><strong>Tiempo total:</strong> 73.2s (código a los 65.7s)</li>
+        <li><strong>Tokens:</strong> 3.678 prompt (3.328 cacheados) + 18.915 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 17.534 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Diez ítems gramaticalmente correctos con explicación en cada respuesta; solo falta un ítem con &#39;for&#39;.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>D1-fracciones-equivalentes <span class="etiqueta-tipo">detallado</span></h2>
+    <p class="materia">Matemática, 4.º grado · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“Para 4to grado, estamos trabajando fracciones equivalentes. Quiero dos barras de chocolate una arriba de la otra. En cada barra el alumno elige en cuántas partes dividirla (de 2 a 12) y toca las partes para pintarlas. Al costado de cada barra se ve la fracción que quedó (por ejemplo 3/4). Cuando las dos barras representan la misma cantidad aparece un mensaje de que son equivalentes y las barras se marcan en verde. Abajo, tres desafíos en orden: 1) encontrá una fracción equivalente a 1/2 con denominador 6, 2) encontrá una equivalente a 3/4 con denominador 8, 3) encontrá una equivalente a 2/3 que no tenga denominador 3. Letras grandes, colores suaves, y que funcione bien en tablet con el dedo.”</p>
+    <details><summary>Checklist (5)</summary><ul><li>Dos barras apiladas, divisibles de 2 a 12 partes</li><li>Tocar una parte la pinta o despinta y la fracción se actualiza</li><li>Detecta la equivalencia con aritmética correcta (no por aproximación visual)</li><li>Los tres desafíos existen, van en orden y se validan bien (3/6, 6/8, y 4/6, 6/9 u 8/12)</li><li>Botones y partes cómodos para el dedo</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>none</h3>
+    <div class="capturas">
+        <figure><img src="D1-fracciones-equivalentes__none/captura-escritorio.png" alt="Escritorio — none" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__none/captura-tablet.png" alt="Tablet — none" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__none/captura-interaccion.png" alt="Tras interactuar — none" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D1-fracciones-equivalentes__none/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0028</li>
+        <li><strong>Tiempo total:</strong> 14.5s (código a los 1.0s)</li>
+        <li><strong>Tokens:</strong> 3.830 prompt (3.328 cacheados) + 4.462 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 21.633 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Los desafíos se resuelven escribiendo en campos de texto desconectados de las barras, con el denominador ya cargado; la línea de fracción tapa un texto.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>low</h3>
+    <div class="capturas">
+        <figure><img src="D1-fracciones-equivalentes__low/captura-escritorio.png" alt="Escritorio — low" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__low/captura-tablet.png" alt="Tablet — low" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__low/captura-interaccion.png" alt="Tras interactuar — low" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D1-fracciones-equivalentes__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0100</li>
+        <li><strong>Tiempo total:</strong> 62.8s (código a los 53.3s)</li>
+        <li><strong>Tokens:</strong> 3.850 prompt (3.328 cacheados) + 16.501 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 18.969 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Sin errores y con aritmética exacta, pero visualmente pobre: no parece chocolate y las partes vacías casi no se distinguen del fondo.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <div class="capturas">
+        <figure><img src="D1-fracciones-equivalentes__high/captura-escritorio.png" alt="Escritorio — high" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__high/captura-tablet.png" alt="Tablet — high" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__high/captura-interaccion.png" alt="Tras interactuar — high" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D1-fracciones-equivalentes__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0142</li>
+        <li><strong>Tiempo total:</strong> 83.6s (código a los 71.2s)</li>
+        <li><strong>Tokens:</strong> 3.850 prompt (3.328 cacheados) + 23.588 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 23.935 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Lógica exacta y experiencia completa, pero el cartel de &#39;¡Completaste los tres desafíos!&#39; se ve desde el inicio (el atributo hidden choca con la clase flex de Tailwind).</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>max</h3>
+    <div class="capturas">
+        <figure><img src="D1-fracciones-equivalentes__max/captura-escritorio.png" alt="Escritorio — max" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__max/captura-tablet.png" alt="Tablet — max" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D1-fracciones-equivalentes__max/captura-interaccion.png" alt="Tras interactuar — max" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D1-fracciones-equivalentes__max/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0251</li>
+        <li><strong>Tiempo total:</strong> 163.1s (código a los 150.6s)</li>
+        <li><strong>Tokens:</strong> 3.850 prompt (3.328 cacheados) + 41.759 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 22.826 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Validación más estricta de los cuatro, pero arranca con 1/2 y 2/4 ya equivalentes y &#39;Reiniciar barras&#39; no borra los desafíos resueltos.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>D2-osmosis <span class="etiqueta-tipo">detallado</span></h2>
+    <p class="materia">Biología, 1.º año secundaria · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“Para 1er año de secundaria, en biología estamos viendo difusión y ósmosis. Quiero una simulación con un recipiente dividido por una membrana en el medio. Las partículas de agua (azules, chiquitas) y de soluto (naranjas, más grandes) se mueven al azar. Con dos sliders el alumno elige cuánto soluto hay de cada lado, y con un interruptor decide si la membrana deja pasar el soluto o solo el agua. Mostrá un contador de partículas de cada lado y un gráfico simple que vaya mostrando cómo cambia la cantidad de agua de cada lado con el tiempo. Botones de pausa y reiniciar. Antes de arrancar, que aparezca una pregunta de predicción: ¿hacia qué lado va a pasar más agua?, y después de 20 segundos de simulación que le diga si acertó.”</p>
+    <details><summary>Checklist (6)</summary><ul><li>Partículas de dos tipos con movimiento aleatorio</li><li>Sliders de soluto por lado e interruptor de permeabilidad que funcionan</li><li>Con la membrana semipermeable, el agua pasa en neto hacia el lado de más soluto</li><li>Contadores y gráfico que se actualizan en el tiempo</li><li>Pregunta de predicción antes y verificación a los 20 segundos</li><li>Pausa y reinicio funcionan</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>none</h3>
+    <div class="capturas">
+        <figure><img src="D2-osmosis__none/captura-escritorio.png" alt="Escritorio — none" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D2-osmosis__none/captura-tablet.png" alt="Tablet — none" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D2-osmosis__none/captura-interaccion.png" alt="Tras interactuar — none" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D2-osmosis__none/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0052</li>
+        <li><strong>Tiempo total:</strong> 25.5s (código a los 1.1s)</li>
+        <li><strong>Tokens:</strong> 3.831 prompt (3.328 cacheados) + 8.502 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 33.033 caracteres</li>
+      </ul>
+    <details><summary>2 error(es) de consola/página</summary><ul><li>[página, tras interactuar] Cannot read properties of null (reading &#39;setAttribute&#39;)</li><li>[página, tras interactuar] Cannot read properties of null (reading &#39;setAttribute&#39;)</li></ul></details>
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 1/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Física correcta, pero se congela al pausar y al llegar a los 20 s: busca el &lt;i&gt; del ícono de Lucide, que ya fue reemplazado por un &lt;svg&gt;.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>low</h3>
+    <div class="capturas">
+        <figure><img src="D2-osmosis__low/captura-escritorio.png" alt="Escritorio — low" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D2-osmosis__low/captura-tablet.png" alt="Tablet — low" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D2-osmosis__low/captura-interaccion.png" alt="Tras interactuar — low" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D2-osmosis__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0258</li>
+        <li><strong>Tiempo total:</strong> 170.7s (código a los 150.8s)</li>
+        <li><strong>Tokens:</strong> 3.851 prompt (3.328 cacheados) + 42.795 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 31.537 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin defectos: el agua pasa hacia el lado con más soluto y el veredicto compara la predicción con lo que realmente ocurrió.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <div class="capturas">
+        <figure><img src="D2-osmosis__high/captura-escritorio.png" alt="Escritorio — high" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D2-osmosis__high/captura-tablet.png" alt="Tablet — high" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D2-osmosis__high/captura-interaccion.png" alt="Tras interactuar — high" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D2-osmosis__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0265</li>
+        <li><strong>Tiempo total:</strong> 170.7s (código a los 152.6s)</li>
+        <li><strong>Tokens:</strong> 3.851 prompt (3.328 cacheados) + 43.982 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 30.351 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Física correcta, pero &#39;Reiniciar&#39; no vuelve a la pregunta de predicción y el fondo del lienzo se oscurece hasta quedar casi negro.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>max</h3>
+    <div class="capturas">
+        <figure><img src="D2-osmosis__max/captura-escritorio.png" alt="Escritorio — max" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D2-osmosis__max/captura-tablet.png" alt="Tablet — max" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D2-osmosis__max/captura-interaccion.png" alt="Tras interactuar — max" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D2-osmosis__max/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0582</li>
+        <li><strong>Tiempo total:</strong> 420.0s (código a los 398.5s)</li>
+        <li><strong>Tokens:</strong> 3.851 prompt (3.328 cacheados) + 96.857 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 32.998 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin defectos: física real, gráfico en vivo y veredicto a los 20 s; se adapta bien a tablet.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+<section class="prompt">
+    <h2>D3-media-mediana-moda <span class="etiqueta-tipo">detallado</span></h2>
+    <p class="materia">Matemática, 1.º año secundaria · pide lógica/cálculo correcto</p>
+    <p class="texto-prompt">“Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.”</p>
+    <details><summary>Checklist (5)</summary><ul><li>11 datos de ejemplo entre 140 y 170</li><li>Los puntos se arrastran y todo se recalcula en vivo</li><li>Media, mediana y moda calculadas bien (incluye cantidad par de datos y varias modas)</li><li>Agregar y quitar datos funciona</li><li>Los tres desafíos se validan automáticamente y bien</li></ul></details>
+    <div class="tarjetas">
+      <article class="tarjeta">
+    <h3>none</h3>
+    <div class="capturas">
+        <figure><img src="D3-media-mediana-moda__none/captura-escritorio.png" alt="Escritorio — none" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__none/captura-tablet.png" alt="Tablet — none" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__none/captura-interaccion.png" alt="Tras interactuar — none" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D3-media-mediana-moda__none/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0047</li>
+        <li><strong>Tiempo total:</strong> 23.6s (código a los 1.0s)</li>
+        <li><strong>Tokens:</strong> 3.829 prompt (3.328 cacheados) + 7.739 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 32.205 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 0/2</li>
+        <li><strong>Cumple el pedido:</strong> 1/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 1/2</li>
+        <li><strong>Nota:</strong> Los puntos no se pueden arrastrar con mouse, dedo ni teclado: la capa de líneas tapa todos los clics. Además dibuja una sola línea de moda cuando hay dos.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>low</h3>
+    <div class="capturas">
+        <figure><img src="D3-media-mediana-moda__low/captura-escritorio.png" alt="Escritorio — low" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__low/captura-tablet.png" alt="Tablet — low" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__low/captura-interaccion.png" alt="Tras interactuar — low" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D3-media-mediana-moda__low/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0188</li>
+        <li><strong>Tiempo total:</strong> 118.6s (código a los 102.6s)</li>
+        <li><strong>Tokens:</strong> 3.849 prompt (3.328 cacheados) + 31.125 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 26.436 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Cálculos correctos, pero un desafío queda marcado como logrado aunque la situación final ya no lo cumpla (se valida en cada paso intermedio del arrastre).</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>high</h3>
+    <div class="capturas">
+        <figure><img src="D3-media-mediana-moda__high/captura-escritorio.png" alt="Escritorio — high" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__high/captura-tablet.png" alt="Tablet — high" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__high/captura-interaccion.png" alt="Tras interactuar — high" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D3-media-mediana-moda__high/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0210</li>
+        <li><strong>Tiempo total:</strong> 141.5s (código a los 126.1s)</li>
+        <li><strong>Tokens:</strong> 3.849 prompt (3.328 cacheados) + 34.924 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 26.265 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 2/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Sin defectos: casos par, multimodal y sin moda correctos, desafíos validados sin errores de coma flotante, arrastre con mouse y dedo.</li>
+      </ul>
+  </article>
+<article class="tarjeta">
+    <h3>max</h3>
+    <div class="capturas">
+        <figure><img src="D3-media-mediana-moda__max/captura-escritorio.png" alt="Escritorio — max" loading="lazy"><figcaption>Escritorio</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__max/captura-tablet.png" alt="Tablet — max" loading="lazy"><figcaption>Tablet</figcaption></figure>
+        <figure><img src="D3-media-mediana-moda__max/captura-interaccion.png" alt="Tras interactuar — max" loading="lazy"><figcaption>Tras interactuar</figcaption></figure>
+      </div>
+    <p><a class="abrir" href="D3-media-mediana-moda__max/recurso.html" target="_blank" rel="noopener">Abrir recurso ↗</a></p>
+    <ul class="metricas">
+        <li><strong>Costo:</strong> USD 0.0392</li>
+        <li><strong>Tiempo total:</strong> 249.2s (código a los 228.6s)</li>
+        <li><strong>Tokens:</strong> 3.849 prompt (3.328 cacheados) + 65.147 salida</li>
+        <li><strong>Llamadas al motor:</strong> 1</li>
+        <li><strong>Largo del HTML:</strong> 31.282 caracteres</li>
+      </ul>
+    
+    
+    
+    <h4>Rúbrica manual</h4>
+    <ul class="rubrica">
+        <li><strong>Funciona:</strong> 2/2</li>
+        <li><strong>Cumple el pedido:</strong> 2/2</li>
+        <li><strong>Lógica correcta:</strong> 1/2</li>
+        <li><strong>Calidad de UI:</strong> 2/2</li>
+        <li><strong>Nota:</strong> Motor estadístico correcto, pero los desafíos quedan trabados como logrados y un movimiento válido de un solo dato puede rechazarse.</li>
+      </ul>
+  </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

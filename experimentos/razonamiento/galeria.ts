@@ -383,7 +383,7 @@ async function main(): Promise<void> {
   const rutaIndex = path.join(carpetaEtiqueta, 'index.html');
   await writeFile(rutaIndex, html, 'utf8');
   console.log(`✔ galería escrita en ${rutaIndex}`);
-  console.log(`  Servila con: python3 -m http.server 8000 --directory ${carpetaEtiqueta}`);
+  console.log(`  Servila con: python3 -m http.server 8765 --directory ${carpetaEtiqueta}`);
 }
 
 await main();

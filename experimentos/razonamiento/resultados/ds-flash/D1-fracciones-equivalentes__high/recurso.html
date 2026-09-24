@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- plan: tema=pizarron | estructura=simulador de dos barras de chocolate + 3 desafíos | lo central=comparar la cantidad pintada en cada barra para descubrir fracciones equivalentes -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="pizarron">
+<!-- kodu-kit:v1:inicio tema=pizarron -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#24362e","black":"#f1efe6","fondo":"#1d2b25","superficie":"#24362e","tinta":"#f1efe6","suave":"#a9b8ad","linea":"#3a5046","acento":"#f4c95d","acento2":"#8ecae6","exito":"#9bd89a","error":"#f4978e","slate":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"gray":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"zinc":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"neutral":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"stone":{"50":"#24322b","100":"#2b3832","200":"#37433c","300":"#4a554e","400":"#6a736b","500":"#8a9088","600":"#a7aba2","700":"#c2c4bb","800":"#d5d5cc","900":"#e3e2d9","950":"#eae8df"},"blue":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"indigo":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"violet":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"purple":{"50":"#30392c","100":"#3f4531","200":"#5c5a3a","300":"#867945","400":"#bba052","500":"#f4c95d","600":"#f4c95d","700":"#f4d07b","800":"#f3d794","900":"#f3deaa","950":"#f2e3bc"},"sky":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"cyan":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"teal":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"yellow":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"amber":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"orange":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"pink":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"rose":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"fuchsia":{"50":"#273936","100":"#2f4443","200":"#3e595d","300":"#547983","400":"#70a0b3","500":"#8ecae6","600":"#8ecae6","700":"#a1d1e6","800":"#b3d8e7","900":"#c3dee7","950":"#d0e3e7"},"green":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"emerald":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"lime":{"50":"#283a30","100":"#314638","200":"#425d48","300":"#5a7f5f","400":"#7aab7c","500":"#9bd89a","600":"#9bd89a","700":"#abdca8","800":"#bbe1b5","900":"#c9e4c2","950":"#d5e8cc"},"red":{"50":"#31352e","100":"#413e36","200":"#5d4c44","300":"#876259","400":"#bc7c73","500":"#f4978e","600":"#f4978e","700":"#f5a79e","800":"#f6b7ad","900":"#f5c5bb","950":"#f5d2c8"}},"fontFamily":{"display":["Kalam","ui-sans-serif","system-ui","sans-serif"],"body":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"],"sans":["\"Atkinson Hyperlegible\"","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(241, 239, 230, 0.06), 0 1px 1px -1px rgba(241, 239, 230, 0.04)","DEFAULT":"0 4px 10px rgba(241, 239, 230, 0.1), 0 2px 4px -2px rgba(241, 239, 230, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#1d2b25;--superficie:#24362e;--tinta:#f1efe6;--suave:#a9b8ad;--linea:#3a5046;--acento:#f4c95d;--acento2:#8ecae6;--exito:#9bd89a;--error:#f4978e;color-scheme:dark}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Kalam,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Fracciones equivalentes</title>
+<style>
+  :root{
+    --choco-vacio:#f1e3ca;
+    --choco-lleno:#7a4a25;
+    --choco-borde:#5b3717;
+    --choco-bandeja:#dcc6a4;
+  }
+  .panel{
+    background:var(--superficie);
+    border:2px solid var(--linea);
+    border-radius:20px;
+    padding:clamp(16px,3vw,28px);
+  }
+  .barra-bloque{
+    padding:12px;
+    border-radius:16px;
+    transition:box-shadow .2s ease;
+  }
+  .barra-bloque.equiv{ box-shadow:0 0 0 4px var(--exito); }
+  .barra{
+    display:flex;
+    gap:3px;
+    flex:1 1 0;
+    min-width:0;
+    height:clamp(66px,13vw,104px);
+    padding:6px;
+    border-radius:14px;
+    background:var(--choco-bandeja);
+    box-shadow:inset 0 3px 8px rgba(60,40,20,.28);
+  }
+  .parte{
+    flex:1 1 0;
+    min-width:0;
+    padding:0;
+    border:2px solid var(--choco-borde);
+    border-radius:8px;
+    background:var(--choco-vacio);
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    transition:background-color .12s ease, transform .08s ease;
+  }
+  .parte.lleno{ background:var(--choco-lleno); }
+  .parte:active{ transform:scale(.96); }
+  .parte:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+  .frac{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+    min-width:3.6rem;
+    font-weight:800;
+    line-height:1;
+    color:var(--tinta);
+  }
+  .frac .num,.frac .den{ font-size:clamp(1.9rem,5vw,2.7rem); }
+  .frac .linea-frac{ display:block; width:100%; height:5px; border-radius:3px; background:currentColor; margin:6px 0; }
+  .stepper-btn{
+    width:3.1rem;height:3.1rem;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:14px;border:2px solid var(--linea);
+    background:var(--superficie);color:var(--tinta);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    transition:background-color .15s ease,color .15s ease;
+  }
+  .stepper-btn svg{ width:1.6rem;height:1.6rem; }
+  .stepper-btn:not(:disabled):hover{ background:var(--acento);color:var(--superficie); }
+  .stepper-btn:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+  .stepper-btn:disabled{ opacity:.35;cursor:default; }
+  .stepper-val{ font-size:1.9rem;font-weight:800;min-width:2.8rem;text-align:center; }
+  .btn-secundario{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.6rem 1.1rem;border-radius:14px;border:2px solid var(--linea);
+    background:var(--superficie);color:var(--tinta);
+    font-size:1.05rem;font-weight:700;min-height:3.1rem;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    transition:background-color .15s ease,color .15s ease;
+  }
+  .btn-secundario svg{ width:1.5rem;height:1.5rem; }
+  .btn-secundario:hover{ background:var(--acento);color:var(--superficie); }
+  .btn-secundario:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+  .estado{
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+    font-size:clamp(1.1rem,2.6vw,1.5rem);font-weight:700;
+    text-align:center;min-height:2.6rem;
+  }
+  .estado svg{ width:1.9rem;height:1.9rem;flex:none; }
+  .estado.equiv{ color:var(--exito); }
+  .btn-comprobar{
+    background:var(--acento);color:var(--superficie);
+    font-size:1.15rem;font-weight:700;
+    padding:.7rem 1.4rem;border:none;border-radius:14px;
+    min-height:3.1rem;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    transition:filter .15s ease;
+  }
+  .btn-comprobar:not(:disabled):hover{ filter:brightness(1.1); }
+  .btn-comprobar:focus-visible{ outline:3px solid var(--tinta); outline-offset:2px; }
+  .btn-comprobar:disabled{ opacity:.4;cursor:default; }
+  .desafio{
+    background:var(--superficie);
+    border:2px solid var(--linea);
+    border-radius:18px;
+    padding:clamp(14px,2.5vw,22px);
+    transition:border-color .2s ease;
+  }
+  .desafio.resuelto{ border-color:var(--exito); }
+  .num-desafio{
+    flex:none;width:2.7rem;height:2.7rem;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:999px;background:var(--acento);color:var(--superficie);
+    font-weight:800;font-size:1.35rem;
+  }
+  .desafio.resuelto .num-desafio{ background:var(--exito); }
+  .chk{ color:var(--exito); flex:none; }
+  .chk svg{ width:1.9rem;height:1.9rem; }
+  .feedback{ margin-top:.7rem;font-size:1.15rem;font-weight:700; }
+  .feedback.ok{ color:var(--exito); }
+  .feedback.no{ color:var(--error); }
+</style>
+</head>
+<body class="bg-fondo text-tinta min-h-screen">
+
+<header class="max-w-5xl mx-auto px-4 pt-8 pb-5">
+  <h1 class="font-display text-3xl sm:text-4xl font-bold">Fracciones equivalentes</h1>
+  <p class="text-lg sm:text-xl text-suave mt-2">Dividí las barras, tocá las partes para pintar y compará cuánto chocolate hay en cada una.</p>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 pb-14">
+
+  <section class="panel" aria-label="Barras de chocolate">
+    <div class="flex justify-end mb-3">
+      <button type="button" id="reiniciar" class="btn-secundario" aria-label="Reiniciar las barras">
+        <i data-lucide="rotate-ccw"></i><span>Reiniciar</span>
+      </button>
+    </div>
+
+    <div class="space-y-4">
+
+      <div class="barra-bloque" id="bloque0">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+          <h2 class="font-display text-xl font-bold">Barra 1</h2>
+          <div class="flex items-center gap-2">
+            <span class="text-suave text-lg">Partes</span>
+            <button type="button" class="stepper-btn" id="menos0" aria-label="Una parte menos en la barra 1"><i data-lucide="minus"></i></button>
+            <span class="stepper-val" id="tot0" aria-live="polite">2</span>
+            <button type="button" class="stepper-btn" id="mas0" aria-label="Una parte más en la barra 1"><i data-lucide="plus"></i></button>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="barra" id="barra0" role="group" aria-label="Barra 1 de chocolate"></div>
+          <div class="frac" id="frac0" role="img" aria-label="Fracción: 0 de 2">
+            <span class="num" id="num0">0</span>
+            <span class="linea-frac"></span>
+            <span class="den" id="den0">2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="barra-bloque" id="bloque1">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+          <h2 class="font-display text-xl font-bold">Barra 2</h2>
+          <div class="flex items-center gap-2">
+            <span class="text-suave text-lg">Partes</span>
+            <button type="button" class="stepper-btn" id="menos1" aria-label="Una parte menos en la barra 2"><i data-lucide="minus"></i></button>
+            <span class="stepper-val" id="tot1" aria-live="polite">4</span>
+            <button type="button" class="stepper-btn" id="mas1" aria-label="Una parte más en la barra 2"><i data-lucide="plus"></i></button>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="barra" id="barra1" role="group" aria-label="Barra 2 de chocolate"></div>
+          <div class="frac" id="frac1" role="img" aria-label="Fracción: 0 de 4">
+            <span class="num" id="num1">0</span>
+            <span class="linea-frac"></span>
+            <span class="den" id="den1">4</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p id="estado" class="estado mt-5" aria-live="polite">
+      <span id="estado-icono" hidden aria-hidden="true"><i data-lucide="check"></i></span>
+      <span id="estado-texto">Pintá partes en las dos barras para comparar.</span>
+    </p>
+  </section>
+
+  <section class="mt-10" aria-labelledby="titulo-desafios">
+    <div class="flex items-end justify-between gap-3 flex-wrap mb-4">
+      <h2 id="titulo-desafios" class="font-display text-2xl sm:text-3xl font-bold">Tres desafíos</h2>
+      <p id="progreso" class="text-suave text-lg font-semibold">0 de 3 completados</p>
+    </div>
+
+    <ol class="space-y-4">
+      <li class="desafio" id="desafio0">
+        <div class="flex items-start gap-4 flex-wrap">
+          <span class="num-desafio">1</span>
+          <p class="text-xl font-semibold flex-1" style="min-width:14rem">Encontrá una fracción equivalente a 1/2 con denominador 6.</p>
+          <div class="flex items-center gap-3">
+            <span class="chk" hidden aria-hidden="true"><i data-lucide="check"></i></span>
+            <button type="button" class="btn-comprobar" data-desafio="0">Comprobar</button>
+          </div>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </li>
+
+      <li class="desafio" id="desafio1">
+        <div class="flex items-start gap-4 flex-wrap">
+          <span class="num-desafio">2</span>
+          <p class="text-xl font-semibold flex-1" style="min-width:14rem">Encontrá una fracción equivalente a 3/4 con denominador 8.</p>
+          <div class="flex items-center gap-3">
+            <span class="chk" hidden aria-hidden="true"><i data-lucide="check"></i></span>
+            <button type="button" class="btn-comprobar" data-desafio="1">Comprobar</button>
+          </div>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </li>
+
+      <li class="desafio" id="desafio2">
+        <div class="flex items-start gap-4 flex-wrap">
+          <span class="num-desafio">3</span>
+          <p class="text-xl font-semibold flex-1" style="min-width:14rem">Encontrá una fracción equivalente a 2/3 que no tenga denominador 3.</p>
+          <div class="flex items-center gap-3">
+            <span class="chk" hidden aria-hidden="true"><i data-lucide="check"></i></span>
+            <button type="button" class="btn-comprobar" data-desafio="2">Comprobar</button>
+          </div>
+        </div>
+        <p class="feedback" aria-live="polite"></p>
+      </li>
+    </ol>
+
+    <div id="final" hidden class="mt-5 flex items-center gap-3 text-exito text-xl font-bold">
+      <i data-lucide="trophy"></i><span>¡Completaste los tres desafíos!</span>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  var MIN = 2, MAX = 12;
+
+  var estado = [
+    { total: 2, llenas: [false, false] },
+    { total: 4, llenas: [false, false, false, false] }
+  ];
+  var resuelto = [false, false, false];
+  var festejado = false;
+
+  function cuenta(b) { return b.llenas.filter(Boolean).length; }
+
+  function crearBotones(i) {
+    var cont = document.getElementById('barra' + i);
+    cont.innerHTML = '';
+    for (var k = 0; k < estado[i].total; k++) {
+      (function (k) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'parte';
+        aplicarParte(i, btn, k);
+        btn.addEventListener('click', function () {
+          estado[i].llenas[k] = !estado[i].llenas[k];
+          aplicarParte(i, btn, k);
+          actualizar();
+        });
+        cont.appendChild(btn);
+      })(k);
+    }
+  }
+
+  function aplicarParte(i, btn, k) {
+    var lleno = estado[i].llenas[k];
+    btn.classList.toggle('lleno', lleno);
+    btn.setAttribute('aria-pressed', lleno ? 'true' : 'false');
+    btn.setAttribute('aria-label', 'Barra ' + (i + 1) + ': parte ' + (k + 1) + ' de ' + estado[i].total + ', ' + (lleno ? 'pintada' : 'sin pintar'));
+  }
+
+  function actualizar() {
+    for (var i = 0; i < 2; i++) {
+      var c = cuenta(estado[i]);
+      document.getElementById('num' + i).textContent = c;
+      document.getElementById('den' + i).textContent = estado[i].total;
+      document.getElementById('frac' + i).setAttribute('aria-label', 'Fracción: ' + c + ' de ' + estado[i].total);
+    }
+
+    var p0 = cuenta(estado[0]), t0 = estado[0].total;
+    var p1 = cuenta(estado[1]), t1 = estado[1].total;
+    var eq = p0 > 0 && p1 > 0 && p0 * t1 === p1 * t0;
+
+    document.getElementById('bloque0').classList.toggle('equiv', eq);
+    document.getElementById('bloque1').classList.toggle('equiv', eq);
+    document.getElementById('estado').classList.toggle('equiv', eq);
+    document.getElementById('estado-icono').hidden = !eq;
+
+    var txt = document.getElementById('estado-texto');
+    if (eq) {
+      txt.textContent = 'Son equivalentes: las dos barras tienen la misma cantidad.';
+    } else if (p0 === 0 || p1 === 0) {
+      txt.textContent = 'Pintá partes en las dos barras para comparar.';
+    } else {
+      txt.textContent = 'Las barras no tienen la misma cantidad.';
+    }
+
+    actualizarSteppers();
+  }
+
+  function actualizarSteppers() {
+    for (var i = 0; i < 2; i++) {
+      document.getElementById('menos' + i).disabled = estado[i].total <= MIN;
+      document.getElementById('mas' + i).disabled = estado[i].total >= MAX;
+    }
+  }
+
+  function cambiarTotal(i, delta) {
+    var prev = estado[i].total;
+    var n = prev + delta;
+    if (n < MIN) n = MIN;
+    if (n > MAX) n = MAX;
+    if (n === prev) return;
+
+    if (n > prev) {
+      for (var k = prev; k < n; k++) estado[i].llenas.push(false);
+    } else {
+      estado[i].llenas.length = n;
+    }
+    estado[i].total = n;
+    document.getElementById('tot' + i).textContent = n;
+    crearBotones(i);
+    actualizar();
+  }
+
+  document.getElementById('menos0').addEventListener('click', function () { cambiarTotal(0, -1); });
+  document.getElementById('mas0').addEventListener('click', function () { cambiarTotal(0, 1); });
+  document.getElementById('menos1').addEventListener('click', function () { cambiarTotal(1, -1); });
+  document.getElementById('mas1').addEventListener('click', function () { cambiarTotal(1, 1); });
+
+  document.getElementById('reiniciar').addEventListener('click', function () {
+    estado[0].total = 2; estado[0].llenas = [false, false];
+    estado[1].total = 4; estado[1].llenas = [false, false, false, false];
+    document.getElementById('tot0').textContent = 2;
+    document.getElementById('tot1').textContent = 4;
+    crearBotones(0);
+    crearBotones(1);
+    actualizar();
+  });
+
+  var DESAFIOS = [
+    {
+      test: function (s) { return s.find(function (b) { return b.total === 6 && cuenta(b) === 3; }) || null; },
+      ok: function () { return 'Correcto: 3/6 equivale a 1/2.'; },
+      no: 'Todavía no: buscá 1/2 con 6 partes iguales.'
+    },
+    {
+      test: function (s) { return s.find(function (b) { return b.total === 8 && cuenta(b) === 6; }) || null; },
+      ok: function () { return 'Correcto: 6/8 equivale a 3/4.'; },
+      no: 'Todavía no: buscá 3/4 con 8 partes iguales.'
+    },
+    {
+      test: function (s) { return s.find(function (b) { return b.total >= 6 && b.total % 3 === 0 && cuenta(b) * 3 === b.total * 2; }) || null; },
+      ok: function (b) { return 'Correcto: ' + cuenta(b) + '/' + b.total + ' equivale a 2/3.'; },
+      no: 'Todavía no: 2/3 con un denominador distinto de 3.'
+    }
+  ];
+
+  function comprobar(idx) {
+    if (resuelto[idx]) return;
+    var d = DESAFIOS[idx];
+    var li = document.getElementById('desafio' + idx);
+    var fb = li.querySelector('.feedback');
+    var b = d.test(estado);
+
+    if (b) {
+      resuelto[idx] = true;
+      li.classList.add('resuelto');
+      fb.textContent = d.ok(b);
+      fb.className = 'feedback ok';
+      li.querySelector('.btn-comprobar').disabled = true;
+      li.querySelector('.chk').hidden = false;
+      actualizarProgreso();
+    } else {
+      fb.textContent = d.no;
+      fb.className = 'feedback no';
+    }
+  }
+
+  function actualizarProgreso() {
+    var n = resuelto.filter(Boolean).length;
+    document.getElementById('progreso').textContent = n + ' de 3 completados';
+    if (n === 3 && !festejado) {
+      festejado = true;
+      document.getElementById('final').hidden = false;
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 110, spread: 75, origin: { y: 0.7 } });
+        setTimeout(function () { confetti({ particleCount: 80, spread: 100, origin: { y: 0.6 } }); }, 250);
+      }
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-comprobar'), function (btn) {
+    btn.addEventListener('click', function () { comprobar(Number(btn.dataset.desafio)); });
+  });
+
+  crearBotones(0);
+  crearBotones(1);
+  actualizar();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<!-- plan: tema=recreo | estructura=simulador (dos barras grandes + panel de fracción) y 3 desafíos debajo | lo central=las barras de chocolate dibujadas en SVG/CSS que se pintan con el dedo -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="kodu-tema" content="recreo">
+<!-- kodu-kit:v1:inicio tema=recreo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1b1d3a","fondo":"#fffdf8","superficie":"#ffffff","tinta":"#1b1d3a","suave":"#565a78","linea":"#e7e4ef","acento":"#1f6fe5","acento2":"#ffc233","exito":"#11884b","error":"#d7263d","slate":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"gray":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"zinc":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"neutral":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"stone":{"50":"#f5f3f0","100":"#eae9e8","200":"#dbdadb","300":"#c1c2c7","400":"#9a9ca8","500":"#777a8b","600":"#5a5d73","700":"#41445d","800":"#31344f","900":"#262844","950":"#20233f"},"blue":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"indigo":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"violet":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"purple":{"50":"#e9f0f8","100":"#d7e5f8","200":"#b9d2f6","300":"#8eb6f3","400":"#5a94ed","500":"#1f6fe5","600":"#1f6fe5","700":"#235fc4","800":"#2450a3","900":"#244387","950":"#223770"},"sky":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"cyan":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"teal":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"yellow":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"amber":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"orange":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"pink":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"rose":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"fuchsia":{"50":"#fff8e8","100":"#fff3db","200":"#ffebc3","300":"#ffe0a1","400":"#ffd173","500":"#ffc233","600":"#ffc233","700":"#d1a245","800":"#a4844c","900":"#7e694c","950":"#5f5249"},"green":{"50":"#eaf1e6","100":"#d9e8d7","200":"#bbd7be","300":"#91c09c","400":"#5ca473","500":"#11884b","600":"#11884b","700":"#1a744b","800":"#1e6049","900":"#204f46","950":"#1f4043"},"emerald":{"50":"#eaf1e6","100":"#d9e8d7","200":"#bbd7be","300":"#91c09c","400":"#5ca473","500":"#11884b","600":"#11884b","700":"#1a744b","800":"#1e6049","900":"#204f46","950":"#1f4043"},"lime":{"50":"#eaf1e6","100":"#d9e8d7","200":"#bbd7be","300":"#91c09c","400":"#5ca473","500":"#11884b","600":"#11884b","700":"#1a744b","800":"#1e6049","900":"#204f46","950":"#1f4043"},"red":{"50":"#ffeae4","100":"#fedbd5","200":"#fbc0ba","300":"#f49995","400":"#e76869","500":"#d7263d","600":"#d7263d","700":"#b32d40","800":"#902f42","900":"#722e41","950":"#582b40"}},"fontFamily":{"display":["\"Baloo 2\"","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(27, 29, 58, 0.06), 0 1px 1px -1px rgba(27, 29, 58, 0.04)","DEFAULT":"0 4px 10px rgba(27, 29, 58, 0.1), 0 2px 4px -2px rgba(27, 29, 58, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#fffdf8;--superficie:#ffffff;--tinta:#1b1d3a;--suave:#565a78;--linea:#e7e4ef;--acento:#1f6fe5;--acento2:#ffc233;--exito:#11884b;--error:#d7263d;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Chocolates equivalentes</title>
+<style>
+  :root{
+    --choco: #8a5a3b;
+    --choco-oscuro: #6d452c;
+    --choco-linea: #4e3020;
+    --pintado: #a9714a;
+    --ok: #2f9e5f;
+    --ok-suave: #dff3e6;
+  }
+  html,body{ -webkit-text-size-adjust:100%; }
+  body{ touch-action: manipulation; }
+  .barra{ display:grid; gap:4px; background:var(--choco-oscuro); padding:8px; border-radius:16px; border:4px solid var(--choco-linea); }
+  .parte{
+    -webkit-tap-highlight-color: transparent;
+    background:var(--choco);
+    border:3px solid var(--choco-linea);
+    border-radius:8px;
+    min-height:84px;
+    cursor:pointer;
+    transition: background .15s ease, transform .08s ease;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .parte:active{ transform: scale(.97); }
+  .parte.pintada{ background:var(--pintado); }
+  .parte:focus-visible{ outline:4px solid #1d4ed8; outline-offset:3px; }
+  .barra.equivalente{ border-color:var(--ok); box-shadow:0 0 0 6px var(--ok-suave); }
+  .barra.equivalente .parte.pintada{ background:var(--ok); border-color:#1e6b40; }
+  .fraccion{ font-variant-numeric: tabular-nums; }
+  .fraccion .num{ border-bottom:5px solid currentColor; padding:0 .18em; }
+  .stepper{
+    width:64px; height:64px; border-radius:999px; font-size:2rem; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stepper:disabled{ opacity:.35; }
+  .stepper:focus-visible{ outline:4px solid #1d4ed8; outline-offset:3px; }
+  .desafio.activo{ box-shadow:0 0 0 5px var(--ok-suave); }
+  .desafio.resuelto{ background:var(--ok-suave); }
+</style>
+</head>
+<body class="bg-fondo text-tinta">
+
+<main class="max-w-6xl mx-auto px-4 py-6 md:py-10">
+
+  <h1 class="font-display text-4xl md:text-5xl text-center mb-2">Chocolates equivalentes</h1>
+  <p class="text-center text-2xl md:text-3xl text-suave mb-8">Dividí cada barra y pintá las partes hasta que las dos tengan lo mismo.</p>
+
+  <!-- ======== SIMULADOR ======== -->
+  <section class="grid gap-8 md:gap-10">
+
+    <!-- Barra A -->
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 md:gap-6 items-center">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-display text-3xl md:text-4xl">Barra 1</span>
+          <span id="estadoA" class="text-xl md:text-2xl text-suave"></span>
+        </div>
+        <div id="barraA" class="barra" role="group" aria-label="Barra de chocolate 1"></div>
+      </div>
+      <div class="flex md:flex-col items-center justify-center gap-4 md:gap-3 md:w-56">
+        <div class="text-center">
+          <div id="fracA" class="fraccion text-5xl md:text-6xl font-display leading-none"></div>
+          <div id="txtA" class="text-xl md:text-2xl text-suave mt-2">partes pintadas</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="menosA" class="stepper bg-superficie border-2 border-linea" aria-label="Menos partes en la barra 1">&minus;</button>
+          <span id="cantA" class="text-3xl font-display w-12 text-center">4</span>
+          <button id="masA" class="stepper bg-acento text-superficie border-2 border-acento" aria-label="Más partes en la barra 1">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra B -->
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 md:gap-6 items-center">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-display text-3xl md:text-4xl">Barra 2</span>
+          <span id="estadoB" class="text-xl md:text-2xl text-suave"></span>
+        </div>
+        <div id="barraB" class="barra" role="group" aria-label="Barra de chocolate 2"></div>
+      </div>
+      <div class="flex md:flex-col items-center justify-center gap-4 md:gap-3 md:w-56">
+        <div class="text-center">
+          <div id="fracB" class="fraccion text-5xl md:text-6xl font-display leading-none"></div>
+          <div id="txtB" class="text-xl md:text-2xl text-suave mt-2">partes pintadas</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="menosB" class="stepper bg-superficie border-2 border-linea" aria-label="Menos partes en la barra 2">&minus;</button>
+          <span id="cantB" class="text-3xl font-display w-12 text-center">4</span>
+          <button id="masB" class="stepper bg-acento text-superficie border-2 border-acento" aria-label="Más partes en la barra 2">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje -->
+    <div id="mensaje" class="text-center text-2xl md:text-3xl font-display min-h-[3rem]" role="status" aria-live="polite"></div>
+
+    <div class="text-center">
+      <button id="reiniciar" class="text-xl md:text-2xl px-6 py-3 rounded-2xl bg-superficie border-2 border-linea inline-flex items-center gap-2">
+        <i data-lucide="rotate-ccw"></i> Reiniciar
+      </button>
+    </div>
+  </section>
+
+  <!-- ======== DESAFÍOS ======== -->
+  <section class="mt-12 md:mt-16">
+    <h2 class="font-display text-3xl md:text-4xl mb-6 text-center">Tres desafíos</h2>
+    <div id="desafios" class="grid gap-5"></div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const COLORES = {};
+
+  const barras = {
+    A: { n: 4, pintadas: new Set(), elBarra: document.getElementById('barraA'), elFrac: document.getElementById('fracA'),
+         elCant: document.getElementById('cantA'), elEstado: document.getElementById('estadoA'),
+         elTxt: document.getElementById('txtA'), menos: document.getElementById('menosA'), mas: document.getElementById('masA') },
+    B: { n: 4, pintadas: new Set(), elBarra: document.getElementById('barraB'), elFrac: document.getElementById('fracB'),
+         elCant: document.getElementById('cantB'), elEstado: document.getElementById('estadoB'),
+         elTxt: document.getElementById('txtB'), menos: document.getElementById('menosB'), mas: document.getElementById('masB') }
+  };
+
+  function mcd(a,b){ return b ? mcd(b, a % b) : a; }
+
+  function fraccionTexto(p, n){
+    if(p === 0) return '0';
+    if(p === n) return '1';
+    const d = mcd(p, n);
+    return (p/d) + '/' + (n/d);
+  }
+
+  function dibujarBarra(b){
+    b.elBarra.innerHTML = '';
+    b.elBarra.style.gridTemplateColumns = 'repeat(' + b.n + ', minmax(0,1fr))';
+    for(let i = 0; i < b.n; i++){
+      const p = document.createElement('button');
+      p.type = 'button';
+      p.className = 'parte' + (b.pintadas.has(i) ? ' pintada' : '');
+      p.setAttribute('aria-pressed', b.pintadas.has(i) ? 'true' : 'false');
+      p.setAttribute('aria-label', 'Parte ' + (i+1) + ' de ' + b.n);
+      p.dataset.idx = i;
+      p.addEventListener('click', function(){
+        if(b.pintadas.has(i)) b.pintadas.delete(i); else b.pintadas.add(i);
+        p.classList.toggle('pintada');
+        p.setAttribute('aria-pressed', b.pintadas.has(i) ? 'true' : 'false');
+        actualizar();
+      });
+      b.elBarra.appendChild(p);
+    }
+  }
+
+  function actualizar(){
+    ['A','B'].forEach(function(k){
+      const b = barras[k];
+      b.elCant.textContent = b.n;
+      b.menos.disabled = b.n <= 2;
+      b.mas.disabled = b.n >= 12;
+      b.elFrac.innerHTML = '<span class="num">' + b.pintadas.size + '</span><span>' + b.n + '</span>';
+      b.elTxt.textContent = b.pintadas.size === 1 ? 'parte pintada' : 'partes pintadas';
+      b.elEstado.textContent = b.pintadas.size + ' de ' + b.n;
+    });
+
+    const A = barras.A, B = barras.B;
+    const iguales = A.n > 0 && B.n > 0 && (A.pintadas.size * B.n === B.pintadas.size * A.n) && A.pintadas.size > 0;
+    const msg = document.getElementById('mensaje');
+
+    A.elBarra.classList.toggle('equivalente', iguales);
+    B.elBarra.classList.toggle('equivalente', iguales);
+
+    if(iguales){
+      A.elEstado.textContent = 'equivalente';
+      B.elEstado.textContent = 'equivalente';
+      msg.innerHTML = '<span class="text-[var(--ok)]">¡Son equivalentes! ' +
+        fraccionTexto(A.pintadas.size, A.n) + ' y ' + fraccionTexto(B.pintadas.size, B.n) +
+        ' representan la misma cantidad.</span>';
+    } else if(A.pintadas.size === 0 && B.pintadas.size === 0){
+      msg.textContent = 'Pintá partes en las dos barras para comparar.';
+    } else {
+      msg.textContent = 'Todavía no son equivalentes. Probá cambiar las partes pintadas.';
+    }
+
+    chequearDesafios();
+  }
+
+  function cambiarPartes(k, delta){
+    const b = barras[k];
+    const nuevo = Math.min(12, Math.max(2, b.n + delta));
+    if(nuevo === b.n) return;
+    b.n = nuevo;
+    b.pintadas = new Set([...b.pintadas].filter(function(i){ return i < nuevo; }));
+    dibujarBarra(b);
+    actualizar();
+  }
+
+  barras.A.menos.addEventListener('click', function(){ cambiarPartes('A', -1); });
+  barras.A.mas.addEventListener('click', function(){ cambiarPartes('A', 1); });
+  barras.B.menos.addEventListener('click', function(){ cambiarPartes('B', -1); });
+  barras.B.mas.addEventListener('click', function(){ cambiarPartes('B', 1); });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    ['A','B'].forEach(function(k){
+      barras[k].n = 4;
+      barras[k].pintadas = new Set();
+      dibujarBarra(barras[k]);
+    });
+    actualizar();
+  });
+
+  /* ---------- DESAFÍOS ---------- */
+  const desafios = [
+    { id:1, texto:'Encontrá una fracción equivalente a 1/2 con denominador 6.', num:1, den:2, denFijo:6, prohibido:null },
+    { id:2, texto:'Encontrá una fracción equivalente a 3/4 con denominador 8.', num:3, den:4, denFijo:8, prohibido:null },
+    { id:3, texto:'Encontrá una fracción equivalente a 2/3 que no tenga denominador 3.', num:2, den:3, denFijo:null, prohibido:3 }
+  ];
+
+  const cont = document.getElementById('desafios');
+  desafios.forEach(function(d, idx){
+    const card = document.createElement('div');
+    card.className = 'desafio rounded-2xl border-2 border-linea bg-superficie p-5 md:p-6';
+    card.dataset.idx = idx;
+    card.innerHTML =
+      '<div class="flex items-start gap-4">' +
+        '<div class="font-display text-4xl md:text-5xl text-acento leading-none">' + d.id + '</div>' +
+        '<div class="flex-1">' +
+          '<p class="text-2xl md:text-3xl mb-4">' + d.texto + '</p>' +
+          '<div class="flex flex-wrap items-center gap-3 md:gap-4">' +
+            '<div class="flex flex-col items-center">' +
+              '<input class="num inp w-24 md:w-28 text-center text-3xl md:text-4xl font-display bg-fondo border-2 border-linea rounded-xl py-2" inputmode="numeric" aria-label="Numerador del desafío ' + d.id + '">' +
+              '<div class="w-24 md:w-28 h-1.5 bg-tinta rounded my-2"></div>' +
+              '<input class="den inp w-24 md:w-28 text-center text-3xl md:text-4xl font-display bg-fondo border-2 border-linea rounded-xl py-2" inputmode="numeric" aria-label="Denominador del desafío ' + d.id + '"' + (d.denFijo ? ' value="' + d.denFijo + '" readonly' : '') + '>' +
+            '</div>' +
+            '<button class="verificar text-xl md:text-2xl px-5 py-3 rounded-2xl bg-acento text-superficie">Verificar</button>' +
+            '<span class="feedback text-xl md:text-2xl" role="status" aria-live="polite"></span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    cont.appendChild(card);
+  });
+
+  function chequearDesafios(){ /* se resuelven con el botón Verificar */ }
+
+  cont.querySelectorAll('.desafio').forEach(function(card){
+    const idx = Number(card.dataset.idx);
+    const d = desafios[idx];
+    const inNum = card.querySelector('.num');
+    const inDen = card.querySelector('.den');
+    const fb = card.querySelector('.feedback');
+    const btn = card.querySelector('.verificar');
+
+    function verificar(){
+      const num = parseInt(inNum.value, 10);
+      const den = parseInt(inDen.value, 10);
+      if(!num || !den || num < 1 || den < 1){
+        fb.textContent = 'Completá los dos números.';
+        fb.style.color = 'var(--error, #c0392b)';
+        return;
+      }
+      const okValor = num * d.den === d.num * den;
+      const okDen = d.denFijo ? (den === d.denFijo) : true;
+      const okProhibido = (d.prohibido === null) ? true : (den !== d.prohibido);
+      const simplificada = (mcd(num, den) === 1);
+
+      if(okValor && okDen && okProhibido){
+        fb.textContent = '¡Correcto! ' + num + '/' + den + ' es equivalente a ' + d.num + '/' + d.den + '.';
+        fb.style.color = 'var(--ok)';
+        card.classList.add('resuelto');
+        card.classList.remove('activo');
+        marcarSiguiente(idx);
+        if(desafios.every(function(_, i){ return cont.querySelector('.desafio[data-idx="' + i + '"]').classList.contains('resuelto'); })){
+          if(window.confetti){
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 } });
+          }
+        }
+      } else if(okValor && !okDen){
+        fb.textContent = 'El valor es correcto, pero el denominador tiene que ser ' + d.denFijo + '.';
+        fb.style.color = 'var(--error, #c0392b)';
+      } else if(okValor && !okProhibido){
+        fb.textContent = 'Es equivalente, pero el denominador no puede ser ' + d.prohibido + '.';
+        fb.style.color = 'var(--error, #c0392b)';
+      } else {
+        fb.textContent = 'Todavía no. Multiplicá el numerador y el denominador por el mismo número.';
+        fb.style.color = 'var(--error, #c0392b)';
+      }
+    }
+
+    btn.addEventListener('click', verificar);
+    [inNum, inDen].forEach(function(inp){
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') verificar(); });
+      inp.addEventListener('input', function(){ inp.value = inp.value.replace(/[^0-9]/g, ''); });
+    });
+  });
+
+  function marcarSiguiente(idx){
+    const cards = cont.querySelectorAll('.desafio');
+    cards.forEach(function(c){ c.classList.remove('activo'); });
+    if(idx + 1 < cards.length) cards[idx + 1].classList.add('activo');
+  }
+
+  cont.querySelector('.desafio[data-idx="0"]').classList.add('activo');
+
+  dibujarBarra(barras.A);
+  dibujarBarra(barras.B);
+  actualizar();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</body>
+</html>

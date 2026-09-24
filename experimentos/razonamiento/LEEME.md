@@ -131,10 +131,10 @@ y volver a correr `galeria.ts` (no hace falta rehacer nada de `correr.ts`/`evalu
 ### Servir la galería en la LAN
 
 ```
-python3 -m http.server 8000 --directory experimentos/razonamiento/resultados/<etiqueta>
+python3 -m http.server 8765 --directory experimentos/razonamiento/resultados/<etiqueta>
 ```
 
-y abrir `http://<ip-de-la-lan>:8000/` desde cualquier dispositivo de la red.
+y abrir `http://<ip-de-la-lan>:8765/` desde cualquier dispositivo de la red.
 
 ## Limpieza al terminar
 
@@ -185,5 +185,18 @@ export PRICE_OUTPUT=2
 npx tsx experimentos/razonamiento/correr.ts --etiqueta prueba-local --niveles none,high --prompts N1-tiro-oblicuo
 npx tsx experimentos/razonamiento/evaluar.ts --etiqueta prueba-local
 npx tsx experimentos/razonamiento/galeria.ts --etiqueta prueba-local
-python3 -m http.server 8000 --directory experimentos/razonamiento/resultados/prueba-local
+python3 -m http.server 8765 --directory experimentos/razonamiento/resultados/prueba-local
 ```
+
+## Evaluación a ciegas
+
+El puerto 8000 lo usa Coolify en esta máquina: por eso los ejemplos usan el 8765.
+
+La primera corrida (`ds-flash`) se evaluó a ciegas. El procedimiento está en `RESULTADOS.md`:
+
+1. Copiar el `recurso.html` de cada nivel a `/tmp/ciego/<promptId>/<letra>.html`, con letras al azar.
+2. Guardar la clave letra → nivel fuera del repo, por ejemplo en `~/.cache/kodu-ciego/clave.json`.
+3. Un evaluador por pedido prueba los recursos en Chromium y puntúa funciona, cumple, lógica y UI de 0 a 2.
+4. Recién después se revela la clave y se carga `resultados/<etiqueta>/evaluacion-manual.json`.
+
+Para comparar otro motor, conviene mezclar sus recursos con los de `ds-flash` en la misma evaluación a ciegas.

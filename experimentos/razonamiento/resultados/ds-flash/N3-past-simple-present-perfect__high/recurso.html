@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!-- plan: tema=cuaderno | estructura=preguntas (una por pantalla, opción múltiple, feedback en el lugar) | lo central=la oración con el hueco que el alumno completa -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kodu-tema" content="cuaderno">
+<!-- kodu-kit:v1:inicio tema=cuaderno -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {"theme":{"colors":{"transparent":"transparent","current":"currentColor","inherit":"inherit","white":"#ffffff","black":"#1f2a44","fondo":"#fbfaf5","superficie":"#ffffff","tinta":"#1f2a44","suave":"#5b6478","linea":"#d9dff0","acento":"#2446c7","acento2":"#f2c230","exito":"#258747","error":"#c43c32","slate":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"gray":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"zinc":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"neutral":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"stone":{"50":"#f1f1ed","100":"#e7e8e6","200":"#d8dadb","300":"#c0c3c8","400":"#9ba0ab","500":"#798190","600":"#5d6679","700":"#454f65","800":"#354058","900":"#2a354e","950":"#242f49"},"blue":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"indigo":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"violet":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"purple":{"50":"#e3e9f3","100":"#d1dbf0","200":"#b0c3eb","300":"#84a0e3","400":"#5176d6","500":"#2446c7","600":"#2446c7","700":"#2342ae","800":"#223e96","900":"#213980","950":"#21356e"},"sky":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"cyan":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"teal":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"yellow":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"amber":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"orange":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"pink":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"rose":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"fuchsia":{"50":"#faf5e5","100":"#faf1d8","200":"#f8e9c1","300":"#f7de9e","400":"#f4d071","500":"#f2c230","600":"#f2c230","700":"#c8a545","800":"#9f894d","900":"#7d7150","950":"#605c4f"},"green":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"emerald":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"lime":{"50":"#e7eee3","100":"#d7e5d4","200":"#bad5bb","300":"#92be98","400":"#61a26f","500":"#258747","600":"#258747","700":"#267649","800":"#26654a","900":"#25564a","950":"#234949"},"red":{"50":"#f8e8e1","100":"#f6d9d1","200":"#f0c0b5","300":"#e69b8e","400":"#d66f61","500":"#c43c32","600":"#c43c32","700":"#a63e3a","800":"#883d3f","900":"#6e3a42","950":"#573744"}},"fontFamily":{"display":["Andika","ui-sans-serif","system-ui","sans-serif"],"body":["Andika","ui-sans-serif","system-ui","sans-serif"],"sans":["Andika","ui-sans-serif","system-ui","sans-serif"]},"borderRadius":{"none":"0px","sm":"4px","DEFAULT":"8px","md":"8px","lg":"12px","xl":"14px","2xl":"16px","3xl":"18px","full":"9999px"},"boxShadow":{"sm":"0 1px 2px rgba(31, 42, 68, 0.06), 0 1px 1px -1px rgba(31, 42, 68, 0.04)","DEFAULT":"0 4px 10px rgba(31, 42, 68, 0.1), 0 2px 4px -2px rgba(31, 42, 68, 0.08)"}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>
+<script>(function () {
+  var dibujoPendiente = false;
+  function dibujarIconos() {
+    dibujoPendiente = false;
+    lucide.createIcons();
+  }
+  function pedirDibujo() {
+    if (dibujoPendiente) return;
+    dibujoPendiente = true;
+    requestAnimationFrame(dibujarIconos);
+  }
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          pedirDibujo();
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { lucide.createIcons(); });
+  } else {
+    lucide.createIcons();
+  }
+})();</script>
+<style>:root{--fondo:#fbfaf5;--superficie:#ffffff;--tinta:#1f2a44;--suave:#5b6478;--linea:#d9dff0;--acento:#2446c7;--acento2:#f2c230;--exito:#258747;--error:#c43c32;color-scheme:light}
+html{font-size:clamp(16px,0.55vw + 11px,20px)}
+html,body{background:var(--fondo);color:var(--tinta)}
+body{font-family:Andika,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Andika,ui-sans-serif,system-ui,sans-serif;text-wrap:balance}
+.lucide{width:1.15em;height:1.15em;vertical-align:-0.2em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<!-- kodu-kit:v1:fin -->
+<title>Past simple or present perfect</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  html,body{min-height:100%}
+  .blank{display:inline-block;min-width:7ch;border-bottom:4px solid currentColor;text-align:center}
+  .opt:focus-visible,#next:focus-visible,#again:focus-visible{outline:3px solid var(--acento,currentColor);outline-offset:3px}
+  @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:scale(1);opacity:1}}
+  .pop{animation:pop .2s ease-out}
+</style>
+</head>
+<body class="bg-fondo text-tinta">
+<main class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-5 py-8 sm:py-12 min-h-screen">
+
+  <section id="quiz" class="flex flex-1 flex-col gap-8" style="display:flex">
+
+    <div class="flex items-center gap-4">
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-linea" aria-hidden="true">
+        <div id="bar" class="h-full w-0 bg-acento transition-all duration-300"></div>
+      </div>
+      <p id="counter" class="whitespace-nowrap text-sm font-semibold tabular-nums text-suave sm:text-base">1 / 10</p>
+      <p id="score" class="whitespace-nowrap text-sm font-semibold tabular-nums text-acento sm:text-base">0 correct</p>
+    </div>
+
+    <p class="text-lg text-suave">Choose the correct form to complete the sentence.</p>
+
+    <h1 id="sentence" class="font-display text-3xl leading-snug sm:text-5xl"></h1>
+
+    <div id="options" class="grid gap-3" role="group" aria-label="Answer options"></div>
+
+    <div id="feedback" class="flex min-h-16 items-start gap-3 text-lg sm:text-xl" aria-live="polite"></div>
+
+    <div class="mt-auto flex justify-end">
+      <button id="next" type="button"
+        class="rounded-xl bg-acento px-8 py-4 text-lg font-semibold text-superficie disabled:cursor-not-allowed disabled:opacity-40"
+        disabled>Next</button>
+    </div>
+  </section>
+
+  <section id="result" class="flex-1 flex-col justify-center gap-8" style="display:none">
+    <div class="flex flex-col gap-3">
+      <h2 id="resultTitle" class="font-display text-4xl sm:text-5xl">Finished</h2>
+      <p id="resultScore" class="text-2xl tabular-nums">0 / 10 correct</p>
+      <p id="resultMsg" class="text-lg text-suave"></p>
+    </div>
+
+    <div class="grid gap-6 border-t border-linea pt-6 sm:grid-cols-2">
+      <div>
+        <h3 class="font-display mb-2 text-xl">Past simple</h3>
+        <p class="text-suave">yesterday, last week, in 2020, ago, when?</p>
+      </div>
+      <div>
+        <h3 class="font-display mb-2 text-xl">Present perfect</h3>
+        <p class="text-suave">already, yet, ever, never, since, for</p>
+      </div>
+    </div>
+
+    <div>
+      <button id="again" type="button"
+        class="rounded-xl bg-acento px-8 py-4 text-lg font-semibold text-superficie">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const QUESTIONS = [
+    { s:"I ___ that film yesterday.", v:"see",
+      o:["saw","have seen","have saw"], c:"saw",
+      w:"Yesterday is finished time: use the past simple." },
+    { s:"She ___ here since 2019.", v:"work",
+      o:["worked","has worked","has work"], c:"has worked",
+      w:"Since 2019 and still true: use the present perfect." },
+    { s:"We ___ our homework yet.", v:"finish",
+      o:["didn't finish","haven't finished","haven't finish"], c:"haven't finished",
+      w:"Yet goes with the present perfect." },
+    { s:"They ___ to the beach last weekend.", v:"go",
+      o:["have gone","went","have went"], c:"went",
+      w:"Last weekend is finished time: use the past simple." },
+    { s:"I ___ in this city all my life.", v:"live",
+      o:["lived","have lived","have live"], c:"have lived",
+      w:"All my life and still true: use the present perfect." },
+    { s:"___ you ever been to Chile?", v:"be",
+      o:["Have","Did","Has"], c:"Have",
+      w:"Experience questions use have plus past participle." },
+    { s:"We ___ dinner already.", v:"eat",
+      o:["have already eaten","already ate","have already ate"], c:"have already eaten",
+      w:"Already goes with the present perfect." },
+    { s:"He ___ his leg in 2020.", v:"break",
+      o:["has broken","broke","has break"], c:"broke",
+      w:"In 2020 is finished time: use the past simple." },
+    { s:"I ___ that film before.", v:"see",
+      o:["have seen","saw","have saw"], c:"have seen",
+      w:"No finished time here: use the present perfect." },
+    { s:"They ___ ten minutes ago.", v:"arrive",
+      o:["have arrived","arrived","have arrive"], c:"arrived",
+      w:"Ago marks finished time: use the past simple." }
+  ];
+
+  const BTN_BASE = "opt w-full rounded-xl border-2 border-linea bg-superficie px-6 py-4 text-left text-xl font-semibold transition-colors hover:border-acento disabled:cursor-default sm:py-5 sm:text-2xl";
+
+  const $ = function(id){ return document.getElementById(id); };
+  const quiz = $("quiz"), result = $("result"), optionsBox = $("options"),
+        nextBtn = $("next"), feedbackBox = $("feedback");
+
+  let deck = [], idx = 0, correctCount = 0, answered = false;
+
+  function shuffle(a){
+    for (let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function withShuffledOptions(q){
+    const items = q.o.map(function(text, i){ return { text: text, ok: text === q.c }; });
+    shuffle(items);
+    return {
+      s: q.s,
+      v: q.v,
+      o: items.map(function(x){ return x.text; }),
+      c: items.map(function(x){ return x.text; }).indexOf(q.c),
+      w: q.w
+    };
+  }
+
+  function start(){
+    deck = shuffle(QUESTIONS.map(withShuffledOptions));
+    idx = 0;
+    correctCount = 0;
+    answered = false;
+    result.style.display = "none";
+    quiz.style.display = "flex";
+    render();
+  }
+
+  function render(){
+    const q = deck[idx];
+    answered = false;
+
+    $("counter").textContent = (idx + 1) + " / " + deck.length;
+    $("score").textContent = correctCount + " correct";
+    $("bar").style.width = (idx / deck.length * 100) + "%";
+
+    const parts = q.s.split("___");
+    $("sentence").innerHTML =
+      esc(parts[0]) +
+      '<span class="blank" id="blank">&nbsp;</span>' +
+      esc(parts[1]) +
+      ' <span class="font-normal text-suave text-2xl sm:text-3xl">(' + esc(q.v) + ')</span>';
+
+    optionsBox.innerHTML = "";
+    q.o.forEach(function(text, i){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = BTN_BASE;
+      b.textContent = text;
+      b.dataset.i = String(i);
+      b.addEventListener("click", function(){ choose(i); });
+      optionsBox.appendChild(b);
+    });
+
+    feedbackBox.innerHTML = "";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === deck.length - 1) ? "See results" : "Next";
+  }
+
+  function setFeedback(ok, why){
+    const color = ok ? "var(--exito, currentColor)" : "var(--error, currentColor)";
+    feedbackBox.innerHTML =
+      '<i data-lucide="' + (ok ? "check" : "x") + '" class="pop mt-1 h-7 w-7 shrink-0" style="color:' + color + '"></i>' +
+      '<p class="pop"><span class="font-semibold ' + (ok ? "text-exito" : "text-error") + '">' +
+      (ok ? "Correct." : "Not quite.") + "</span> " + why + "</p>";
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+  }
+
+  function choose(i){
+    if (answered) return;
+    answered = true;
+
+    const q = deck[idx];
+    const btns = [].slice.call(optionsBox.querySelectorAll(".opt"));
+    btns.forEach(function(b){
+      b.disabled = true;
+      b.classList.remove("hover:border-acento");
+    });
+
+    const blank = $("blank");
+    blank.textContent = q.o[q.c];
+    blank.classList.add("text-exito");
+
+    const right = btns[q.c];
+    right.classList.remove("border-linea");
+    right.classList.add("border-exito", "text-exito");
+
+    if (i === q.c){
+      correctCount++;
+      setFeedback(true, q.w);
+    } else {
+      const wrong = btns[i];
+      wrong.classList.remove("border-linea");
+      wrong.classList.add("border-error", "text-error");
+      setFeedback(false, q.w);
+    }
+
+    $("score").textContent = correctCount + " correct";
+    nextBtn.disabled = false;
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+  }
+
+  function finish(){
+    quiz.style.display = "none";
+    result.style.display = "flex";
+    $("bar").style.width = "100%";
+
+    const total = deck.length;
+    const pct = correctCount / total;
+
+    $("resultScore").textContent = correctCount + " / " + total + " correct";
+
+    if (correctCount === total){
+      $("resultTitle").textContent = "Perfect score";
+      $("resultMsg").textContent = "You used every time marker correctly.";
+    } else if (pct >= 0.8){
+      $("resultTitle").textContent = "Well done";
+      $("resultMsg").textContent = "Look again at the sentences you missed.";
+    } else if (pct >= 0.5){
+      $("resultTitle").textContent = "Good try";
+      $("resultMsg").textContent = "Check the time marker in each sentence.";
+    } else {
+      $("resultTitle").textContent = "Keep practising";
+      $("resultMsg").textContent = "Finished time goes with the past simple.";
+    }
+
+    if (pct >= 0.6 && window.confetti){
+      window.confetti({ particleCount: 120, spread: 75, origin: { y: 0.6 } });
+    }
+  }
+
+  nextBtn.addEventListener("click", function(){
+    if (!answered) return;
+    idx++;
+    if (idx >= deck.length) finish();
+    else render();
+  });
+
+  $("again").addEventListener("click", start);
+
+  document.addEventListener("keydown", function(e){
+    if (quiz.style.display === "none") return;
+    if (!answered){
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= 3){
+        const b = optionsBox.children[n - 1];
+        if (b) b.click();
+      }
+    } else if (e.key === "Enter" && e.target !== nextBtn){
+      e.preventDefault();
+      nextBtn.click();
+    }
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "carpeta": "N1-tiro-oblicuo__low",
+  "evaluadoEn": "2026-09-24T04:11:40.901Z",
+  "cargaOk": true,
+  "errorCarga": null,
+  "consoleErrorsAntes": [],
+  "consoleErrorsDespues": [],
+  "pageErrorsAntes": [],
+  "pageErrorsDespues": [],
+  "requestsFallidos": [],
+  "interaccion": {
+    "rangesEncontrados": 2,
+    "rangesMovidos": 2,
+    "botonesEncontrados": 2,
+    "botonesClickeados": 2,
+    "canvasSvgEncontrados": 5,
+    "tapsRealizados": 4
+  },
+  "capturas": {
+    "escritorio": "captura-escritorio.png",
+    "tablet": "captura-tablet.png",
+    "interaccion": "captura-interaccion.png"
+  }
+}
