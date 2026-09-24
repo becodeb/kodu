@@ -544,8 +544,91 @@ function construirTailwindConfig(tema: Tema): ConfigTailwind {
  * en vez de a `i[data-lucide]`, cada `<svg>` que Lucide inserta dispararía
  * una nueva vuelta — bucle infinito. Filtrar por la etiqueta `i` (Lucide
  * nunca crea elementos `<i>`) corta la cadena ahí.
+ *
+ * Round 2 (`odd/tasks/arnes-robustez.md`, T5) encontró que ese filtro
+ * alcanzaba para no entrar en loop, pero no para dos defectos más:
+ *
+ *  1. `dibujarIconos` de acá abajo llamaba a `lucide.createIcons()` A SECAS
+ *     (`nameAttr` por defecto `data-lucide`), y esa llamada reemplaza
+ *     CUALQUIER `[data-lucide]` bajo `root` — también los `<svg>` que YA
+ *     estaban dibujados. Cualquier ícono nuevo en cualquier parte del
+ *     documento disparaba una vuelta que volvía a reemplazar TODOS los
+ *     íconos ya dibujados por nodos `<svg>` nuevos, dejando conectada
+ *     cualquier referencia JS que el recurso guardara de un ícono anterior.
+ *     Arreglo: `dibujarIconos(root)` marca cada `<i data-lucide>` pendiente
+ *     con un atributo temporal propio (`data-kodu-dibujar`, mismo valor que
+ *     `data-lucide`) y llama a `createIcons({ nameAttr: 'data-kodu-dibujar',
+ *     root: root })` — así SÓLO toca esos `<i>` (un `<svg>` ya dibujado
+ *     nunca tiene `data-kodu-dibujar`) y nunca puede volver a agarrar un
+ *     ícono que ya estaba resuelto. El atributo temporal se saca de los
+ *     `<svg>` resultantes apenas termina (Lucide copia todos los atributos
+ *     del `<i>` original al `<svg>` nuevo, incluido éste).
+ *  2. El dibujo esperaba al próximo frame (`requestAnimationFrame`): un
+ *     script inline que el propio recurso pone justo después del markup del
+ *     ícono (`<i data-lucide="play"></i><script>…</script>`) corría ANTES de
+ *     ese frame y encontraba el `<i>` todavía sin reemplazar. Arreglo:
+ *     dibuja EN EL ACTO dentro del callback del observer (sin rAF) — el
+ *     callback de un `MutationObserver` corre como microtarea, y la spec de
+ *     HTML hace un microtask checkpoint antes de ejecutar un `<script>`
+ *     inline que sigue al markup, así que el `<svg>` ya está puesto cuando
+ *     ese script corre. Se pierde el debounce entre inserciones separadas en
+ *     el tiempo (antes juntaba varias en un solo frame), pero como
+ *     `dibujarIconos` es barato y sólo toca lo pendiente, no hace falta.
+ *
+ * `dibujarIconos` se expone como global "privada" (`window.__koduDibujarIconos`,
+ * fuera de `window.kodu`, la API pública) porque `SCRIPT_KODU` la necesita
+ * también para `kodu.icono()` (mismo motivo: no volver a tocar un hermano ya
+ * dibujado) y este script corre ANTES que `SCRIPT_KODU` en el bloque — no
+ * hay forma de que `SCRIPT_KODU` la reciba salvo por una global compartida.
  */
 const SCRIPT_ICONOS = `(function () {
+  function dibujarIconos(root) {
+    if (!window.lucide || !window.lucide.createIcons) return;
+    var raiz = root || document;
+    var pendientes = raiz.querySelectorAll('i[data-lucide]');
+    if (!pendientes.length) return;
+    for (var i = 0; i < pendientes.length; i++) {
+      pendientes[i].setAttribute('data-kodu-dibujar', pendientes[i].getAttribute('data-lucide'));
+    }
+    try {
+      lucide.createIcons({ nameAttr: 'data-kodu-dibujar', root: raiz });
+    } catch (e) {}
+    var dibujados = raiz.querySelectorAll('[data-kodu-dibujar]');
+    for (var j = 0; j < dibujados.length; j++) dibujados[j].removeAttribute('data-kodu-dibujar');
+  }
+  window.__koduDibujarIconos = dibujarIconos;
+
+  function traeIconoI(nodo) {
+    if (nodo.nodeType !== 1) return false;
+    if (nodo.tagName === 'I' && nodo.hasAttribute('data-lucide')) return true;
+    return typeof nodo.querySelector === 'function' && !!nodo.querySelector('i[data-lucide]');
+  }
+  new MutationObserver(function (mutaciones) {
+    for (var i = 0; i < mutaciones.length; i++) {
+      var agregados = mutaciones[i].addedNodes;
+      for (var j = 0; j < agregados.length; j++) {
+        if (traeIconoI(agregados[j])) {
+          // Sync, sin rAF: ver el punto 2 del comentario de arriba.
+          dibujarIconos(document);
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { dibujarIconos(document); });
+  } else {
+    dibujarIconos(document);
+  }
+})();`;
+
+/**
+ * Texto EXACTO de `SCRIPT_ICONOS` previo a T5 de `arnes-robustez` (con el
+ * debounce por `requestAnimationFrame`), preservado sólo para
+ * `construirBloque(tema, { legado: true })` — igual que `BLOQUES_LEGADO_POR_ID`
+ * más abajo, para que el bloque legado siga siendo byte a byte el mismo.
+ */
+const SCRIPT_ICONOS_LEGADO = `(function () {
   var dibujoPendiente = false;
   function dibujarIconos() {
     dibujoPendiente = false;
@@ -594,13 +677,14 @@ const SCRIPT_ICONOS = `(function () {
  *    ícono (el `<i data-lucide>` sin dibujar o el `<svg data-lucide>` que
  *    Lucide ya dibujó) o un contenedor que lo tiene adentro (un botón); si el
  *    contenedor no tiene ícono, se le agrega uno. Siempre inserta un `<i>`
- *    fresco y lo dibuja EN EL ACTO (no espera al `MutationObserver` de
- *    `SCRIPT_ICONOS`, que corre en el próximo frame): así una secuencia
- *    play→pause→play en el mismo tick queda siempre en el ícono correcto.
- *    Lucide 1.47.0 `createIcons()` no filtra por etiqueta: reemplaza
- *    CUALQUIER `[data-lucide]` que encuentre bajo `root` (también `<svg>` ya
- *    dibujados), por eso conviene pasarle `root` acotado al contenedor y no
- *    al `document` entero.
+ *    fresco y lo dibuja EN EL ACTO llamando a `window.__koduDibujarIconos`
+ *    (la misma rutina que usa el observer de `SCRIPT_ICONOS`, ver su
+ *    comentario para el detalle de round 2/T5): así una secuencia
+ *    play→pause→play en el mismo tick queda siempre en el ícono correcto, Y
+ *    un hermano YA dibujado en el mismo contenedor nunca se vuelve a tocar
+ *    (round 2, T5: antes llamaba directo a `lucide.createIcons({root:
+ *    contenedor})`, que con el `nameAttr` por defecto reemplazaba también
+ *    los `<svg>` hermanos ya dibujados).
  *  - `arrastrar(el, opciones)` — el defecto que más apareció en el blind
  *    test: arrastrar con el mouse funcionaba porque el modelo probó eso, y
  *    con el dedo o el teclado no, porque nunca lo probó. Un solo camino de
@@ -615,11 +699,57 @@ const SCRIPT_ICONOS = `(function () {
  *    propio — si no, un `mover` que hace `setAttribute('cx', p.x)` hacía
  *    saltar el punto a `(paso, 0)` en la primera flecha en vez de moverlo
  *    `paso` unidades desde donde estaba.
+ *
+ *    Round 2 (T6, blind test D3 y el defecto de puntos apilados) agregó un
+ *    MODO UNIDAD además del modo bajo nivel de arriba, y volvió a la propia
+ *    `arrastrar()` dueña de sus entradas para que un mal uso no la rompa:
+ *      - `opciones.alCambiar` (o `min`/`max`) presente activa el modo
+ *        unidad: `arrastrar(el, { area, eje, min, max, paso, valor,
+ *        alCambiar, alSoltar })` reporta un ESCALAR en unidades del
+ *        problema (no píxeles), ya snapeado a `paso` y sin ruido de punto
+ *        flotante, con teclado (flechas + Home/End) y ARIA (`role="slider"`,
+ *        `aria-valuemin/max/now`) de fábrica — así un `mover` que trataba el
+ *        punto como si fuera directamente el valor (`NaN`) o un `paso` en
+ *        píxeles demasiado chico para mover un valor redondeado deja de ser
+ *        posible.
+ *      - El teclado se escucha en captura y llama a
+ *        `stopImmediatePropagation()`: un `keydown` que el propio recurso
+ *        agrega encima (en el mismo elemento o en `document`) ya no puede
+ *        duplicar el movimiento de cada flecha.
+ *      - Con arrastrables superpuestos (puntos apilados), un registro
+ *        compartido entre todas las llamadas a `arrastrar()` elige, en
+ *        `pointerdown`, el de centro más cercano al puntero — no el primero
+ *        del DOM ni el de más arriba en el z-index.
+ *      - El arrastre en curso escucha `pointermove`/`pointerup`/
+ *        `pointercancel` en `window` (no en `el`) mientras está activo: si
+ *        el propio `alCambiar` reemplaza `el` por un clon a mitad de
+ *        arrastre, el arrastre sigue entregando eventos a los MISMOS
+ *        callbacks hasta soltar en vez de cortarse.
+ *      - El modo bajo nivel (`mover`/`soltar` con `p.x`/`p.y` libres en 2D)
+ *        sigue igual, más una red de seguridad: `p` tiene un `valueOf` que
+ *        devuelve `p.x`, así un `mover: function (x) { ... }` que trata todo
+ *        el punto como si fuera un número igual obtiene la coordenada `x`
+ *        en cualquier cuenta aritmética.
  *  - `despues`/`cancelarTemporizadores` (y `cada`, de yapa) — defecto 4: un
  *    `setTimeout` para "la próxima ronda" que ya estaba pedido cuando el
  *    alumno disparó otra ronda encima, y las dos rondas se pisaban. Un solo
  *    `reiniciar()` que llama a `cancelarTemporizadores()` (regla que
  *    BASE_PROMPT agrega en T3) alcanza para limpiar todo lo pendiente.
+ *  - `festejar(opciones)` (round 2, T7) — confetti al resolver, sin que el
+ *    modelo tenga que pegar su propia lógica de canvas ni acordarse de
+ *    cortarla. Usa `window.confetti` si ya está, si no inyecta UN solo
+ *    `<script>` de canvas-confetti por CDN (versión fijada) y dispara ahí
+ *    apenas carga; nunca tira si el CDN falla. `cancelarTemporizadores()`
+ *    (defecto del blind test: confetti que seguía cayendo después de un
+ *    reset, o que festejaba con 0 respuestas correctas) también corta los
+ *    festejos — el ya animando (`confetti.reset()`) y el que todavía
+ *    esperaba a que la librería terminara de cargar (contador de
+ *    generación: un festejo pedido antes del cancelar nunca dispara,
+ *    aunque el `<script>` recién resuelva después).
+ *  - `mezclar(lista)` (round 2, T7) — Fisher-Yates sobre una COPIA (nunca
+ *    toca `lista`), y si el azar da exactamente el mismo orden de entrada
+ *    (longitud >= 2) fuerza un swap: la opción correcta ya no queda
+ *    siempre en la misma posición del blind test.
  *
  * Escrito ES5-a-mano como `SCRIPT_ICONOS` de arriba (mismo motivo: viaja
  * embebido en TODOS los recursos guardados, no pasa por ningún bundler ni
@@ -669,12 +799,15 @@ const SCRIPT_KODU = `(function () {
       if (nodoIcono) contenedor.replaceChild(nuevo, nodoIcono);
       else contenedor.appendChild(nuevo);
 
-      // Dibuja YA, sin esperar al observer de SCRIPT_ICONOS (que corre en el
-      // próximo frame): así una llamada repetida en el mismo tick siempre ve
-      // el resultado de la anterior.
-      if (window.lucide && window.lucide.createIcons) {
-        try { window.lucide.createIcons({ root: contenedor }); } catch (e) {}
-      }
+      // Dibuja YA a través de la MISMA rutina que usa el observer de
+      // SCRIPT_ICONOS (T5, round 2 de arnes-robustez), acotada a
+      // contenedor: así una llamada repetida en el mismo tick siempre ve
+      // el resultado de la anterior, Y un hermano YA dibujado en el mismo
+      // contenedor no se vuelve a tocar (antes llamaba directo a
+      // lucide.createIcons({root: contenedor}) con el nameAttr por defecto
+      // 'data-lucide', que agarraba también los <svg> hermanos ya
+      // dibujados).
+      if (window.__koduDibujarIconos) window.__koduDibujarIconos(contenedor);
 
       // Lucide reemplaza el <i> por un <svg> nuevo (otro nodo): la marca
       // viaja con él (createIcons copia los atributos del <i> original) y
@@ -688,28 +821,163 @@ const SCRIPT_KODU = `(function () {
     }
   }
 
+  // ── kodu.arrastrar (round 2, T6) ─────────────────────────────────────
+  //
+  // Registro compartido de TODOS los elementos arrastrables activos (de
+  // cualquier llamada a arrastrar()), para poder elegir UNO solo cuando dos
+  // se superponen (round 2: con puntos apilados se movía el equivocado).
+  var registroArrastre = [];
+
+  function distanciaAlCentroCuadrado(rect, x, y) {
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var dx = cx - x;
+    var dy = cy - y;
+    return dx * dx + dy * dy;
+  }
+
+  var SELECTOR_CONTROL_INTERACTIVO = 'button, a[href], input, select, textarea, label, [contenteditable]';
+
+  /**
+   * getBoundingClientRect sólo, sin hit-test real, tenía dos fallas
+   * (corrección post-review de T6): un button/input/link que cae
+   * GEOMÉTRICAMENTE adentro del bbox de un arrastrable (pero no es
+   * descendiente suyo) arrancaba un arrastre en vez de dejar pasar el click
+   * — y encima setPointerCapture desviaba el pointerup, así que el click
+   * del control nunca llegaba a dispararse. Y un arrastrable de bbox grande
+   * (una line diagonal, un g, una barra ancha) arrancaba un arrastre con
+   * sólo tocar el espacio vacío adentro de su bbox, lejos de la forma real.
+   * document.elementsFromPoint es la forma correcta: hace hit-test de
+   * verdad (preciso a la forma real en SVG), ya respeta pointer-events:none
+   * por su cuenta, y devuelve TODA la pila de elementos en ese punto — no
+   * sólo el de más arriba — así que un arrastrable debajo de una etiqueta
+   * sin pointer-events:none sigue encontrándose.
+   */
+  function elementoFueGolpeado(el, golpeados) {
+    for (var i = 0; i < golpeados.length; i++) {
+      if (el === golpeados[i] || el.contains(golpeados[i])) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Entre los arrastrables registrados, CONECTADOS y de verdad golpeados por
+   * el puntero (hit-test real, ver el comentario de arriba), gana el de
+   * centro más cercano al puntero — no el que aparece primero en el DOM ni
+   * el de más arriba en el z-index (round 2: con puntos superpuestos, el
+   * arrastre agarraba el equivocado). Empate: se prefiere el que de verdad
+   * recibió el evento (evento.target cae adentro de su subárbol).
+   */
+  function elegirArrastrable(evento) {
+    var golpeados = document.elementsFromPoint(evento.clientX, evento.clientY);
+    var mejor = null;
+    var mejorDist = Infinity;
+    var empatados = [];
+    for (var i = 0; i < registroArrastre.length; i++) {
+      var entrada = registroArrastre[i];
+      if (!entrada.el.isConnected) continue;
+      if (!elementoFueGolpeado(entrada.el, golpeados)) continue;
+      var rect = entrada.el.getBoundingClientRect();
+      var dist = distanciaAlCentroCuadrado(rect, evento.clientX, evento.clientY);
+      if (dist < mejorDist) {
+        mejorDist = dist;
+        mejor = entrada;
+        empatados = [entrada];
+      } else if (dist === mejorDist) {
+        empatados.push(entrada);
+      }
+    }
+    if (empatados.length > 1) {
+      for (var j = 0; j < empatados.length; j++) {
+        if (empatados[j].el.contains(evento.target)) return empatados[j];
+      }
+    }
+    return mejor;
+  }
+
+  // En document y en captura: llega ANTES que cualquier listener propio del
+  // recurso (la captura va de document hacia el target) y elige un único
+  // arrastrable aunque dos estén anidados o superpuestos, así un solo
+  // pointerdown arranca exactamente un arrastre.
+  document.addEventListener('pointerdown', function (evento) {
+    if (evento.button > 0 || evento.isPrimary === false) return;
+
+    // Si lo que de verdad se tocó es un control interactivo (botón, link,
+    // input...) que no es parte de ningún arrastrable registrado, ese
+    // control gana siempre: no arranca ningún arrastre y el click/foco
+    // normal del control sigue su curso sin que setPointerCapture lo desvíe.
+    var interactivo = evento.target && evento.target.closest
+      ? evento.target.closest(SELECTOR_CONTROL_INTERACTIVO)
+      : null;
+    if (interactivo) {
+      var dentroDeUnArrastrable = false;
+      for (var k = 0; k < registroArrastre.length; k++) {
+        if (registroArrastre[k].el.isConnected && registroArrastre[k].el.contains(interactivo)) {
+          dentroDeUnArrastrable = true;
+          break;
+        }
+      }
+      if (!dentroDeUnArrastrable) return;
+    }
+
+    var candidato = elegirArrastrable(evento);
+    if (candidato) candidato.iniciar(evento);
+  }, true);
+
+  function decimalesDe(numero) {
+    var texto = String(numero);
+    var punto = texto.indexOf('.');
+    return punto === -1 ? 0 : texto.length - punto - 1;
+  }
+
+  function redondearA(valor, decimales) {
+    var factor = Math.pow(10, decimales);
+    return Math.round(valor * factor) / factor;
+  }
+
+  /**
+   * Red de seguridad (round 2, T6, blind test D3): un recurso que usa mal la
+   * firma y trata el punto entero como si fuera un número
+   * (mover: function (x) { moverPunto(g, d, x) }, donde x en realidad es
+   * el objeto p) igual obtiene p.x en cualquier contexto numérico
+   * (aritmética, comparación) gracias a este valueOf.
+   */
+  function crearPuntoDrag(x, y, dx, dy, teclado) {
+    return {
+      x: x, y: y, dx: dx, dy: dy, teclado: teclado,
+      valueOf: function () { return this.x; }
+    };
+  }
+
   function arrastrar(el, opciones) {
     opciones = opciones || {};
-    var mover = opciones.mover || function () {};
-    var soltar = opciones.soltar || function () {};
-    var areaFija = opciones.area || null;
-    var paso = opciones.paso || 10;
     var esSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+    // Modo unidad: opciones.alCambiar (o min/max) presente. Ver el
+    // comentario grande de arriba de window.kodu para el resumen.
+    var modoUnidad = typeof opciones.alCambiar === 'function' || opciones.min != null || opciones.max != null;
 
     el.style.touchAction = 'none';
     el.style.cursor = 'grab';
     el.style.userSelect = 'none';
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
 
-    var activo = false;
-    var idPuntero = null;
-    var anterior = null;
-
+    var areaFija = opciones.area || null;
     function area() {
       if (areaFija) return areaFija;
       if (esSvg) return el.ownerSVGElement || (el.closest ? el.closest('svg') : null) || el.parentElement;
       return el.parentElement;
     }
+
+    var activo = false;
+    var idPuntero = null;
+
+    // ── Modo bajo nivel: arrastre libre en 2D, p.x/p.y en coordenadas de
+    // area (unidades de usuario del SVG si area tiene viewBox, vía
+    // getScreenCTM — T4). Sin cambios de comportamiento en round 2.
+    var mover = opciones.mover || function () {};
+    var soltar = opciones.soltar || function () {};
+    var pasoBajoNivel = opciones.paso || 10;
+    var anterior = null;
 
     function coords(evento) {
       var a = area();
@@ -727,69 +995,203 @@ const SCRIPT_KODU = `(function () {
       return { x: evento.clientX - caja.left, y: evento.clientY - caja.top };
     }
 
-    function alBajar(evento) {
-      if (evento.button > 0 || evento.isPrimary === false) return;
-      activo = true;
-      idPuntero = evento.pointerId;
-      anterior = coords(evento);
-      el.style.cursor = 'grabbing';
-      try { el.setPointerCapture(idPuntero); } catch (e) {}
-    }
-
-    function alMover(evento) {
-      if (!activo || evento.pointerId !== idPuntero) return;
-      var actual = coords(evento);
-      var dx = actual.x - anterior.x;
-      var dy = actual.y - anterior.y;
-      anterior = actual;
-      mover({ x: actual.x, y: actual.y, dx: dx, dy: dy, teclado: false });
-    }
-
-    function alSoltar(evento) {
-      if (!activo || evento.pointerId !== idPuntero) return;
-      activo = false;
-      el.style.cursor = 'grab';
-      soltar({ x: anterior.x, y: anterior.y, dx: 0, dy: 0, teclado: false });
-    }
-
     function centroDeEl() {
       var caja = el.getBoundingClientRect();
       return coords({ clientX: caja.left + caja.width / 2, clientY: caja.top + caja.height / 2 });
     }
 
-    function alTecla(evento) {
-      var dx = 0, dy = 0;
-      if (evento.key === 'ArrowLeft') dx = -paso;
-      else if (evento.key === 'ArrowRight') dx = paso;
-      else if (evento.key === 'ArrowUp') dy = -paso;
-      else if (evento.key === 'ArrowDown') dy = paso;
-      else return;
-      if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
-      evento.preventDefault();
-      // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
-      // quedan en las mismas unidades de area que en el camino de puntero
-      // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
-      // hace saltar el punto a (paso,0) en la primera flecha.
-      var centro = centroDeEl();
-      var p = { x: centro.x + dx, y: centro.y + dy, dx: dx, dy: dy, teclado: true };
-      mover(p);
-      soltar(p);
+    // ── Modo unidad: valores de problema (no píxeles) sobre un eje de
+    // area, en coordenadas de CLIENTE puras (getBoundingClientRect, robusto
+    // a viewBox/escala CSS — a diferencia del modo bajo nivel, acá no hace
+    // falta el CTM del SVG porque el resultado es un escalar, no un punto).
+    var eje = opciones.eje === 'y' ? 'y' : 'x';
+    var minU = typeof opciones.min === 'number' ? opciones.min : 0;
+    var maxU = typeof opciones.max === 'number' ? opciones.max : 100;
+    var pasoU = typeof opciones.paso === 'number' && opciones.paso > 0 ? opciones.paso : 1;
+    var decimalesU = decimalesDe(pasoU);
+    var obtenerValor = typeof opciones.valor === 'function' ? opciones.valor : null;
+    var cbAlCambiar = typeof opciones.alCambiar === 'function' ? opciones.alCambiar : function () {};
+    var cbAlSoltarU = typeof opciones.alSoltar === 'function' ? opciones.alSoltar : function () {};
+    var ultimoValorEmitido = minU;
+    var rectAreaInicial = null;
+    var clientInicial = { x: 0, y: 0 };
+    var valorInicialDrag = minU;
+
+    function ajustarUnidad(v) {
+      var pasosDesdeMin = Math.round((v - minU) / pasoU);
+      var ajustado = minU + pasosDesdeMin * pasoU;
+      if (ajustado < minU) ajustado = minU;
+      if (ajustado > maxU) ajustado = maxU;
+      return redondearA(ajustado, decimalesU);
     }
 
-    el.addEventListener('pointerdown', alBajar);
-    el.addEventListener('pointermove', alMover);
-    el.addEventListener('pointerup', alSoltar);
-    el.addEventListener('pointercancel', alSoltar);
-    el.addEventListener('lostpointercapture', alSoltar);
-    el.addEventListener('keydown', alTecla);
+    function actualizarAria(v) {
+      el.setAttribute('aria-valuenow', String(v));
+    }
+
+    function spanPixels(rect) {
+      return eje === 'y' ? rect.height : rect.width;
+    }
+
+    function valorAbsolutoBajoPuntero(rect, clientX, clientY) {
+      var span = spanPixels(rect);
+      if (!span) return minU;
+      var fraccion = eje === 'y'
+        ? (rect.top + rect.height - clientY) / span
+        : (clientX - rect.left) / span;
+      return minU + fraccion * (maxU - minU);
+    }
+
+    if (modoUnidad) {
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'slider');
+      el.setAttribute('aria-valuemin', String(minU));
+      el.setAttribute('aria-valuemax', String(maxU));
+      var valorInicialAria = obtenerValor ? Number(obtenerValor()) : NaN;
+      actualizarAria(ajustarUnidad(isFinite(valorInicialAria) ? valorInicialAria : minU));
+    }
+
+    // ── Arranque, movimiento y fin de un arrastre por puntero. move/up/
+    // cancel se escuchan en window (no en el) mientras el arrastre está
+    // activo — no en el, para que sobreviva a un re-render (round 2, T6): si
+    // el recurso reemplaza el elemento arrastrado a mitad de camino (por
+    // ejemplo, desde el propio alCambiar), el arrastre sigue entregando
+    // eventos a los MISMOS callbacks hasta soltar, sin importar si el nodo
+    // original sigue conectado. setPointerCapture es sólo mejor esfuerzo:
+    // no se usa lostpointercapture para terminar el arrastre (se pierde la
+    // captura si el nodo se desconecta, pero eso solo no puede cortar el
+    // arrastre).
+    function alMoverPuntero(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      if (modoUnidad) {
+        var delta = eje === 'y' ? (clientInicial.y - evento.clientY) : (evento.clientX - clientInicial.x);
+        var span = spanPixels(rectAreaInicial);
+        var crudo = valorInicialDrag + (span ? (delta * (maxU - minU)) / span : 0);
+        var ajustado = ajustarUnidad(crudo);
+        if (ajustado !== ultimoValorEmitido) {
+          ultimoValorEmitido = ajustado;
+          cbAlCambiar(ajustado);
+        }
+        actualizarAria(ajustado);
+      } else {
+        var actual = coords(evento);
+        var dx = actual.x - anterior.x;
+        var dy = actual.y - anterior.y;
+        anterior = actual;
+        mover(crearPuntoDrag(actual.x, actual.y, dx, dy, false));
+      }
+    }
+
+    function terminarArrastre() {
+      activo = false;
+      el.style.cursor = 'grab';
+      window.removeEventListener('pointermove', alMoverPuntero);
+      window.removeEventListener('pointerup', alSoltarPuntero);
+      window.removeEventListener('pointercancel', alSoltarPuntero);
+      if (modoUnidad) {
+        cbAlSoltarU(ultimoValorEmitido);
+      } else {
+        soltar(crearPuntoDrag(anterior.x, anterior.y, 0, 0, false));
+      }
+    }
+
+    function alSoltarPuntero(evento) {
+      if (!activo || evento.pointerId !== idPuntero) return;
+      terminarArrastre();
+    }
+
+    function iniciarArrastre(evento) {
+      activo = true;
+      idPuntero = evento.pointerId;
+      el.style.cursor = 'grabbing';
+      try { el.setPointerCapture(idPuntero); } catch (e) {}
+      window.addEventListener('pointermove', alMoverPuntero);
+      window.addEventListener('pointerup', alSoltarPuntero);
+      window.addEventListener('pointercancel', alSoltarPuntero);
+
+      if (modoUnidad) {
+        var rect = area().getBoundingClientRect();
+        rectAreaInicial = rect;
+        clientInicial = { x: evento.clientX, y: evento.clientY };
+        // Sin salto al agarrar: v0 sale del valor ACTUAL del problema
+        // (valor()), no de la posición absoluta del puntero.
+        var base = obtenerValor ? Number(obtenerValor()) : NaN;
+        if (!isFinite(base)) base = valorAbsolutoBajoPuntero(rect, evento.clientX, evento.clientY);
+        valorInicialDrag = base;
+        ultimoValorEmitido = ajustarUnidad(base);
+        actualizarAria(ultimoValorEmitido);
+      } else {
+        anterior = coords(evento);
+      }
+    }
+
+    /**
+     * arrastrar() es dueña de las flechas (y, en modo unidad, Home/End):
+     * captura + stopImmediatePropagation para que un keydown propio del
+     * recurso en el MISMO elemento (agregado después) o en un
+     * ancestro/document en burbuja no vuelva a mover lo mismo (round 2, T6:
+     * un recurso agregaba su propio keydown encima del de arrastrar y cada
+     * flecha movía el punto dos veces).
+     */
+    function alTecla(evento) {
+      if (modoUnidad) {
+        var tecla = evento.key;
+        if (
+          tecla !== 'ArrowLeft' && tecla !== 'ArrowRight' && tecla !== 'ArrowUp' &&
+          tecla !== 'ArrowDown' && tecla !== 'Home' && tecla !== 'End'
+        ) return;
+        evento.preventDefault();
+        evento.stopImmediatePropagation();
+
+        var base = obtenerValor ? Number(obtenerValor()) : NaN;
+        if (!isFinite(base)) base = ultimoValorEmitido;
+        var nuevo;
+        if (tecla === 'Home') nuevo = minU;
+        else if (tecla === 'End') nuevo = maxU;
+        else if (tecla === 'ArrowRight' || tecla === 'ArrowUp') nuevo = base + pasoU;
+        else nuevo = base - pasoU;
+
+        var ajustado = ajustarUnidad(nuevo);
+        if (ajustado !== ultimoValorEmitido) {
+          ultimoValorEmitido = ajustado;
+          cbAlCambiar(ajustado);
+        }
+        actualizarAria(ajustado);
+        cbAlSoltarU(ultimoValorEmitido);
+      } else {
+        var dx = 0, dy = 0;
+        if (evento.key === 'ArrowLeft') dx = -pasoBajoNivel;
+        else if (evento.key === 'ArrowRight') dx = pasoBajoNivel;
+        else if (evento.key === 'ArrowUp') dy = -pasoBajoNivel;
+        else if (evento.key === 'ArrowDown') dy = pasoBajoNivel;
+        else return;
+        if (evento.shiftKey) { dx = dx * 5; dy = dy * 5; }
+        evento.preventDefault();
+        evento.stopImmediatePropagation();
+        // El centro ACTUAL del elemento, no un acumulador propio: así p.x/p.y
+        // quedan en las mismas unidades de area que en el camino de puntero
+        // (defecto de T4) y un mover() que hace setAttribute('cx', p.x) no
+        // hace saltar el punto a (paso,0) en la primera flecha.
+        var centro = centroDeEl();
+        var p = crearPuntoDrag(centro.x + dx, centro.y + dy, dx, dy, true);
+        mover(p);
+        soltar(p);
+      }
+    }
+
+    el.addEventListener('keydown', alTecla, true);
+    var entradaRegistro = { el: el, iniciar: iniciarArrastre };
+    registroArrastre.push(entradaRegistro);
 
     return function () {
-      el.removeEventListener('pointerdown', alBajar);
-      el.removeEventListener('pointermove', alMover);
-      el.removeEventListener('pointerup', alSoltar);
-      el.removeEventListener('pointercancel', alSoltar);
-      el.removeEventListener('lostpointercapture', alSoltar);
-      el.removeEventListener('keydown', alTecla);
+      el.removeEventListener('keydown', alTecla, true);
+      var pos = registroArrastre.indexOf(entradaRegistro);
+      if (pos !== -1) registroArrastre.splice(pos, 1);
+      if (activo) {
+        activo = false;
+        window.removeEventListener('pointermove', alMoverPuntero);
+        window.removeEventListener('pointerup', alSoltarPuntero);
+        window.removeEventListener('pointercancel', alSoltarPuntero);
+      }
     };
   }
 
@@ -811,12 +1213,108 @@ const SCRIPT_KODU = `(function () {
     temporizadores.push(id);
     return id;
   }
+
+  // ── kodu.festejar (round 2, T7) ──────────────────────────────────────
+  // Generación: cancelarTemporizadores() la incrementa, y un festejo
+  // pedido ANTES de eso (con la generación vieja) nunca dispara, ni
+  // siquiera si la librería termina de cargar después del cancelarlo.
+  var confettiGeneracion = 0;
+  var confettiPendientes = [];
+  var confettiScriptSolicitado = false;
+  var CONFETTI_CDN = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js';
+  var CONFETTI_OPCIONES_BASE = { particleCount: 120, spread: 70, origin: { y: 0.6 }, disableForReducedMotion: true };
+
+  function dispararConfetti(opciones) {
+    if (!window.confetti) return;
+    var finales = opciones ? assign(assign({}, CONFETTI_OPCIONES_BASE), opciones) : CONFETTI_OPCIONES_BASE;
+    try { window.confetti(finales); } catch (e) {}
+  }
+
+  function assign(destino, origen) {
+    for (var clave in origen) {
+      if (Object.prototype.hasOwnProperty.call(origen, clave)) destino[clave] = origen[clave];
+    }
+    return destino;
+  }
+
+  function festejar(opciones) {
+    if (window.confetti) {
+      dispararConfetti(opciones);
+      return;
+    }
+    confettiPendientes.push({ opciones: opciones, generacion: confettiGeneracion });
+    if (confettiScriptSolicitado) return;
+    confettiScriptSolicitado = true;
+    try {
+      var script = document.createElement('script');
+      script.src = CONFETTI_CDN;
+      script.onload = function () {
+        var pendientes = confettiPendientes;
+        confettiPendientes = [];
+        for (var i = 0; i < pendientes.length; i++) {
+          if (pendientes[i].generacion === confettiGeneracion) dispararConfetti(pendientes[i].opciones);
+        }
+      };
+      // Si el CDN falla, no queda nada esperando un dibujo que nunca va a
+      // llegar (festejar() no puede tirar ni dejar promesas colgadas).
+      script.onerror = function () { confettiPendientes = []; };
+      document.head.appendChild(script);
+    } catch (e) {}
+  }
+
   function cancelarTemporizadores() {
     for (var i = 0; i < temporizadores.length; i++) {
       clearTimeout(temporizadores[i]);
       clearInterval(temporizadores[i]);
     }
     temporizadores.length = 0;
+
+    // Corta festejos: los que ya están animando (reset() de la librería) y
+    // los que todavía estaban esperando a que canvas-confetti terminara de
+    // cargar (la generación vieja nunca va a coincidir cuando el onload
+    // finalmente los revise).
+    confettiGeneracion++;
+    confettiPendientes = [];
+    if (window.confetti && typeof window.confetti.reset === 'function') {
+      try { window.confetti.reset(); } catch (e) {}
+    }
+  }
+
+  // ── kodu.mezclar (round 2, T7) ───────────────────────────────────────
+  function mismoOrden(a, b) {
+    if (!a || typeof a.length !== 'number' || a.length !== b.length) return false;
+    for (var i = 0; i < b.length; i++) {
+      if (a[i] !== b[i]) return false;
+    }
+    return true;
+  }
+
+  function mezclar(lista) {
+    var copia;
+    if (Array.isArray(lista)) {
+      copia = lista.slice();
+    } else {
+      try { copia = Array.prototype.slice.call(lista); } catch (e) { copia = []; }
+    }
+
+    // Fisher-Yates: nunca muta lista (se trabaja siempre sobre copia).
+    for (var i = copia.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copia[i];
+      copia[i] = copia[j];
+      copia[j] = tmp;
+    }
+
+    // Con longitud >= 2, nunca puede quedar en el mismo orden que la
+    // entrada: si el azar dio exactamente eso, se fuerza un swap.
+    if (copia.length >= 2 && mismoOrden(lista, copia)) {
+      var otro = 1 + Math.floor(Math.random() * (copia.length - 1));
+      var t = copia[0];
+      copia[0] = copia[otro];
+      copia[otro] = t;
+    }
+
+    return copia;
   }
 
   window.kodu = {
@@ -824,7 +1322,9 @@ const SCRIPT_KODU = `(function () {
     arrastrar: arrastrar,
     despues: despues,
     cada: cada,
-    cancelarTemporizadores: cancelarTemporizadores
+    cancelarTemporizadores: cancelarTemporizadores,
+    festejar: festejar,
+    mezclar: mezclar
   };
 })();`;
 
@@ -891,7 +1391,7 @@ function construirBloque(tema: Tema, opts?: { legado?: boolean }): string {
     // guardado, no hace falta que sea lindo de leer, y así pesa menos.
     `<script>tailwind.config = ${JSON.stringify(config)};</script>`,
     '<script src="https://cdn.jsdelivr.net/npm/lucide@1.47.0/dist/umd/lucide.min.js"></script>',
-    `<script>${SCRIPT_ICONOS}</script>`,
+    `<script>${legado ? SCRIPT_ICONOS_LEGADO : SCRIPT_ICONOS}</script>`,
     ...(legado ? [] : [`<script>${SCRIPT_KODU}</script>`]),
     `<style>${construirEstiloBase(tema, { legado })}</style>`,
     BLOQUE_FIN,

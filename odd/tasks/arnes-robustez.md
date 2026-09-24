@@ -272,8 +272,293 @@ RDD: off globally by the user since 2026-09-23; no review lifecycle.
   the first turn. The kit block grows too, but it is folded before reaching
   the prompt, so it adds no prompt tokens.
 
+## Round 2 (2026-09-24)
+
+### Problem
+
+The blind round-2 evaluation (branch `exp/medicion-arnes`,
+`experimentos/razonamiento/RESULTADOS-arnes.md` and `resultados/ronda2-puntajes.json`)
+confirmed the round-1 gains but found a regression and new defect classes:
+
+- `kodu.arrastrar` misused three ways in D3 (6 -> 4 and 2): `mover(p)` treated as a
+  number (value became `NaN`); an extra resource `keydown` on top of the helper's (every
+  arrow moved twice); a keyboard step in pixels too small to change a rounded value.
+- Stacked draggable points: the wrong one moves.
+- Stale Lucide references. Root cause verified in lucide@1.47.0 `createIcons`: it
+  replaces EVERY `[data-lucide]` under `root`, including `<svg>`s it already drew, and
+  the kit calls it over the whole document on each new icon; initial icons are drawn on
+  `DOMContentLoaded`, after the resource's inline script already grabbed the `<i>`.
+- Confetti that keeps falling after a reset, or fires with 0 correct answers.
+- The correct option always in the same position.
+- Reset that does not restore controls, messages or the prediction screen; stale
+  message from the previous attempt; initial counters/labels out of sync; controls below
+  the fold; ordered challenges solvable out of order.
+- Round-1 rule 2 ("a challenge can go back to pending") led to live re-evaluation of
+  achievements, so with two bars the three challenges were never solved together.
+
+### Constraints (round 2)
+
+- Prefer misuse-proof helpers over more rules; one line per new rule.
+- BASE_PROMPT grows at most ~300 tokens over round 1 (11450 chars; estimate with the
+  3.37 chars/token fit above). Measure and report.
+- The kit block of `main` (pre-T1) stays recognized as canonical (pinned hash). The
+  round-1 block never shipped (branch unmerged), so it is not kept as legacy.
+- No paid model calls; browser tests in real Chromium; `npm run check` clean; no merge,
+  no push.
+
+### Tasks
+
+- [x] T5 — Icons: draw `<i data-lucide>` synchronously in the observer (before the next
+  inline script runs) and never re-replace drawn `<svg>`s; `kodu.icono` only swaps its
+  own icon; legacy `SCRIPT_ICONOS` kept verbatim for the legacy block. Browser + unit
+  tests. Route: delegated (writer trigger: kit + two test files).
+- [x] T6 — `kodu.arrastrar`: unit mode (`eje`, `min`, `max`, `paso`, `valor`,
+  `alCambiar`, `alSoltar`, keyboard in problem units, ARIA slider); low-level mode kept
+  with a numeric safety net; helper owns arrow keys; nearest-to-pointer among
+  overlapping draggables; drag survives a re-render. Browser + unit tests. Route:
+  delegated (same writer).
+- [x] T7 — `kodu.festejar` (lazy canvas-confetti, cut by
+  `kodu.cancelarTemporizadores()`, also before the library loads) and `kodu.mezclar`
+  (new array, never the identical order). Browser + unit tests. Route: delegated (same
+  writer).
+- [x] T8 — BASE_PROMPT: rewrite rules 1-2 (initial state, achievement vs condition),
+  new one-line rules, helper docs with the drag example; token count; `e2e/unidad.ts`;
+  mock flow check `e2e/arnes-robustez.ts`. Route: inline (one file with exact text
+  designed by the parent, plus a small test update).
+
+### Acceptance criteria (round 2)
+
+- Unit-mode drag works with mouse, touch and keyboard and reports values in problem
+  units, snapped to `paso`; a resource-level `keydown` on the document does not double
+  the move.
+- With two overlapping draggables, the one nearest to the pointer moves.
+- An inline script right after the markup finds the drawn `<svg>`; adding icons later
+  does not replace icons already drawn.
+- `kodu.cancelarTemporizadores()` stops confetti, including a festejo requested before
+  canvas-confetti finished loading.
+- `kodu.mezclar` returns a new array with the same items in a different order.
+- A resource saved with the `main` kit block is still upgraded and folded.
+
+### Round 2 Progress
+
+- T5 done. Verified in lucide@1.47.0's own source (`createIcons`/`replaceElement`,
+  downloaded from jsdelivr and read directly): `createIcons({root})` with the default
+  `nameAttr` queries `root.querySelectorAll('[data-lucide]')`, which matches an
+  already-drawn `<svg data-lucide>` exactly like an undrawn `<i data-lucide>` — so any
+  new icon anywhere retriggered a full redraw that replaced every icon already on the
+  page with a fresh node.
+  - `src/lib/ai/kit.ts`: `SCRIPT_ICONOS` now defines `dibujarIconos(root)`, exposed as a
+    private global `window.__koduDibujarIconos` (not part of the public `window.kodu`
+    API — `SCRIPT_ICONOS` loads before `SCRIPT_KODU` in the block, so a shared global is
+    the only way for `SCRIPT_KODU` to reuse it). It marks each pending `i[data-lucide]`
+    with a temporary `data-kodu-dibujar` attribute (same value as `data-lucide`), calls
+    `lucide.createIcons({ nameAttr: 'data-kodu-dibujar', root })` so only those elements
+    are touched (an already-drawn `<svg>` never carries the temp attribute), then strips
+    the temp attribute from the resulting `<svg>`s.
+  - The `MutationObserver` callback now calls `dibujarIconos(document)` directly instead
+    of debouncing through `requestAnimationFrame`: a `MutationObserver` callback runs as
+    a microtask, and the HTML parser does a microtask checkpoint before executing an
+    inline `<script>` that follows markup, so an icon drawn by the observer is already an
+    `<svg>` by the time a resource's own inline script looks it up — the previous rAF
+    deferral missed that window.
+  - `kodu.icono(el, nombre)` now calls `window.__koduDibujarIconos(contenedor)` instead
+    of `lucide.createIcons({root: contenedor})` directly: before, that default-nameAttr
+    call inside a container with more than one icon also re-replaced an already-drawn
+    sibling icon (the same class of bug, just container-scoped) — this was a real,
+    previously-untested defect in the T1 implementation, not only a round-2 regression.
+  - The old `SCRIPT_ICONOS` text is preserved byte for byte as `SCRIPT_ICONOS_LEGADO`,
+    used only when `construirBloque(tema, { legado: true })`; the pinned-hash test
+    against `bloqueKitLegado('pizarron')` needed no change and still passes.
+  - New unit tests in `e2e/unidad-kit.ts`: current block has no `requestAnimationFrame`
+    and does expose `window.__koduDibujarIconos`; legacy block keeps `requestAnimationFrame`
+    and never mentions `__koduDibujarIconos`.
+  - New browser tests in `e2e/navegador-kit.ts`: (a) an inline script right after
+    `<i data-lucide>` markup already finds the drawn `<svg>`; (b) drawing a new icon
+    anywhere else does not disconnect a reference to a previously-drawn `<svg>`; (c)
+    `kodu.icono` on one of two icons in the same container leaves the sibling connected,
+    unchanged, and still the same node.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad-kit.ts` → 44/44 pass (pinned
+    hash unmodified). `npx tsx e2e/navegador-kit.ts` → 16/16 pass, run three times total
+    (once during development, twice more after), no flakiness, no leftover Chromium
+    process.
+  - Commit: `c3c8f96`.
+
+- T6 done. `src/lib/ai/kit.ts`, `arrastrar()` rewritten with two selectable modes and a
+  shared drag registry, all inside the same `SCRIPT_KODU` ES5 string:
+  - **Modo unidad** (`opciones.alCambiar` is a function, or `min`/`max` present):
+    `arrastrar(el, { area, eje, min, max, paso, valor, alCambiar, alSoltar })`. Value math
+    is relative from `Number(valor())` captured at `pointerdown` (falls back to the
+    absolute value under the pointer only when `valor` is missing/non-finite) — no jump
+    on grab. Snap formula exactly as specified (`min + round((v-min)/paso)*paso`,
+    clamped, then rounded to `paso`'s own decimal count via `redondearA`/`decimalesDe`
+    to kill float noise). `alCambiar` fires only when the snapped value changes from the
+    last emitted one; `alSoltar` fires exactly once per action (pointerup/cancel, or
+    after each key press). Keyboard: ArrowRight/Up = +paso, ArrowLeft/Down = -paso,
+    Home/End = min/max, all clamped. ARIA (`role="slider"` unless already set,
+    `aria-valuemin/max/now`) applied at setup and kept in sync.
+  - **Modo bajo nivel** (`mover`/`soltar`, `p.x/p.y` in `area` coordinates, T4's SVG-CTM
+    path unchanged) kept as-is, plus a safety net: `crearPuntoDrag` gives every point a
+    `valueOf` returning `p.x`, so a misused `mover: function (x) { ... }` that treats the
+    whole point as a number still gets the area x in any numeric context.
+  - **Keyboard ownership**: `alTecla` is registered on `el` with `capture: true` and
+    calls `stopImmediatePropagation()` for every key it handles, in both modes — a
+    same-element `keydown` added by the resource AFTER `kodu.arrastrar()`, or a
+    `document`-level bubble-phase `keydown`, no longer double-fires the move.
+  - **Nearest-to-pointer among overlapping draggables**: every `arrastrar()` call
+    registers `{el, iniciar}` in a module-level `registroArrastre` array (entries with
+    `el.isConnected === false` are skipped, and the returned cleanup function removes
+    the entry). ONE `document`-level `pointerdown` listener in the capture phase (added
+    once, outside `arrastrar()`) picks, among registered connected elements whose
+    `getBoundingClientRect()` contains the pointer, the one with the nearest rect
+    center (ties broken by `el.contains(evento.target)`), then calls that single
+    winner's `iniciar(evento)` — so a click on stacked draggables starts exactly one
+    drag, regardless of DOM nesting, paint order, or z-index.
+  - **Survives a re-render**: `pointermove`/`pointerup`/`pointercancel` are attached to
+    `window` (not `el`) only while a drag is active, added in `iniciarArrastre` and
+    removed in `terminarArrastre` — filtered by `pointerId`, not by which element is
+    `evento.target`. `setPointerCapture` stays best-effort (wrapped in try/catch); the
+    old `lostpointercapture` → end-drag wiring was removed entirely, so losing capture
+    (e.g. because the dragged element was replaced) can no longer end the drag on its
+    own. If a resource replaces `el` with a clone mid-drag (from inside `alCambiar`) and
+    re-registers the clone, the ORIGINAL closure's window listeners keep delivering
+    events to the ORIGINAL callbacks until release — proven by a dedicated browser test.
+  - Every existing round-1/T4 browser and unit test for `kodu.arrastrar` still passes
+    unmodified — confirmed no behavior change to low-level mode's coordinate math, SVG
+    CTM handling, or shift-key multiplier.
+  - New browser tests in `e2e/navegador-kit.ts` (12 new, one per bullet of the round-2
+    acceptance criteria): unit-mode mouse (no jump on grab, snap, no consecutive
+    repeats, single `alSoltar`), unit-mode real touch (CDP), decimal `paso` (no float
+    noise), `eje:'y'` (drag up increases), unit-mode keyboard (ArrowRight/Home/End, ARIA,
+    both keyboard-ownership scenarios), two overlapping SVG circles (nearer center
+    wins over the one painted on top), re-render mid-drag (keeps emitting until
+    release), and low-level mode's `valueOf` safety net.
+  - New unit tests in `e2e/unidad-kit.ts`: presence of the unit-mode branch/ARIA
+    attributes, capture-phase keyboard registration + `stopImmediatePropagation`, the
+    shared registry/nearest-selection functions, `window`-level move/up/cancel listeners
+    with no `lostpointercapture` listener, and `crearPuntoDrag`.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad-kit.ts` → 49/49 pass (pinned
+    hash unaffected — `arrastrar()` isn't part of the legacy block).
+    `npx tsx e2e/navegador-kit.ts` → 24/24 pass, run three times total, no flakiness, no
+    leftover Chromium process.
+  - Commit: `2db95e3`.
+  - **Post-review correction**: parent review found `elegirArrastrable` picked drag
+    candidates by `getBoundingClientRect` containment only, regardless of what the
+    pointer actually hit. Two real consequences: a `<button>`/input/link geometrically
+    inside a draggable's bbox (but not a DOM descendant of it) started a drag instead of
+    letting the click through, and `setPointerCapture` then diverted `pointerup` so the
+    control's click never fired at all; a draggable with a large bbox (a diagonal line, a
+    `<g>`, a wide bar) started a drag from pressing empty space inside that bbox, away
+    from its actual rendered shape. Fixed by switching the candidate filter to
+    `document.elementsFromPoint(clientX, clientY)` — a real hit test, shape-accurate for
+    SVG, already skips `pointer-events:none` on its own, and returns the WHOLE element
+    stack at that point (not just the topmost), so a draggable underneath a label lacking
+    `pointer-events:none` is still found. Nearest-rect-center-wins and the
+    `evento.target`-containment tie-break are unchanged. Added a second, independent
+    guard in the `pointerdown` dispatcher: if the actually-hit element
+    (`evento.target.closest('button, a[href], input, select, textarea, label,
+    [contenteditable]')`) is an interactive control that is NOT contained by any
+    registered draggable, no drag starts at all — the control's normal click/focus
+    behavior is left completely untouched.
+    - The existing "dos arrastrables superpuestos" test needed NO geometry change: its
+      grab point (circulo-chico's own center, viewBox 75,35) is already inside the real
+      circular shape of BOTH circles (distance to circulo-grande's center ≈29.2, under
+      its radius 40), not just their bboxes — confirmed by re-running it unmodified
+      against the new hit-test code, still green. Added a code comment recording this so
+      it's not re-derived next time.
+    - New browser tests in `e2e/navegador-kit.ts`: a real `<button>` positioned inside a
+      diagonal `<line>`'s bbox (off the stroke) keeps its `click` (fires exactly once) and
+      starts no drag; pressing empty space inside that same line's bbox, off the stroke
+      and away from the button, starts no drag; a plain `<div>` label (no
+      `pointer-events:none`) fully covering a draggable point does not block dragging the
+      point underneath it.
+    - Checks: `npm run check` → clean. `npx tsx e2e/unidad-kit.ts` → 53/53 pass (unchanged
+      — this correction only touched `arrastrar()`'s dispatcher, no new unit-testable
+      surface). `npx tsx e2e/navegador-kit.ts` → 31/31 pass (28 previous + 3 new), run
+      three times total, no flakiness, no leftover Chromium process.
+    - Commit: `6130055`.
+
+- T7 done. `src/lib/ai/kit.ts`, `SCRIPT_KODU` gets two more helpers:
+  - `festejar(opciones)`: if `window.confetti` already exists, fires immediately
+    (`window.confetti(finales)`, `finales` = a plain-object merge of a sensible default —
+    `particleCount: 120, spread: 70, origin: {y: 0.6}, disableForReducedMotion: true` —
+    with the caller's `opciones`). Otherwise queues `{opciones, generacion}` and lazily
+    injects exactly ONE `<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js">`
+    (1.9.4 is npm's current `latest` tag, verified against the npm registry and
+    confirmed the exact jsdelivr URL resolves with `curl -I`); `onload` drains the
+    pending queue, `onerror` clears it — nothing throws if the CDN is unreachable.
+  - `cancelarTemporizadores()` now also: increments a module-level `confettiGeneracion`
+    counter (so any `festejar()` queued before the increment, whose entry carries the
+    OLD generation, is skipped forever when the script eventually loads and drains the
+    queue) and calls `window.confetti.reset()` when the library is already loaded (stops
+    whatever's currently animating).
+  - `mezclar(lista)`: Fisher-Yates over a copy (`lista.slice()` for real arrays,
+    `Array.prototype.slice.call(lista)` wrapped in try/catch — falling back to `[]` — for
+    anything array-like or not), so the input is never mutated. If the shuffle happens to
+    land on the exact input order and `length >= 2`, forces one swap of index 0 with a
+    random other index.
+  - Both added to `window.kodu`; the big doc comment above `SCRIPT_KODU` gets two new
+    bullets. `bloqueKit`'s "define window.kodu" unit test updated from four to the
+    current six helper names (`icono`, `arrastrar`, `despues`, `cada`,
+    `cancelarTemporizadores`, `festejar`, `mezclar` — `cada` was already there but wasn't
+    in that specific test's list before).
+  - Real-library gotcha found while writing the browser tests: the exported
+    `confetti(opciones)` shorthand (what `kodu.festejar` calls) always uses ONE lazily-
+    created, cached, Worker + OffscreenCanvas-backed default instance
+    (`R(){return y||(y=A(null,{useWorker:!0,resize:!0}))}` in
+    `confetti.browser.min.js@1.9.4`) — `useWorker` is hardcoded `true` at that instance's
+    first-ever creation and can't be overridden per call. Once the canvas has
+    `transferControlToOffscreen()`'d itself to the worker, `canvas.getContext('2d')` from
+    the test throws `InvalidStateError`, so pixel-content assertions are impossible
+    against the real ambient API. Verified instead via DOM presence: the library
+    synchronously creates and `document.body.appendChild`s its own `<canvas>` on first
+    fire (confirmed by reading the minified source directly, `b(a)` in the same file) and
+    removes it on natural completion or on `reset()` — so "a `<canvas>` with non-zero
+    width/height exists" / "is absent" is the correct, real observable signal.
+  - New browser tests in `e2e/navegador-kit.ts` (order matters — the "cancelled before
+    load" case has to run before ANY other `festejar()` call, since `window.confetti`
+    stays loaded for the rest of the page once fetched): festejar()+cancelarTemporizadores()
+    called synchronously before the script has loaded, then waiting for load plus 500ms,
+    never produces a canvas; festejar() alone produces one; festejar() then
+    cancelarTemporizadores() mid-animation removes it; mezclar() over 200 runs of a
+    4-item array keeps the same multiset, never mutates the input, never repeats the
+    identical order, and the original first item visits all 4 positions; `null`/`42`
+    inputs return an array without throwing.
+  - New unit tests in `e2e/unidad-kit.ts`: the pinned CDN URL text, the generation-counter
+    and `reset()` calls, and the `mismoOrden` guard, all present in `bloqueKit` for every
+    theme.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad-kit.ts` → 53/53 pass (pinned hash
+    unaffected). `npx tsx e2e/navegador-kit.ts` → 28/28 pass, run three times total, no
+    flakiness, no leftover Chromium process. `npx tsx e2e/unidad.ts` (against the running
+    `kodu_db_dev`, already up) → 52/52 pass — confirms no regression from the kit.ts
+    changes on the server-side flow (this task didn't touch `prompt.ts` or `unidad.ts`).
+  - Commit: `83f12a4`.
+
+- T8 done (parent, inline). `src/lib/ai/prompt.ts`: the "Que funcione de verdad"
+  section now has 10 one-line rules: `ESTADO_INICIAL` + one `reiniciar()` that also
+  restores controls, messages, counters, screens and festejos; LOGRO (kept until reset)
+  vs CONDICIÓN (re-evaluated), evaluated when the action ends; a new action cancels
+  timers and clears the previous message; overlays `pointer-events:none`; first frame
+  fully synced; theme data declared once; `kodu.mezclar` + match the correct option by
+  value; `kodu.festejar()` only for a real achievement; controls visible at 1280×800
+  and 820×1180; ordered challenges unlock in order. Helper docs: `window.kodu` always
+  exists (no fallbacks); `kodu.arrastrar` already handles mouse, touch and keyboard (no
+  own `pointerdown`/`keydown`), a 4-line unit-mode example, low-level mode says `p` is
+  an object (`p.x`, `p.y`). The icon bullet says to keep the container, never the
+  `<i>`/`<svg>`, and swap with `kodu.icono(contenedor, …)`. The Extras line drops
+  "canvas-confetti" in favor of `kodu.festejar()`.
+  - Prompt cost: BASE_PROMPT 11450 -> 11932 chars (+482). At the 3.37 chars/token fit
+    that is ~145 tokens; even at a pessimistic 2.5 chars/token for the code-like lines
+    it stays under ~200. Budget was ~300.
+  - Tests: `e2e/unidad.ts` +2 (round-2 rule markers, drag/festejo docs; asserts the old
+    "puede volver a pendiente" rule and "canvas-confetti" are gone). `e2e/arnes-robustez.ts`
+    (A) now also requires the unit-mode example and `kodu.mezclar(`, (B) requires the
+    round-2 kit (`festejar`, `__koduDibujarIconos`) in the saved HTML.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad.ts` → 54/54 pass.
+    `npx tsx e2e/arnes-robustez.ts` (dev server on :3000 from this checkout, mock
+    provider) → A/B/C pass, run twice.
+  - Commit: `901746d`.
+
 ## Next step
 
-All tasks done; branch not pushed or merged. Measure with DeepSeek in a later
-session using the bench in `experimentos/razonamiento/` (branch
-`exp/razonamiento-deepseek`), `low` and `high`, 2-3 samples per prompt.
+Round 2 done (T5-T8), branch not pushed or merged. Measure with DeepSeek in a later
+session, only the affected prompts (D3, D1, N2, N1), `high` x2 and `low` x1.

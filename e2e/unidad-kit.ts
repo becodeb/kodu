@@ -298,11 +298,13 @@ await prueba('bloqueKit: lleva la regla [hidden]{display:none!important}', () =>
   }
 });
 
-await prueba('bloqueKit: define window.kodu con los cuatro helpers públicos', () => {
+await prueba('bloqueKit: define window.kodu con los seis helpers públicos (round 2: festejar, mezclar)', () => {
   for (const tema of TEMAS) {
     const bloque = bloqueKit(tema.id);
     assert.ok(bloque.includes('window.kodu = {'), `${tema.id}: falta la asignación de window.kodu`);
-    for (const helper of ['icono:', 'arrastrar:', 'despues:', 'cancelarTemporizadores:']) {
+    for (const helper of [
+      'icono:', 'arrastrar:', 'despues:', 'cada:', 'cancelarTemporizadores:', 'festejar:', 'mezclar:',
+    ]) {
       assert.ok(bloque.includes(helper), `${tema.id}: falta el helper "${helper}"`);
     }
   }
@@ -355,6 +357,119 @@ await prueba('aplicarKit: un bloque legado editado a mano sigue sin tocarse', ()
   );
   const resultado = aplicarKit(editado);
   assert.equal(resultado, editado, 'un bloque legado que ya no es byte a byte el legado de su id se respeta tal cual');
+});
+
+// ─────────────────────────────────────────────────────────────
+// Round 2, T5 (arnes-robustez): íconos que nunca quedan viejos
+// ─────────────────────────────────────────────────────────────
+
+await prueba('bloqueKit: el observer de íconos ya no usa requestAnimationFrame (dibuja sync)', () => {
+  for (const tema of TEMAS) {
+    assert.ok(
+      !bloqueKit(tema.id).includes('requestAnimationFrame'),
+      `${tema.id}: no puede quedar rAF en el dibujo de íconos (round 2, T5)`,
+    );
+  }
+});
+
+await prueba('bloqueKit: dibujarIconos se expone como global privada para que SCRIPT_KODU la reuse', () => {
+  for (const tema of TEMAS) {
+    assert.ok(
+      bloqueKit(tema.id).includes('window.__koduDibujarIconos'),
+      `${tema.id}: falta la global compartida entre SCRIPT_ICONOS y SCRIPT_KODU`,
+    );
+  }
+});
+
+await prueba('bloqueKitLegado: sigue con el observer viejo por rAF (SCRIPT_ICONOS_LEGADO intacto)', () => {
+  for (const tema of TEMAS) {
+    assert.ok(
+      bloqueKitLegado(tema.id).includes('requestAnimationFrame'),
+      `${tema.id}: el bloque legado tiene que conservar el observer viejo tal cual`,
+    );
+    assert.ok(!bloqueKitLegado(tema.id).includes('__koduDibujarIconos'));
+  }
+});
+
+// ─────────────────────────────────────────────────────────────
+// Round 2, T6 (arnes-robustez): kodu.arrastrar a prueba de mal uso
+// ─────────────────────────────────────────────────────────────
+
+await prueba('bloqueKit: arrastrar() soporta el modo unidad (alCambiar, eje, min/max/paso, valor, ARIA)', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    for (const fragmento of [
+      'modoUnidad',
+      'opciones.alCambiar',
+      "opciones.eje === 'y'",
+      'role',
+      'aria-valuemin',
+      'aria-valuemax',
+      'aria-valuenow',
+    ]) {
+      assert.ok(bloque.includes(fragmento), `${tema.id}: falta "${fragmento}" del modo unidad`);
+    }
+  }
+});
+
+await prueba('bloqueKit: arrastrar() escucha el teclado en captura y corta la propagación', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes("addEventListener('keydown', alTecla, true)"), `${tema.id}: falta el registro en captura`);
+    assert.ok(bloque.includes('stopImmediatePropagation'), `${tema.id}: falta stopImmediatePropagation`);
+  }
+});
+
+await prueba('bloqueKit: arrastrar() elige el arrastrable más cercano entre superpuestos (registro compartido)', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes('registroArrastre'), `${tema.id}: falta el registro compartido`);
+    assert.ok(bloque.includes('elegirArrastrable'), `${tema.id}: falta la selección por cercanía`);
+  }
+});
+
+await prueba('bloqueKit: arrastrar() escucha move/up/cancel en window (sobrevive a un re-render)', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes("window.addEventListener('pointermove'"), `${tema.id}: el arrastre tiene que escuchar en window`);
+    assert.ok(
+      !bloque.includes("addEventListener('lostpointercapture'"),
+      `${tema.id}: no puede depender de lostpointercapture para terminar el arrastre`,
+    );
+  }
+});
+
+await prueba('bloqueKit: el punto del modo bajo nivel tiene valueOf (red de seguridad de mal uso numérico)', () => {
+  for (const tema of TEMAS) {
+    assert.ok(bloqueKit(tema.id).includes('crearPuntoDrag'), `${tema.id}: falta la fábrica de puntos con valueOf`);
+  }
+});
+
+// ─────────────────────────────────────────────────────────────
+// Round 2, T7 (arnes-robustez): kodu.festejar y kodu.mezclar
+// ─────────────────────────────────────────────────────────────
+
+await prueba('bloqueKit: festejar() carga canvas-confetti por CDN con versión fijada', () => {
+  for (const tema of TEMAS) {
+    assert.ok(
+      bloqueKit(tema.id).includes('https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js'),
+      `${tema.id}: falta la URL fijada de canvas-confetti`,
+    );
+  }
+});
+
+await prueba('bloqueKit: cancelarTemporizadores() también corta festejar() (generación + reset)', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes('confettiGeneracion++'), `${tema.id}: falta el contador de generación`);
+    assert.ok(bloque.includes('window.confetti.reset()'), `${tema.id}: falta cortar el confetti ya animando`);
+  }
+});
+
+await prueba('bloqueKit: mezclar() nunca deja el mismo orden de entrada (longitud >= 2)', () => {
+  for (const tema of TEMAS) {
+    assert.ok(bloqueKit(tema.id).includes('mismoOrden'), `${tema.id}: falta la verificación de orden idéntico`);
+  }
 });
 
 // ─────────────────────────────────────────────────────────────
