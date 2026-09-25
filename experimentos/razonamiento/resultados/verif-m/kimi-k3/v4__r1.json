@@ -1,0 +1,52 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v4",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Los desafíos no van en orden: se pueden completar en cualquier secuencia y no hay bloqueo del siguiente hasta resolver el anterior. El docente pidió 'tres desafíos en orden' y el contrato exige que el siguiente se habilite recién al resolver el anterior.",
+    "como_reproducir": "Reiniciar. Dividir la barra de abajo en 6 partes y pintar 4 (4/6, equivalente a 2/3): el desafío 3 se marca como completado con tilde y festejo, aunque los desafíos 1 y 2 siguen sin resolver.",
+    "arreglo": "Agregar un estado de desafío habilitado (el primero siempre activo) y evaluar cumpleDesafio(k) sólo si datos.desafios[k-1] ya está cumplido; visualmente atenuar o bloquear los desafíos aún no habilitados."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "Un mismo estado de las barras puede completar y festejar dos desafíos a la vez, porque actualizar() evalúa los tres desafíos en cada cambio sin restricción.",
+    "como_reproducir": "Reiniciar. Dividir la barra de arriba en 6 y pintar 3 (3/6 completa el desafío 1) y dividir la de abajo en 6 y pintar 4 (4/6 completa el desafío 3): ambos se festejan en la misma jugada, saltándose el desafío 2.",
+    "arreglo": "Evaluar únicamente el desafío actualmente habilitado; al completarlo, habilitar el siguiente y recién ahí reevaluar."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Los desafíos no van en orden: se pueden completar en cualquier secuencia y no hay bloqueo del siguiente hasta resolver el anterior. El docente pidió 'tres desafíos en orden' y el contrato exige que el siguiente se habilite recién al resolver el anterior.\",\"como_reproducir\":\"Reiniciar. Dividir la barra de abajo en 6 partes y pintar 4 (4/6, equivalente a 2/3): el desafío 3 se marca como completado con tilde y festejo, aunque los desafíos 1 y 2 siguen sin resolver.\",\"arreglo\":\"Agregar un estado de desafío habilitado (el primero siempre activo) y evaluar cumpleDesafio(k) sólo si datos.desafios[k-1] ya está cumplido; visualmente atenuar o bloquear los desafíos aún no habilitados.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"Un mismo estado de las barras puede completar y festejar dos desafíos a la vez, porque actualizar() evalúa los tres desafíos en cada cambio sin restricción.\",\"como_reproducir\":\"Reiniciar. Dividir la barra de arriba en 6 y pintar 3 (3/6 completa el desafío 1) y dividir la de abajo en 6 y pintar 4 (4/6 completa el desafío 3): ambos se festejan en la misma jugada, saltándose el desafío 2.\",\"arreglo\":\"Evaluar únicamente el desafío actualmente habilitado; al completarlo, habilitar el siguiente y recién ahí reevaluar.\"}]}",
+ "razonamientoChars": 2701,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6534,
+  "completion_tokens": 1244,
+  "total_tokens": 7778,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 708
+  }
+ },
+ "tokens": {
+  "entrada": 6534,
+  "cache": 0,
+  "salida": 1244,
+  "razonamiento": 708
+ },
+ "costoListaUsd": 0.03826,
+ "segundos": 19.579,
+ "segundosPrimerToken": 1.191,
+ "segundosPrimerTexto": 14.94,
+ "tokensPorSegundo": 67.7
+}

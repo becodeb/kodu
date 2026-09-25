@@ -1,0 +1,47 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v1",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "logica",
+    "que": "El arrastre y la posición dibujada de los puntos usan escalas distintas. Los puntos se ubican en la recta con el dominio 135–175 (`VMIN`/`VMAX`), pero `kodu.arrastrar` convierte la posición horizontal del área usando 140–170 (`PMIN`/`PMAX`). Por eso el valor que se asigna no corresponde a la posición visible del punto.",
+    "como_reproducir": "Arrastrá un punto desde su posición inicial de 140 cm apenas hacia la derecha. Esa posición visual está al 12,5 % del ancho; el arrastre la interpreta como aproximadamente 144 cm, así que el punto puede saltar varios centímetros aunque el movimiento haya sido mínimo. También, al intentar ubicarlo sobre una marca de la recta, el valor resultante no coincide con esa marca.",
+    "arreglo": "Usá la misma escala para arrastrar y dibujar: por ejemplo, configurá el arrastre con mínimo 135 y máximo 175, y luego limitá el valor a 140–170; alternativamente, hacé que el área de arrastre convierta las posiciones visibles de 140–170 de forma coherente con el dominio de la recta."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"logica\",\"que\":\"El arrastre y la posición dibujada de los puntos usan escalas distintas. Los puntos se ubican en la recta con el dominio 135–175 (`VMIN`/`VMAX`), pero `kodu.arrastrar` convierte la posición horizontal del área usando 140–170 (`PMIN`/`PMAX`). Por eso el valor que se asigna no corresponde a la posición visible del punto.\",\"como_reproducir\":\"Arrastrá un punto desde su posición inicial de 140 cm apenas hacia la derecha. Esa posición visual está al 12,5 % del ancho; el arrastre la interpreta como aproximadamente 144 cm, así que el punto puede saltar varios centímetros aunque el movimiento haya sido mínimo. También, al intentar ubicarlo sobre una marca de la recta, el valor resultante no coincide con esa marca.\",\"arreglo\":\"Usá la misma escala para arrastrar y dibujar: por ejemplo, configurá el arrastre con mínimo 135 y máximo 175, y luego limitá el valor a 140–170; alternativamente, hacé que el área de arrastre convierta las posiciones visibles de 140–170 de forma coherente con el dominio de la recta.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8360,
+  "completion_tokens": 2516,
+  "total_tokens": 10876,
+  "prompt_tokens_details": {
+   "cached_tokens": 8357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2209,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 8360,
+  "cache": 8357,
+  "salida": 2516,
+  "razonamiento": 2209
+ },
+ "costoListaUsd": 0.00134,
+ "segundos": 28.123,
+ "segundosPrimerToken": 26.651,
+ "segundosPrimerTexto": 26.651,
+ "tokensPorSegundo": 1709.2
+}

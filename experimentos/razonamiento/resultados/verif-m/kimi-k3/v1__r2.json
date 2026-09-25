@@ -1,0 +1,53 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v1",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Los desafíos se evalúan y quedan tildados también en modo Explorar, y kodu.festejar() puede dispararse con el panel de desafíos oculto. evaluarDesafios() corre en alSoltar/agregar/quitar sin importar el modo, y aplicarModo() la vuelve a llamar al entrar a Desafío, tildando lo que ya esté cumplido. Como la suma inicial es 1704, subir cualquier dato en 1 deja la media en 155 exacta con la mediana en 155: una jugada casual cumple dos consignas sin querer.",
+    "como_reproducir": "Sin tocar el botón Desafío (modo Explorar): arrastrá el punto de 162 a 163 (la media pasa a 155 y la mediana sigue 155 → consignas 1 y 3 quedan cumplidas en silencio). Después arrastrá 145 a 150 (aparecen dos modas → consigna 2): estalla el confeti sin que el alumno sepa por qué, porque el panel de desafíos está oculto. Al entrar a 'Desafío', las tres consignas ya aparecen cumplidas.",
+    "arreglo": "Evaluar y latchar logros solo en modo desafío: agregar al inicio de evaluarDesafios() `if (modo !== 'desafio') return;`. Así el festejo y las tildes solo ocurren con el panel visible y las consignas no entran pre-cumplidas desde la exploración."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "La prueba automática __koduPruebas c5 está mal escrita y falla siempre aunque el recurso ande bien: usa moverPunto(2, 145), pero el dato índice 2 ya vale 145, o sea que no cambia nada y nunca se crean dos modas. En la tercera parte ('tres modas') repite ese no-op y solo agrega moverPunto(6, 152), lo que produce exactamente dos modas (140 y 152), o sea cumpleD(2) da true donde la prueba espera false.",
+    "como_reproducir": "Ejecutar la prueba c5 (o manualmente: reiniciar() y llamar moverPunto(2, 145)): la moda sigue siendo solo 140 y la consigna 2 queda sin cumplir, por lo que la prueba devuelve ok:false en sus partes a y c, reportando roto un desafío que un alumno sí puede resolver.",
+    "arreglo": "Reemplazar en c5 ambos moverPunto(2, 145) por moverPunto(2, 150): así la parte a genera dos modas (140 y 150) y la parte c, junto con moverPunto(6, 152), genera tres (140, 150 y 152), que es lo que la prueba dice verificar."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "La consigna 1 solo se puede cumplir si hay exactamente 11 datos: movidos se calcula dentro de `if (n === ALTURAS_INICIALES.length)`, así que si el alumno agrega o quita un dato, movidos queda en 0 y la consigna se vuelve imposible sin ningún aviso, aunque mueva un solo dato y logre que la media suba sin cambiar la mediana.",
+    "como_reproducir": "Entrar a Desafío, tocar 'Agregar dato' (quedan 12), mover un solo punto para que la media suba y la mediana siga en 155 (por ejemplo el de 140 a 150): la consigna 1 nunca se tilda, sin pista de que el problema es la cantidad de datos.",
+    "arreglo": "No atar el chequeo a la cantidad de datos: registrar en un Set el índice arrastrado en alCambiar (limpiándolo en reiniciar) y exigir que tenga exactamente un elemento al soltar, comparando media y mediana contra las bases; o, más simple, deshabilitar Agregar/Quitar mientras la consigna 1 esté sin cumplir en modo desafío."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Los desafíos se evalúan y quedan tildados también en modo Explorar, y kodu.festejar() puede dispararse con el panel de desafíos oculto. evaluarDesafios() corre en alSoltar/agregar/quitar sin importar el modo, y aplicarModo() la vuelve a llamar al entrar a Desafío, tildando lo que ya esté cumplido. Como la suma inicial es 1704, subir cualquier dato en 1 deja la media en 155 exacta con la mediana en 155: una jugada casual cumple dos consignas sin querer.\",\"como_reproducir\":\"Sin tocar el botón Desafío (modo Explorar): arrastrá el punto de 162 a 163 (la media pasa a 155 y la mediana sigue 155 → consignas 1 y 3 quedan cumplidas en silencio). Después arrastrá 145 a 150 (aparecen dos modas → consigna 2): estalla el confeti sin que el alumno sepa por qué, porque el panel de desafíos está oculto. Al entrar a 'Desafío', las tres consignas ya aparecen cumplidas.\",\"arreglo\":\"Evaluar y latchar logros solo en modo desafío: agregar al inicio de evaluarDesafios() `if (modo !== 'desafio') return;`. Así el festejo y las tildes solo ocurren con el panel visible y las consignas no entran pre-cumplidas desde la exploración.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"La prueba automática __koduPruebas c5 está mal escrita y falla siempre aunque el recurso ande bien: usa moverPunto(2, 145), pero el dato índice 2 ya vale 145, o sea que no cambia nada y nunca se crean dos modas. En la tercera parte ('tres modas') repite ese no-op y solo agrega moverPunto(6, 152), lo que produce exactamente dos modas (140 y 152), o sea cumpleD(2) da true donde la prueba espera false.\",\"como_reproducir\":\"Ejecutar la prueba c5 (o manualmente: reiniciar() y llamar moverPunto(2, 145)): la moda sigue siendo solo 140 y la consigna 2 queda sin cumplir, por lo que la prueba devuelve ok:false en sus partes a y c, reportando roto un desafío que un alumno sí puede resolver.\",\"arreglo\":\"Reemplazar en c5 ambos moverPunto(2, 145) por moverPunto(2, 150): así la parte a genera dos modas (140 y 150) y la parte c, junto con moverPunto(6, 152), genera tres (140, 150 y 152), que es lo que la prueba dice verificar.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"La consigna 1 solo se puede cumplir si hay exactamente 11 datos: movidos se calcula dentro de `if (n === ALTURAS_INICIALES.length)`, así que si el alumno agrega o quita un dato, movidos queda en 0 y la consigna se vuelve imposible sin ningún aviso, aunque mueva un solo dato y logre que la media suba sin cambiar la mediana.\",\"como_reproducir\":\"Entrar a Desafío, tocar 'Agregar dato' (quedan 12), mover un solo punto para que la media suba y la mediana siga en 155 (por ejemplo el de 140 a 150): la consigna 1 nunca se tilda, sin pista de que el problema es la cantidad de datos.\",\"arreglo\":\"No atar el chequeo a la cantidad de datos: registrar en un Set el índice arrastrado en alCambiar (limpiándolo en reiniciar) y exigir que tenga exactamente un elemento al soltar, comparando media y mediana contra las bases; o, más simple, deshabilitar Agregar/Quitar mientras la consigna 1 esté sin cumplir en modo desafío.\"}]}",
+ "razonamientoChars": 60992,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 9084,
+  "completion_tokens": 18886,
+  "total_tokens": 27970,
+  "cache_read_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 9084,
+  "cache": 0,
+  "salida": 18886
+ },
+ "costoListaUsd": 0.31054,
+ "segundos": 1195.109,
+ "segundosPrimerToken": 17.019,
+ "segundosPrimerTexto": 1194.448,
+ "tokensPorSegundo": 16
+}

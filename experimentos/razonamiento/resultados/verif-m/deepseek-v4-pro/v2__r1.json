@@ -1,0 +1,65 @@
+{
+ "alias": "deepseek-v4-pro",
+ "modelo": "deepseek-v4-pro",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Las decisiones no ramifican: todas las escenas forman una secuencia fija y las opciones solo devuelven un feedback antes de continuar igual.",
+    "como_reproducir": "En la escena 1, elegir una opción incorrecta y luego la correcta, o responder bien directamente; al pulsar Continuar se llega exactamente a la misma escena 2. Ninguna decisión altera las escenas siguientes ni el final.",
+    "arreglo": "Hacer que al menos algunas opciones cambien la escena siguiente, el texto de las situaciones o el desenlace, y mostrar el camino alcanzado en lugar de una barra fija 1/6."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "En la escena 4 la devolución llama a Moreno 'vocal' de la Primera Junta, pero fue secretario.",
+    "como_reproducir": "En la escena 4, responder correctamente 'Cornelio Saavedra...' y leer la devolución: 'La Primera Junta: Saavedra presidente y vocales criollos como Moreno y Belgrano'.",
+    "arreglo": "Corregir a 'secretarios como Moreno' o mencionar vocales reales, como Belgrano y Castelli."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "contenido",
+    "que": "La escena 5 ubica en 'Junio de 1810' la invitación de la Junta a las provincias, pero la circular fue del 27 de mayo de 1810.",
+    "como_reproducir": "Al llegar a la escena 5 se lee el encabezado 'Junio de 1810' y el texto sobre invitar a las provincias a mandar representantes.",
+    "arreglo": "Cambiar la fecha a '27 de mayo de 1810' o 'Fines de mayo de 1810'."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "La opción correcta queda habilitada después de responder y su borde de éxito pierde contra el hover: al pasar el mouse se pone color acento.",
+    "como_reproducir": "Responder correctamente en cualquier escena y, con el cursor, dejarlo sobre la opción verde; el borde cambia de verde a color acento.",
+    "arreglo": "Deshabilitar también el botón correcto al resolver o reforzar la regla CSS de estado para que gane a :hover."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no ramifican: todas las escenas forman una secuencia fija y las opciones solo devuelven un feedback antes de continuar igual.\",\"como_reproducir\":\"En la escena 1, elegir una opción incorrecta y luego la correcta, o responder bien directamente; al pulsar Continuar se llega exactamente a la misma escena 2. Ninguna decisión altera las escenas siguientes ni el final.\",\"arreglo\":\"Hacer que al menos algunas opciones cambien la escena siguiente, el texto de las situaciones o el desenlace, y mostrar el camino alcanzado en lugar de una barra fija 1/6.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"En la escena 4 la devolución llama a Moreno 'vocal' de la Primera Junta, pero fue secretario.\",\"como_reproducir\":\"En la escena 4, responder correctamente 'Cornelio Saavedra...' y leer la devolución: 'La Primera Junta: Saavedra presidente y vocales criollos como Moreno y Belgrano'.\",\"arreglo\":\"Corregir a 'secretarios como Moreno' o mencionar vocales reales, como Belgrano y Castelli.\"},{\"gravedad\":\"baja\",\"tipo\":\"contenido\",\"que\":\"La escena 5 ubica en 'Junio de 1810' la invitación de la Junta a las provincias, pero la circular fue del 27 de mayo de 1810.\",\"como_reproducir\":\"Al llegar a la escena 5 se lee el encabezado 'Junio de 1810' y el texto sobre invitar a las provincias a mandar representantes.\",\"arreglo\":\"Cambiar la fecha a '27 de mayo de 1810' o 'Fines de mayo de 1810'.\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"La opción correcta queda habilitada después de responder y su borde de éxito pierde contra el hover: al pasar el mouse se pone color acento.\",\"como_reproducir\":\"Responder correctamente en cualquier escena y, con el cursor, dejarlo sobre la opción verde; el borde cambia de verde a color acento.\",\"arreglo\":\"Deshabilitar también el botón correcto al resolver o reforzar la regla CSS de estado para que gane a :hover.\"}]}",
+ "razonamientoChars": 117147,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 17461,
+  "completion_tokens": 31996,
+  "total_tokens": 49457,
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 17461,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 31433
+  }
+ },
+ "tokens": {
+  "entrada": 17461,
+  "cache": 0,
+  "salida": 31996,
+  "razonamiento": 31433
+ },
+ "costoListaUsd": 0.07488,
+ "segundos": 272.858,
+ "segundosPrimerToken": 2.579,
+ "segundosPrimerTexto": 269.204,
+ "tokensPorSegundo": 118.4
+}

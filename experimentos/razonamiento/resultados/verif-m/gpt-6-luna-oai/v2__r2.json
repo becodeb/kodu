@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v2",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Las decisiones no cambian lo que sigue: al elegir cualquier opción, correcta o incorrecta, el alumno recibe una devolución y, si luego acierta, pasa a la misma escena siguiente. Solo cambia si suma un acierto al primer intento. Así, las opciones no ramifican la experiencia.",
+    "como_reproducir": "En la primera escena, elegir «Que el virrey siga gobernando como antes» y luego la respuesta correcta. Después, reiniciar y elegir la correcta de entrada. En ambos casos se recorren las mismas escenas en el mismo orden; solo cambia el puntaje final.",
+    "arreglo": "Hacer que las elecciones tengan consecuencias en las escenas posteriores o en los desenlaces, en lugar de limitarse a cambiar la devolución y el puntaje."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La explicación de junio dice que «Cada provincia envió diputados y así se formó la Junta Grande», lo que comprime y altera el proceso: la Junta invitó a las ciudades del interior a enviar diputados y la incorporación de estos fue gradual; la Junta Grande se formó en diciembre de 1810, no en junio.",
+    "como_reproducir": "Resolver la escena de junio con «Las invita a mandar sus representantes» y leer la devolución que aparece.",
+    "arreglo": "Explicar que la Junta invitó a las ciudades del interior a enviar representantes y aclarar que la Junta Grande se formó en diciembre de 1810, cuando se incorporaron diputados."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "contenido",
+    "que": "La devolución de la última opción de la escena final afirma que esperar dejaría el gobierno en manos del virrey, aunque la actividad ya mostró que Cisneros renunció el 25 de mayo. La devolución contradice la cronología que acaba de presentar el recurso.",
+    "como_reproducir": "Llegar a «Para pensar» y elegir «Nadie: hay que esperar que vuelva el rey». La devolución dice que esperar dejaría el gobierno en manos del virrey, pese a que en la escena anterior ya se narró su renuncia.",
+    "arreglo": "Reformular la situación y la devolución para que se ubiquen antes del 25 de mayo, o indicar quién gobernaría en el momento posterior que plantea el recorrido."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no cambian lo que sigue: al elegir cualquier opción, correcta o incorrecta, el alumno recibe una devolución y, si luego acierta, pasa a la misma escena siguiente. Solo cambia si suma un acierto al primer intento. Así, las opciones no ramifican la experiencia.\",\"como_reproducir\":\"En la primera escena, elegir «Que el virrey siga gobernando como antes» y luego la respuesta correcta. Después, reiniciar y elegir la correcta de entrada. En ambos casos se recorren las mismas escenas en el mismo orden; solo cambia el puntaje final.\",\"arreglo\":\"Hacer que las elecciones tengan consecuencias en las escenas posteriores o en los desenlaces, en lugar de limitarse a cambiar la devolución y el puntaje.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La explicación de junio dice que «Cada provincia envió diputados y así se formó la Junta Grande», lo que comprime y altera el proceso: la Junta invitó a las ciudades del interior a enviar diputados y la incorporación de estos fue gradual; la Junta Grande se formó en diciembre de 1810, no en junio.\",\"como_reproducir\":\"Resolver la escena de junio con «Las invita a mandar sus representantes» y leer la devolución que aparece.\",\"arreglo\":\"Explicar que la Junta invitó a las ciudades del interior a enviar representantes y aclarar que la Junta Grande se formó en diciembre de 1810, cuando se incorporaron diputados.\"},{\"gravedad\":\"baja\",\"tipo\":\"contenido\",\"que\":\"La devolución de la última opción de la escena final afirma que esperar dejaría el gobierno en manos del virrey, aunque la actividad ya mostró que Cisneros renunció el 25 de mayo. La devolución contradice la cronología que acaba de presentar el recurso.\",\"como_reproducir\":\"Llegar a «Para pensar» y elegir «Nadie: hay que esperar que vuelva el rey». La devolución dice que esperar dejaría el gobierno en manos del virrey, pese a que en la escena anterior ya se narró su renuncia.\",\"arreglo\":\"Reformular la situación y la devolución para que se ubiquen antes del 25 de mayo, o indicar quién gobernaría en el momento posterior que plantea el recorrido.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 16194,
+  "completion_tokens": 3311,
+  "total_tokens": 19505,
+  "prompt_tokens_details": {
+   "cached_tokens": 16191,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2791,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 16194,
+  "cache": 16191,
+  "salida": 3311,
+  "razonamiento": 2791
+ },
+ "costoListaUsd": 0.00182,
+ "segundos": 48.072,
+ "segundosPrimerToken": 47.458,
+ "segundosPrimerTexto": 47.458,
+ "tokensPorSegundo": 5392.5
+}

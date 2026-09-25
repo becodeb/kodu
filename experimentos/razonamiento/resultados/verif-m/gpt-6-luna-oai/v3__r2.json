@@ -1,0 +1,54 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v3",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "logica",
+    "que": "Se pueden sumar puntos repetidamente con el mismo blanco. Al embocar, el juego deja `estado.fase` en `resultado` y vuelve a habilitar el botón. `disparar()` solo bloquea si el proyectil está volando, así que permite disparar otra vez antes de que aparezca el nuevo blanco; al embocarlo de nuevo, suma otro punto.",
+    "como_reproducir": "Ajustá los controles para embocar y, apenas aparezca «¡Embocaste!», volvé a tocar «Disparar» varias veces, esperando a que termine cada vuelo pero sin esperar el cambio de blanco. Los puntos aumentan aunque el blanco no haya cambiado.",
+    "arreglo": "Bloqueá nuevos disparos mientras el estado sea `resultado` y hasta que se habilite el blanco siguiente. Asegurá que un blanco solo pueda otorgar un punto."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "uso",
+    "que": "Al aparecer un blanco nuevo, queda en pantalla el mensaje del resultado anterior. `nuevoBlanco()` cambia la distancia y reinicia la posición, pero no borra `mensaje` ni `detalle`; después de embocar, el alumno ve «¡Embocaste!» junto al nuevo blanco y puede confundir a qué disparo corresponde.",
+    "como_reproducir": "Embocá el blanco y esperá 1,5 segundos. El blanco cambia de posición, pero siguen visibles «¡Embocaste!» y «El proyectil llegó al blanco.» mientras el juego ya espera un nuevo disparo.",
+    "arreglo": "Al preparar el nuevo blanco, limpiá el mensaje y el detalle del resultado anterior."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"logica\",\"que\":\"Se pueden sumar puntos repetidamente con el mismo blanco. Al embocar, el juego deja `estado.fase` en `resultado` y vuelve a habilitar el botón. `disparar()` solo bloquea si el proyectil está volando, así que permite disparar otra vez antes de que aparezca el nuevo blanco; al embocarlo de nuevo, suma otro punto.\",\"como_reproducir\":\"Ajustá los controles para embocar y, apenas aparezca «¡Embocaste!», volvé a tocar «Disparar» varias veces, esperando a que termine cada vuelo pero sin esperar el cambio de blanco. Los puntos aumentan aunque el blanco no haya cambiado.\",\"arreglo\":\"Bloqueá nuevos disparos mientras el estado sea `resultado` y hasta que se habilite el blanco siguiente. Asegurá que un blanco solo pueda otorgar un punto.\"},{\"gravedad\":\"media\",\"tipo\":\"uso\",\"que\":\"Al aparecer un blanco nuevo, queda en pantalla el mensaje del resultado anterior. `nuevoBlanco()` cambia la distancia y reinicia la posición, pero no borra `mensaje` ni `detalle`; después de embocar, el alumno ve «¡Embocaste!» junto al nuevo blanco y puede confundir a qué disparo corresponde.\",\"como_reproducir\":\"Embocá el blanco y esperá 1,5 segundos. El blanco cambia de posición, pero siguen visibles «¡Embocaste!» y «El proyectil llegó al blanco.» mientras el juego ya espera un nuevo disparo.\",\"arreglo\":\"Al preparar el nuevo blanco, limpiá el mensaje y el detalle del resultado anterior.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 7981,
+  "completion_tokens": 2370,
+  "total_tokens": 10351,
+  "prompt_tokens_details": {
+   "cached_tokens": 7978,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1989,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 7981,
+  "cache": 7978,
+  "salida": 2370,
+  "razonamiento": 1989
+ },
+ "costoListaUsd": 0.00127,
+ "segundos": 23.569,
+ "segundosPrimerToken": 20.634,
+ "segundosPrimerTexto": 20.634,
+ "tokensPorSegundo": 807.5
+}

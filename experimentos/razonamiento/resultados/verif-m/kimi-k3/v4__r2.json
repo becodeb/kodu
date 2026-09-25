@@ -1,0 +1,45 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v4",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Los tres desafíos no van en orden: se pueden completar en cualquier secuencia. El docente pidió 'tres desafíos en orden' y nada bloquea el 2 o el 3 hasta resolver el anterior.",
+    "como_reproducir": "Apenas abre el recurso, el alumno elige 8 partes en una barra y pinta 6: el desafío 2 se marca completado (con festejo) aunque el desafío 1 siga sin resolverse.",
+    "arreglo": "En cumpleDesafio(k) exigir que los desafíos anteriores estén resueltos (por ejemplo, si k>0 devolver datos.desafios[k-1] && condición), y opcionalmente mostrar los desafíos bloqueados con estilo atenuado hasta que corresponda."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Los tres desafíos no van en orden: se pueden completar en cualquier secuencia. El docente pidió 'tres desafíos en orden' y nada bloquea el 2 o el 3 hasta resolver el anterior.\",\"como_reproducir\":\"Apenas abre el recurso, el alumno elige 8 partes en una barra y pinta 6: el desafío 2 se marca completado (con festejo) aunque el desafío 1 siga sin resolverse.\",\"arreglo\":\"En cumpleDesafio(k) exigir que los desafíos anteriores estén resueltos (por ejemplo, si k>0 devolver datos.desafios[k-1] && condición), y opcionalmente mostrar los desafíos bloqueados con estilo atenuado hasta que corresponda.\"}]}",
+ "razonamientoChars": 2075,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6537,
+  "completion_tokens": 803,
+  "total_tokens": 7340,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 573
+  }
+ },
+ "tokens": {
+  "entrada": 6537,
+  "cache": 0,
+  "salida": 803,
+  "razonamiento": 573
+ },
+ "costoListaUsd": 0.03166,
+ "segundos": 18.78,
+ "segundosPrimerToken": 2.036,
+ "segundosPrimerTexto": 14.167,
+ "tokensPorSegundo": 48
+}

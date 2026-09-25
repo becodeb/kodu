@@ -1,0 +1,52 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Las 'decisiones' no cambian nada de lo que sigue: elegir mal solo deshabilita esa opción con una pista, y el alumno reintenta hasta tocar la correcta. No hay consecuencias ni caminos distintos según lo decidido, que era el corazón del pedido ('tomar decisiones como si fueran vecinos de Buenos Aires en 1810').",
+    "como_reproducir": "En cualquier escena, elegir primero una opción incorrecta y luego la correcta: se avanza exactamente igual que si se hubiera acertado de entrada, solo cambia el contador final de 'primer intento'. Ninguna decisión altera la escena siguiente ni el desenlace.",
+    "arreglo": "Hacer que las opciones ramifiquen: por ejemplo, que elegir 'que el virrey siga' lleve a una escena de consecuencia (la plaza reacciona, hay que revertir la decisión) o que el final cambie según el rumbo tomado, mostrando qué hubiera pasado con ese camino."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La escena del 25 de mayo dice que la Primera Junta tuvo 'vocales criollos como Moreno y Belgrano'. Mariano Moreno no fue vocal: fue secretario de la Junta (junto con Paso). Belgrano sí fue vocal.",
+    "como_reproducir": "Responder correctamente la escena 4 ('Cornelio Saavedra, jefe de los Patricios') y leer la devolución: 'Saavedra presidente y vocales criollos como Moreno y Belgrano'.",
+    "arreglo": "Cambiar el texto a algo como 'Saavedra presidente, con vocales como Belgrano y Castelli, y Moreno como secretario'."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Las 'decisiones' no cambian nada de lo que sigue: elegir mal solo deshabilita esa opción con una pista, y el alumno reintenta hasta tocar la correcta. No hay consecuencias ni caminos distintos según lo decidido, que era el corazón del pedido ('tomar decisiones como si fueran vecinos de Buenos Aires en 1810').\",\"como_reproducir\":\"En cualquier escena, elegir primero una opción incorrecta y luego la correcta: se avanza exactamente igual que si se hubiera acertado de entrada, solo cambia el contador final de 'primer intento'. Ninguna decisión altera la escena siguiente ni el desenlace.\",\"arreglo\":\"Hacer que las opciones ramifiquen: por ejemplo, que elegir 'que el virrey siga' lleve a una escena de consecuencia (la plaza reacciona, hay que revertir la decisión) o que el final cambie según el rumbo tomado, mostrando qué hubiera pasado con ese camino.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La escena del 25 de mayo dice que la Primera Junta tuvo 'vocales criollos como Moreno y Belgrano'. Mariano Moreno no fue vocal: fue secretario de la Junta (junto con Paso). Belgrano sí fue vocal.\",\"como_reproducir\":\"Responder correctamente la escena 4 ('Cornelio Saavedra, jefe de los Patricios') y leer la devolución: 'Saavedra presidente y vocales criollos como Moreno y Belgrano'.\",\"arreglo\":\"Cambiar el texto a algo como 'Saavedra presidente, con vocales como Belgrano y Castelli, y Moreno como secretario'.\"}]}",
+ "razonamientoChars": 2355,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 17597,
+  "completion_tokens": 1088,
+  "total_tokens": 18685,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 21,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 633
+  }
+ },
+ "tokens": {
+  "entrada": 17597,
+  "cache": 21,
+  "salida": 1088,
+  "razonamiento": 633
+ },
+ "costoListaUsd": 0.06905,
+ "segundos": 34.963,
+ "segundosPrimerToken": 25.296,
+ "segundosPrimerTexto": 31.416,
+ "tokensPorSegundo": 112.5
+}

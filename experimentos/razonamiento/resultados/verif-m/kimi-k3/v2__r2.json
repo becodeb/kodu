@@ -1,0 +1,45 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v2",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "El botón de la opción correcta queda habilitado después de acertar (bloquearOpciones solo deshabilita las incorrectas), y como la regla hover es `#opciones .opcion:hover:not(:disabled)`, al pasar el mouse sobre la respuesta correcta el borde verde (es-ok) se pinta de color acento, perdiendo la marca visual de acierto.",
+    "como_reproducir": "Responder correctamente cualquier escena y pasar el mouse sobre la opción marcada con el tilde: el borde verde cambia a azul/acento mientras el cursor está encima.",
+    "arreglo": "En bloquearOpciones deshabilitar también el botón correcto (la guarda st.resuelto ya impide cualquier efecto), o agregar `:not(.es-ok):not(.es-no)` al selector de hover."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"El botón de la opción correcta queda habilitado después de acertar (bloquearOpciones solo deshabilita las incorrectas), y como la regla hover es `#opciones .opcion:hover:not(:disabled)`, al pasar el mouse sobre la respuesta correcta el borde verde (es-ok) se pinta de color acento, perdiendo la marca visual de acierto.\",\"como_reproducir\":\"Responder correctamente cualquier escena y pasar el mouse sobre la opción marcada con el tilde: el borde verde cambia a azul/acento mientras el cursor está encima.\",\"arreglo\":\"En bloquearOpciones deshabilitar también el botón correcto (la guarda st.resuelto ya impide cualquier efecto), o agregar `:not(.es-ok):not(.es-no)` al selector de hover.\"}]}",
+ "razonamientoChars": 2126,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 17600,
+  "completion_tokens": 803,
+  "total_tokens": 18403,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 570
+  }
+ },
+ "tokens": {
+  "entrada": 17600,
+  "cache": 0,
+  "salida": 803,
+  "razonamiento": 570
+ },
+ "costoListaUsd": 0.06484,
+ "segundos": 18.119,
+ "segundosPrimerToken": 3.971,
+ "segundosPrimerTexto": 14.754,
+ "tokensPorSegundo": 56.8
+}

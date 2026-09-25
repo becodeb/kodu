@@ -1,0 +1,49 @@
+{
+ "alias": "glm-5.3",
+ "modelo": "glm-5.3",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "El docente pidió que los chicos 'tomen decisiones como vecinos de 1810', pero las decisiones no ramifican nada: las seis escenas se suceden siempre en el mismo orden con los mismos textos y el final es idéntico, sin importar qué eligió el alumno (incumple el punto 13 del contrato: las opciones solo cambian la devolución, nunca lo que sigue).",
+    "como_reproducir": "Jugar eligiendo siempre la primera opción y luego volver a jugar eligiendo siempre las opciones incorrectas antes de la correcta: la escena 2 (22 de mayo) y todas las siguientes aparecen igual, con la misma situación, la misma pregunta y el mismo cierre 'Lo que decidió Buenos Aires'; ninguna elección del alumno altera el recorrido.",
+    "arreglo": "Hacer que al menos algunas elecciones cambien la escena siguiente: por ejemplo, si el alumno acepta la Junta del 24 de mayo, avanzar a una escena de reacción de la plaza con textos propios, o acumular un rol/etiqueta según las decisiones y reflejarla en el mensaje final ('fuiste un vecino que presionó en la plaza' vs. 'fuiste un vecino cauto'), en vez de repetir la secuencia fija."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "Después de responder bien, el botón correcto no se deshabilita y el :hover le gana al estilo de estado: al pasar el mouse por encima, el borde verde de 'correcto' cambia a teal (acento), contradiciendo el punto 12 del contrato (sin hover después de responder).",
+    "como_reproducir": "En cualquier escena, hacer clic en la opción correcta (queda marcada en verde con el check) y pasar el mouse por encima de ese mismo botón: el borde verde cambia a color acento porque la regla '#opciones .opcion:hover:not(:disabled)' (que tiene especificidad con id) pisa el 'border-color' de '.es-ok' y el botón no quedó disabled (bloquearOpciones lo saltea).",
+    "arreglo": "Deshabilitar también el botón correcto en bloquearOpciones (el guard 'if (st.resuelto || btn.disabled) return' de elegir ya impide reintentos), o bajar la especificidad del hover y excluir explícitamente los estados respondidos, por ejemplo '#opciones .opcion:hover:not(:disabled):not(.es-ok):not(.es-no)'."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"El docente pidió que los chicos 'tomen decisiones como vecinos de 1810', pero las decisiones no ramifican nada: las seis escenas se suceden siempre en el mismo orden con los mismos textos y el final es idéntico, sin importar qué eligió el alumno (incumple el punto 13 del contrato: las opciones solo cambian la devolución, nunca lo que sigue).\",\"como_reproducir\":\"Jugar eligiendo siempre la primera opción y luego volver a jugar eligiendo siempre las opciones incorrectas antes de la correcta: la escena 2 (22 de mayo) y todas las siguientes aparecen igual, con la misma situación, la misma pregunta y el mismo cierre 'Lo que decidió Buenos Aires'; ninguna elección del alumno altera el recorrido.\",\"arreglo\":\"Hacer que al menos algunas elecciones cambien la escena siguiente: por ejemplo, si el alumno acepta la Junta del 24 de mayo, avanzar a una escena de reacción de la plaza con textos propios, o acumular un rol/etiqueta según las decisiones y reflejarla en el mensaje final ('fuiste un vecino que presionó en la plaza' vs. 'fuiste un vecino cauto'), en vez de repetir la secuencia fija.\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"Después de responder bien, el botón correcto no se deshabilita y el :hover le gana al estilo de estado: al pasar el mouse por encima, el borde verde de 'correcto' cambia a teal (acento), contradiciendo el punto 12 del contrato (sin hover después de responder).\",\"como_reproducir\":\"En cualquier escena, hacer clic en la opción correcta (queda marcada en verde con el check) y pasar el mouse por encima de ese mismo botón: el borde verde cambia a color acento porque la regla '#opciones .opcion:hover:not(:disabled)' (que tiene especificidad con id) pisa el 'border-color' de '.es-ok' y el botón no quedó disabled (bloquearOpciones lo saltea).\",\"arreglo\":\"Deshabilitar también el botón correcto en bloquearOpciones (el guard 'if (st.resuelto || btn.disabled) return' de elegir ya impide reintentos), o bajar la especificidad del hover y excluir explícitamente los estados respondidos, por ejemplo '#opciones .opcion:hover:not(:disabled):not(.es-ok):not(.es-no)'.\"}]}",
+ "razonamientoChars": 17327,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 16657,
+  "completion_tokens": 5093,
+  "total_tokens": 21750,
+  "prompt_tokens_details": {
+   "cached_tokens": 10
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4535
+  }
+ },
+ "tokens": {
+  "entrada": 16657,
+  "cache": 10,
+  "salida": 5093,
+  "razonamiento": 4535
+ },
+ "costoListaUsd": 0.04572,
+ "segundos": 90.194,
+ "segundosPrimerToken": 4.745,
+ "segundosPrimerTexto": 80.917,
+ "tokensPorSegundo": 59.6
+}

@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La escena de junio da a entender que la invitación de la Junta hizo que cada provincia enviara diputados y que así se formó la Junta Grande. No ocurrió de inmediato: la Junta Grande se formó en diciembre de 1810, a medida que se incorporaron diputados del interior.",
+    "como_reproducir": "Avanzá hasta la escena «Junio de 1810» y elegí «Las invita a mandar sus representantes». El feedback dice: «Cada provincia envió diputados y así se formó la Junta Grande», vinculando esos hechos como si fueran inmediatos.",
+    "arreglo": "Indicar que en junio la Junta invitó a las ciudades del interior a enviar representantes y aclarar que la Junta Grande se formó meses después, en diciembre de 1810."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La última escena confunde que Fernando VII estuviera cautivo e impedido de gobernar con que no hubiera rey. El rey seguía existiendo; lo que estaba en crisis era quién tenía autoridad para gobernar en su nombre o reemplazarlo. La frase «sin rey, el poder vuelve al pueblo» también presenta esa idea como una regla directa y sin matices.",
+    "como_reproducir": "Avanzá hasta «Para pensar». El texto dice que Napoleón tiene preso al rey Fernando VII, pero luego pregunta «Si no hay rey» y la devolución afirma «Sin rey, el poder vuelve al pueblo».",
+    "arreglo": "Plantear la pregunta en términos de la ausencia de una autoridad legítima que pudiera gobernar, y explicar que los revolucionarios sostuvieron que la soberanía volvía a los pueblos mientras el rey estaba cautivo."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Las decisiones no cambian lo que sucede después: cada opción incorrecta solo muestra una devolución y se desactiva; al elegir la correcta se pasa al mismo siguiente episodio. Por eso la actividad funciona como preguntas de opción múltiple, no como una simulación en la que las decisiones ramifican el recorrido.",
+    "como_reproducir": "En cualquier escena, elegí una opción incorrecta y luego la correcta. Repetí con distintas opciones en otra partida: la secuencia de escenas y el final son siempre los mismos; solo cambia el puntaje de aciertos al primer intento.",
+    "arreglo": "Hacer que al menos algunas opciones conduzcan a consecuencias o escenas distintas, o modificar decisiones posteriores según las elecciones del alumno."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La escena de junio da a entender que la invitación de la Junta hizo que cada provincia enviara diputados y que así se formó la Junta Grande. No ocurrió de inmediato: la Junta Grande se formó en diciembre de 1810, a medida que se incorporaron diputados del interior.\",\"como_reproducir\":\"Avanzá hasta la escena «Junio de 1810» y elegí «Las invita a mandar sus representantes». El feedback dice: «Cada provincia envió diputados y así se formó la Junta Grande», vinculando esos hechos como si fueran inmediatos.\",\"arreglo\":\"Indicar que en junio la Junta invitó a las ciudades del interior a enviar representantes y aclarar que la Junta Grande se formó meses después, en diciembre de 1810.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La última escena confunde que Fernando VII estuviera cautivo e impedido de gobernar con que no hubiera rey. El rey seguía existiendo; lo que estaba en crisis era quién tenía autoridad para gobernar en su nombre o reemplazarlo. La frase «sin rey, el poder vuelve al pueblo» también presenta esa idea como una regla directa y sin matices.\",\"como_reproducir\":\"Avanzá hasta «Para pensar». El texto dice que Napoleón tiene preso al rey Fernando VII, pero luego pregunta «Si no hay rey» y la devolución afirma «Sin rey, el poder vuelve al pueblo».\",\"arreglo\":\"Plantear la pregunta en términos de la ausencia de una autoridad legítima que pudiera gobernar, y explicar que los revolucionarios sostuvieron que la soberanía volvía a los pueblos mientras el rey estaba cautivo.\"},{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no cambian lo que sucede después: cada opción incorrecta solo muestra una devolución y se desactiva; al elegir la correcta se pasa al mismo siguiente episodio. Por eso la actividad funciona como preguntas de opción múltiple, no como una simulación en la que las decisiones ramifican el recorrido.\",\"como_reproducir\":\"En cualquier escena, elegí una opción incorrecta y luego la correcta. Repetí con distintas opciones en otra partida: la secuencia de escenas y el final son siempre los mismos; solo cambia el puntaje de aciertos al primer intento.\",\"arreglo\":\"Hacer que al menos algunas opciones conduzcan a consecuencias o escenas distintas, o modificar decisiones posteriores según las elecciones del alumno.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 16194,
+  "completion_tokens": 3302,
+  "total_tokens": 19496,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 14818,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2740,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 16194,
+  "cache": 1373,
+  "salida": 3302,
+  "razonamiento": 2740
+ },
+ "costoListaUsd": 0.00315,
+ "segundos": 27.192,
+ "segundosPrimerToken": 23.664,
+ "segundosPrimerTexto": 23.664,
+ "tokensPorSegundo": 935.9
+}

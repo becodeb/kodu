@@ -1,0 +1,47 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4",
+ "rep": 2,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Los desafíos no se habilitan en orden: el recurso marca cualquiera como completado aunque los anteriores sigan pendientes.",
+    "como_reproducir": "Reiniciá y resolvé primero el desafío 2: elegí 8 partes en una barra y pintá 6. El desafío 2 queda marcado como completado mientras el 1 todavía está pendiente. También se puede resolver el 3 antes que los otros.",
+    "arreglo": "Evaluá únicamente el primer desafío pendiente y habilitá el siguiente cuando se complete el anterior."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Los desafíos no se habilitan en orden: el recurso marca cualquiera como completado aunque los anteriores sigan pendientes.\",\"como_reproducir\":\"Reiniciá y resolvé primero el desafío 2: elegí 8 partes en una barra y pintá 6. El desafío 2 queda marcado como completado mientras el 1 todavía está pendiente. También se puede resolver el 3 antes que los otros.\",\"arreglo\":\"Evaluá únicamente el primer desafío pendiente y habilitá el siguiente cuando se complete el anterior.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 5916,
+  "completion_tokens": 964,
+  "total_tokens": 6880,
+  "prompt_tokens_details": {
+   "cached_tokens": 5913,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 824,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 5916,
+  "cache": 5913,
+  "salida": 964,
+  "razonamiento": 824
+ },
+ "costoListaUsd": 0.00054,
+ "segundos": 10.33,
+ "segundosPrimerToken": 9.03,
+ "segundosPrimerTexto": 9.03,
+ "tokensPorSegundo": 741.5
+}

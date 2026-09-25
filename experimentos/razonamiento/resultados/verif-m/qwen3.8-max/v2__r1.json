@@ -1,0 +1,49 @@
+{
+ "alias": "qwen3.8-max",
+ "modelo": "qwen3.8-max",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Las decisiones no ramifican lo que sigue: todos los alumnos recorren las mismas 6 escenas en el mismo orden sin importar qué elijan. El pedido era 'tomar decisiones como si fueran vecinos de Buenos Aires en 1810', y la regla 13 exige que las opciones ramifiquen el camino, no solo la devolución. Acá una respuesta incorrecta solo muestra un feedback y deshabilita el botón; la escena siguiente es siempre la misma.",
+    "como_reproducir": "El alumno elige la opción incorrecta en la escena 1, lee el feedback, elige la correcta y avanza. Otro alumno elige la correcta directamente. Ambos llegan exactamente a la misma escena 2, con el mismo texto y las mismas opciones. Ninguna decisión alteró el recorrido.",
+    "arreglo": "Hacer que al menos algunas escenas cambien según la elección (por ejemplo, si en la escena 3 el alumno elige 'se vuelve a casa', la escena siguiente muestra la ciudad vacía y la consecuencia de no participar; si elige 'reclama', muestra la plaza llena). Las opciones deben modificar qué escena viene o qué situación se plantea, no solo el texto de feedback."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El botón correcto queda sin disabled después de resolver, y el selector de hover `#opciones .opcion:hover:not(:disabled)` tiene mayor especificidad que `.es-ok`. Al pasar el mouse por encima del botón verde (por ejemplo, yendo hacia 'Continuar'), el borde cambia de verde a acento, borrando el indicador visual de acierto.",
+    "como_reproducir": "El alumno responde correctamente en cualquier escena. El botón queda con borde verde (es-ok) y NO está disabled. Si mueve el cursor sobre ese botón, el hover gana y el borde pasa a color acento (teal), perdiendo la marca de correcto.",
+    "arreglo": "Agregar `:not(.es-ok)` al selector de hover (`#opciones .opcion:hover:not(:disabled):not(.es-ok){...}`), o subir la especificidad de `.es-ok` (por ejemplo `#opciones .opcion.es-ok{border-color:var(--exito)}`), o directamente deshabilitar también el botón correcto en `bloquearOpciones()`."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no ramifican lo que sigue: todos los alumnos recorren las mismas 6 escenas en el mismo orden sin importar qué elijan. El pedido era 'tomar decisiones como si fueran vecinos de Buenos Aires en 1810', y la regla 13 exige que las opciones ramifiquen el camino, no solo la devolución. Acá una respuesta incorrecta solo muestra un feedback y deshabilita el botón; la escena siguiente es siempre la misma.\",\"como_reproducir\":\"El alumno elige la opción incorrecta en la escena 1, lee el feedback, elige la correcta y avanza. Otro alumno elige la correcta directamente. Ambos llegan exactamente a la misma escena 2, con el mismo texto y las mismas opciones. Ninguna decisión alteró el recorrido.\",\"arreglo\":\"Hacer que al menos algunas escenas cambien según la elección (por ejemplo, si en la escena 3 el alumno elige 'se vuelve a casa', la escena siguiente muestra la ciudad vacía y la consecuencia de no participar; si elige 'reclama', muestra la plaza llena). Las opciones deben modificar qué escena viene o qué situación se plantea, no solo el texto de feedback.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El botón correcto queda sin disabled después de resolver, y el selector de hover `#opciones .opcion:hover:not(:disabled)` tiene mayor especificidad que `.es-ok`. Al pasar el mouse por encima del botón verde (por ejemplo, yendo hacia 'Continuar'), el borde cambia de verde a acento, borrando el indicador visual de acierto.\",\"como_reproducir\":\"El alumno responde correctamente en cualquier escena. El botón queda con borde verde (es-ok) y NO está disabled. Si mueve el cursor sobre ese botón, el hover gana y el borde pasa a color acento (teal), perdiendo la marca de correcto.\",\"arreglo\":\"Agregar `:not(.es-ok)` al selector de hover (`#opciones .opcion:hover:not(:disabled):not(.es-ok){...}`), o subir la especificidad de `.es-ok` (por ejemplo `#opciones .opcion.es-ok{border-color:var(--exito)}`), o directamente deshabilitar también el botón correcto en `bloquearOpciones()`.\"}]}",
+ "razonamientoChars": 24244,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 18290,
+  "completion_tokens": 7261,
+  "total_tokens": 25551,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6756
+  }
+ },
+ "tokens": {
+  "entrada": 18290,
+  "cache": 1024,
+  "salida": 7261,
+  "razonamiento": 6756
+ },
+ "costoListaUsd": 0.0783,
+ "segundos": 159.594,
+ "segundosPrimerToken": 2.839,
+ "segundosPrimerTexto": 147.367,
+ "tokensPorSegundo": 46.3
+}

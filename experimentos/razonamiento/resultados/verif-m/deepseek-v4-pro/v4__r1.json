@@ -1,0 +1,49 @@
+{
+ "alias": "deepseek-v4-pro",
+ "modelo": "deepseek-v4-pro",
+ "caso": "v4",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Los desafíos no están secuenciados: se pueden completar en cualquier orden, contradiciendo el pedido de 'tres desafíos en orden' y el contrato que exige habilitar el siguiente solo al resolver el anterior.",
+    "como_reproducir": "Al cargar el recurso, los tres desafíos aparecen activos. Un alumno puede elegir denominador 6 en la barra inferior y pintar 4 partes: se completa el desafío 3 (equivalente a 2/3) sin haber realizado el desafío 1 ni 2.",
+    "arreglo": "Deshabilitar inicialmente los desafíos 2 y 3 (por ejemplo, con clase 'bloqueado' que los atenúe y no permita marcar completado). Habilitar el desafío 2 al completar el 1, y el 3 al completar el 2."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "uso",
+    "que": "Los botones de selección de partes (2 a 12) no exponen su estado seleccionado a lectores de pantalla. Solo se marca visualmente con la clase 'activo', que los lectores no interpretan.",
+    "como_reproducir": "Un alumno que usa un lector de pantalla (VoiceOver, TalkBack) no puede saber cuál denominador está seleccionado; solo oirá 'Dividir en N partes' sin indicación del estado actual.",
+    "arreglo": "Agregar atributo `aria-pressed` (o `aria-current`) a los botones en la función `marcarSelector`, con valor `true` para el activo y `false` para los demás."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Los desafíos no están secuenciados: se pueden completar en cualquier orden, contradiciendo el pedido de 'tres desafíos en orden' y el contrato que exige habilitar el siguiente solo al resolver el anterior.\",\"como_reproducir\":\"Al cargar el recurso, los tres desafíos aparecen activos. Un alumno puede elegir denominador 6 en la barra inferior y pintar 4 partes: se completa el desafío 3 (equivalente a 2/3) sin haber realizado el desafío 1 ni 2.\",\"arreglo\":\"Deshabilitar inicialmente los desafíos 2 y 3 (por ejemplo, con clase 'bloqueado' que los atenúe y no permita marcar completado). Habilitar el desafío 2 al completar el 1, y el 3 al completar el 2.\"},{\"gravedad\":\"media\",\"tipo\":\"uso\",\"que\":\"Los botones de selección de partes (2 a 12) no exponen su estado seleccionado a lectores de pantalla. Solo se marca visualmente con la clase 'activo', que los lectores no interpretan.\",\"como_reproducir\":\"Un alumno que usa un lector de pantalla (VoiceOver, TalkBack) no puede saber cuál denominador está seleccionado; solo oirá 'Dividir en N partes' sin indicación del estado actual.\",\"arreglo\":\"Agregar atributo `aria-pressed` (o `aria-current`) a los botones en la función `marcarSelector`, con valor `true` para el activo y `false` para los demás.\"}]}",
+ "razonamientoChars": 45932,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6345,
+  "completion_tokens": 14439,
+  "total_tokens": 20784,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 14054
+  }
+ },
+ "tokens": {
+  "entrada": 6345,
+  "cache": 0,
+  "salida": 14439,
+  "razonamiento": 14054
+ },
+ "costoListaUsd": 0.03278,
+ "segundos": 248.872,
+ "segundosPrimerToken": 27.324,
+ "segundosPrimerTexto": 248.84,
+ "tokensPorSegundo": 65.2
+}

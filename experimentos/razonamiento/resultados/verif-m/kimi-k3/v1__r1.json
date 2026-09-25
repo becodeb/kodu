@@ -1,0 +1,52 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Los desafíos se evalúan (y traban como logros, incluso con festejo) también en modo Explorar. evaluarDesafios() se llama desde alSoltar, agregarDato y quitarDato sin importar el modo, y puede disparar kodu.festejar() con el panel de desafíos oculto.",
+    "como_reproducir": "Sin tocar el botón Desafío, el alumno arrastra el punto de 140 a 155 (cumple la consigna 1: movidos=1, media sube, mediana sigue 155). Luego arrastra otro 140 a 145 (dos modas: consigna 2) y acomoda para media 155: suena el festejo estando en Explorar. Al entrar a Desafío, las tres consignas ya aparecen cumplidas sin haberlas intentado.",
+    "arreglo": "En evaluarDesafios(), salir sin hacer nada si modo !== 'desafio' (o al menos no fijar logros ni festejar fuera de ese modo)."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "La consigna 1 compara contra el estado inicial (movidos===1, media>BASE_MEDIA, mediana===BASE_MEDIANA), pero al entrar al modo Desafío no se restauran los datos. Si el alumno jugó antes en Explorar y movió varios puntos, la consigna 1 queda inalcanzable hasta que descubra que debe apretar Reiniciar.",
+    "como_reproducir": "En Explorar, mover dos o tres puntos cualquiera. Tocar 'Desafío': la consigna 1 exige exactamente un dato distinto del inicial; como ya hay varios cambiados, ningún arrastre la cumple y no hay ningún aviso de que hay que reiniciar.",
+    "arreglo": "Al pasar a modo Desafío, restaurar datos a ALTURAS_INICIALES (y resetear logros), o mostrar un aviso/botón que lleve a la configuración inicial."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Los desafíos se evalúan (y traban como logros, incluso con festejo) también en modo Explorar. evaluarDesafios() se llama desde alSoltar, agregarDato y quitarDato sin importar el modo, y puede disparar kodu.festejar() con el panel de desafíos oculto.\",\"como_reproducir\":\"Sin tocar el botón Desafío, el alumno arrastra el punto de 140 a 155 (cumple la consigna 1: movidos=1, media sube, mediana sigue 155). Luego arrastra otro 140 a 145 (dos modas: consigna 2) y acomoda para media 155: suena el festejo estando en Explorar. Al entrar a Desafío, las tres consignas ya aparecen cumplidas sin haberlas intentado.\",\"arreglo\":\"En evaluarDesafios(), salir sin hacer nada si modo !== 'desafio' (o al menos no fijar logros ni festejar fuera de ese modo).\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"La consigna 1 compara contra el estado inicial (movidos===1, media>BASE_MEDIA, mediana===BASE_MEDIANA), pero al entrar al modo Desafío no se restauran los datos. Si el alumno jugó antes en Explorar y movió varios puntos, la consigna 1 queda inalcanzable hasta que descubra que debe apretar Reiniciar.\",\"como_reproducir\":\"En Explorar, mover dos o tres puntos cualquiera. Tocar 'Desafío': la consigna 1 exige exactamente un dato distinto del inicial; como ya hay varios cambiados, ningún arrastre la cumple y no hay ningún aviso de que hay que reiniciar.\",\"arreglo\":\"Al pasar a modo Desafío, restaurar datos a ALTURAS_INICIALES (y resetear logros), o mostrar un aviso/botón que lleve a la configuración inicial.\"}]}",
+ "razonamientoChars": 7272,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 9082,
+  "completion_tokens": 2706,
+  "total_tokens": 11788,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 1894
+  }
+ },
+ "tokens": {
+  "entrada": 9082,
+  "cache": 0,
+  "salida": 2706,
+  "razonamiento": 1894
+ },
+ "costoListaUsd": 0.06784,
+ "segundos": 44.476,
+ "segundosPrimerToken": 2.29,
+ "segundosPrimerTexto": 38.768,
+ "tokensPorSegundo": 64.1
+}

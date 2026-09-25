@@ -1,0 +1,49 @@
+{
+ "alias": "glm-5.3",
+ "modelo": "glm-5.3",
+ "caso": "v3",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El traslado del blanco tras embocar se cancela en silencio: el temporizador de 1,5 s queda anulado si el alumno toca cualquier control (o vuelve a disparar) dentro de esa ventana, y el guard de nuevoBlanco (`estado.fase !== 'resultado'`) hace que tampoco se ejecute después. El juego deja de generar blancos nuevos y el alumno sigue embocando siempre en el mismo blanco sin que cambie nunca.",
+    "como_reproducir": "1) Ajustar 45° y 28,5 m/s y disparar: emboca en el blanco de 84 m. 2) Inmediatamente (antes de 1,5 s) mover el slider de ángulo: prepararApuntado pasa la fase a 'apuntando'. 3) Esperar: el temporizador llama a nuevoBlanco, pero el guard devuelve sin hacer nada. 4) El cartel sigue diciendo 'Blanco a 84 m' para siempre hasta reiniciar (salvo que vuelva a embocar y no toque nada durante 1,5 s).",
+    "arreglo": "En prepararApuntado (y en disparar) no anular el traslado pendiente: en vez de guard por fase, usar un flag propio (p. ej. trasladoPendiente) que nuevoBlanco consulte, o cancelar el temporizador y ejecutar el traslado inmediatamente cuando el alumno empieza a apuntar de nuevo."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Mensaje y detalle del intento anterior no se borran al empezar un nuevo intento después de un acierto: nuevoBlanco cambia la fase a 'apuntando' sin limpiar #mensaje ni #detalle, y prepararApuntado sólo limpia los mensajes si la fase es 'resultado'. El alumno ve '¡Embocaste!' / 'El proyectil llegó al blanco.' mientras apunta a un blanco nuevo, hasta que vuelve a disparar.",
+    "como_reproducir": "1) Disparar con 45° y 28,5 m/s: emboca y aparece '¡Embocaste!'. 2) Esperar 2 s: el blanco se reubica (p. ej. a 57 m). 3) Mover el slider de ángulo para apuntar al nuevo blanco: el mensaje sigue en pantalla diciendo '¡Embocaste!' y el detalle 'El proyectil llegó al blanco.' durante toda la nueva apuntada.",
+    "arreglo": "Que nuevoBlanco llame a pintarMensaje('', '') y limpie #detalle al reubicar el blanco (o que prepararApuntado limpie mensaje y detalle siempre que haya un texto de intento previo, no sólo en fase 'resultado')."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El traslado del blanco tras embocar se cancela en silencio: el temporizador de 1,5 s queda anulado si el alumno toca cualquier control (o vuelve a disparar) dentro de esa ventana, y el guard de nuevoBlanco (`estado.fase !== 'resultado'`) hace que tampoco se ejecute después. El juego deja de generar blancos nuevos y el alumno sigue embocando siempre en el mismo blanco sin que cambie nunca.\",\"como_reproducir\":\"1) Ajustar 45° y 28,5 m/s y disparar: emboca en el blanco de 84 m. 2) Inmediatamente (antes de 1,5 s) mover el slider de ángulo: prepararApuntado pasa la fase a 'apuntando'. 3) Esperar: el temporizador llama a nuevoBlanco, pero el guard devuelve sin hacer nada. 4) El cartel sigue diciendo 'Blanco a 84 m' para siempre hasta reiniciar (salvo que vuelva a embocar y no toque nada durante 1,5 s).\",\"arreglo\":\"En prepararApuntado (y en disparar) no anular el traslado pendiente: en vez de guard por fase, usar un flag propio (p. ej. trasladoPendiente) que nuevoBlanco consulte, o cancelar el temporizador y ejecutar el traslado inmediatamente cuando el alumno empieza a apuntar de nuevo.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Mensaje y detalle del intento anterior no se borran al empezar un nuevo intento después de un acierto: nuevoBlanco cambia la fase a 'apuntando' sin limpiar #mensaje ni #detalle, y prepararApuntado sólo limpia los mensajes si la fase es 'resultado'. El alumno ve '¡Embocaste!' / 'El proyectil llegó al blanco.' mientras apunta a un blanco nuevo, hasta que vuelve a disparar.\",\"como_reproducir\":\"1) Disparar con 45° y 28,5 m/s: emboca y aparece '¡Embocaste!'. 2) Esperar 2 s: el blanco se reubica (p. ej. a 57 m). 3) Mover el slider de ángulo para apuntar al nuevo blanco: el mensaje sigue en pantalla diciendo '¡Embocaste!' y el detalle 'El proyectil llegó al blanco.' durante toda la nueva apuntada.\",\"arreglo\":\"Que nuevoBlanco llame a pintarMensaje('', '') y limpie #detalle al reubicar el blanco (o que prepararApuntado limpie mensaje y detalle siempre que haya un texto de intento previo, no sólo en fase 'resultado').\"}]}",
+ "razonamientoChars": 37217,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8055,
+  "completion_tokens": 10710,
+  "total_tokens": 18765,
+  "prompt_tokens_details": {
+   "cached_tokens": 10
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 10097
+  }
+ },
+ "tokens": {
+  "entrada": 8055,
+  "cache": 10,
+  "salida": 10710,
+  "razonamiento": 10097
+ },
+ "costoListaUsd": 0.05839,
+ "segundos": 187.464,
+ "segundosPrimerToken": 2.473,
+ "segundosPrimerTexto": 176.864,
+ "tokensPorSegundo": 57.9
+}

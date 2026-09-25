@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Los desafíos no se habilitan en orden: los tres se pueden completar en cualquier secuencia. Están representados como elementos de lista sin controles ni lógica que espere a resolver el anterior.",
+    "como_reproducir": "Sin completar el desafío 1, elegí 8 partes en una barra y pintá 6: el desafío 2 queda completado. También podés completar el desafío 3 antes que los anteriores.",
+    "arreglo": "Impedí completar o habilitá cada desafío sólo después de resolver el anterior, manteniendo el orden pedido."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El recurso nunca reconoce como equivalentes dos barras con cero partes pintadas, aunque ambas representan la misma cantidad: cero. La condición exige que las dos tengan al menos una parte pintada.",
+    "como_reproducir": "En una barra pintá una parte y luego volvé a tocarla para dejarla en 0/2. Hacé lo mismo en la otra para dejarla en 0/2. El mensaje no aparece y las barras no se marcan en verde.",
+    "arreglo": "No declares equivalencia en el estado inicial, pero reevaluá también el caso de cero partes después de una acción del alumno."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "Volver a tocar el selector de partes que ya está activo borra todas las partes pintadas de esa barra, aunque el denominador no cambie.",
+    "como_reproducir": "Elegí 6 partes, pintá algunas y volvé a tocar el botón 6. La barra se vacía y la fracción vuelve a tener numerador 0.",
+    "arreglo": "Si el denominador elegido ya es el actual, no reinicies las partes pintadas."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Los desafíos no se habilitan en orden: los tres se pueden completar en cualquier secuencia. Están representados como elementos de lista sin controles ni lógica que espere a resolver el anterior.\",\"como_reproducir\":\"Sin completar el desafío 1, elegí 8 partes en una barra y pintá 6: el desafío 2 queda completado. También podés completar el desafío 3 antes que los anteriores.\",\"arreglo\":\"Impedí completar o habilitá cada desafío sólo después de resolver el anterior, manteniendo el orden pedido.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El recurso nunca reconoce como equivalentes dos barras con cero partes pintadas, aunque ambas representan la misma cantidad: cero. La condición exige que las dos tengan al menos una parte pintada.\",\"como_reproducir\":\"En una barra pintá una parte y luego volvé a tocarla para dejarla en 0/2. Hacé lo mismo en la otra para dejarla en 0/2. El mensaje no aparece y las barras no se marcan en verde.\",\"arreglo\":\"No declares equivalencia en el estado inicial, pero reevaluá también el caso de cero partes después de una acción del alumno.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"Volver a tocar el selector de partes que ya está activo borra todas las partes pintadas de esa barra, aunque el denominador no cambie.\",\"como_reproducir\":\"Elegí 6 partes, pintá algunas y volvé a tocar el botón 6. La barra se vacía y la fracción vuelve a tener numerador 0.\",\"arreglo\":\"Si el denominador elegido ya es el actual, no reinicies las partes pintadas.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 5916,
+  "completion_tokens": 2323,
+  "total_tokens": 8239,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 4540,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1919,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 5916,
+  "cache": 1373,
+  "salida": 2323,
+  "razonamiento": 1919
+ },
+ "costoListaUsd": 0.00163,
+ "segundos": 19.119,
+ "segundosPrimerToken": 16.346,
+ "segundosPrimerTexto": 16.346,
+ "tokensPorSegundo": 837.7
+}

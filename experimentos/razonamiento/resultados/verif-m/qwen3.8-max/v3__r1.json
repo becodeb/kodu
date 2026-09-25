@@ -1,0 +1,34 @@
+{
+ "alias": "qwen3.8-max",
+ "modelo": "qwen3.8-max",
+ "caso": "v3",
+ "rep": 1,
+ "parseado": {
+  "problemas": []
+ },
+ "texto": "{\"problemas\":[]}",
+ "razonamientoChars": 39278,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8611,
+  "completion_tokens": 11383,
+  "total_tokens": 19994,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 11374
+  }
+ },
+ "tokens": {
+  "entrada": 8611,
+  "cache": 1024,
+  "salida": 11383,
+  "razonamiento": 11374
+ },
+ "costoListaUsd": 0.08368,
+ "segundos": 246.693,
+ "segundosPrimerToken": 2.648,
+ "segundosPrimerTexto": 246.599,
+ "tokensPorSegundo": 46.6
+}

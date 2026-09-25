@@ -1,0 +1,49 @@
+{
+ "alias": "qwen3.8-max",
+ "modelo": "qwen3.8-max",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El desafío 1 compara posición a posición contra ALTURAS_INICIALES. Si el alumno agrega un dato y luego lo quita (o viceversa), vuelve a tener 11 elementos pero el valor agregado (media redondeada) no coincide con el original quitado. A partir de ahí, `movidos` ya es ≥ 1 sin que el alumno haya \"movido\" nada intencionalmente, y el desafío 1 se vuelve imposible sin Reiniciar. No hay ningún mensaje que oriente al alumno.",
+    "como_reproducir": "Entrar en modo Desafío → clic en \"Quitar dato\" (queda 10) → clic en \"Agregar dato\" (vuelve a 11, pero el último valor es 153 en vez de 170) → arrastrar un punto para subir la media manteniendo la mediana → el desafío 1 nunca se marca como cumplido porque movidos cuenta la diferencia del dato agregado.",
+    "arreglo": "Al entrar en modo desafío (o al agregar/quitar), guardar una copia del estado actual como nueva base para el desafío 1, o bien deshabilitar Agregar/Quitar mientras el modo es desafío, o mostrar un aviso que indique que debe Reiniciar para intentar la consigna 1."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "La prueba automática c5 ejecuta `moverPunto(2, 145)` pero `ALTURAS_INICIALES[2]` ya es 145, por lo que la llamada es un no-op: el dato no cambia, no se generan dos modas y la aserción `a === true` siempre falla. La rama que supposedmente prueba \"tres modas\" en realidad produce dos modas (140 y 152) y la aserción `c === false` también falla.",
+    "como_reproducir": "Ejecutar `__koduPruebas[4].prueba(t)` en consola: devuelve `{ok:false}` tanto en la primera como en la tercera aserción, sin que el recurso tenga un fallo funcional real.",
+    "arreglo": "Cambiar la primera acción a `moverPunto(3, 140)` (convierte el 150 en un segundo 140 → modas [140] con freq 3, no sirve) o mejor `moverPunto(3, 145)` (145 aparece 2 veces, empata con 140 → dos modas). Para la tercera rama, usar tres movimientos que generen tres valores empatados y verificar que `modas.length === 3` no cumple la condición `=== 2`."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El desafío 1 compara posición a posición contra ALTURAS_INICIALES. Si el alumno agrega un dato y luego lo quita (o viceversa), vuelve a tener 11 elementos pero el valor agregado (media redondeada) no coincide con el original quitado. A partir de ahí, `movidos` ya es ≥ 1 sin que el alumno haya \\\"movido\\\" nada intencionalmente, y el desafío 1 se vuelve imposible sin Reiniciar. No hay ningún mensaje que oriente al alumno.\",\"como_reproducir\":\"Entrar en modo Desafío → clic en \\\"Quitar dato\\\" (queda 10) → clic en \\\"Agregar dato\\\" (vuelve a 11, pero el último valor es 153 en vez de 170) → arrastrar un punto para subir la media manteniendo la mediana → el desafío 1 nunca se marca como cumplido porque movidos cuenta la diferencia del dato agregado.\",\"arreglo\":\"Al entrar en modo desafío (o al agregar/quitar), guardar una copia del estado actual como nueva base para el desafío 1, o bien deshabilitar Agregar/Quitar mientras el modo es desafío, o mostrar un aviso que indique que debe Reiniciar para intentar la consigna 1.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"La prueba automática c5 ejecuta `moverPunto(2, 145)` pero `ALTURAS_INICIALES[2]` ya es 145, por lo que la llamada es un no-op: el dato no cambia, no se generan dos modas y la aserción `a === true` siempre falla. La rama que supposedmente prueba \\\"tres modas\\\" en realidad produce dos modas (140 y 152) y la aserción `c === false` también falla.\",\"como_reproducir\":\"Ejecutar `__koduPruebas[4].prueba(t)` en consola: devuelve `{ok:false}` tanto en la primera como en la tercera aserción, sin que el recurso tenga un fallo funcional real.\",\"arreglo\":\"Cambiar la primera acción a `moverPunto(3, 140)` (convierte el 150 en un segundo 140 → modas [140] con freq 3, no sirve) o mejor `moverPunto(3, 145)` (145 aparece 2 veces, empata con 140 → dos modas). Para la tercera rama, usar tres movimientos que generen tres valores empatados y verificar que `modas.length === 3` no cumple la condición `=== 2`.\"}]}",
+ "razonamientoChars": 65125,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8988,
+  "completion_tokens": 21245,
+  "total_tokens": 30233,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 20645
+  }
+ },
+ "tokens": {
+  "entrada": 8988,
+  "cache": 0,
+  "salida": 21245,
+  "razonamiento": 20645
+ },
+ "costoListaUsd": 0.14545,
+ "segundos": 446.853,
+ "segundosPrimerToken": 2.767,
+ "segundosPrimerTexto": 433.067,
+ "tokensPorSegundo": 47.8
+}

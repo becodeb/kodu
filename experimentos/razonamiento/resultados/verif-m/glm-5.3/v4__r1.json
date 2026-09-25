@@ -1,0 +1,49 @@
+{
+ "alias": "glm-5.3",
+ "modelo": "glm-5.3",
+ "caso": "v4",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "El docente pidió \"tres desafíos en orden\", pero no hay ningún candado de secuencia: los tres desafíos se evalúan de forma independiente y se pueden completar en cualquier orden (el 3 sin haber hecho el 1 y el 2, por ejemplo).",
+    "como_reproducir": "Al abrir el recurso, sin tocar los desafíos 1 y 2, el alumno divide la barra de abajo en 6 partes y pinta 4: el desafío 3 se marca como completado con el check verde y hay festejo, aunque el 1 y el 2 siguen sin resolverse.",
+    "arreglo": "En cumpleDesafio, para k>0 exigir que datos.desafios[k-1] ya esté en true antes de marcar el desafío k como completado (y, si se quiere, mostrar visualmente los desafíos posteriores como bloqueados hasta ese momento)."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "Tocar el botón de partes que ya está activo (por ejemplo \"6\" cuando la barra ya está dividida en 6) vuelve a crear la barra desde cero y borra todas las partes pintadas de esa barra, sin confirmación. Es una acción destructiva disparada por un toque que no cambia nada.",
+    "como_reproducir": "El alumno divide la barra de arriba en 6, pinta 3 partes (ve 3/6) y, por accidente o doble toque en tablet, vuelve a tocar el botón \"6\": la barra vuelve a 0/6 y pierde todo lo pintado (si el desafío 1 ya se había completado, queda el check con la fracción ya armada borrada).",
+    "arreglo": "En elegirPartes, salir temprano si n ya es igual a datos.barras[i].den, sin resetear pintadas ni repintar la barra."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"El docente pidió \\\"tres desafíos en orden\\\", pero no hay ningún candado de secuencia: los tres desafíos se evalúan de forma independiente y se pueden completar en cualquier orden (el 3 sin haber hecho el 1 y el 2, por ejemplo).\",\"como_reproducir\":\"Al abrir el recurso, sin tocar los desafíos 1 y 2, el alumno divide la barra de abajo en 6 partes y pinta 4: el desafío 3 se marca como completado con el check verde y hay festejo, aunque el 1 y el 2 siguen sin resolverse.\",\"arreglo\":\"En cumpleDesafio, para k>0 exigir que datos.desafios[k-1] ya esté en true antes de marcar el desafío k como completado (y, si se quiere, mostrar visualmente los desafíos posteriores como bloqueados hasta ese momento).\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"Tocar el botón de partes que ya está activo (por ejemplo \\\"6\\\" cuando la barra ya está dividida en 6) vuelve a crear la barra desde cero y borra todas las partes pintadas de esa barra, sin confirmación. Es una acción destructiva disparada por un toque que no cambia nada.\",\"como_reproducir\":\"El alumno divide la barra de arriba en 6, pinta 3 partes (ve 3/6) y, por accidente o doble toque en tablet, vuelve a tocar el botón \\\"6\\\": la barra vuelve a 0/6 y pierde todo lo pintado (si el desafío 1 ya se había completado, queda el check con la fracción ya armada borrada).\",\"arreglo\":\"En elegirPartes, salir temprano si n ya es igual a datos.barras[i].den, sin resetear pintadas ni repintar la barra.\"}]}",
+ "razonamientoChars": 23578,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 5969,
+  "completion_tokens": 7002,
+  "total_tokens": 12971,
+  "prompt_tokens_details": {
+   "cached_tokens": 10
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6578
+  }
+ },
+ "tokens": {
+  "entrada": 5969,
+  "cache": 10,
+  "salida": 7002,
+  "razonamiento": 6578
+ },
+ "costoListaUsd": 0.03915,
+ "segundos": 119.318,
+ "segundosPrimerToken": 1.777,
+ "segundosPrimerTexto": 112.265,
+ "tokensPorSegundo": 59.6
+}

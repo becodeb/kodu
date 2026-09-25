@@ -1,0 +1,63 @@
+{
+ "alias": "mimo-v2.6-pro",
+ "modelo": "mimo-v2.6-pro",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "uso",
+    "que": "El arrastre mapea TODO el ancho de la recta al rango 140–170, pero los puntos se dibujan con el dominio 135–175 (pctDe usa VMIN/VMAX). Por eso el punto nunca queda donde está el mouse o el dedo: se desplaza respecto del puntero hasta un 12,5% del ancho (60-90 px) y 'escapa' al intentar agarrarlo.",
+    "como_reproducir": "Tomá el punto de 140 (se dibuja al 12,5% del ancho de la recta) y arrastralo hacia la marca 170 del eje: con el dedo/mouse justo sobre la marca 170 el dato queda en 166; para que valga 170 hay que seguir hasta el borde derecho del área, donde no hay ninguna marca. Simétricamente, al agarrar el punto de 140 sin moverlo apenas, el valor salta a ~144 y el punto se dibuja unos 60 px a la derecha del puntero.",
+    "arreglo": "Que el dominio del arrastre coincida con el dominio de la recta: kodu.arrastrar(el, { area: recta, eje:'x', min: VMIN, max: VMAX, paso:1, mover:false, valor:()=>datos[i], alCambiar: v => { datos[i] = limitar(v); actualizar(); }, alSoltar: ... }) y recién en alCambiar aplicar limitar(v) para recortar a 140–170."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "La consigna 1 se evalúa comparando siempre contra ALTURAS_INICIALES y exigiendo que exactamente una posición haya cambiado y que la lista tenga 11 datos. Cualquier movimiento o alta/baja anterior la vuelve imposible de marcar, y la única forma de volver al estado inicial (Reiniciar) borra también los logros ya conseguidos, porque reiniciar() hace logros=[false,false,false].",
+    "como_reproducir": "Entrá a Desafío y resolvé primero la 2 o la 3 (ambas obligan a mover datos); después intentá la 1 moviendo un solo dato: nunca se marca, porque hay más de un dato distinto del inicial. Lo mismo si agregaste un dato: con n=12 el contador 'movidos' queda en 0 para siempre. Si apretás 'Reiniciar' para volver a los datos de ejemplo, se desmarcan las consignas que ya tenías cumplidas.",
+    "arreglo": "Guardar una foto del estado al entrar al modo desafío (o al comienzo de cada intento) y comparar contra esa foto, o contar cuántos datos cambió el alumno en el intento actual; no atar la consigna al conjunto inicial ni al largo de la lista. Así las tres consignas se pueden resolver en cualquier orden sin perder avances."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Dos pruebas de window.__koduPruebas fallan por escenarios mal planteados, así que los ítems del checklist de las consignas 1 y 2 quedan informados como no verificados aunque el recurso funcione.",
+    "como_reproducir": "Al correr window.__koduPruebas: c4 devuelve ok=false porque en su tercer caso el primer movimiento (moverPunto(0,150)) YA cumple la consigna 1 (media sube, mediana 155 igual, un solo dato cambiado) y el logro queda fijo, entonces 'dos datos movidos' sigue dando cumplida; c5 devuelve ok=false porque moverPunto(2,145) no cambia nada (ese dato ya es 145), sigue habiendo una sola moda y la prueba espera dos.",
+    "arreglo": "Corregir los escenarios: en c4, armar el caso negativo sin pasar por un estado intermedio que cumpla (p. ej. mover el dato 5 de 155 a 154 y recién después mover otro); en c5, reemplazar moverPunto(2,145) por un movimiento que genere de verdad dos modas (p. ej. moverPunto(2,150)). No hay que tocar la lógica del recurso para que pasen."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "evaluarDesafios() se ejecuta también en modo Explorar, donde el panel de desafíos está oculto, así que los logros se cumplen sin que el alumno vea nada y kodu.festejar() puede dispararse sin ninguna consigna en pantalla.",
+    "como_reproducir": "Sin tocar el botón 'Desafío', en modo Explorar arrastrá puntos hasta cumplir las tres condiciones (media que suba con la mediana igual, dos modas y media 155): las marcas quedan hechas sin aviso visible y al cumplir la tercera salta el festejo con el panel oculto. Al entrar después a Desafío aparecen tildadas sin que el alumno las haya visto.",
+    "arreglo": "Acumular los logros sólo cuando modo === 'desafio' (y reevaluar al entrar a ese modo), y no llamar a kodu.festejar() mientras el panel de desafíos esté oculto."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"uso\",\"que\":\"El arrastre mapea TODO el ancho de la recta al rango 140–170, pero los puntos se dibujan con el dominio 135–175 (pctDe usa VMIN/VMAX). Por eso el punto nunca queda donde está el mouse o el dedo: se desplaza respecto del puntero hasta un 12,5% del ancho (60-90 px) y 'escapa' al intentar agarrarlo.\",\"como_reproducir\":\"Tomá el punto de 140 (se dibuja al 12,5% del ancho de la recta) y arrastralo hacia la marca 170 del eje: con el dedo/mouse justo sobre la marca 170 el dato queda en 166; para que valga 170 hay que seguir hasta el borde derecho del área, donde no hay ninguna marca. Simétricamente, al agarrar el punto de 140 sin moverlo apenas, el valor salta a ~144 y el punto se dibuja unos 60 px a la derecha del puntero.\",\"arreglo\":\"Que el dominio del arrastre coincida con el dominio de la recta: kodu.arrastrar(el, { area: recta, eje:'x', min: VMIN, max: VMAX, paso:1, mover:false, valor:()=>datos[i], alCambiar: v => { datos[i] = limitar(v); actualizar(); }, alSoltar: ... }) y recién en alCambiar aplicar limitar(v) para recortar a 140–170.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"La consigna 1 se evalúa comparando siempre contra ALTURAS_INICIALES y exigiendo que exactamente una posición haya cambiado y que la lista tenga 11 datos. Cualquier movimiento o alta/baja anterior la vuelve imposible de marcar, y la única forma de volver al estado inicial (Reiniciar) borra también los logros ya conseguidos, porque reiniciar() hace logros=[false,false,false].\",\"como_reproducir\":\"Entrá a Desafío y resolvé primero la 2 o la 3 (ambas obligan a mover datos); después intentá la 1 moviendo un solo dato: nunca se marca, porque hay más de un dato distinto del inicial. Lo mismo si agregaste un dato: con n=12 el contador 'movidos' queda en 0 para siempre. Si apretás 'Reiniciar' para volver a los datos de ejemplo, se desmarcan las consignas que ya tenías cumplidas.\",\"arreglo\":\"Guardar una foto del estado al entrar al modo desafío (o al comienzo de cada intento) y comparar contra esa foto, o contar cuántos datos cambió el alumno en el intento actual; no atar la consigna al conjunto inicial ni al largo de la lista. Así las tres consignas se pueden resolver en cualquier orden sin perder avances.\"},{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Dos pruebas de window.__koduPruebas fallan por escenarios mal planteados, así que los ítems del checklist de las consignas 1 y 2 quedan informados como no verificados aunque el recurso funcione.\",\"como_reproducir\":\"Al correr window.__koduPruebas: c4 devuelve ok=false porque en su tercer caso el primer movimiento (moverPunto(0,150)) YA cumple la consigna 1 (media sube, mediana 155 igual, un solo dato cambiado) y el logro queda fijo, entonces 'dos datos movidos' sigue dando cumplida; c5 devuelve ok=false porque moverPunto(2,145) no cambia nada (ese dato ya es 145), sigue habiendo una sola moda y la prueba espera dos.\",\"arreglo\":\"Corregir los escenarios: en c4, armar el caso negativo sin pasar por un estado intermedio que cumpla (p. ej. mover el dato 5 de 155 a 154 y recién después mover otro); en c5, reemplazar moverPunto(2,145) por un movimiento que genere de verdad dos modas (p. ej. moverPunto(2,150)). No hay que tocar la lógica del recurso para que pasen.\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"evaluarDesafios() se ejecuta también en modo Explorar, donde el panel de desafíos está oculto, así que los logros se cumplen sin que el alumno vea nada y kodu.festejar() puede dispararse sin ninguna consigna en pantalla.\",\"como_reproducir\":\"Sin tocar el botón 'Desafío', en modo Explorar arrastrá puntos hasta cumplir las tres condiciones (media que suba con la mediana igual, dos modas y media 155): las marcas quedan hechas sin aviso visible y al cumplir la tercera salta el festejo con el panel oculto. Al entrar después a Desafío aparecen tildadas sin que el alumno las haya visto.\",\"arreglo\":\"Acumular los logros sólo cuando modo === 'desafio' (y reevaluar al entrar a ese modo), y no llamar a kodu.festejar() mientras el panel de desafíos esté oculto.\"}]}",
+ "razonamientoChars": 74399,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8736,
+  "completion_tokens": 24640,
+  "total_tokens": 33376,
+  "prompt_tokens_details": {
+   "cached_tokens": 8704
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 23386
+  }
+ },
+ "tokens": {
+  "entrada": 8736,
+  "cache": 8704,
+  "salida": 24640,
+  "razonamiento": 23386
+ },
+ "costoListaUsd": 0.02148,
+ "segundos": 580.143,
+ "segundosPrimerToken": 1.92,
+ "segundosPrimerTexto": 556.499,
+ "tokensPorSegundo": 42.6
+}

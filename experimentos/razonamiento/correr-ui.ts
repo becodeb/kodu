@@ -187,7 +187,9 @@ async function enviarTurnoPorUi(
   const inicio = Date.now();
 
   try {
-    await docentePage.goto(`${BASE_URL}/app/project/${args.projectId}`, { waitUntil: 'load' });
+    // 120 s instead of the 30 s default: the Pi is shared and a cold page
+    // under load has missed 30 s (2026-09-25).
+    await docentePage.goto(`${BASE_URL}/app/project/${args.projectId}`, { waitUntil: 'load', timeout: 120_000 });
     const campoMensaje = docentePage.locator('textarea[placeholder="Preguntale a Kodu…"]');
     const botonEnviar = docentePage.getByRole('button', { name: 'Enviar' });
 

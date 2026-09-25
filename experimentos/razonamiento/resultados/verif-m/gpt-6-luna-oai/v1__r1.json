@@ -1,0 +1,47 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "La escala usada para arrastrar no coincide con la escala dibujada. La recta representa de 135 a 175, pero `kodu.arrastrar` recibe límites 140 y 170 sobre todo el ancho de `recta`. Por eso el valor que corresponde a la posición del dedo o mouse no coincide con el valor que se dibuja allí; además, 140 y 170 quedan visualmente adentro de los extremos de la recta.",
+    "como_reproducir": "Arrastrá un punto hacia la marca 170 del extremo derecho del rango de alturas. El movimiento calcula el valor usando todo el ancho de `recta`, mientras el punto se posiciona con el rango 135–175: al llegar a esa marca, el valor y la posición no coinciden. El mismo desajuste ocurre cerca de 140.",
+    "arreglo": "Hacé que el área efectiva de arrastre abarque solo el tramo de la recta entre 140 y 170, o unificá el mapeo de arrastre y el de dibujo para que ambos usen los mismos límites y coordenadas."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"La escala usada para arrastrar no coincide con la escala dibujada. La recta representa de 135 a 175, pero `kodu.arrastrar` recibe límites 140 y 170 sobre todo el ancho de `recta`. Por eso el valor que corresponde a la posición del dedo o mouse no coincide con el valor que se dibuja allí; además, 140 y 170 quedan visualmente adentro de los extremos de la recta.\",\"como_reproducir\":\"Arrastrá un punto hacia la marca 170 del extremo derecho del rango de alturas. El movimiento calcula el valor usando todo el ancho de `recta`, mientras el punto se posiciona con el rango 135–175: al llegar a esa marca, el valor y la posición no coinciden. El mismo desajuste ocurre cerca de 140.\",\"arreglo\":\"Hacé que el área efectiva de arrastre abarque solo el tramo de la recta entre 140 y 170, o unificá el mapeo de arrastre y el de dibujo para que ambos usen los mismos límites y coordenadas.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8360,
+  "completion_tokens": 3651,
+  "total_tokens": 12011,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8357,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3360,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 8360,
+  "cache": 0,
+  "salida": 3651,
+  "razonamiento": 3360
+ },
+ "costoListaUsd": 0.00266,
+ "segundos": 33.164,
+ "segundosPrimerToken": 31.106,
+ "segundosPrimerTexto": 31.106,
+ "tokensPorSegundo": 1774.1
+}

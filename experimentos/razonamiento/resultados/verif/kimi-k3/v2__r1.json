@@ -1,0 +1,59 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "El docente pidió que los chicos 'tomen decisiones como si fueran vecinos', pero el recurso funciona como un quiz de opción única: cada escena tiene una sola respuesta que deja avanzar y las otras se bloquean en rojo con una corrección. No hay decisión real ni ramificación: el alumno no elige un camino y ve sus consecuencias, sino que adivina el dato histórico correcto, y la historia avanza siempre igual. Además las preguntas están en tercera persona ('¿Qué hace la gente en la plaza?') aunque el encabezado dice 'Sos un vecino de la ciudad'.",
+    "como_reproducir": "En la escena 1, elegir 'Que el virrey siga gobernando como antes': la opción se marca en rojo, se deshabilita y el alumno está obligado a elegir la opción correcta para poder seguir. Ninguna elección cambia lo que pasa después.",
+    "arreglo": "Convertir las opciones en decisiones con consecuencias: que cada elección muestre qué pasó con ese camino (aunque sea breve) antes de contrastar con lo que ocurrió en realidad, y formular las preguntas en segunda persona ('¿Qué hacés vos?'). Si se mantiene la estructura lineal, al menos permitir explorar las opciones 'incorrectas' como decisiones válidas con su propia devolución narrativa en vez de bloquearlas como error."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "En la escena del 25 de mayo, el feedback de la respuesta correcta dice 'Saavedra presidente y vocales criollos como Moreno y Belgrano'. Mariano Moreno no era vocal: era secretario de la Primera Junta (junto con Juan José Paso). Además, dos vocales (Matheu y Larrea) eran españoles peninsulares, así que 'vocales criollos' también es impreciso.",
+    "como_reproducir": "Responder correctamente la escena 4 ('¿Quién preside la Primera Junta?') y leer el texto de devolución que aparece abajo.",
+    "arreglo": "Cambiar el feedback a algo como: 'La Primera Junta: Saavedra presidente, Moreno y Paso secretarios, y vocales como Belgrano y Castelli.'"
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "Después de responder bien, el botón correcto queda habilitado (sólo se deshabilitan las otras opciones) y la regla '#opciones .opcion:hover:not(:disabled)' tiene más especificidad que '.es-ok', así que al pasar el mouse por la opción ya marcada como correcta el borde verde cambia a color acento (teal), como si el estado de 'correcta' se perdiera.",
+    "como_reproducir": "Responder bien cualquier escena y pasar el cursor por encima de la opción marcada en verde: el borde cambia de verde a teal mientras el mouse está encima.",
+    "arreglo": "Dar más especificidad a los estilos de estado (por ejemplo '#opciones .opcion.es-ok' y '#opciones .opcion.es-no') o excluirlos del hover (':hover:not(:disabled):not(.es-ok):not(.es-no)'), de modo que el verde de 'correcta' no se pise al hacer hover."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"El docente pidió que los chicos 'tomen decisiones como si fueran vecinos', pero el recurso funciona como un quiz de opción única: cada escena tiene una sola respuesta que deja avanzar y las otras se bloquean en rojo con una corrección. No hay decisión real ni ramificación: el alumno no elige un camino y ve sus consecuencias, sino que adivina el dato histórico correcto, y la historia avanza siempre igual. Además las preguntas están en tercera persona ('¿Qué hace la gente en la plaza?') aunque el encabezado dice 'Sos un vecino de la ciudad'.\",\"como_reproducir\":\"En la escena 1, elegir 'Que el virrey siga gobernando como antes': la opción se marca en rojo, se deshabilita y el alumno está obligado a elegir la opción correcta para poder seguir. Ninguna elección cambia lo que pasa después.\",\"arreglo\":\"Convertir las opciones en decisiones con consecuencias: que cada elección muestre qué pasó con ese camino (aunque sea breve) antes de contrastar con lo que ocurrió en realidad, y formular las preguntas en segunda persona ('¿Qué hacés vos?'). Si se mantiene la estructura lineal, al menos permitir explorar las opciones 'incorrectas' como decisiones válidas con su propia devolución narrativa en vez de bloquearlas como error.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"En la escena del 25 de mayo, el feedback de la respuesta correcta dice 'Saavedra presidente y vocales criollos como Moreno y Belgrano'. Mariano Moreno no era vocal: era secretario de la Primera Junta (junto con Juan José Paso). Además, dos vocales (Matheu y Larrea) eran españoles peninsulares, así que 'vocales criollos' también es impreciso.\",\"como_reproducir\":\"Responder correctamente la escena 4 ('¿Quién preside la Primera Junta?') y leer el texto de devolución que aparece abajo.\",\"arreglo\":\"Cambiar el feedback a algo como: 'La Primera Junta: Saavedra presidente, Moreno y Paso secretarios, y vocales como Belgrano y Castelli.'\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"Después de responder bien, el botón correcto queda habilitado (sólo se deshabilitan las otras opciones) y la regla '#opciones .opcion:hover:not(:disabled)' tiene más especificidad que '.es-ok', así que al pasar el mouse por la opción ya marcada como correcta el borde verde cambia a color acento (teal), como si el estado de 'correcta' se perdiera.\",\"como_reproducir\":\"Responder bien cualquier escena y pasar el cursor por encima de la opción marcada en verde: el borde cambia de verde a teal mientras el mouse está encima.\",\"arreglo\":\"Dar más especificidad a los estilos de estado (por ejemplo '#opciones .opcion.es-ok' y '#opciones .opcion.es-no') o excluirlos del hover (':hover:not(:disabled):not(.es-ok):not(.es-no)'), de modo que el verde de 'correcta' no se pise al hacer hover.\"}]}",
+ "razonamientoChars": 36202,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 17596,
+  "completion_tokens": 10969,
+  "total_tokens": 28565,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 21,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 10118
+  }
+ },
+ "tokens": {
+  "entrada": 17596,
+  "cache": 21,
+  "salida": 10969,
+  "razonamiento": 10118
+ },
+ "costoListaUsd": 0.03797,
+ "segundos": 91.182,
+ "segundosPrimerToken": 1.495,
+ "segundosPrimerTexto": 84.92,
+ "tokensPorSegundo": 122.3
+}

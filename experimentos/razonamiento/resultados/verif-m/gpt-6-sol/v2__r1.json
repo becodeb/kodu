@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-sol",
+ "modelo": "gpt-6-sol",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Las decisiones no cambian el recorrido: todas las respuestas llevan a las mismas seis escenas, en el mismo orden. El recurso funciona como un cuestionario, no como una experiencia de toma de decisiones como vecino de 1810.",
+    "como_reproducir": "Elegí primero una respuesta incorrecta y luego la correcta en la primera escena; repetí empezando por la correcta. En ambos casos, «Continuar» lleva a la misma escena del 22 de mayo y el resto de la actividad tampoco cambia.",
+    "arreglo": "Hacer que las opciones determinen qué situación o consecuencia se presenta después, y mostrar el recorrido realizado en lugar de un progreso fijo de 1 a 6."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La devolución afirma que «cada provincia envió diputados» y que así se formó la Junta Grande. No todas las regiones del virreinato enviaron representantes ni aceptaron a la Junta; entre los destinos que el propio recurso menciona hubo resistencia.",
+    "como_reproducir": "En «Junio de 1810», elegí «Las invita a mandar sus representantes». La respuesta presenta como participación de todas las provincias lo que no ocurrió.",
+    "arreglo": "Distinguir la invitación a enviar diputados de su resultado: algunas ciudades del interior enviaron representantes que se incorporaron a la Junta Grande en diciembre de 1810, mientras otras no reconocieron al nuevo gobierno."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "uso",
+    "que": "En una tablet de 820 × 1180, la ilustración ocupa aproximadamente 550 píxeles de alto antes de la pregunta y las opciones. La devolución y el botón «Continuar» quedan por debajo del área visible.",
+    "como_reproducir": "Abrí la actividad a 820 × 1180 y respondé una escena: hay que desplazarse hacia abajo para ver la devolución y continuar.",
+    "arreglo": "Reducir la altura de la ilustración en tablet o colocarla junto al contenido para que opciones, devolución y botón de avance entren en la pantalla."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no cambian el recorrido: todas las respuestas llevan a las mismas seis escenas, en el mismo orden. El recurso funciona como un cuestionario, no como una experiencia de toma de decisiones como vecino de 1810.\",\"como_reproducir\":\"Elegí primero una respuesta incorrecta y luego la correcta en la primera escena; repetí empezando por la correcta. En ambos casos, «Continuar» lleva a la misma escena del 22 de mayo y el resto de la actividad tampoco cambia.\",\"arreglo\":\"Hacer que las opciones determinen qué situación o consecuencia se presenta después, y mostrar el recorrido realizado en lugar de un progreso fijo de 1 a 6.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La devolución afirma que «cada provincia envió diputados» y que así se formó la Junta Grande. No todas las regiones del virreinato enviaron representantes ni aceptaron a la Junta; entre los destinos que el propio recurso menciona hubo resistencia.\",\"como_reproducir\":\"En «Junio de 1810», elegí «Las invita a mandar sus representantes». La respuesta presenta como participación de todas las provincias lo que no ocurrió.\",\"arreglo\":\"Distinguir la invitación a enviar diputados de su resultado: algunas ciudades del interior enviaron representantes que se incorporaron a la Junta Grande en diciembre de 1810, mientras otras no reconocieron al nuevo gobierno.\"},{\"gravedad\":\"media\",\"tipo\":\"uso\",\"que\":\"En una tablet de 820 × 1180, la ilustración ocupa aproximadamente 550 píxeles de alto antes de la pregunta y las opciones. La devolución y el botón «Continuar» quedan por debajo del área visible.\",\"como_reproducir\":\"Abrí la actividad a 820 × 1180 y respondé una escena: hay que desplazarse hacia abajo para ver la devolución y continuar.\",\"arreglo\":\"Reducir la altura de la ilustración en tablet o colocarla junto al contenido para que opciones, devolución y botón de avance entren en la pantalla.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 16194,
+  "completion_tokens": 1473,
+  "total_tokens": 17667,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 16191,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1024,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 16194,
+  "cache": 0,
+  "salida": 1473,
+  "razonamiento": 1024
+ },
+ "costoListaUsd": 0.04712,
+ "segundos": 36.366,
+ "segundosPrimerToken": 28.747,
+ "segundosPrimerTexto": 28.747,
+ "tokensPorSegundo": 193.3
+}

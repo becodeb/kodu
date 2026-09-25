@@ -1,0 +1,33 @@
+{
+ "alias": "ds-flash",
+ "modelo": "deepseek-flash",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": null,
+ "texto": "",
+ "razonamientoChars": 114769,
+ "finish": "length",
+ "uso": {
+  "prompt_tokens": 17408,
+  "completion_tokens": 32000,
+  "total_tokens": 49408,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 32000
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 16000
+ },
+ "tokens": {
+  "entrada": 17408,
+  "cache": 1408,
+  "salida": 32000,
+  "razonamiento": 32000
+ },
+ "costoListaUsd": 0.0216,
+ "segundos": 138.088,
+ "segundosPrimerToken": 1.742,
+ "tokensPorSegundo": 234.7
+}

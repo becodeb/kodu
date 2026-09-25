@@ -1,0 +1,33 @@
+{
+ "alias": "deepseek-v4-pro",
+ "modelo": "deepseek-v4-pro",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": null,
+ "texto": "",
+ "razonamientoChars": 114885,
+ "finish": "length",
+ "uso": {
+  "prompt_tokens": 8903,
+  "completion_tokens": 32000,
+  "total_tokens": 40903,
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 8903,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 32000
+  }
+ },
+ "tokens": {
+  "entrada": 8903,
+  "cache": 0,
+  "salida": 32000,
+  "razonamiento": 32000
+ },
+ "costoListaUsd": 0.06924,
+ "segundos": 265.059,
+ "segundosPrimerToken": 1.433,
+ "tokensPorSegundo": 121.4
+}

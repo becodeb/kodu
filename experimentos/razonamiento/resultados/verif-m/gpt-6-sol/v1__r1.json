@@ -1,0 +1,54 @@
+{
+ "alias": "gpt-6-sol",
+ "modelo": "gpt-6-sol",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El arrastre no coincide con la recta numérica: los puntos se dibujan en una escala de 135 a 175, pero el arrastre interpreta todo el ancho como 140 a 170.",
+    "como_reproducir": "Arrastrá un punto hasta la marca 140 cm. Su valor pasa a aproximadamente 144 cm, no a 140. En la marca 170 cm pasa a aproximadamente 166 cm. Para obtener los extremos hay que llevarlo hasta los bordes de la recta, donde figuran 135 y 175.",
+    "arreglo": "Usar la misma escala para dibujar e interpretar la posición del arrastre, de modo que cada marca corresponda al valor asignado."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Varias pruebas automáticas del recurso rechazan comportamientos correctos o fallan con un error, por lo que no sirven para comprobarlo.",
+    "como_reproducir": "Al ejecutar __koduPruebas, c2 mueve un 140 a 170: desaparece la moda y la prueba intenta leer una línea inexistente, lo que produce un error. En c3, agregar un 155 no cambia la moda, aunque la prueba exige que cambie. En c5, la prueba espera dos modas después de mover 145 a 145, es decir, sin cambiar ningún dato.",
+    "arreglo": "Corregir esas pruebas para que preparen casos que realmente produzcan los cambios esperados y contemplen el estado «sin moda»."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El arrastre no coincide con la recta numérica: los puntos se dibujan en una escala de 135 a 175, pero el arrastre interpreta todo el ancho como 140 a 170.\",\"como_reproducir\":\"Arrastrá un punto hasta la marca 140 cm. Su valor pasa a aproximadamente 144 cm, no a 140. En la marca 170 cm pasa a aproximadamente 166 cm. Para obtener los extremos hay que llevarlo hasta los bordes de la recta, donde figuran 135 y 175.\",\"arreglo\":\"Usar la misma escala para dibujar e interpretar la posición del arrastre, de modo que cada marca corresponda al valor asignado.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Varias pruebas automáticas del recurso rechazan comportamientos correctos o fallan con un error, por lo que no sirven para comprobarlo.\",\"como_reproducir\":\"Al ejecutar __koduPruebas, c2 mueve un 140 a 170: desaparece la moda y la prueba intenta leer una línea inexistente, lo que produce un error. En c3, agregar un 155 no cambia la moda, aunque la prueba exige que cambie. En c5, la prueba espera dos modas después de mover 145 a 145, es decir, sin cambiar ningún dato.\",\"arreglo\":\"Corregir esas pruebas para que preparen casos que realmente produzcan los cambios esperados y contemplen el estado «sin moda».\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8360,
+  "completion_tokens": 2215,
+  "total_tokens": 10575,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 6984,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1858,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 8360,
+  "cache": 1373,
+  "salida": 2215,
+  "razonamiento": 1858
+ },
+ "costoListaUsd": 0.0364,
+ "segundos": 53.203,
+ "segundosPrimerToken": 47.08,
+ "segundosPrimerTexto": 47.08,
+ "tokensPorSegundo": 361.8
+}

@@ -1,0 +1,42 @@
+{
+ "alias": "qwen3.8-max",
+ "modelo": "qwen3.8-max",
+ "caso": "v4",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Los tres desafíos no se habilitan en orden. El docente pidió 'tres desafíos en orden' y el contrato (punto 10) exige que el siguiente se habilite recién al resolver el anterior. En el código, `cumpleDesafio(k)` se evalúa para los tres desafíos en cada `actualizar()` sin verificar que el anterior esté completado, así que un alumno puede resolver el desafío 3 sin haber hecho el 1 ni el 2.",
+    "como_reproducir": "El alumno elige 6 partes en la barra de arriba, pinta 4 celdas (4/6 = 2/3, denominador ≠ 3). El desafío 3 se marca como completado aunque los desafíos 1 y 2 siguen pendientes. No hay ningún candado visual ni lógico en los ítems 2 y 3.",
+    "arreglo": "En el `[0,1,2].forEach` de `actualizar()`, agregar la condición `k === 0 || datos.desafios[k-1]` antes de evaluar `cumpleDesafio(k)`. Además, mostrar un estilo visual (opacidad reducida o ícono de candado) en los desafíos aún bloqueados para que el alumno entienda la secuencia."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Los tres desafíos no se habilitan en orden. El docente pidió 'tres desafíos en orden' y el contrato (punto 10) exige que el siguiente se habilite recién al resolver el anterior. En el código, `cumpleDesafio(k)` se evalúa para los tres desafíos en cada `actualizar()` sin verificar que el anterior esté completado, así que un alumno puede resolver el desafío 3 sin haber hecho el 1 ni el 2.\",\"como_reproducir\":\"El alumno elige 6 partes en la barra de arriba, pinta 4 celdas (4/6 = 2/3, denominador ≠ 3). El desafío 3 se marca como completado aunque los desafíos 1 y 2 siguen pendientes. No hay ningún candado visual ni lógico en los ítems 2 y 3.\",\"arreglo\":\"En el `[0,1,2].forEach` de `actualizar()`, agregar la condición `k === 0 || datos.desafios[k-1]` antes de evaluar `cumpleDesafio(k)`. Además, mostrar un estilo visual (opacidad reducida o ícono de candado) en los desafíos aún bloqueados para que el alumno entienda la secuencia.\"}]}",
+ "razonamientoChars": 22833,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6266,
+  "completion_tokens": 6726,
+  "total_tokens": 12992,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6443
+  }
+ },
+ "tokens": {
+  "entrada": 6266,
+  "cache": 1024,
+  "salida": 6726,
+  "razonamiento": 6443
+ },
+ "costoListaUsd": 0.05104,
+ "segundos": 150.568,
+ "segundosPrimerToken": 2.505,
+ "segundosPrimerTexto": 144.625,
+ "tokensPorSegundo": 45.4
+}

@@ -1,0 +1,42 @@
+{
+ "alias": "glm-5.3",
+ "modelo": "glm-5.3",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "La prueba automática c5 de window.__koduPruebas está mal escrita y falla aunque la lógica del desafío 2 (dos modas) funciona correctamente. El primer caso mueve el punto 2 al valor 145, que ya es su valor inicial (ALTURAS_INICIALES[2] = 145), o sea que no cambia nada: siguen habiendo una sola moda (140) y el desafío 2 no se cumple, pero la prueba espera que se cumpla (a === true). El tercer caso es lo inverso: mueve el punto 2 al 145 (otra vez un no-op) y el punto 6 de 158 a 152, lo que efectivamente produce dos modas (140 y 152), por lo que el desafío SÍ se cumple, pero la prueba espera que no se cumpla (c === false). Resultado: c5 devuelve ok:false siempre.",
+    "como_reproducir": "Ejecutar cualquier corrida del checklist: reiniciar el recurso y correr __koduPruebas[4]. Caso a: moverPunto(2, 145) no modifica datos (datos[2] ya era 145), modas queda ['140'] con length 1, cumple[1] = false, pero el test exige true. Caso c: moverPunto(2,145) (no-op) + moverPunto(6,152) deja 140×2 y 152×2, modas length 2, cumple[1] = true, pero el test exige false. El test reporta falla en un recurso cuya consigna 2 sí es resoluble (p. ej. moverPunto(3,152) marca el desafío cumplido correctamente).",
+    "arreglo": "Corregir el caso a de c5 para que efectivamente genere dos modas con un movimiento real (por ejemplo moverPunto(2, 152) o moverPunto(1, 145), que dejan 140×2 y 152×2 o 140×2 y 145×2) y el caso c para que haga dos movimientos efectivos que produzcan tres modas (por ejemplo moverPunto(1, 145) seguido de moverPunto(6, 152)), verificando en cada caso los valores de #valModa."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"La prueba automática c5 de window.__koduPruebas está mal escrita y falla aunque la lógica del desafío 2 (dos modas) funciona correctamente. El primer caso mueve el punto 2 al valor 145, que ya es su valor inicial (ALTURAS_INICIALES[2] = 145), o sea que no cambia nada: siguen habiendo una sola moda (140) y el desafío 2 no se cumple, pero la prueba espera que se cumpla (a === true). El tercer caso es lo inverso: mueve el punto 2 al 145 (otra vez un no-op) y el punto 6 de 158 a 152, lo que efectivamente produce dos modas (140 y 152), por lo que el desafío SÍ se cumple, pero la prueba espera que no se cumpla (c === false). Resultado: c5 devuelve ok:false siempre.\",\"como_reproducir\":\"Ejecutar cualquier corrida del checklist: reiniciar el recurso y correr __koduPruebas[4]. Caso a: moverPunto(2, 145) no modifica datos (datos[2] ya era 145), modas queda ['140'] con length 1, cumple[1] = false, pero el test exige true. Caso c: moverPunto(2,145) (no-op) + moverPunto(6,152) deja 140×2 y 152×2, modas length 2, cumple[1] = true, pero el test exige false. El test reporta falla en un recurso cuya consigna 2 sí es resoluble (p. ej. moverPunto(3,152) marca el desafío cumplido correctamente).\",\"arreglo\":\"Corregir el caso a de c5 para que efectivamente genere dos modas con un movimiento real (por ejemplo moverPunto(2, 152) o moverPunto(1, 145), que dejan 140×2 y 152×2 o 140×2 y 145×2) y el caso c para que haga dos movimientos efectivos que produzcan tres modas (por ejemplo moverPunto(1, 145) seguido de moverPunto(6, 152)), verificando en cada caso los valores de #valModa.\"}]}",
+ "razonamientoChars": 47611,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8441,
+  "completion_tokens": 14005,
+  "total_tokens": 22446,
+  "prompt_tokens_details": {
+   "cached_tokens": 10
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 13489
+  }
+ },
+ "tokens": {
+  "entrada": 8441,
+  "cache": 10,
+  "salida": 14005,
+  "razonamiento": 13489
+ },
+ "costoListaUsd": 0.07343,
+ "segundos": 254.347,
+ "segundosPrimerToken": 3.523,
+ "segundosPrimerTexto": 245.832,
+ "tokensPorSegundo": 55.8
+}

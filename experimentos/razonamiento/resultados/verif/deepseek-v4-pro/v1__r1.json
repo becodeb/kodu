@@ -1,0 +1,58 @@
+{
+ "alias": "deepseek-v4-pro",
+ "modelo": "deepseek-v4-pro",
+ "caso": "v1",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "No se llama a kodu.cancelarTemporizadores() al iniciar una acción nueva (arrastrar, agregar o quitar). Si el alumno completa los tres desafíos y se dispara el festejo (confeti), ese festejo no se cancela al seguir interactuando, por lo que los globos o animaciones del festejo anterior se superponen con la nueva interacción.",
+    "como_reproducir": "1) Completar los tres desafíos (por ejemplo: mover el punto 0 de 140 a 141 cumple el 1 y el 3; mover el punto 2 de 145 a 150 para tener dos modas). Se llama a kodu.festejar() y aparecen confeti. 2) Arrastrar cualquier punto o hacer clic en 'Agregar dato'. Los confeti y temporizadores del festejo anterior continúan visibles porque no fueron cancelados.",
+    "arreglo": "Al comienzo de las acciones del alumno (en 'alCambiar' del arrastre, en 'agregarDato', en 'quitarDato' y en 'moverPunto') llamar a kodu.cancelarTemporizadores() para detener cualquier animación previa antes de iniciar la nueva acción."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "La prueba automática c5 (window.__koduPruebas) está mal construida: espera que moverPunto(2,145) genere dos modas, pero ese cambio no altera el valor (el índice 2 ya es 145). Luego espera que moverPunto(2,145) y moverPunto(6,152) no genere dos modas, cuando en realidad sí las genera (140 y 152 quedan con frecuencia 2). Como la prueba falla, la plataforma podría marcar el recurso como incorrecto aunque su lógica sea correcta.",
+    "como_reproducir": "Ejecutar window.__koduPruebas[4].prueba() y observar que devuelve {ok: false}. Al inspeccionar, cumpleD(2) es false tras moverPunto(2,145) —correcto— pero la prueba esperaba true; y cumpleD(2) es true tras moverPunto(2,145) y moverPunto(6,152) —correcto— pero la prueba esperaba false.",
+    "arreglo": "Corregir la prueba c5 para que refleje los resultados reales. Por ejemplo, para el caso verdadero mover un valor único a otro valor único que ya no tenga frecuencia 1, como moverPunto(2,150) (deja 140 y 150 con frecuencia 2); y para el caso falso mantener el cambio sin efecto, como moverPunto(2,145)."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "La capa decorativa '#capaEjes' no tiene 'pointer-events:none'. Aunque está detrás de '#capaPuntos' (por orden del DOM) y los puntos sí capturan eventos, el contrato pide que toda capa decorativa o superpuesta lo tenga para evitar interceptar accidentalmente gestos o clics en áreas vacías del gráfico.",
+    "como_reproducir": "Inspeccionar el CSS en el navegador: #capaEjes no está incluida en la regla que aplica pointer-events:none (solo se aplica a #capaEtiquetas, #capaChips y #capaPuntos). Si el usuario toca o hace clic en una zona de la recta sin puntos, el evento es capturado por la capa de ejes y no por otras capas subyacentes.",
+    "arreglo": "Agregar '#capaEjes { pointer-events: none; }' a la hoja de estilos."
+   }
+  ]
+ },
+ "texto": "{\n  \"problemas\": [\n    {\n      \"gravedad\": \"media\",\n      \"tipo\": \"logica\",\n      \"que\": \"No se llama a kodu.cancelarTemporizadores() al iniciar una acción nueva (arrastrar, agregar o quitar). Si el alumno completa los tres desafíos y se dispara el festejo (confeti), ese festejo no se cancela al seguir interactuando, por lo que los globos o animaciones del festejo anterior se superponen con la nueva interacción.\",\n      \"como_reproducir\": \"1) Completar los tres desafíos (por ejemplo: mover el punto 0 de 140 a 141 cumple el 1 y el 3; mover el punto 2 de 145 a 150 para tener dos modas). Se llama a kodu.festejar() y aparecen confeti. 2) Arrastrar cualquier punto o hacer clic en 'Agregar dato'. Los confeti y temporizadores del festejo anterior continúan visibles porque no fueron cancelados.\",\n      \"arreglo\": \"Al comienzo de las acciones del alumno (en 'alCambiar' del arrastre, en 'agregarDato', en 'quitarDato' y en 'moverPunto') llamar a kodu.cancelarTemporizadores() para detener cualquier animación previa antes de iniciar la nueva acción.\"\n    },\n    {\n      \"gravedad\": \"media\",\n      \"tipo\": \"logica\",\n      \"que\": \"La prueba automática c5 (window.__koduPruebas) está mal construida: espera que moverPunto(2,145) genere dos modas, pero ese cambio no altera el valor (el índice 2 ya es 145). Luego espera que moverPunto(2,145) y moverPunto(6,152) no genere dos modas, cuando en realidad sí las genera (140 y 152 quedan con frecuencia 2). Como la prueba falla, la plataforma podría marcar el recurso como incorrecto aunque su lógica sea correcta.\",\n      \"como_reproducir\": \"Ejecutar window.__koduPruebas[4].prueba() y observar que devuelve {ok: false}. Al inspeccionar, cumpleD(2) es false tras moverPunto(2,145) —correcto— pero la prueba esperaba true; y cumpleD(2) es true tras moverPunto(2,145) y moverPunto(6,152) —correcto— pero la prueba esperaba false.\",\n      \"arreglo\": \"Corregir la prueba c5 para que refleje los resultados reales. Por ejemplo, para el caso verdadero mover un valor único a otro valor único que ya no tenga frecuencia 1, como moverPunto(2,150) (deja 140 y 150 con frecuencia 2); y para el caso falso mantener el cambio sin efecto, como moverPunto(2,145).\"\n    },\n    {\n      \"gravedad\": \"baja\",\n      \"tipo\": \"uso\",\n      \"que\": \"La capa decorativa '#capaEjes' no tiene 'pointer-events:none'. Aunque está detrás de '#capaPuntos' (por orden del DOM) y los puntos sí capturan eventos, el contrato pide que toda capa decorativa o superpuesta lo tenga para evitar interceptar accidentalmente gestos o clics en áreas vacías del gráfico.\",\n      \"como_reproducir\": \"Inspeccionar el CSS en el navegador: #capaEjes no está incluida en la regla que aplica pointer-events:none (solo se aplica a #capaEtiquetas, #capaChips y #capaPuntos). Si el usuario toca o hace clic en una zona de la recta sin puntos, el evento es capturado por la capa de ejes y no por otras capas subyacentes.\",\n      \"arreglo\": \"Agregar '#capaEjes { pointer-events: none; }' a la hoja de estilos.\"\n    }\n  ]\n}",
+ "razonamientoChars": 114013,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8903,
+  "completion_tokens": 33876,
+  "total_tokens": 42779,
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 8903,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 32947
+  }
+ },
+ "tokens": {
+  "entrada": 8903,
+  "cache": 0,
+  "salida": 33876,
+  "razonamiento": 32947
+ },
+ "costoListaUsd": 0.07942,
+ "segundos": 274.282,
+ "segundosPrimerToken": 2.818,
+ "segundosPrimerTexto": 267.503,
+ "tokensPorSegundo": 124.8
+}

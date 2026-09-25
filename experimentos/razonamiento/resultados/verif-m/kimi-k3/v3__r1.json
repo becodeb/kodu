@@ -1,0 +1,52 @@
+{
+ "alias": "kimi-k3",
+ "modelo": "kimi-k3",
+ "caso": "v3",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Si el alumno mueve un slider dentro de los 1,5 s posteriores a embocar, el blanco nunca cambia de posición: el temporizador de nuevoBlanco() sigue corriendo, pero al dispararse la fase ya es 'apuntando' y la función sale sin hacer nada. El juego queda con el mismo blanco para siempre (hasta reiniciar), pudiendo sumar puntos infinitos disparando siempre con la misma configuración al mismo blanco.",
+    "como_reproducir": "Embocar el blanco (p. ej. 45° y 28,5 m/s con el blanco inicial a 84 m). Apenas aparece '¡Embocaste!', mover el slider de ángulo antes de que pasen 1,5 s. El cartel 'Blanco a 84 m' nunca cambia y se puede volver a disparar idéntico tiro sumando puntos cada vez.",
+    "arreglo": "En prepararApuntado(), si la fase es 'resultado' y el disparo anterior fue un acierto, ejecutar el cambio de blanco igual (o llamar a nuevoBlanco() sin la guarda de fase), de modo que el blanco se reubique aunque el alumno haya tocado los controles durante el festejo."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "Después de embocar y aparecer el nuevo blanco, el mensaje '¡Embocaste!' queda fijo en pantalla mientras el alumno apunta al blanco nuevo; no se limpia hasta el próximo disparo o fallo.",
+    "como_reproducir": "Embocar el blanco y esperar 1,5 s sin tocar nada. El blanco se reubica y la trayectoria previa aparece, pero el cartel '¡Embocaste!' sigue visible.",
+    "arreglo": "Limpiar mensajeEl y detalleEl dentro de nuevoBlanco() al pasar a la fase 'apuntando'."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Si el alumno mueve un slider dentro de los 1,5 s posteriores a embocar, el blanco nunca cambia de posición: el temporizador de nuevoBlanco() sigue corriendo, pero al dispararse la fase ya es 'apuntando' y la función sale sin hacer nada. El juego queda con el mismo blanco para siempre (hasta reiniciar), pudiendo sumar puntos infinitos disparando siempre con la misma configuración al mismo blanco.\",\"como_reproducir\":\"Embocar el blanco (p. ej. 45° y 28,5 m/s con el blanco inicial a 84 m). Apenas aparece '¡Embocaste!', mover el slider de ángulo antes de que pasen 1,5 s. El cartel 'Blanco a 84 m' nunca cambia y se puede volver a disparar idéntico tiro sumando puntos cada vez.\",\"arreglo\":\"En prepararApuntado(), si la fase es 'resultado' y el disparo anterior fue un acierto, ejecutar el cambio de blanco igual (o llamar a nuevoBlanco() sin la guarda de fase), de modo que el blanco se reubique aunque el alumno haya tocado los controles durante el festejo.\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"Después de embocar y aparecer el nuevo blanco, el mensaje '¡Embocaste!' queda fijo en pantalla mientras el alumno apunta al blanco nuevo; no se limpia hasta el próximo disparo o fallo.\",\"como_reproducir\":\"Embocar el blanco y esperar 1,5 s sin tocar nada. El blanco se reubica y la trayectoria previa aparece, pero el cartel '¡Embocaste!' sigue visible.\",\"arreglo\":\"Limpiar mensajeEl y detalleEl dentro de nuevoBlanco() al pasar a la fase 'apuntando'.\"}]}",
+ "razonamientoChars": 6533,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8707,
+  "completion_tokens": 2366,
+  "total_tokens": 11073,
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 0
+  },
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 1866
+  }
+ },
+ "tokens": {
+  "entrada": 8707,
+  "cache": 0,
+  "salida": 2366,
+  "razonamiento": 1866
+ },
+ "costoListaUsd": 0.06161,
+ "segundos": 35.447,
+ "segundosPrimerToken": 3.928,
+ "segundosPrimerTexto": 30.33,
+ "tokensPorSegundo": 75.1
+}

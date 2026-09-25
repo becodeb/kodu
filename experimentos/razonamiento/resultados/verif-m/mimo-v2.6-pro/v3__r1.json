@@ -1,0 +1,56 @@
+{
+ "alias": "mimo-v2.6-pro",
+ "modelo": "mimo-v2.6-pro",
+ "caso": "v3",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El blanco nuevo depende de un temporizador de 1,5 s (kodu.despues → nuevoBlanco) y se descarta solo si el alumno tocó algo: prepararApuntado() pone fase='apuntando' sin cancelar el temporizador, y nuevoBlanco() devuelve temprano porque fase!=='resultado'. Resultado: el blanco queda clavado en la misma distancia.",
+    "como_reproducir": "Dispará con ángulo 45° y velocidad 28,5 m/s (emboca en el blanco de 84 m). En cuanto aparece '¡Embocaste!', arrastrá el slider de ángulo. Esperá 2 s: el blanco sigue a 84 m, y seguirá igual en todos los embocados siguientes, salvo que el alumno no toque ningún control durante 1,5 s después de cada embocado.",
+    "arreglo": "Que el cambio de blanco sea determinista y no dependa de un temporizador que las acciones del alumno cancelan: generá el blanco nuevo apenas se confirma el embocado (o al iniciar el siguiente disparo), y llamá kodu.cancelarTemporizadores() en prepararApuntado() para que no queden callbacks huérfanos."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "El puntaje suma 1 punto por cada disparo sobre el mismo blanco: nada marca el blanco como ya embocado y disparar() cancela el temporizador que lo renovaría, así que el mismo tiro se puede repetir e inflar 'Puntos' indefinidamente.",
+    "como_reproducir": "Con 45° y 28,5 m/s embocás. Apretá 'Disparar' otra vez apenas se habilita (antes de los 1,5 s) sin mover los sliders: vuelve a embocar en el blanco de 84 m y 'Puntos' sube a 2, 3, 4… mientras el blanco nunca cambia.",
+    "arreglo": "Puntuá una sola vez por blanco: después del embocado deshabilitá 'Disparar' (o mostrá el blanco como resuelto) hasta que exista un blanco nuevo, y recién ahí habilitá el siguiente disparo."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "nuevoBlanco() no borra #mensaje ni #detalle, así que el mensaje del intento anterior queda en pantalla cuando aparece el blanco nuevo.",
+    "como_reproducir": "Embocá (45°, 28,5 m/s) y esperá 1,5 s sin tocar nada: el blanco salta a otra distancia, pero siguen visibles '¡Embocaste!' y 'El proyectil llegó al blanco.' referidos al blanco anterior.",
+    "arreglo": "En nuevoBlanco() limpiá el intento anterior antes de dibujar el nuevo blanco: pintarMensaje('', '') y detalleEl.textContent = ''."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El blanco nuevo depende de un temporizador de 1,5 s (kodu.despues → nuevoBlanco) y se descarta solo si el alumno tocó algo: prepararApuntado() pone fase='apuntando' sin cancelar el temporizador, y nuevoBlanco() devuelve temprano porque fase!=='resultado'. Resultado: el blanco queda clavado en la misma distancia.\",\"como_reproducir\":\"Dispará con ángulo 45° y velocidad 28,5 m/s (emboca en el blanco de 84 m). En cuanto aparece '¡Embocaste!', arrastrá el slider de ángulo. Esperá 2 s: el blanco sigue a 84 m, y seguirá igual en todos los embocados siguientes, salvo que el alumno no toque ningún control durante 1,5 s después de cada embocado.\",\"arreglo\":\"Que el cambio de blanco sea determinista y no dependa de un temporizador que las acciones del alumno cancelan: generá el blanco nuevo apenas se confirma el embocado (o al iniciar el siguiente disparo), y llamá kodu.cancelarTemporizadores() en prepararApuntado() para que no queden callbacks huérfanos.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"El puntaje suma 1 punto por cada disparo sobre el mismo blanco: nada marca el blanco como ya embocado y disparar() cancela el temporizador que lo renovaría, así que el mismo tiro se puede repetir e inflar 'Puntos' indefinidamente.\",\"como_reproducir\":\"Con 45° y 28,5 m/s embocás. Apretá 'Disparar' otra vez apenas se habilita (antes de los 1,5 s) sin mover los sliders: vuelve a embocar en el blanco de 84 m y 'Puntos' sube a 2, 3, 4… mientras el blanco nunca cambia.\",\"arreglo\":\"Puntuá una sola vez por blanco: después del embocado deshabilitá 'Disparar' (o mostrá el blanco como resuelto) hasta que exista un blanco nuevo, y recién ahí habilitá el siguiente disparo.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"nuevoBlanco() no borra #mensaje ni #detalle, así que el mensaje del intento anterior queda en pantalla cuando aparece el blanco nuevo.\",\"como_reproducir\":\"Embocá (45°, 28,5 m/s) y esperá 1,5 s sin tocar nada: el blanco salta a otra distancia, pero siguen visibles '¡Embocaste!' y 'El proyectil llegó al blanco.' referidos al blanco anterior.\",\"arreglo\":\"En nuevoBlanco() limpiá el intento anterior antes de dibujar el nuevo blanco: pintarMensaje('', '') y detalleEl.textContent = ''.\"}]}",
+ "razonamientoChars": 105937,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8280,
+  "completion_tokens": 31559,
+  "total_tokens": 39839,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 30889
+  }
+ },
+ "tokens": {
+  "entrada": 8280,
+  "cache": 0,
+  "salida": 31559,
+  "razonamiento": 30889
+ },
+ "costoListaUsd": 0.03106,
+ "segundos": 619.33,
+ "segundosPrimerToken": 6.062,
+ "segundosPrimerTexto": 619.142,
+ "tokensPorSegundo": 51.5
+}

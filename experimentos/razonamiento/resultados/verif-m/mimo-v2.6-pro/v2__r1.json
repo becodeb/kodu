@@ -1,0 +1,17 @@
+{
+ "alias": "mimo-v2.6-pro",
+ "modelo": "mimo-v2.6-pro",
+ "caso": "v2",
+ "rep": 1,
+ "parseado": null,
+ "texto": "",
+ "razonamientoChars": 59516,
+ "tokens": {
+  "entrada": 0,
+  "cache": 0,
+  "salida": 0
+ },
+ "costoListaUsd": 0,
+ "segundos": 347.16,
+ "segundosPrimerToken": 4.866
+}

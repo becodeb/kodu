@@ -1,0 +1,47 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v3",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Después de embocar se pueden sumar puntos repetidamente sin cambiar de blanco. `terminar(true)` deja habilitado Disparar y `disparar()` no bloquea la fase `resultado`. Además, el nuevo blanco se programa con un temporizador que otro disparo cancela.",
+    "como_reproducir": "Ajustá 45° y 28,5 m/s y dispará. Cuando aparezca «¡Embocaste!», volvé a disparar antes de que cambie el blanco. El mismo tiro vuelve a embocar y suma otro punto; se puede repetir.",
+    "arreglo": "Tras un acierto, bloqueá nuevos disparos hasta que aparezca el siguiente blanco, o cambiá el blanco inmediatamente al embocar. Conservá la posibilidad de reintentar después de un fallo."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Después de embocar se pueden sumar puntos repetidamente sin cambiar de blanco. `terminar(true)` deja habilitado Disparar y `disparar()` no bloquea la fase `resultado`. Además, el nuevo blanco se programa con un temporizador que otro disparo cancela.\",\"como_reproducir\":\"Ajustá 45° y 28,5 m/s y dispará. Cuando aparezca «¡Embocaste!», volvé a disparar antes de que cambie el blanco. El mismo tiro vuelve a embocar y suma otro punto; se puede repetir.\",\"arreglo\":\"Tras un acierto, bloqueá nuevos disparos hasta que aparezca el siguiente blanco, o cambiá el blanco inmediatamente al embocar. Conservá la posibilidad de reintentar después de un fallo.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 7981,
+  "completion_tokens": 3073,
+  "total_tokens": 11054,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 6605,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2851,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 7981,
+  "cache": 1373,
+  "salida": 3073,
+  "razonamiento": 2851
+ },
+ "costoListaUsd": 0.00221,
+ "segundos": 27.189,
+ "segundosPrimerToken": 25.813,
+ "segundosPrimerTexto": 25.813,
+ "tokensPorSegundo": 2233.3
+}
