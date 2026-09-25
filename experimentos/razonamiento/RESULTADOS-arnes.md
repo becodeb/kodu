@@ -142,3 +142,20 @@ no detecta errores de lógica.
    - etiquetas superpuestas.
 4. **Contenido histórico:** siguen apareciendo imprecisiones (la causa de mayo de 1810 atribuida a la prisión del rey,
    Moreno como vocal). No es un problema del arnés.
+
+# Ronda 5 (abortada): arnés vuelta 4
+
+Fecha: 25/9/2026, 16:25 UTC. Arnés en 5d376c6: checklist y `__koduPruebas`, `kodu.pantalla` y reglas de la parte B.
+`low` ×2 en D3, D1, N2 y N1 con el editor real. Gasto: ~USD 0,15. **No se evaluó a ciegas porque el checklist nunca se
+generó.**
+
+- **Defecto:** la llamada del checklist (`generarChecklist` en `stream.ts`) sale con `tools: RESOURCE_TOOLS` y
+  `tool_choice: auto`. Con `reasoning_effort: none`, DeepSeek llama a `update_resource_code` y empieza a escribir el HTML.
+  A los 400 tokens (`CHECKLIST_MAX_TOKENS`) se corta, `parsearChecklist` devuelve `[]` y el turno sigue sin checklist y
+  sin avisar. Se reprodujo con una llamada directa: 556 de entrada, 400 de salida, `finish_reason: length` y un tool_call
+  con el HTML. Sin `tools`, el mismo pedido devuelve 6 ítems en 188 tokens.
+- En las 8 generaciones: 8 llamadas de checklist de 400 tokens y ningún `ChatMessage.checklist` guardado.
+- Aun sin checklist, 2 de los 8 recursos escribieron `__koduPruebas` por la regla del prompt, con ids propios en lugar
+  de c1…cN. En estadística, una de esas pruebas (el reinicio de los logros) falló en la primera pasada y **la corrección
+  automática la arregló en una ronda**. Es la primera corrección real, por USD 0,008.
+- Los tests con mock no lo detectaron porque el mock no llama herramientas.
