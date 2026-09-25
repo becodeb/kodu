@@ -3,15 +3,47 @@
  "modelo": "mimo-v2.6-pro",
  "caso": "v2",
  "rep": 1,
- "parseado": null,
- "texto": "",
- "razonamientoChars": 59516,
- "tokens": {
-  "entrada": 0,
-  "cache": 0,
-  "salida": 0
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Las decisiones no ramifican nada: el recorrido, las preguntas y el final son idénticos sin importar qué elija el alumno, así que \"decidir como vecino\" queda reducido a adivinar la opción correcta. Encima el mensaje final invita a \"probá otros caminos\", pero no existe ningún camino alternativo.",
+    "como_reproducir": "Jugar respondiendo mal a propósito en las 6 escenas y terminar: se ven exactamente las mismas 6 pantallas, en el mismo orden, que si hubiera respondido todo bien, y la pantalla final muestra la línea de tiempo fija \"Lo que decidió Buenos Aires\" con los 6 hitos, además del texto \"Volvé a decidir y probá otros caminos: cada pista explica por qué\". Al volver a jugar se repite el recorrido idéntico.",
+    "arreglo": "Hacer que al menos algunas opciones cambien la escena o el texto que sigue (consecuencia según la elección) y que el final muestre el camino que eligió el alumno. Si se mantiene el recorrido fijo, mostrar en el final lo que decidió el alumno y sacar la frase \"probá otros caminos\"."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "uso",
+    "que": "El :hover le gana al estado de correcto: después de responder, la opción correcta mantiene cursor de mano y al pasar el mouse su borde verde (exito) se vuelve verde azulado (acento), como si estuviera sin resolver. La regla CSS `#opciones .opcion:hover:not(:disabled)` tiene más especificidad que `.es-ok`, y esa opción no queda disabled.",
+    "como_reproducir": "Responder bien en cualquier escena y dejar el puntero sobre la opción marcada con el tilde verde: el borde cambia de verde a verde azulado mientras el mouse está encima.",
+    "arreglo": "Subir la especificidad del estado (`#opciones .opcion.es-ok`, `#opciones .opcion.es-no`) y/o agregar `#opciones .opcion.es-ok:hover:not(:disabled){border-color:var(--exito)}`, o bien deshabilitar también la opción correcta al terminar, para que no haya hover después de responder."
+   }
+  ]
  },
- "costoListaUsd": 0,
- "segundos": 347.16,
- "segundosPrimerToken": 4.866
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no ramifican nada: el recorrido, las preguntas y el final son idénticos sin importar qué elija el alumno, así que \\\"decidir como vecino\\\" queda reducido a adivinar la opción correcta. Encima el mensaje final invita a \\\"probá otros caminos\\\", pero no existe ningún camino alternativo.\",\"como_reproducir\":\"Jugar respondiendo mal a propósito en las 6 escenas y terminar: se ven exactamente las mismas 6 pantallas, en el mismo orden, que si hubiera respondido todo bien, y la pantalla final muestra la línea de tiempo fija \\\"Lo que decidió Buenos Aires\\\" con los 6 hitos, además del texto \\\"Volvé a decidir y probá otros caminos: cada pista explica por qué\\\". Al volver a jugar se repite el recorrido idéntico.\",\"arreglo\":\"Hacer que al menos algunas opciones cambien la escena o el texto que sigue (consecuencia según la elección) y que el final muestre el camino que eligió el alumno. Si se mantiene el recorrido fijo, mostrar en el final lo que decidió el alumno y sacar la frase \\\"probá otros caminos\\\".\"},{\"gravedad\":\"baja\",\"tipo\":\"uso\",\"que\":\"El :hover le gana al estado de correcto: después de responder, la opción correcta mantiene cursor de mano y al pasar el mouse su borde verde (exito) se vuelve verde azulado (acento), como si estuviera sin resolver. La regla CSS `#opciones .opcion:hover:not(:disabled)` tiene más especificidad que `.es-ok`, y esa opción no queda disabled.\",\"como_reproducir\":\"Responder bien en cualquier escena y dejar el puntero sobre la opción marcada con el tilde verde: el borde cambia de verde a verde azulado mientras el mouse está encima.\",\"arreglo\":\"Subir la especificidad del estado (`#opciones .opcion.es-ok`, `#opciones .opcion.es-no`) y/o agregar `#opciones .opcion.es-ok:hover:not(:disabled){border-color:var(--exito)}`, o bien deshabilitar también la opción correcta al terminar, para que no haya hover después de responder.\"}]}",
+ "razonamientoChars": 58966,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 17925,
+  "completion_tokens": 18004,
+  "total_tokens": 35929,
+  "prompt_tokens_details": {
+   "cached_tokens": 17920
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 17481
+  }
+ },
+ "tokens": {
+  "entrada": 17925,
+  "cache": 17920,
+  "salida": 18004,
+  "razonamiento": 17481
+ },
+ "costoListaUsd": 0.01573,
+ "segundos": 446.889,
+ "segundosPrimerToken": 17.038,
+ "segundosPrimerTexto": 435.733,
+ "tokensPorSegundo": 41.9
 }

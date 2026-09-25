@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s1__N2-revolucion-de-mayo__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "La Primera Junta se habilita con cualquier acción de presión, aunque el recurso presenta la presión en la plaza como la condición decisiva. El programa suma presión por protestar el 18, firmar la petición el 22 o sumarse a la plaza el 24; con cualquier suma mayor que cero queda habilitada la opción del 25.",
+    "como_reproducir": "Elegí «Unirme a la protesta frente al Cabildo» el 18; luego elegí cualquier opción el 22 y «Seguir leal al virrey y quedarme en casa» el 24. En el paso del 25, «Aclamar a la Primera Junta» aparece habilitada aunque nunca te sumaste a la gente en la plaza.",
+    "arreglo": "Si la condición didáctica es que la plaza desbloquee la Junta, registrá esa decisión por separado y habilitá la opción del 25 sólo si se eligió «Sumarme a la gente que llena la plaza». Ajustá también la explicación del final a la condición que realmente se evalúa."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La consigna del 18 afirma que España «cayó en manos de Napoleón». En mayo de 1810, la noticia relevante para Buenos Aires fue la caída de la Junta Central tras la ocupación francesa de Sevilla y la formación del Consejo de Regencia; España no había caído por completo en manos de Napoleón.",
+    "como_reproducir": "Al iniciar el recurso, leé la pregunta del 18 de mayo: presenta como hecho que España cayó en manos de Napoleón.",
+    "arreglo": "Reemplazá esa frase por una formulación históricamente precisa y accesible, por ejemplo: «Llegó la noticia de que los franceses habían ocupado Sevilla y que la Junta Central que gobernaba en nombre del rey se había disuelto»."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "La devolución de la opción del 24 atribuye al virrey la propuesta de una junta con él mismo adentro. La Junta presidida por Cisneros fue formada por el Cabildo; atribuirle la propuesta al virrey cambia quién tomó esa decisión.",
+    "como_reproducir": "Avanzá hasta el 24 de mayo y elegí «Esperar la junta que propone el virrey». La devolución afirma: «El virrey propone un gobierno con él adentro».",
+    "arreglo": "Cambiá la devolución para indicar que el Cabildo formó una junta presidida por Cisneros, y que la oposición a esa decisión creció."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"La Primera Junta se habilita con cualquier acción de presión, aunque el recurso presenta la presión en la plaza como la condición decisiva. El programa suma presión por protestar el 18, firmar la petición el 22 o sumarse a la plaza el 24; con cualquier suma mayor que cero queda habilitada la opción del 25.\",\"como_reproducir\":\"Elegí «Unirme a la protesta frente al Cabildo» el 18; luego elegí cualquier opción el 22 y «Seguir leal al virrey y quedarme en casa» el 24. En el paso del 25, «Aclamar a la Primera Junta» aparece habilitada aunque nunca te sumaste a la gente en la plaza.\",\"arreglo\":\"Si la condición didáctica es que la plaza desbloquee la Junta, registrá esa decisión por separado y habilitá la opción del 25 sólo si se eligió «Sumarme a la gente que llena la plaza». Ajustá también la explicación del final a la condición que realmente se evalúa.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La consigna del 18 afirma que España «cayó en manos de Napoleón». En mayo de 1810, la noticia relevante para Buenos Aires fue la caída de la Junta Central tras la ocupación francesa de Sevilla y la formación del Consejo de Regencia; España no había caído por completo en manos de Napoleón.\",\"como_reproducir\":\"Al iniciar el recurso, leé la pregunta del 18 de mayo: presenta como hecho que España cayó en manos de Napoleón.\",\"arreglo\":\"Reemplazá esa frase por una formulación históricamente precisa y accesible, por ejemplo: «Llegó la noticia de que los franceses habían ocupado Sevilla y que la Junta Central que gobernaba en nombre del rey se había disuelto».\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"La devolución de la opción del 24 atribuye al virrey la propuesta de una junta con él mismo adentro. La Junta presidida por Cisneros fue formada por el Cabildo; atribuirle la propuesta al virrey cambia quién tomó esa decisión.\",\"como_reproducir\":\"Avanzá hasta el 24 de mayo y elegí «Esperar la junta que propone el virrey». La devolución afirma: «El virrey propone un gobierno con él adentro».\",\"arreglo\":\"Cambiá la devolución para indicar que el Cabildo formó una junta presidida por Cisneros, y que la oposición a esa decisión creció.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6590,
+  "completion_tokens": 2860,
+  "total_tokens": 9450,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 5214,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2278,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 6590,
+  "cache": 1373,
+  "salida": 2860,
+  "razonamiento": 2278
+ },
+ "costoListaUsd": 0.00197,
+ "segundos": 29.206,
+ "segundosPrimerToken": 24.412,
+ "segundosPrimerTexto": 24.412,
+ "tokensPorSegundo": 596.6
+}

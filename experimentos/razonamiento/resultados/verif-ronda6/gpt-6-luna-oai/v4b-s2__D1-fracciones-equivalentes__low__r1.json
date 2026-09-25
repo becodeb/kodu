@@ -1,0 +1,54 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s2__D1-fracciones-equivalentes__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "uso",
+    "que": "Las partes no se pueden pintar de manera independiente: el estado guarda solo cuántas partes consecutivas están pintadas desde el inicio de la barra.",
+    "como_reproducir": "En una barra dividida en 6, tocá la cuarta parte vacía. Se pintan también las tres anteriores. Luego tocá la segunda parte ya pintada: se despintan esa parte y todas las que siguen.",
+    "arreglo": "Guardar el estado pintado de cada parte por separado y alternar solo la parte tocada; actualizar el numerador contando las partes pintadas."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "Una acción nueva no cancela los temporizadores ni la celebración en curso; solo se cancelan al reiniciar.",
+    "como_reproducir": "Completá los tres desafíos para iniciar el festejo y enseguida cambiá una barra o tocá una parte. La celebración puede seguir aunque el estado visible ya haya cambiado.",
+    "arreglo": "Llamar a kodu.cancelarTemporizadores() al comienzo de cada acción que modifique el recurso."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"uso\",\"que\":\"Las partes no se pueden pintar de manera independiente: el estado guarda solo cuántas partes consecutivas están pintadas desde el inicio de la barra.\",\"como_reproducir\":\"En una barra dividida en 6, tocá la cuarta parte vacía. Se pintan también las tres anteriores. Luego tocá la segunda parte ya pintada: se despintan esa parte y todas las que siguen.\",\"arreglo\":\"Guardar el estado pintado de cada parte por separado y alternar solo la parte tocada; actualizar el numerador contando las partes pintadas.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"Una acción nueva no cancela los temporizadores ni la celebración en curso; solo se cancelan al reiniciar.\",\"como_reproducir\":\"Completá los tres desafíos para iniciar el festejo y enseguida cambiá una barra o tocá una parte. La celebración puede seguir aunque el estado visible ya haya cambiado.\",\"arreglo\":\"Llamar a kodu.cancelarTemporizadores() al comienzo de cada acción que modifique el recurso.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 5774,
+  "completion_tokens": 2954,
+  "total_tokens": 8728,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 4398,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2676,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 5774,
+  "cache": 1373,
+  "salida": 2954,
+  "razonamiento": 2676
+ },
+ "costoListaUsd": 0.00193,
+ "segundos": 30.892,
+ "segundosPrimerToken": 28.888,
+ "segundosPrimerTexto": 28.888,
+ "tokensPorSegundo": 1474.1
+}

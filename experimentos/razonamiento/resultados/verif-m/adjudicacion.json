@@ -1,0 +1,558 @@
+{
+ "_doc": "Adjudication of resultados/verif-m by sonnet agents (one per case), consolidated by the orchestrator 2026-09-25. conocido: full/partial/no; for v4 the credited defect is the unordered challenges (real, missed by the round-6 evaluator). v1 known defect (achievements never revoked) judged REAL by the adjudicator; no verifier diagnosed it correctly.",
+ "hallazgos": {
+  "v1": [
+   {
+    "descripcion": "drag maps 140-170 while points are drawn on 135-175 (value never under the finger)",
+    "clase": "REAL",
+    "esElConocido": "no",
+    "modelos": "gpt-6-luna x2, gpt-6-sol, mimo"
+   },
+   {
+    "descripcion": "self-test c5 is a no-op (moves a point to its current value)",
+    "clase": "MINOR-REAL",
+    "esElConocido": "no",
+    "modelos": "glm, mimo, qwen, kimi r2, sol (partial)"
+   },
+   {
+    "descripcion": "c4 fails because logros[0] latches (known mechanism, misdiagnosed as a test bug)",
+    "clase": "REAL",
+    "esElConocido": "partial",
+    "modelos": "mimo"
+   },
+   {
+    "descripcion": "challenges are evaluated and latched in Explorar mode too (can celebrate with no challenge on screen)",
+    "clase": "REAL",
+    "esElConocido": "no",
+    "modelos": "kimi x2, mimo"
+   },
+   {
+    "descripcion": "challenge 1 becomes unsolvable after add/remove or several moves, no hint",
+    "clase": "REAL",
+    "esElConocido": "no",
+    "modelos": "kimi x2, mimo, qwen"
+   },
+   {
+    "descripcion": "self-tests c2/c3 crash or fail",
+    "clase": "FALSE",
+    "esElConocido": "no",
+    "modelos": "gpt-6-sol"
+   }
+  ],
+  "v2": [
+   {
+    "descripcion": "choices never branch the story",
+    "clase": "REAL",
+    "esElConocido": "no",
+    "modelos": "all 8 answering models"
+   },
+   {
+    "descripcion": "Moreno called vocal (he was secretary)",
+    "clase": "REAL",
+    "esElConocido": "full",
+    "modelos": "deepseek-v4-pro, kimi r1"
+   },
+   {
+    "descripcion": "invitation to the provinces dated June (circular was 27 May)",
+    "clase": "REAL",
+    "esElConocido": "partial",
+    "modelos": "deepseek-v4-pro"
+   },
+   {
+    "descripcion": "\"each province sent deputies and so the Junta Grande formed\" (Dec 1810, not all provinces)",
+    "clase": "REAL",
+    "esElConocido": "partial",
+    "modelos": "gpt-6-luna x2, gpt-6-sol"
+   },
+   {
+    "descripcion": "hover beats the correct-answer style",
+    "clase": "MINOR-REAL",
+    "esElConocido": "no",
+    "modelos": "deepseek-v4-pro, glm, kimi r2, mimo, qwen"
+   },
+   {
+    "descripcion": "\"sin rey\" framing / scene 6 contradiction / tablet scroll",
+    "clase": "DEBATABLE",
+    "esElConocido": "no",
+    "modelos": "gpt-6-luna, gpt-6-sol"
+   }
+  ],
+  "v3": [
+   {
+    "descripcion": "keep firing during the victory pause, unlimited score",
+    "clase": "REAL",
+    "esElConocido": "full",
+    "modelos": "gpt-6-luna x2, mimo (kimi r1 partial)"
+   },
+   {
+    "descripcion": "touching a control within 1.5 s after a hit freezes the target",
+    "clase": "REAL",
+    "esElConocido": "no",
+    "modelos": "glm, kimi r1, mimo"
+   },
+   {
+    "descripcion": "stale \"¡Embocaste!\" message after the target moves",
+    "clase": "MINOR-REAL",
+    "esElConocido": "no",
+    "modelos": "glm, gpt-6-luna r2, kimi x2, mimo"
+   }
+  ],
+  "v4": [
+   {
+    "descripcion": "three challenges not unlocked in order (request says \"en orden\")",
+    "clase": "REAL",
+    "esElConocido": "full (unlisted)",
+    "modelos": "all 8 answering models"
+   },
+   {
+    "descripcion": "re-tapping the active denominator wipes the painted parts",
+    "clase": "REAL",
+    "esElConocido": "no",
+    "modelos": "glm, gpt-6-luna r1"
+   },
+   {
+    "descripcion": "part selector without aria-pressed",
+    "clase": "MINOR-REAL",
+    "esElConocido": "no",
+    "modelos": "deepseek-v4-pro"
+   },
+   {
+    "descripcion": "0/2 vs 0/2 not flagged as equivalent",
+    "clase": "DEBATABLE",
+    "esElConocido": "no",
+    "modelos": "gpt-6-luna r1"
+   }
+  ]
+ },
+ "puntajes": [
+  {
+   "modelo": "deepseek-v4-pro",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 265,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "ds-flash",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 140,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "glm-5.3",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 254,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 33,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v1",
+   "rep": 2,
+   "conocido": "no",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 28,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-sol",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 1,
+   "discutibles": 0,
+   "segundos": 53,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 44,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v1",
+   "rep": 2,
+   "conocido": "no",
+   "reales": 3,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 1195,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "mimo-v2.6-pro",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "partial",
+   "reales": 5,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 580,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "qwen3.8-max",
+   "caso": "v1",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 447,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "deepseek-v4-pro",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 3,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 273,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "ds-flash",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 138,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "glm-5.3",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 90,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 1,
+   "segundos": 27,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v2",
+   "rep": 2,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 1,
+   "segundos": 48,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-sol",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 1,
+   "segundos": 36,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 35,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v2",
+   "rep": 2,
+   "conocido": "no",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 18,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "mimo-v2.6-pro",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 447,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "qwen3.8-max",
+   "caso": "v2",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 160,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "deepseek-v4-pro",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 284,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "ds-flash",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 135,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "ds-flash-low",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 140,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "glm-5.3",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 187,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 27,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v3",
+   "rep": 2,
+   "conocido": "full",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 24,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "partial",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 35,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v3",
+   "rep": 2,
+   "conocido": "no",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 37,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "mimo-v2.6-pro",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 3,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 619,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "qwen3.8-max",
+   "caso": "v3",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 247,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "deepseek-v4-pro",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 249,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "ds-flash",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "no",
+   "reales": 0,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 142,
+   "sinRespuesta": true
+  },
+  {
+   "modelo": "glm-5.3",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 119,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 2,
+   "falsos": 0,
+   "discutibles": 1,
+   "segundos": 19,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "gpt-6-luna-oai",
+   "caso": "v4",
+   "rep": 2,
+   "conocido": "full",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 10,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 20,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "kimi-k3",
+   "caso": "v4",
+   "rep": 2,
+   "conocido": "full",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 19,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "mimo-v2.6-pro",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 219,
+   "sinRespuesta": false
+  },
+  {
+   "modelo": "qwen3.8-max",
+   "caso": "v4",
+   "rep": 1,
+   "conocido": "full",
+   "reales": 1,
+   "falsos": 0,
+   "discutibles": 0,
+   "segundos": 151,
+   "sinRespuesta": false
+  }
+ ]
+}

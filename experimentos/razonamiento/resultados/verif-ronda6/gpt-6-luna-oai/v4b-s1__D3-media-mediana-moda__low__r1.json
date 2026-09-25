@@ -1,0 +1,47 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s1__D3-media-mediana-moda__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Agregar o quitar un dato cambia la referencia del desafío 1. `agregar()` y `quitar()` llaman a `rebasar()`, que guarda los datos actuales como nueva base; entonces el desafío deja de comparar con el conjunto inicial de 11 alturas.",
+    "como_reproducir": "Arrastrá un punto para cambiar una altura, agregá un dato y después mové otro punto de modo que suba la media y no cambie la mediana. El desafío 1 puede marcarse cumplido aunque, respecto del conjunto inicial, cambiaste dos alturas y agregaste una observación.",
+    "arreglo": "Conservar la referencia inicial del desafío 1 al agregar o quitar datos, o reiniciar explícitamente ese desafío y dejar claro que empieza una nueva consigna."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Agregar o quitar un dato cambia la referencia del desafío 1. `agregar()` y `quitar()` llaman a `rebasar()`, que guarda los datos actuales como nueva base; entonces el desafío deja de comparar con el conjunto inicial de 11 alturas.\",\"como_reproducir\":\"Arrastrá un punto para cambiar una altura, agregá un dato y después mové otro punto de modo que suba la media y no cambie la mediana. El desafío 1 puede marcarse cumplido aunque, respecto del conjunto inicial, cambiaste dos alturas y agregaste una observación.\",\"arreglo\":\"Conservar la referencia inicial del desafío 1 al agregar o quitar datos, o reiniciar explícitamente ese desafío y dejar claro que empieza una nueva consigna.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 9198,
+  "completion_tokens": 4842,
+  "total_tokens": 14040,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 7822,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4610,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 9198,
+  "cache": 1373,
+  "salida": 4842,
+  "razonamiento": 4610
+ },
+ "costoListaUsd": 0.00322,
+ "segundos": 51.41,
+ "segundosPrimerToken": 49.797,
+ "segundosPrimerTexto": 49.797,
+ "tokensPorSegundo": 3001.9
+}

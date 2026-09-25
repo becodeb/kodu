@@ -1,0 +1,39 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s2__D3-media-mediana-moda__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": []
+ },
+ "texto": "{\"problemas\":[]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 8360,
+  "completion_tokens": 3441,
+  "total_tokens": 11801,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 6984,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3390,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 8360,
+  "cache": 1373,
+  "salida": 3441,
+  "razonamiento": 3390
+ },
+ "costoListaUsd": 0.00243,
+ "segundos": 36.651,
+ "segundosPrimerToken": 36.579,
+ "segundosPrimerTexto": 36.579,
+ "tokensPorSegundo": 47791.7
+}

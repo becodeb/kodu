@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s1__N1-tiro-oblicuo__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "pedido",
+    "que": "Antes de disparar no se muestra la trayectoria completa: `dibujarGuia()` dibuja solamente el primer 32% de los puntos. Al cambiar el ángulo o la velocidad, el alumno ve un tramo de la curva, pero no dónde caería la pelota ni si alcanzaría el blanco; la trayectoria completa aparece recién después de disparar.",
+    "como_reproducir": "Mover cualquiera de los controles antes de disparar y observar la escena: la línea punteada termina mucho antes del blanco y no muestra el resto del recorrido.",
+    "arreglo": "Mostrar como guía la trayectoria completa calculada con los valores actuales y distinguirla visualmente de la trayectoria del disparo."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Tras acertar, «Siguiente blanco» se habilita mientras la pelota todavía está animándose. Si el alumno lo pulsa antes de que termine el vuelo, `siguiente()` cancela los temporizadores y limpia el disparo, interrumpiendo la animación aunque el acierto ya se haya registrado.",
+    "como_reproducir": "Ajustar los controles para acertar, disparar y pulsar «Siguiente blanco» inmediatamente. La pelota desaparece antes de completar el recorrido y aparece el blanco siguiente.",
+    "arreglo": "Habilitar «Siguiente blanco» cuando termine la animación, o impedir que la acción avance mientras `st.animando` sea verdadero."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "Al acertar el quinto blanco, el avance vuelve al primero porque el índice se calcula con módulo. El contador vuelve a «Blanco 1 de 5», pero el puntaje conserva los cinco aciertos y no aparece un final, por lo que la secuencia de cinco blancos no termina.",
+    "como_reproducir": "Acertar los cinco blancos y pulsar «Siguiente blanco» después del quinto. Se muestra otra vez el blanco 1 y se puede seguir acumulando puntaje.",
+    "arreglo": "Al completar el quinto blanco, mostrar un resultado final y no habilitar otro avance; si el juego debe ser infinito, indicar explícitamente que la secuencia se repite."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"pedido\",\"que\":\"Antes de disparar no se muestra la trayectoria completa: `dibujarGuia()` dibuja solamente el primer 32% de los puntos. Al cambiar el ángulo o la velocidad, el alumno ve un tramo de la curva, pero no dónde caería la pelota ni si alcanzaría el blanco; la trayectoria completa aparece recién después de disparar.\",\"como_reproducir\":\"Mover cualquiera de los controles antes de disparar y observar la escena: la línea punteada termina mucho antes del blanco y no muestra el resto del recorrido.\",\"arreglo\":\"Mostrar como guía la trayectoria completa calculada con los valores actuales y distinguirla visualmente de la trayectoria del disparo.\"},{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Tras acertar, «Siguiente blanco» se habilita mientras la pelota todavía está animándose. Si el alumno lo pulsa antes de que termine el vuelo, `siguiente()` cancela los temporizadores y limpia el disparo, interrumpiendo la animación aunque el acierto ya se haya registrado.\",\"como_reproducir\":\"Ajustar los controles para acertar, disparar y pulsar «Siguiente blanco» inmediatamente. La pelota desaparece antes de completar el recorrido y aparece el blanco siguiente.\",\"arreglo\":\"Habilitar «Siguiente blanco» cuando termine la animación, o impedir que la acción avance mientras `st.animando` sea verdadero.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"Al acertar el quinto blanco, el avance vuelve al primero porque el índice se calcula con módulo. El contador vuelve a «Blanco 1 de 5», pero el puntaje conserva los cinco aciertos y no aparece un final, por lo que la secuencia de cinco blancos no termina.\",\"como_reproducir\":\"Acertar los cinco blancos y pulsar «Siguiente blanco» después del quinto. Se muestra otra vez el blanco 1 y se puede seguir acumulando puntaje.\",\"arreglo\":\"Al completar el quinto blanco, mostrar un resultado final y no habilitar otro avance; si el juego debe ser infinito, indicar explícitamente que la secuencia se repite.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6597,
+  "completion_tokens": 3140,
+  "total_tokens": 9737,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 5221,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2645,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 6597,
+  "cache": 1373,
+  "salida": 3140,
+  "razonamiento": 2645
+ },
+ "costoListaUsd": 0.00211,
+ "segundos": 34.329,
+ "segundosPrimerToken": 29.932,
+ "segundosPrimerTexto": 29.932,
+ "tokensPorSegundo": 714.1
+}

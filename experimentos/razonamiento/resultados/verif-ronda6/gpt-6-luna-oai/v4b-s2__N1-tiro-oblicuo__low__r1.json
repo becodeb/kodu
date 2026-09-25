@@ -1,0 +1,47 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s2__N1-tiro-oblicuo__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "Después de embocar, el blanco cambia automáticamente a los 1,5 segundos, pero el mensaje «¡Embocaste!» y el detalle del tiro anterior quedan visibles durante la nueva ronda. La pantalla muestra un resultado viejo como si correspondiera al blanco actual.",
+    "como_reproducir": "Ajustá los controles para acertar al blanco y esperá 1,5 segundos sin tocar nada. El blanco se mueve y aparece la nueva trayectoria, pero siguen visibles «¡Embocaste!» y «El proyectil llegó al blanco».",
+    "arreglo": "En `nuevoBlanco()`, al iniciar la nueva ronda, limpiá también `mensajeEl` y `detalleEl`."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"Después de embocar, el blanco cambia automáticamente a los 1,5 segundos, pero el mensaje «¡Embocaste!» y el detalle del tiro anterior quedan visibles durante la nueva ronda. La pantalla muestra un resultado viejo como si correspondiera al blanco actual.\",\"como_reproducir\":\"Ajustá los controles para acertar al blanco y esperá 1,5 segundos sin tocar nada. El blanco se mueve y aparece la nueva trayectoria, pero siguen visibles «¡Embocaste!» y «El proyectil llegó al blanco».\",\"arreglo\":\"En `nuevoBlanco()`, al iniciar la nueva ronda, limpiá también `mensajeEl` y `detalleEl`.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 7981,
+  "completion_tokens": 2687,
+  "total_tokens": 10668,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 6605,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2494,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 7981,
+  "cache": 1373,
+  "salida": 2687,
+  "razonamiento": 2494
+ },
+ "costoListaUsd": 0.00202,
+ "segundos": 30.861,
+ "segundosPrimerToken": 28.973,
+ "segundosPrimerTexto": 28.973,
+ "tokensPorSegundo": 1423.2
+}

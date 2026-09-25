@@ -1,0 +1,61 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s2__N2-revolucion-de-mayo__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "alta",
+    "tipo": "pedido",
+    "que": "Las decisiones no cambian lo que sucede ni ramifican el recorrido. En cada paso hay una opción marcada como correcta y otra marcada como incorrecta; si el alumno elige la incorrecta, solo recibe un mensaje y puede volver a intentar hasta elegir la respuesta prevista. Además, ambos roles siguen exactamente la misma secuencia.",
+    "como_reproducir": "Elegí «Vecino criollo» y luego «Apoyar al virrey Cisneros». El paso no cambia y la única forma de avanzar es volver a elegir «Pedir un cabildo abierto». Repetí el recorrido como vecino español: se ofrecen las mismas decisiones y se llega al mismo final.",
+    "arreglo": "Hacer que las elecciones produzcan consecuencias distintas en los pasos siguientes o en el final, y sostener esas consecuencias en el relato. Si se busca una actividad de respuestas correctas, presentarla como tal en vez de ofrecerla como decisiones con consecuencias."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "El resumen afirma que la Primera Junta fue «el primer gobierno elegido por los vecinos de Buenos Aires». Presenta como elección directa de los vecinos lo que fue una designación realizada por el Cabildo, en un contexto de presión y movilización.",
+    "como_reproducir": "Completá las tres decisiones correctas y tocá «Ver mi recorrido». En «Consecuencia histórica» aparece esa afirmación.",
+    "arreglo": "Reemplazarla por una formulación como «el Cabildo designó la Primera Junta en medio de la presión de los vecinos reunidos»."
+   },
+   {
+    "gravedad": "media",
+    "tipo": "contenido",
+    "que": "El recorrido ubica el pedido de convocar un Cabildo Abierto el 18 de mayo y dice que, a partir de esa decisión, se convocó el del 22. Así presenta como ocurrido el 18 un pedido que se realizó después: Cisneros difundió noticias sobre la situación en España el 18; los pedidos para reunir un Cabildo Abierto se hicieron el 19 y la convocatoria se anunció el 21.",
+    "como_reproducir": "Empezá el recorrido: el primer paso está fechado «18 de mayo de 1810» y pregunta qué hacer con la autoridad del virrey. Elegí «Pedir un cabildo abierto» y la devolución atribuye a esa decisión la convocatoria del Cabildo del 22.",
+    "arreglo": "Ajustar la secuencia de fechas: presentar el anuncio de Cisneros el 18, los pedidos de los vecinos el 19 y la convocatoria del Cabildo Abierto el 21, antes de la reunión del 22."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"alta\",\"tipo\":\"pedido\",\"que\":\"Las decisiones no cambian lo que sucede ni ramifican el recorrido. En cada paso hay una opción marcada como correcta y otra marcada como incorrecta; si el alumno elige la incorrecta, solo recibe un mensaje y puede volver a intentar hasta elegir la respuesta prevista. Además, ambos roles siguen exactamente la misma secuencia.\",\"como_reproducir\":\"Elegí «Vecino criollo» y luego «Apoyar al virrey Cisneros». El paso no cambia y la única forma de avanzar es volver a elegir «Pedir un cabildo abierto». Repetí el recorrido como vecino español: se ofrecen las mismas decisiones y se llega al mismo final.\",\"arreglo\":\"Hacer que las elecciones produzcan consecuencias distintas en los pasos siguientes o en el final, y sostener esas consecuencias en el relato. Si se busca una actividad de respuestas correctas, presentarla como tal en vez de ofrecerla como decisiones con consecuencias.\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"El resumen afirma que la Primera Junta fue «el primer gobierno elegido por los vecinos de Buenos Aires». Presenta como elección directa de los vecinos lo que fue una designación realizada por el Cabildo, en un contexto de presión y movilización.\",\"como_reproducir\":\"Completá las tres decisiones correctas y tocá «Ver mi recorrido». En «Consecuencia histórica» aparece esa afirmación.\",\"arreglo\":\"Reemplazarla por una formulación como «el Cabildo designó la Primera Junta en medio de la presión de los vecinos reunidos».\"},{\"gravedad\":\"media\",\"tipo\":\"contenido\",\"que\":\"El recorrido ubica el pedido de convocar un Cabildo Abierto el 18 de mayo y dice que, a partir de esa decisión, se convocó el del 22. Así presenta como ocurrido el 18 un pedido que se realizó después: Cisneros difundió noticias sobre la situación en España el 18; los pedidos para reunir un Cabildo Abierto se hicieron el 19 y la convocatoria se anunció el 21.\",\"como_reproducir\":\"Empezá el recorrido: el primer paso está fechado «18 de mayo de 1810» y pregunta qué hacer con la autoridad del virrey. Elegí «Pedir un cabildo abierto» y la devolución atribuye a esa decisión la convocatoria del Cabildo del 22.\",\"arreglo\":\"Ajustar la secuencia de fechas: presentar el anuncio de Cisneros el 18, los pedidos de los vecinos el 19 y la convocatoria del Cabildo Abierto el 21, antes de la reunión del 22.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 6831,
+  "completion_tokens": 2313,
+  "total_tokens": 9144,
+  "prompt_tokens_details": {
+   "cached_tokens": 1373,
+   "cache_write_tokens": 5455,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1738,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 6831,
+  "cache": 1373,
+  "salida": 2313,
+  "razonamiento": 1738
+ },
+ "costoListaUsd": 0.00172,
+ "segundos": 24.944,
+ "segundosPrimerToken": 19.827,
+ "segundosPrimerTexto": 19.827,
+ "tokensPorSegundo": 452
+}

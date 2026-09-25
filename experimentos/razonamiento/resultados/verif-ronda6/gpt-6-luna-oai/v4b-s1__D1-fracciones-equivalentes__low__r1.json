@@ -1,0 +1,54 @@
+{
+ "alias": "gpt-6-luna-oai",
+ "modelo": "gpt-6-luna",
+ "caso": "v4b-s1__D1-fracciones-equivalentes__low",
+ "rep": 1,
+ "parseado": {
+  "problemas": [
+   {
+    "gravedad": "media",
+    "tipo": "logica",
+    "que": "Los desafíos no se habilitan en orden: `actualizar()` comprueba y marca los tres en cada acción, sin verificar que el anterior esté completado. Esto contradice el pedido de resolverlos en orden.",
+    "como_reproducir": "Sin completar el desafío 1, elegí 6 partes en una barra y pintá 4. Se marca el desafío 3 como completado aunque los desafíos 1 y 2 sigan pendientes.",
+    "arreglo": "Comprobar cada desafío solo si el anterior ya está completado; mantener los posteriores pendientes hasta entonces."
+   },
+   {
+    "gravedad": "baja",
+    "tipo": "logica",
+    "que": "La comparación excluye las fracciones con numerador cero mediante `p[0] > 0 && p[1] > 0`. Por eso, dos barras vacías muestran `0/2` y `0/2` pero no aparecen como equivalentes, aunque representan la misma cantidad.",
+    "como_reproducir": "Dejá ambas barras en 2 partes y pintá una parte de cada una. Después tocá de nuevo las dos partes para despintarlas. Las fracciones quedan `0/2` y `0/2`, pero no aparece el mensaje ni la marca verde.",
+    "arreglo": "Reconocer la equivalencia de cantidades cero después de una acción del alumno, evitando que el estado inicial muestre un resultado resuelto."
+   }
+  ]
+ },
+ "texto": "{\"problemas\":[{\"gravedad\":\"media\",\"tipo\":\"logica\",\"que\":\"Los desafíos no se habilitan en orden: `actualizar()` comprueba y marca los tres en cada acción, sin verificar que el anterior esté completado. Esto contradice el pedido de resolverlos en orden.\",\"como_reproducir\":\"Sin completar el desafío 1, elegí 6 partes en una barra y pintá 4. Se marca el desafío 3 como completado aunque los desafíos 1 y 2 sigan pendientes.\",\"arreglo\":\"Comprobar cada desafío solo si el anterior ya está completado; mantener los posteriores pendientes hasta entonces.\"},{\"gravedad\":\"baja\",\"tipo\":\"logica\",\"que\":\"La comparación excluye las fracciones con numerador cero mediante `p[0] > 0 && p[1] > 0`. Por eso, dos barras vacías muestran `0/2` y `0/2` pero no aparecen como equivalentes, aunque representan la misma cantidad.\",\"como_reproducir\":\"Dejá ambas barras en 2 partes y pintá una parte de cada una. Después tocá de nuevo las dos partes para despintarlas. Las fracciones quedan `0/2` y `0/2`, pero no aparece el mensaje ni la marca verde.\",\"arreglo\":\"Reconocer la equivalencia de cantidades cero después de una acción del alumno, evitando que el estado inicial muestre un resultado resuelto.\"}]}",
+ "razonamientoChars": 0,
+ "finish": "stop",
+ "uso": {
+  "prompt_tokens": 5916,
+  "completion_tokens": 2235,
+  "total_tokens": 8151,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 5913,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1908,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "tokens": {
+  "entrada": 5916,
+  "cache": 0,
+  "salida": 2235,
+  "razonamiento": 1908
+ },
+ "costoListaUsd": 0.00171,
+ "segundos": 22.733,
+ "segundosPrimerToken": 20.607,
+ "segundosPrimerTexto": 20.607,
+ "tokensPorSegundo": 1051.3
+}

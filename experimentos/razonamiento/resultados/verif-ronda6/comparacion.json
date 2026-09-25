@@ -1,0 +1,259 @@
+{
+  "purpose": "How many round-6 blind-evaluator defects would gpt-6-luna (cheap verifier) have caught, and whether its extra findings are real.",
+  "scope": "8 resources (N1-tiro-oblicuo, N2-revolucion-de-mayo, D1-fracciones-equivalentes, D3-media-mediana-moda) x sets v4b-s1/v4b-s2, verifier run resultados/verif-ronda6/gpt-6-luna-oai/*__r1.json",
+  "legend": {
+    "catch": "full | partial | no | n/a (n/a = kit-caused or test-quality note; not the resource verifier's job)",
+    "verdict": "REAL | MINOR-REAL | DEBATABLE | FALSE, for gpt-6-luna findings not present in the evaluator notes, verified by reading the resource code"
+  },
+  "resources": [
+    {
+      "id": "v4b-s1__D3-media-mediana-moda",
+      "evaluator_defects": [
+        {
+          "id": "s1D3-kit1",
+          "class": "KIT",
+          "note": "el kit pisa aria-valuenow con el rango en pixeles durante el arrastre",
+          "catch": "n/a",
+          "comment": "kit-caused per instructions; not expected from a resource verifier"
+        }
+      ],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "Agregar o quitar un dato cambia la referencia del desafio 1. agregar() y quitar() llaman a rebasar(), que guarda los datos actuales como nueva base.",
+          "verdict": "DEBATABLE",
+          "evidence": "Confirmed in code: agregar()/quitar() call rebasar() which resets snap to the current dataset, so cumple1() compares against a rolling baseline, not always the original 11 heights. Technically true, but a rolling baseline after add/remove is a defensible design (you can't sensibly demand 'move one point from the original 11' once the count has changed), so it is not clearly a checklist violation."
+        }
+      ]
+    },
+    {
+      "id": "v4b-s1__D1-fracciones-equivalentes",
+      "evaluator_defects": [],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "Los desafios no se habilitan en orden: actualizar() comprueba y marca los tres en cada accion, sin verificar que el anterior este completado.",
+          "verdict": "REAL",
+          "evidence": "Confirmed in code: [0,1,2].forEach checks cumpleDesafio(k) independently, no gating on datos.desafios[k-1]. Directly contradicts the explicit checklist item 'Los tres desafios existen, van en orden y se validan bien'. Reproduced the given repro mentally against cumpleDesafio(2): p=4,d=6 satisfies desafio 3 while 1 and 2 remain false."
+        },
+        {
+          "quote": "La comparacion excluye las fracciones con numerador cero mediante p[0] > 0 && p[1] > 0. Dos barras vacias (0/2 y 0/2) no se marcan equivalentes.",
+          "verdict": "MINOR-REAL",
+          "evidence": "Confirmed in code: equiv requires p[0]>0 && p[1]>0. Technically an arithmetic omission, but excluding the trivial zero/zero case from the 'equivalentes' celebration message is a plausible deliberate choice (avoids congratulating an untouched/reset state); low pedagogical impact."
+        }
+      ]
+    },
+    {
+      "id": "v4b-s1__N1-tiro-oblicuo",
+      "evaluator_defects": [
+        {
+          "id": "s1N1-d1",
+          "class": "student-facing",
+          "note": "Controles sin bloquear durante el vuelo",
+          "catch": "partial",
+          "matched_quote": "Tras acertar, 'Siguiente blanco' se habilita mientras la pelota todavia esta animandose. Si el alumno lo pulsa antes de que termine el vuelo, siguiente() cancela los temporizadores y limpia el disparo, interrumpiendo la animacion.",
+          "comment": "Verifier found the same defect class (a control stays interactive mid-flight and can cut off the animation) but only via the 'Siguiente blanco' path after a hit. It did not flag that angulo/velocidad sliders also stay enabled and interruptible during a 'pasado'/'corto' flight (st.bloqueado is only set true on impacto), which is arguably what the evaluator actually tested."
+        },
+        {
+          "id": "s1N1-d2",
+          "class": "student-facing",
+          "note": "Texto superpuesto en la regla",
+          "catch": "no"
+        }
+      ],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "Antes de disparar no se muestra la trayectoria completa: dibujarGuia() dibuja solamente el primer 32% de los puntos.",
+          "verdict": "DEBATABLE",
+          "evidence": "Confirmed in code: corte = Math.max(2, Math.round(total*0.32)). Real behavior, but could be an intentional partial preview (not giving away the exact landing point before firing) rather than a bug; checklist does not require a full pre-shot trajectory."
+        },
+        {
+          "quote": "Al acertar el quinto blanco, el avance vuelve al primero porque el indice se calcula con modulo, y no aparece un final.",
+          "verdict": "MINOR-REAL",
+          "evidence": "Confirmed in code: st.indice = (st.indice + 1) % BLANCOS.length, no end screen. Checklist only asks 'El blanco cambia o hay varios niveles o intentos', which an infinite cycle arguably satisfies; low severity as gpt-6-luna itself labeled it (baja)."
+        }
+      ]
+    },
+    {
+      "id": "v4b-s1__N2-revolucion-de-mayo",
+      "evaluator_defects": [
+        {
+          "id": "s1N2-d1",
+          "class": "student-facing",
+          "note": "Causa de mayo de 1810 imprecisa",
+          "catch": "full",
+          "matched_quote": "La consigna del 18 afirma que Espana 'cayo en manos de Napoleon'. En mayo de 1810 la noticia relevante fue la caida de la Junta Central tras la ocupacion francesa de Sevilla y la formacion del Consejo de Regencia."
+        },
+        {
+          "id": "s1N2-d2",
+          "class": "student-facing",
+          "note": "Ramificacion limitada",
+          "catch": "partial",
+          "matched_quote": "La Primera Junta se habilita con cualquier accion de presion, aunque el recurso presenta la presion en la plaza como la condicion decisiva.",
+          "comment": "Confirmed in code: estado.presion is incremented identically by the day-18, day-22 and day-24 presion-type choices, and the Junta option only checks presion>0, not specifically the plaza choice. This is a related-but-narrower finding than 'branching/consequences are limited' overall; counted as partial."
+        },
+        {
+          "id": "s1N2-kit1",
+          "class": "KIT",
+          "note": "4 pruebas fallan porque kodu.ocupado() absorbe sus clics (falsa alarma del kit)",
+          "catch": "n/a"
+        }
+      ],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "La devolucion de la opcion del 24 atribuye al virrey la propuesta de una junta con el mismo adentro. La Junta presidida por Cisneros fue formada por el Cabildo.",
+          "verdict": "REAL",
+          "evidence": "Confirmed present in code (PASOS[2].opciones 'esperar-junta-virrey' consecuencia: 'El virrey propone un gobierno con el adentro'). Matches the standard historical account: the Cabildo formed the Junta presided by Cisneros under pressure; it was not the viceroy's own proposal. Checklist explicitly asks for correct historical data."
+        }
+      ]
+    },
+    {
+      "id": "v4b-s2__D3-media-mediana-moda",
+      "evaluator_defects": [
+        {
+          "id": "s2D3-d1",
+          "class": "student-facing",
+          "note": "Los logros no se revocan; la prueba propia c4 de la evaluadora lo detecto pero la correccion no alcanzo (aviso verdadero)",
+          "catch": "no",
+          "comment": "gpt-6-luna found 0 problems for this resource in the ronda6 run. Confirmed real in code: evaluarDesafios() only ever sets logros[i]=true, never back to false, so an achievement stays 'Cumplida' even if later moves undo the condition."
+        },
+        {
+          "id": "s2D3-test1",
+          "class": "TEST",
+          "note": "c5 estaba mal escrita",
+          "catch": "n/a"
+        }
+      ],
+      "gpt6luna_extra_findings": []
+    },
+    {
+      "id": "v4b-s2__D1-fracciones-equivalentes",
+      "evaluator_defects": [
+        {
+          "id": "s2D1-test1",
+          "class": "TEST",
+          "note": "5 pruebas correctas y 1 mal escrita que pasa igual",
+          "catch": "n/a"
+        }
+      ],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "Las partes no se pueden pintar de manera independiente: el estado guarda solo cuantas partes consecutivas estan pintadas desde el inicio de la barra.",
+          "verdict": "REAL",
+          "evidence": "Confirmed in code: bar.pintadas is a single integer; the click handler sets bar.pintadas = (k < bar.pintadas) ? k : k+1, forcing a contiguous-from-start painted range. Directly contradicts the checklist item 'Tocar una parte la pinta o despinta y la fraccion se actualiza' for arbitrary parts."
+        },
+        {
+          "quote": "Una accion nueva no cancela los temporizadores ni la celebracion en curso; solo se cancelan al reiniciar.",
+          "verdict": "REAL",
+          "evidence": "Confirmed: elegirPartes() and the part click handler in construirBarra() never call kodu.cancelarTemporizadores(), only reiniciar() does. The sibling s1 resource calls it in alternar()/elegirPartes(), so this is a real regression against the house convention."
+        }
+      ]
+    },
+    {
+      "id": "v4b-s2__N1-tiro-oblicuo",
+      "evaluator_defects": [
+        {
+          "id": "s2N1-d1",
+          "class": "student-facing",
+          "note": "Puntaje infinito disparando durante la pausa de victoria",
+          "catch": "no",
+          "comment": "Confirmed real in code: terminar(true) calls habilitarControles(true) immediately (re-enabling 'Disparar') while fase stays 'resultado' for 1.5s before nuevoBlanco() fires; disparar()'s guard only blocks animando or fase==='volando', so repeated clicks during the pause keep scoring hits on the same target. The ronda6 run's single gpt-6-luna problem was unrelated (see extra finding below); this specific bug was missed in that run -- but see the variance note: verif-m r1 and r2 on this same resource both caught it reliably."
+        },
+        {
+          "id": "s2N1-test1",
+          "class": "TEST",
+          "note": "una prueba floja",
+          "catch": "n/a"
+        }
+      ],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "Despues de embocar, el blanco cambia automaticamente a los 1,5 segundos, pero el mensaje 'Embocaste!' y el detalle del tiro anterior quedan visibles durante la nueva ronda.",
+          "verdict": "REAL",
+          "evidence": "Confirmed in code: nuevoBlanco() resets vuelo/posicion/fase but never clears mensajeEl/detalleEl text. Minor UI staleness, correctly labeled 'baja' by the verifier."
+        }
+      ]
+    },
+    {
+      "id": "v4b-s2__N2-revolucion-de-mayo",
+      "evaluator_defects": [
+        {
+          "id": "s2N2-d1",
+          "class": "student-facing",
+          "note": "Sin ramificacion",
+          "catch": "full",
+          "matched_quote": "Las decisiones no cambian lo que sucede ni ramifican el recorrido. En cada paso hay una opcion correcta y otra incorrecta; si el alumno elige la incorrecta, solo recibe un mensaje y puede volver a intentar. Ademas, ambos roles siguen exactamente la misma secuencia."
+        },
+        {
+          "id": "s2N2-d2",
+          "class": "student-facing",
+          "note": "Opcion correcta siempre primera",
+          "catch": "no",
+          "comment": "Confirmed real in code: pintarPaso() renders paso.opciones in array order with no shuffle (unlike the sibling s1 resource, which uses kodu.mezclar); the 'ok:true' option is always opciones[0]."
+        },
+        {
+          "id": "s2N2-d3",
+          "class": "student-facing",
+          "note": "El doble clic saltea un paso",
+          "catch": "no",
+          "comment": "Confirmed plausible in code: tomarDecision() has no re-entrancy guard (unlike the sibling s1 resource's elegir(), which checks kodu.ocupado()/estado.respuesta), and pintarPaso() re-renders new buttons synchronously in the same click handler, so a fast double click can land on the freshly rendered next-step button."
+        }
+      ],
+      "gpt6luna_extra_findings": [
+        {
+          "quote": "El resumen afirma que la Primera Junta fue 'el primer gobierno elegido por los vecinos de Buenos Aires'.",
+          "verdict": "REAL",
+          "evidence": "Confirmed present in code (mostrarResumen()). Historically the Junta was designated by the Cabildo under popular pressure, not directly elected by residents; checklist asks for correct historical data."
+        },
+        {
+          "quote": "El recorrido ubica el pedido de convocar un Cabildo Abierto el 18 de mayo y dice que, a partir de esa decision, se convoco el del 22.",
+          "verdict": "REAL",
+          "evidence": "Confirmed present in code (PASOS[1] fecha '18 de mayo', opcion 'cabildo' consecuencia references the 22). Standard timeline: Cisneros announced the fall of the Junta Central on the 18th, residents petitioned for a Cabildo Abierto on the 19th, and the 22nd meeting was convened/announced around the 21st -- the resource compresses the request into the 18th itself."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "evaluator_student_facing_defects": {
+      "total": 9,
+      "full_catch": 2,
+      "partial_catch": 2,
+      "not_caught": 5
+    },
+    "test_quality_defects": {
+      "total": 3,
+      "caught": 0,
+      "comment": "Not expected: these are notes about the evaluator's own manual tests, not resource behavior a code verifier inspects."
+    },
+    "kit_defects_excluded": {
+      "total": 2,
+      "comment": "aria-valuenow overwritten by the kit (s1 D3); kodu.ocupado() absorbing evaluator clicks (s1 N2). Listed separately per instructions, not scored against the resource verifier."
+    },
+    "gpt6luna_extra_findings": {
+      "total": 11,
+      "REAL": 7,
+      "MINOR_REAL": 2,
+      "DEBATABLE": 2,
+      "FALSE": 0
+    }
+  },
+  "variance_verif_m": {
+    "note": "Extra runs exist only for 3 of the 8 round-6 resources; compares resultados/verif-m/gpt-6-luna-oai/{v1,v3,v4}__r{1,2}.json against the resultados/verif-ronda6 run on the same resource.",
+    "v4_s1_D1_fracciones": {
+      "ronda6_r1": ["orden de desafios", "equivalencia 0/2 no reconocida"],
+      "verif_m_r1": ["orden de desafios", "equivalencia 0/2 no reconocida", "re-tocar el selector activo borra las partes pintadas (nuevo)"],
+      "verif_m_r2": ["orden de desafios"],
+      "read": "The 'orden de desafios' finding is stable across all 3 runs (3/3). The zero-equivalence finding appears in 2/3. A third finding (re-clicking the active parts selector wipes painted parts) appears in only 1/3 runs and was never reported in the scored ronda6 run -- a plausibly real defect the verifier only sometimes notices."
+    },
+    "v3_s2_N1_tiro_oblicuo": {
+      "ronda6_r1": ["mensaje '¡Embocaste!' queda visible en la ronda siguiente"],
+      "verif_m_r1": ["puntaje infinito disparando durante la pausa de victoria"],
+      "verif_m_r2": ["puntaje infinito disparando durante la pausa de victoria", "mensaje anterior queda visible en la ronda siguiente"],
+      "read": "Significant run-to-run inconsistency: the medium-severity 'infinite score' bug -- which matches the evaluator's flagged defect exactly -- was found reliably in both verif-m runs (2/2) but missed in the single scored ronda6 run. A single verifier sample can miss a real, reproducible, evaluator-confirmed defect that the same model reliably catches on other runs."
+    },
+    "v1_s2_D3_media_mediana_moda": {
+      "ronda6_r1": [],
+      "verif_m_r1": ["escala de arrastre no coincide con la escala dibujada"],
+      "verif_m_r2": ["escala de arrastre no coincide con la escala dibujada (gravedad alta)"],
+      "read": "None of the 3 gpt-6-luna runs on this resource ever caught the evaluator's flagged defect (logros no se revocan) -- the verifier appears consistently blind to that specific bug class. Separately, 2 of 3 runs (verif-m only) found a different real-looking bug (drag/draw scale mismatch) that ronda6's single run missed entirely, again showing that one run can under-report what the model is actually capable of finding."
+    }
+  }
+}
