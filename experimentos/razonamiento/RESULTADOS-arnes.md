@@ -159,3 +159,45 @@ generó.**
   de c1…cN. En estadística, una de esas pruebas (el reinicio de los logros) falló en la primera pasada y **la corrección
   automática la arregló en una ronda**. Es la primera corrección real, por USD 0,008.
 - Los tests con mock no lo detectaron porque el mock no llama herramientas.
+
+# Ronda 6: arnés vuelta 4 con el checklist arreglado
+
+Fecha: 25/9/2026, 17:15–18:00 UTC. Arnés en db5ead4. Antes de la tanda se hizo una generación real de control: el checklist
+salió bien (6 ítems, 174 tokens). `low` ×2 en D3, D1, N2 y N1 con el editor real. Referencia a ciegas: el `low` de la
+vuelta 3. Gasto de DeepSeek: ~USD 0,18.
+
+| Pedido | vuelta 3 low | vuelta 4 low 1 | vuelta 4 low 2 |
+|---|---|---|---|
+| D3 Estadística | 8 | 7 | 5 |
+| D1 Fracciones | 7 | **8** | **8** |
+| N2 Revolución de Mayo | 4 | 6 | 4 |
+| N1 Tiro oblicuo | 7 | 6 | 6 |
+| **Promedio** | 6,5 | 6,75 | 5,75 |
+
+El promedio de `low` en la vuelta 4 es 6,25, contra 6,5 de la vuelta 3: **no cambia**, dentro del ruido.
+
+## Checklist y pruebas propias
+
+- Los 8 recursos tienen checklist y pruebas con los ids `c1…cN`. Costo: ~200 tokens por recurso, despreciable.
+- Calidad de las pruebas, según los evaluadores: la mayoría son correctas. Hubo 2 mal escritas (probaban otra cosa) y
+  1 floja (no distinguía lo lineal de v²).
+- **3 correcciones automáticas:**
+  - tiro oblicuo: se arregló;
+  - estadística: la prueba detectó un defecto real (logros que no se revocan), la corrección no lo arregló y el docente ve un
+    **aviso verdadero**;
+  - Revolución de Mayo: **falsa alarma provocada por el kit**, porque `kodu.ocupado()` absorbe los clics sintéticos de las
+    pruebas justo después de `reiniciar()`.
+- El checklist sale de una llamada sin razonamiento y puede traer errores. Un ítem decía "alcance proporcional a la
+  velocidad", y el recurso igual implementó v² bien, con una prueba que lo verifica.
+- **Las pruebas solo cubren lo que el checklist enumera.** Los defectos que siguen apareciendo (doble clic, puntaje en la
+  pausa de victoria, controles sin bloquear en vuelo, falta de ramificación) no estaban en ningún checklist.
+
+## Conclusión general del experimento
+
+- Con cualquier nivel del arnés nuevo (vueltas 2 a 4), los recursos quedan en **~6,3 de 8** con una vara de evaluación muy
+  exigente. Los defectos que quedan son casos borde de interacción y detalles de contenido, no roturas.
+- **Rendimientos decrecientes:** cada vuelta de reglas arregla lo que apunta, pero aparecen casos borde nuevos y distintos.
+  Seguir iterando con evaluaciones sintéticas aporta cada vez menos.
+- **Recomendación:** arreglar los dos defectos del kit que aparecieron (`ocupado()` contra los clics de las pruebas y
+  `aria-valuenow` en `arrastrar`), mergear, usar `low` por defecto y pasar a iterar con señales reales: los avisos de la
+  autoprueba en producción y lo que reporten los docentes.

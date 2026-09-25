@@ -1,0 +1,94 @@
+{
+ "D3-media-mediana-moda": {
+  "v3-low": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos."
+  ],
+  "v4-low-1": [
+   1,
+   2,
+   2,
+   2,
+   "Muy bueno, con 6 pruebas propias correctas; el kit pisa aria-valuenow con el rango en píxeles durante el arrastre."
+  ],
+  "v4-low-2": [
+   1,
+   1,
+   1,
+   2,
+   "Los logros no se revocan; su prueba c4 lo detectó pero la corrección no alcanzó (aviso verdadero); c5 estaba mal escrita."
+  ]
+ },
+ "D1-fracciones-equivalentes": {
+  "v3-low": [
+   2,
+   2,
+   1,
+   2,
+   "3/4 y 3/4 como \"misma fracción\"; un desafío ya cumplido no se reconoce al activarse."
+  ],
+  "v4-low-1": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos; 6 pruebas correctas."
+  ],
+  "v4-low-2": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos; 5 pruebas correctas y 1 mal escrita que pasa igual."
+  ]
+ },
+ "N2-revolucion-de-mayo": {
+  "v3-low": [
+   1,
+   1,
+   1,
+   1,
+   "El doble clic saltea una decisión; causa de mayo de 1810 imprecisa; opción +2 casi siempre primera."
+  ],
+  "v4-low-1": [
+   2,
+   1,
+   1,
+   2,
+   "Causa de mayo de 1810 imprecisa; ramificación limitada; 4 pruebas fallan porque kodu.ocupado() absorbe sus clics (falsa alarma del kit)."
+  ],
+  "v4-low-2": [
+   1,
+   1,
+   1,
+   1,
+   "Sin ramificación, opción correcta siempre primera, el doble clic saltea un paso; 6 pruebas correctas que no cubren eso."
+  ]
+ },
+ "N1-tiro-oblicuo": {
+  "v3-low": [
+   2,
+   2,
+   1,
+   2,
+   "El resumen numérico no refleja el vuelo cortado por el impacto."
+  ],
+  "v4-low-1": [
+   2,
+   2,
+   1,
+   1,
+   "Controles sin bloquear durante el vuelo; texto superpuesto en la regla; 6 pruebas correctas (incluye v²)."
+  ],
+  "v4-low-2": [
+   1,
+   2,
+   1,
+   2,
+   "Puntaje infinito disparando durante la pausa de victoria; una prueba floja."
+  ]
+ }
+}

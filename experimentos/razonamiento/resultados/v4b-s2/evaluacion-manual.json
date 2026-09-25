@@ -1,0 +1,30 @@
+{
+ "D3-media-mediana-moda__low": {
+  "funciona": 1,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Los logros no se revocan; su prueba c4 lo detectó pero la corrección no alcanzó (aviso verdadero); c5 estaba mal escrita."
+ },
+ "D1-fracciones-equivalentes__low": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 2,
+  "nota": "Sin defectos; 5 pruebas correctas y 1 mal escrita que pasa igual."
+ },
+ "N2-revolucion-de-mayo__low": {
+  "funciona": 1,
+  "cumple": 1,
+  "logica": 1,
+  "ui": 1,
+  "nota": "Sin ramificación, opción correcta siempre primera, el doble clic saltea un paso; 6 pruebas correctas que no cubren eso."
+ },
+ "N1-tiro-oblicuo__low": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Puntaje infinito disparando durante la pausa de victoria; una prueba floja."
+ }
+}
