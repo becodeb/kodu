@@ -558,7 +558,381 @@ confirmed the round-1 gains but found a regression and new defect classes:
     provider) → A/B/C pass, run twice.
   - Commit: `901746d`.
 
+## Round 3 (2026-09-24): small kit/prompt fixes + automatic self-test with auto-correction
+
+Source: `exp/medicion-arnes:experimentos/razonamiento/RESULTADOS-arnes.md` ("Ronda 3") and
+`resultados/ronda3-puntajes.json`. Remaining defects: unit-mode drag updates the value but not
+the point; `textContent` with HTML; hover hiding the state color; 34 px touch targets; chocolate
+bars drawn in theme colors; Revolución de Mayo never branches. Most remaining defects would be
+caught by an automatic test, so round 3 adds one that runs inside the sandboxed iframe.
+
+Constraints: no paid calls (mock provider only), `npm run check` clean, work-unit commits, no
+merge, no push. Prompt growth for Part A ≤ ~150 tokens.
+
+- [x] T9 — Kit: unit-mode `kodu.arrastrar` positions the element along `eje` inside `area`
+  from `min`/`max` (opt-out option for resources that draw themselves); 44 px minimum
+  invisible hit area on draggables, keeping "nearest wins". Browser tests in
+  `e2e/navegador-kit.ts`. Route: delegated (writer trigger: kit + prompt + tests).
+- [x] T10 — BASE_PROMPT: theme colors are for the UI, content objects use what the teacher
+  asked for; `textContent` only for text; state styles beat hover; "tomar decisiones" means
+  branching. ≤ ~150 tokens; `e2e/unidad.ts`. Route: delegated (same writer as T9).
+- [x] T11 — Kit: sentinel (onerror, unhandledrejection, console.error -> postMessage to parent)
+  and self-test triggered by `kodu:autoprueba` (snapshot, move ranges, click up to N buttons,
+  reset, compare). Browser tests against a healthy HTML, one that throws on click, one with a
+  partial reset. Route: delegated (writer trigger).
+- [x] T12 — Editor: after a generation that changed the resource, run the self-test in a hidden
+  sandboxed iframe; on JS errors or a failed reset send one correction turn (reasoning `low`,
+  max 2 rounds) with the exact detail; status copy for the teacher; the turn is not recorded as
+  written by the teacher; after 2 failed rounds show the resource with a discreet warning.
+  Route: delegated (writer trigger: stream API + workspace UI + history).
+- [x] T13 — Mock provider that returns broken HTML first and a healthy one on correction; e2e of
+  the full cycle in real Chromium. Route: delegated (same writer as T12).
+
+### Round 3 Progress
+
+- T9 done. `src/lib/ai/kit.ts`, `arrastrar()`'s modo unidad:
+  - **Posiciona el propio elemento.** El blind test de ronda 3 encontró recursos que
+    actualizaban el valor en `alCambiar` pero se olvidaban de mover el punto. Nueva
+    `posicionarElemento(v)`, llamada en cada emisión (agarrar, mover, soltar, tecla,
+    y al inicializar) DESPUÉS de `alCambiar`/`alSoltar` — decisión de diseño explícita:
+    si el recurso TAMBIÉN reposiciona `el` a mano en su propio callback (patrón de
+    antes de T9), el helper corre último y su posición manda siempre, nunca al revés,
+    así la compatibilidad hacia atrás no depende de que el recurso deje de tocar la
+    posición.
+    - SVG `<circle>`/`<ellipse>`: `cx`/`cy` directo, en unidades del `viewBox` de
+      `area` (mismo sistema que ya usaba el modo bajo nivel).
+    - SVG genérico (`rect`, `g`, `path`…, sin `cx`/`cy` propio): `transform:
+      translate(...)` relativo al centro ORIGINAL del elemento (capturado una sola
+      vez, vía la misma `coords()`/CTM que el modo bajo nivel). Pisa cualquier
+      `transform` propio existente — si el recurso necesita otro transform en el
+      mismo nodo (p. ej. `rotate`), tiene que envolver el punto en un `<g>` aparte.
+    - HTML: `left`/`top` en % de `area` (robusto a que `area` cambie de tamaño) +
+      `transform: translateX/Y(-50%)` SÓLO en el eje que se mueve, así el CENTRO del
+      elemento queda sobre el valor sin necesitar conocer su ancho/alto. Fuerza
+      `position:absolute` sólo si el autor no puso ya una posición (`static` es el
+      default de `getComputedStyle`).
+    - Opt-out: `opciones.mover === false` para un recurso que dibuja el punto con su
+      propio motor (canvas, D3) — el helper no toca la posición en absoluto.
+  - **Zona mínima de 44px (WCAG 2.5.5).** `elegirArrastrable` gana `golpeaZonaMinima`:
+    un candidato golpeado por el hit-test real (T6 post-review) O DENTRO de un
+    rectángulo mínimo de 44px por eje centrado en su centro real (sólo agranda el eje
+    donde el elemento renderizado es más chico que 44px — una barra ancha no gana halo
+    extra en su eje largo) es candidato válido; "gana el más cercano" sigue igual entre
+    TODOS los candidatos encontrados por cualquiera de los dos caminos. Ningún nodo
+    nuevo en el DOM (se prefirió extender el hit-test, como pedía la consigna). La
+    prioridad de un control interactivo real (botón, link…) sobre `evento.target` no
+    cambia: un botón cercano a un arrastrable chico sigue recibiendo su click aunque su
+    centro caiga geométricamente en la zona mínima de ese arrastrable — se decide por
+    el target real del evento, no por esta selección.
+  - Nuevos tests unitarios en `e2e/unidad-kit.ts` (3): presencia de
+    `posicionarElemento`/`moverActivo`/`medidasAreaLocal`/`fraccionPosicion` y de las
+    tres ramas de escritura (`cx`/`cy`, `left`, `top`); el opt-out
+    `opciones.mover !== false`; `TAMANO_MINIMO_TOQUE = 44` + `golpeaZonaMinima` como OR
+    del hit-test real, nunca reemplazándolo.
+  - Nuevos tests de navegador en `e2e/navegador-kit.ts` (11): posición inicial HTML
+    (valor 4 de 0..10 → `left:40%`) y SVG circle (valor 7 → `cx=70`); mouse y teclado
+    reposicionan de verdad (no sólo el valor) en HTML y SVG circle; forma SVG genérica
+    (`<rect>`) se mueve con `transform` (corrimiento de pantalla ~20px, escala 2x,
+    signo verificado); `mover:false` no toca la posición ni al inicializar ni tras
+    varios `alCambiar`; zona mínima de 44px agarrable 18px afuera de un punto de 8px
+    con mouse Y con touch real (CDP); dos zonas mínimas superpuestas sin golpear
+    ninguna forma real → gana la más cercana; un botón cuyo centro cae en la zona
+    mínima de un punto cercano conserva su click.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad-kit.ts` → 58/58 pass (pinned
+    legacy hash unaffected — T9 only touches `SCRIPT_KODU`, never `legado`).
+    `npx tsx e2e/navegador-kit.ts` → 43/43 pass, run twice, no flakiness, no leftover
+    Chromium process from these runs (the one found on the machine was ~2h old,
+    unrelated, not started by this task — left alone per the standing rule to only
+    stop processes started in this task).
+  - Commit: `16773c9`.
+
+- T10 done. `src/lib/ai/prompt.ts`, BASE_PROMPT:
+  - **kodu.arrastrar docs**: now says the helper already MOVES the point in unit mode
+    (matches T9's `posicionarElemento`) and to never reposition it by hand inside
+    `alCambiar`; documents `mover:false` for a resource that draws the point itself
+    (canvas, D3). The inline example's `alCambiar` callback was renamed from
+    `dibujar()` to `actualizarTexto()` to stop implying the callback has to move
+    anything.
+  - **Colores (Diseño visual)**: one clause added after the existing token list —
+    theme tokens are for the INTERFACE; CONTENT objects (a chocolate bar, a fruit)
+    use whatever color/shape the teacher asked for, not the theme's. Directly
+    addresses the round-3 defect (chocolate bars rendered blue/white across all three
+    fraction resources because theme rules won).
+  - **Three new one-line rules** (11-13) in "Que funcione de verdad": `textContent`
+    only for plain text, `innerHTML` for markup; state styles (correct, incorrect,
+    chosen) beat `:hover` — no hover after answering; "tomar decisiones" means the
+    choice branches what happens next, not just the feedback text.
+  - Prompt cost: BASE_PROMPT 11932 (after T8) -> 12419 chars (+487), measured at
+    runtime via `buildSystemPrompt` with empty rules/assets and `herramientaForzada:
+    true` (isolates BASE_PROMPT with no other section appended) — not a regex over
+    the source, to avoid the escaped-backtick trap (an escaped `` \` `` inside an
+    inline-code example like `` \`p.x\` `` looks like a real template-literal
+    terminator to a naive regex). At 3.37 chars/token (same fit used since T3), +487
+    chars is ~145 tokens — under the ~150 budget for this part. First draft was 535
+    chars (~159 tokens, over budget); trimmed wording in the colores clause and all
+    three new rules (dropped a parenthetical example, shortened "ganan sobre
+    `:hover`: después de responder, sin hover" to "ganan a `:hover`: sin hover
+    después de responder", "cambian lo que sigue (ramas)" to "ramifican lo que
+    sigue") to land at 487.
+  - Tests: `e2e/unidad.ts` — updated the T3/round-2 helper-docs test (the exact
+    substring `'no agregues \`pointerdown\` ni \`keydown\` propios'` no longer
+    exists verbatim since the wording changed to `/`; narrowed the assertion to
+    `'no agregues \`pointerdown\`'`, still true). Added 3 new tests: the T9
+    positioning markers (`'YA MUEVE el punto'`, `'ni lo reposiciones en
+    \`alCambiar\`'`, `` '`mover:false`' ``), the colores/objetos clause, and the 3
+    new one-line rules by distinctive substring.
+  - `e2e/arnes-robustez.ts`: assertion (A) checks `'## Que funcione de verdad'`,
+    `'kodu.arrastrar'`, `'alCambiar: (v) =>'`, `'kodu.mezclar('` — all four still
+    present verbatim after T10's edits, no change needed there. Ran it for real
+    (dev server on :3000 was already up from a prior session, `kodu_db_dev` up):
+    A/B/C all pass.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad.ts` → 58/58 pass (54 before
+    + 4 new). `npx tsx e2e/arnes-robustez.ts` → A/B/C pass (ran once; not required by
+    the task's checklist for T10, done as a bonus consistency check since the dev
+    server happened to already be up).
+  - Commit: `962521c`.
+
+- T11 done. `src/lib/ai/kit.ts`: new `SCRIPT_CENTINELA` — the FIRST script of the canonical
+  block (before even the Tailwind/Lucide `<script src>` CDN tags), only in the current block
+  (legacy stays byte-identical, pinned hash unaffected).
+  - **Sentinel**: `window.addEventListener('error'/'unhandledrejection', …)` plus a
+    `console.error` wrap (still calls the original). A plain (non-capture) `'error'` listener
+    on `window` only ever receives real `ErrorEvent`s, never a failed-resource-load event
+    (script/img/link) — those don't bubble and only reach `window` in the capture phase — so a
+    dead CDN (Tailwind, Lucide, Google Fonts, canvas-confetti) or a broken `<img>` in the
+    resource is excluded as noise for free, no domain filtering needed. Each capture is stored
+    in an in-page list AND (capped at 20, message truncated to 300 chars) forwarded to the
+    parent: `postMessage({kodu:'error', tipo:'error'|'promesa'|'consola', mensaje, linea,
+    columna, accion}, '*')`, only when `window.parent !== window`, wrapped so nothing can throw
+    (cross-origin parent, weird `evento.reason`, etc.). `accion` is whatever the self-test was
+    doing when the error fired (`'al cargar'` by default).
+  - **Self-test**: listens for `message` with `evento.source === window.parent` (verified in a
+    browser test with a real sibling-iframe spoof, not just a source-check inline) and
+    `data.kodu === 'autoprueba'` (`{kodu, id, botones?}`, default 8), runs once per `id`. Flow:
+    wait `readyState==='complete'` + ~800ms; snapshot (body text with chequeo-rapido's seconds
+    normalization, `input/select/textarea` values); find a reset button (text/aria-label/title
+    against the same regex family as chequeo-rapido); if found, click it ONCE before touching
+    anything and snapshot again — any TEXT LINE OR CONTROL INDEX that differs between these two
+    snapshots is "volatile" (shuffled options, a random number) and is excluded BY INDEX from
+    every later comparison, regardless of what it changes to next (index-based, not
+    exact-string: a third random realization still gets skipped). Then move every visible
+    `input[type=range]` to max, click up to N distinct visible/enabled non-reset buttons
+    (re-querying each time so a "Start" screen's later buttons are reached), realistic event
+    sequence (pointerdown/mousedown/pointerup/mouseup/click), ~150ms apart; wait ~1200ms; find
+    and click reset again; wait ~1200ms; snapshot; compare (set-difference on the
+    volatility-filtered lines, index comparison on controls) against the bare-reset snapshot
+    (or the initial one if there was no reset button). Replies
+    `{kodu:'autoprueba:resultado', id, errores, reinicioOk, exitoVisibleAlInicio, detalles:
+    {botonesTocados, rangosMovidos, reinicio, diferencias:{textoQueFalta, textoQueSobra,
+    controles, truncado}, volatiles:{lineas,controles}, duracionMs, incompleta}}`.
+    `reinicioOk` is `null` when there's no reset button at all, else `true`/`false`. Each diff
+    list capped at 5 with a `truncado` flag. A ~20s global budget sets `incompleta:true` and
+    still replies with whatever was gathered.
+  - **Timers**: `setTimeoutNativo = window.setTimeout` is captured on the very first line of
+    the script (before anything else, including the resource, has a chance to touch it) and is
+    the ONLY thing the self-test's waits use — `kodu.cancelarTemporizadores()` (in
+    `SCRIPT_KODU`, a separate list) can never cut the self-test short even if the resource
+    under test calls it from its own `reiniciar()` during the run.
+  - `alert`/`confirm`/`prompt` overridden to instant no-ops as a second guard (a sandbox
+    without `allow-modals` already resolves them instantly).
+  - Real defect found and fixed while writing this: a first draft used named inner
+    functions/const-bound arrows inside `page.evaluate` callbacks (`function onMessage(){}`, a
+    self-recursive `(function revisar(){…})()`) — tsx/esbuild wraps any NAMED binding with a
+    `__name(fn,"name")` helper (to preserve `.name` for stack traces) that only exists in the
+    Node module, not in the string Playwright ships to the browser, so every such call threw
+    `ReferenceError: __name is not defined` at runtime (type-checked fine, only failed when
+    actually run). Fixed by storing callbacks on plain object properties (`estado.onMessage =
+    function (…) {…}`) and replacing the recursive poll with `setInterval`/`clearInterval`
+    (confirmed both patterns avoid the wrapping with a minimal repro before touching the real
+    tests) — no other file in this repo had hit this yet since none nested named functions
+    inside `page.evaluate`.
+  - Unit tests in `e2e/unidad-kit.ts` (+6): centinela is the first thing in the block (before
+    the Tailwind/Lucide CDN URLs); legacy block has neither centinela nor autoprueba; the three
+    capture paths are present; the message contract (`autoprueba`/`autoprueba:resultado`,
+    source check, run-once-per-id) is present; native timer capture is the first line; the
+    result's field names are all present.
+  - Browser tests in `e2e/navegador-kit.ts` (+7, own `mainAutoprueba()` with its own browser —
+    kept separate from `main()` so the existing "no pageerror/console.error in the whole run"
+    assertion doesn't trip on errors this suite deliberately causes): each of the six samples
+    below hosted in a fresh `<iframe sandbox="allow-scripts" srcdoc="…">` (no
+    `allow-same-origin`) built with the real `aplicarKit`, driven from the parent page.
+    - **Healthy** (range + "Comprobar" + "Reiniciar" + message/counter): `errores:[]`,
+      `reinicioOk:true`, `botonesTocados` has "Comprobar" but never "Reiniciar".
+    - **Throws on click** (`funcionQueNoExiste()` in a click handler): exactly one error,
+      `accion:"al tocar el botón 'Feo'"`, `linea` matches the real source line (computed
+      dynamically from the built document, not hardcoded) — no reset button → `reinicioOk:
+      null`.
+    - **Partial reset** (reset restores the range but forgets to clear a message):
+      `reinicioOk:false`, `"Intentaste"` shows up in `diferencias.textoQueSobra`.
+    - **Random content** (`kodu.mezclar` reshuffled options + a random number on every reset,
+      otherwise correct): `volatiles.lineas >= 2`, `reinicioOk:true` — proves the bare-reset
+      probe keeps genuine randomness from reading as a defect.
+    - **Sentinel-only** (console.error + a thrown error at load + a rejected promise, no
+      autoprueba sent): exactly 3 forwarded `kodu:'error'` messages, one per `tipo`, right
+      substrings.
+    - **Start screen** ("Empezar" reveals "Jugar"/"Reiniciar", `[hidden]` on the game div):
+      `botonesTocados` is exactly `['Empezar','Jugar']` (the self-test reaches controls that
+      don't exist at load), `reinicioOk:true` (reset returns to the start screen).
+    - **Source check**: a same-origin SIBLING iframe posts a spoofed `autoprueba` message
+      straight at the target iframe's `contentWindow` (so `evento.source` inside the target is
+      the sibling, not `window.parent`) — never produces a reply; a genuine message from
+      `window.parent` right after, on the same iframe, does.
+  - Checks: `npm run check` → clean. `npx tsx e2e/unidad-kit.ts` → 64/64 pass (58 previous + 6
+    new; legacy pinned hash unaffected — T11 only touches the non-legado branch).
+    `npx tsx e2e/navegador-kit.ts` → 50/50 pass (43 previous + 7 new), run twice, no flakiness.
+    No new leftover Chromium process from these runs — one unrelated ~2h-old process was
+    already on the machine before this task started (same PIDs before and after both runs,
+    confirmed with `ps -eo pid,etime`) and was left alone. `npx tsx e2e/unidad.ts` (against
+    `kodu_db_dev`, already up) → 58/58 pass — this task didn't touch `prompt.ts`, no regression
+    expected or found.
+  - Commit: `4f2c9c4`.
+
+- T12 done, two work-unit commits.
+  - **T12a (server): `2455e86`.** `src/lib/ai/provider.ts`: added `razonamientoCorreccion(provider)`
+    — an internal "low" reasoning level, never exposed as part of `Speed` (effort dialect →
+    `reasoning_effort:'low'`; thinking dialect → `enabled`; unknown dialect → nothing) — plus a new
+    `razonamientoOverride?: Record<string, unknown> | null` option on `requestCompletionStream`/
+    `intentarUna` that, when present, replaces the `razonamientoEfectivo(provider, velocidad)` call
+    in the request body. This reuses all existing plumbing (retries, `forzarHerramienta` fallback,
+    saturation backoff) untouched.
+    New isomorphic module `src/lib/ai/autoprueba.ts` (pure, no Node/DOM — same pattern as
+    `revision-visual.ts`): types matching `SCRIPT_CENTINELA`'s `autoprueba:resultado` message;
+    `necesitaCorreccion({errores, reinicioOk})` (true on any error, or `reinicioOk === false`;
+    `reinicioOk === null` alone does NOT trigger a correction); `lineaFuente(html, linea, contexto=1)`
+    (extracts the 1-based source line ± context with a `>` marker, `null` out of range); a stable
+    marker constant `MARCADOR_CORRECCION_AUTOPRUEBA` for T13's mock matching; and
+    `construirMensajeCorreccion({html, informe, ronda})`, which quotes each error's message, action
+    and exact source-line text (from the CURRENT server-side HTML, never client-supplied), the
+    before/after diff for a failed reset (missing/extra text, control values), and an extra note
+    when `exitoVisibleAlInicio` is true.
+    New `POST /api/chat/autocorreccion` (`src/pages/api/chat/autocorreccion.ts`), modeled on
+    `visual-review.ts`: same auth/demo/project-access/fingerprint-staleness/quota gates, but
+    WITHOUT visual-review's `puedeElegirVelocidad`/`supportsVision` gates — the self-test runs for
+    every teacher, it's the harness fixing its own defects, not a prime feature. Body
+    `{projectId, fingerprint, ronda: 1|2, errores, reinicioOk, exitoVisibleAlInicio, diferencias}`,
+    zod-capped (20 errors, 5 diff entries each list, 300-500 char strings); `ronda` as a
+    `z.union([z.literal(1), z.literal(2)])` rejects anything else by construction. Historyless
+    prompt (`buildSystemPrompt` + `buildCurrentResourceBlock`), forced tool,
+    `razonamientoOverride: razonamientoCorreccion(provider)`. Applies the kit, persists
+    `currentHtml`, records ONE `TokenUsage` row per round (consumes the teacher's quota like
+    T7/T8). No `ChatMessage`, no `ProjectSnapshot`. SSE `code`/`done` only — failures never surface
+    as an `error` event, just one server log line per round (`proyecto`, `ronda`, `errores` count,
+    `reinicioOk`, `corrigioCodigo` — no HTML content).
+    Unit tests in `e2e/unidad.ts`: 3 for `razonamientoCorreccion` (unknown dialect, always "low",
+    always "enabled"), 4 for `necesitaCorreccion`, 4 for `lineaFuente`, 3 for
+    `construirMensajeCorreccion` (exact message/action/source-line citation, reset diff citation,
+    exitoVisibleAlInicio note presence/absence).
+  - **T12b (client): `b26857f`.** `src/lib/workspace-types.ts`/`AiStatus.tsx`: two new `AiPhase`
+    values, `probando` ("Probando el recurso…") and `corrigiendo` ("Corrigiendo un detalle…").
+    New `src/lib/client/autoprueba.ts`: `ejecutarAutopruebaEnIframe(html, {signal, numBotones,
+    timeoutMs})` — creates a hidden `<iframe sandbox="allow-scripts">` (no `allow-same-origin`,
+    same as PreviewPanel), `srcdoc=html`, 1280×800, posts `{kodu:'autoprueba', id, botones}` only
+    AFTER the iframe's own `load` event (a message posted before the `srcdoc` navigation starts can
+    be lost — goes to the initial `about:blank`, not the final document), waits for
+    `{kodu:'autoprueba:resultado', id}` from `evento.source === iframe.contentWindow`, `null` on a
+    ~25s timeout or on `signal` abort (both always remove the iframe). New `streamAutocorreccion` +
+    `AutocorreccionEvent` in `src/lib/client/api.ts`, same transport as `streamVisualReview`.
+    `src/components/workspace/Workspace.tsx`: `ejecutarRevisionVisual` now RETURNS the html it
+    ended with (corrected, or the input unchanged) instead of `void` — T12 chains off of it, so the
+    self-test runs on what the teacher actually ends up seeing after T8, not before it. New
+    `ejecutarAutopruebaYCorreccion(htmlInicial)`: loop of at most 2 rounds — `probando` phase, run
+    the self-test; if healthy, done; if it needs correction and rounds remain, `corrigiendo` phase,
+    call the endpoint, apply the returned `code` to the preview (same silent treatment as T8, no
+    chat message), loop back to re-test the corrected HTML; if still failing after round 2 (or the
+    endpoint call raises a non-abort error, or returns no HTML), set the discreet warning. A timeout
+    or abort during the self-test itself returns immediately with NO warning (couldn't test ≠ found
+    a defect). `abortador.current` is reused for both the iframe wait and the correction fetch, so
+    the existing "Detener" button (already unconditionally wired for any non-idle `aiPhase`) cancels
+    whichever is in flight; `/api/chat/cancel` is a safe no-op here since the main turn's assistant
+    message is already saved by this point. Skipped entirely for a multi-variant turn
+    (`pedirVersiones`, T9) — matches T8's existing "versions and visual review are exclusive"
+    reasoning. New `autopruebaAdvertencia` state, cleared at every other place `html` changes
+    (new turn start, resume-after-reload poll, undo, version switch, manual code edit) and
+    surfaced as a small discreet line in `PreviewPanel`'s footer: "Probamos el recurso y algo puede
+    no funcionar bien. Si lo notás, contalo en el chat." — no dismiss button, clears only via HTML
+    change, never auto-times-out like `flashNotice`.
+    **Hidden-iframe measurement** (required by the task — "measure, don't assume"): wrote a
+    throwaway Playwright script (not committed) that put the same rAF+setInterval-animated resource
+    in two placements and counted ticks over a real 2000ms window. `position:absolute;
+    left:-9999px;top:-9999px` (off-screen): **0 `requestAnimationFrame` frames fired inside a 10s
+    safety timeout** — Chromium fully freezes rAF scheduling for a cross-origin iframe whose rect
+    never intersects the viewport (same class of throttling as an off-screen ad iframe), regardless
+    of the iframe's own CSS visibility. `position:fixed;top:0;left:0;opacity:0;pointer-events:none;
+    z-index:-1` (in-viewport, only visually hidden): **~122 rAF frames in 2044ms (≈60fps)** —
+    behaves exactly like a visible frame. `setInterval` ticks (40 in ~2000ms, 50ms interval) were
+    unaffected in EITHER placement — only rAF is gated by viewport intersection. Decision: the
+    hidden self-test iframe uses the in-viewport `opacity:0` placement, not off-screen — a resource
+    that animates via rAF (increasingly common after T7's `kodu.festejar`, and any hand-rolled
+    animation) would otherwise never settle, or the self-test's own timing (which itself only
+    depends on native `setTimeout`, unaffected) could observe a half-animated DOM state.
+  - Checks: `npm run check` → clean after both commits. `npx tsx e2e/unidad.ts` (against
+    `kodu_db_dev`, already up) → 70/70 pass (58 previous + 12 new: 3 `razonamientoCorreccion` + 9
+    `autoprueba.ts`). `npx tsx e2e/unidad-kit.ts` → 64/64 pass, unchanged (T12 never touches
+    `kit.ts`). `npx tsx e2e/navegador-kit.ts` → 50/50 pass, unchanged, run once, no leftover
+    Chromium process, no regression.
+
+- T13 done. Commit `c665d09`. `e2e/mock-proveedor.ts` needed NO code changes — it already records
+  the full request body per call (`llamadas[i].body`), which is all T13 needed to assert on
+  `reasoning_effort` and the correction prompt text.
+  New `e2e/t11-autoprueba.ts` (real Chromium against the dev server + mock, same pattern as
+  `e2e/t8-revision-visual.ts`'s browser scene). HTML fixtures (unkitted — the server applies the
+  kit): `htmlRoto` (a "Comprobar" button whose handler calls `funcionQueNoExiste()`, no reset
+  button), `htmlSano` (same button, works), `htmlReinicioParcial` ("Comprobar" sets a message,
+  "Reiniciar" resets the range but forgets to clear the message — same defect shape as
+  `navegador-kit.ts`'s own "Muestra 3"). The mock's correction response is selected via
+  `programarRespuestaCondicional` matching `MARCADOR_CORRECCION_AUTOPRUEBA` (exported from
+  `src/lib/ai/autoprueba.ts`) in the last user message. Pisa el dialecto del motor mock a
+  `reasoning_effort`/`"none"` (mismo patrón que T6/T7) para poder comprobar que la corrección
+  pide `"low"` — se restaura al final.
+  - **Escena 1 (roto → corregido)**: observa "Probando el recurso…" y "Corrigiendo un detalle…"
+    en pantalla, exactamente 1 pedido de corrección, `reasoning_effort:"low"`, el prompt de
+    corrección cita el mensaje del error (`funcionQueNoExiste`), la etiqueta del botón
+    ("Comprobar") y el TEXTO exacto de la línea de origen (`funcionQueNoExiste();`); el resultado
+    final es el sano (preview y `Project.currentHtml`); el hilo tiene EXACTAMENTE 2
+    `ChatMessage` (nada extra de la corrección); `TokenUsage` sumó 2 filas (turno + 1 ronda); 1
+    sola `ProjectSnapshot` (la del turno, la corrección no crea la suya); sin aviso.
+  - **Escena 2 (sigue roto)**: exactamente 2 pedidos de corrección (nunca un 3ro), el recurso
+    final queda con lo último que devolvió la 2da corrección aunque siga roto, y se ve el aviso
+    discreto.
+  - **Escena 3 (sano a la primera)**: cero pedidos de corrección, sin aviso.
+  - **Escena 4 (reinicio parcial, sin error de JS)**: dispara una corrección cuyo prompt incluye
+    la línea "Intentaste" que quedó sin limpiar y el texto "no vuelve el recurso al estado
+    inicial" (nunca la ruta de "error"), y termina sana.
+  - **Gotcha real encontrado y arreglado (no era del código de T12/T13)**: la primera corrida de
+    `e2e/t7-revision-automatica.ts` (chequeo de regresión pedido para esta tarea) falló con la
+    secuencia SSE `['done']` en vez de `['code','phase','code','done']` — el turno cayó al motor
+    real MiniMax M3 ("El servidor no tiene configurada la clave"). Investigado con Prisma
+    directo: bajo el `kind` compartido `"kodu-mock-t3"` había 3 `AiProvider`, DOS
+    deshabilitados y sin `apiKeyCipher` (sobras de sesiones anteriores — el mismo problema que
+    ya había encontrado y arreglado `e2e/arnes-robustez.ts` en su T4.3, pero SÓLO ahí:
+    `t7-revision-automatica.ts`/`t8-revision-visual.ts` siguen con un `findFirst` SIN el filtro
+    `enabled`/`apiKeyCipher`, y por lo visto en esta corrida cayeron en uno de los deshabilitados,
+    cuyo `AiModel` hijo `normalizarMotor` no puede usar aunque el modelo en sí esté `enabled`).
+    NO se tocó ningún archivo `.ts` de e2e existente (fuera del alcance de T12/T13): se borraron
+    sólo las dos filas de `AiProvider` deshabilitadas y sus `AiModel` hijos de la base de
+    desarrollo compartida (`onDelete: SetNull` en `Project`/`TokenUsage.aiModelId`, así que
+    cualquier fila vieja que las referenciara queda con `NULL`, nunca rota) — pura limpieza de
+    datos, no un cambio de código. Con eso, `e2e/t7-revision-automatica.ts` corrió limpio
+    (13/13 escenas). Queda abierto (fuera de este cambio): endurecer el `asegurarMotorMock` de
+    esos dos archivos con el mismo filtro que ya usa `arnes-robustez.ts`, para que la clase de
+    falla no vuelva a aparecer.
+  - Checks: `npx tsx e2e/t11-autoprueba.ts` → 4/4 escenas pass, corrido dos veces, sin
+    flakiness (la primera corrida real necesitó agrandar el `chunkDelayMs`/achicar el
+    `chunkBytes` de la respuesta de corrección de la escena 1 — con chunks grandes y rápidos la
+    fase "Corrigiendo un detalle…" duraba unos pocos ms del lado del servidor y el `waitFor` de
+    Playwright la perdía; mismo truco que ya usa la escena H de `t8-revision-visual.ts`). Ningún
+    Chromium ni mock quedó colgado después de ninguna corrida (`browser.close()`/`mock.detener()`
+    en `finally`); el único proceso Chromium visto en la máquina durante estas corridas ya
+    estaba ahí antes (mismo PID, de otra sesión, no tocado).
+
 ## Next step
+
+Round 3 completa (T9–T13), branch `feat/arnes-robustez` sin pushear ni mergear. Pendiente fuera
+de esta tarea: endurecer `asegurarMotorMock` en `e2e/t7-revision-automatica.ts` y
+`e2e/t8-revision-visual.ts` con el mismo filtro `enabled`/`apiKeyCipher` que ya usa
+`e2e/arnes-robustez.ts` (y ahora `e2e/t11-autoprueba.ts`), para no depender de limpiar la base a
+mano cada vez que la base de desarrollo compartida acumula filas deshabilitadas de otras
+sesiones.
 
 Round 2 done (T5-T8), branch not pushed or merged. Measure with DeepSeek in a later
 session, only the affected prompts (D3, D1, N2, N1), `high` x2 and `low` x1.

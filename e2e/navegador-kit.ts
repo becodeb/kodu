@@ -105,6 +105,16 @@ declare global {
       clicksBoton: number;
       moverLinea: PuntoDrag[];
       moverEtiqueta: PuntoDrag[];
+      // Round 3, T9: modo unidad posiciona el propio elemento + zona mínima de 44px
+      posicionHtmlIzqInicial: string | null;
+      posicionSvgCxInicial: number | null;
+      sinMoverIzqInicial: string | null;
+      moverChicoToqueMouse: PuntoDrag[];
+      moverChicoToqueTouch: PuntoDrag[];
+      moverZonaA: PuntoDrag[];
+      moverZonaB: PuntoDrag[];
+      moverPuntoCercaBoton: PuntoDrag[];
+      clicksBotonCerca: number;
     };
   }
 }
@@ -240,6 +250,50 @@ function construirPagina(): string {
     <div id="drag-safety" class="caja" style="left:10px;top:10px;"></div>
   </div>
 
+  <!-- Round 3, T9: modo unidad posiciona el propio elemento. Sin left/top ni
+       cx/cy en el markup a propósito: si el helper no los pusiera, la
+       prueba de "posición inicial" fallaría sola (no hay valor "de fábrica"
+       que coincida por casualidad). -->
+  <div id="pista-posicion-html" style="position:relative;width:400px;height:30px;background:#ccc;">
+    <div id="perilla-posicion-html" style="position:absolute;width:20px;height:20px;border-radius:50%;background:#333;"></div>
+  </div>
+
+  <svg id="area-posicion-svg" viewBox="0 0 100 100" width="200" height="200" style="display:block;background:#ddd;">
+    <circle id="punto-posicion-svg" r="4" cy="50"></circle>
+  </svg>
+
+  <!-- forma SVG genérica (no circle/ellipse): se posiciona con transform. -->
+  <svg id="area-posicion-svg-rect" viewBox="0 0 100 100" width="200" height="200" style="display:block;background:#ddd;">
+    <rect id="rect-posicion-svg" x="45" y="45" width="10" height="10"></rect>
+  </svg>
+
+  <!-- opt-out: mover:false, el helper no toca la posición. -->
+  <div id="pista-sin-mover" style="position:relative;width:300px;height:20px;background:#ccc;">
+    <div id="perilla-sin-mover" style="position:absolute;left:5px;top:0;width:20px;height:20px;background:#333;"></div>
+  </div>
+
+  <!-- zona mínima de 44px: puntos chicos (8px de diámetro en pantalla), agarrables 18px afuera del dibujo real. -->
+  <svg id="area-toque-chico-mouse" viewBox="0 0 100 100" width="100" height="100" style="display:block;background:#eee;">
+    <circle id="punto-chico-mouse" cx="50" cy="50" r="4"></circle>
+  </svg>
+  <svg id="area-toque-chico-touch" viewBox="0 0 100 100" width="100" height="100" style="display:block;background:#eee;">
+    <circle id="punto-chico-touch" cx="50" cy="50" r="4"></circle>
+  </svg>
+
+  <!-- dos zonas mínimas superpuestas, ninguna golpeada por el hit-test real: gana la más cercana. -->
+  <svg id="area-zonas-superpuestas" viewBox="0 0 100 100" width="200" height="200" style="display:block;background:#eee;">
+    <circle id="punto-zona-a" cx="40" cy="50" r="3"></circle>
+    <circle id="punto-zona-b" cx="60" cy="50" r="3"></circle>
+  </svg>
+
+  <!-- un botón real cuyo centro cae ADENTRO de la zona mínima de 44px de un punto chico cercano: el click tiene que ser del botón igual. -->
+  <div id="area-boton-cerca" style="position:relative;width:150px;height:80px;">
+    <svg id="svg-punto-cerca-boton" viewBox="0 0 100 50" width="150" height="80" style="position:absolute;left:0;top:0;display:block;">
+      <circle id="punto-cerca-boton" cx="20" cy="25" r="3"></circle>
+    </svg>
+    <button id="boton-cerca-punto" type="button" style="position:absolute;left:35px;top:15px;width:30px;height:20px;">Ir</button>
+  </div>
+
   <!-- Corrección post-review de T6: hit-test real. Línea diagonal con bbox
        grande (el bbox cubre 0..100 x 0..100, el trazo sólo la diagonal) y un
        <button> real cuyo propio bbox cae DENTRO del bbox de la línea, cerca
@@ -283,7 +337,16 @@ function construirPagina(): string {
       safetyValores: [],
       clicksBoton: 0,
       moverLinea: [],
-      moverEtiqueta: []
+      moverEtiqueta: [],
+      posicionHtmlIzqInicial: null,
+      posicionSvgCxInicial: null,
+      sinMoverIzqInicial: null,
+      moverChicoToqueMouse: [],
+      moverChicoToqueTouch: [],
+      moverZonaA: [],
+      moverZonaB: [],
+      moverPuntoCercaBoton: [],
+      clicksBotonCerca: 0
       // svgSyncAlCargar NO se pisa acá: ya lo puso el script de la prueba
       // (a) más arriba, y Object.assign sobre el mismo objeto lo conserva.
     });
@@ -406,6 +469,60 @@ function construirPagina(): string {
 
     kodu.arrastrar(document.getElementById('drag-safety'), {
       mover: function (x) { window.__test.safetyValores.push(x + 0); }
+    });
+
+    // ── Round 3, T9: modo unidad posiciona el propio elemento ───────────
+    var valorPosicionHtml = 4;
+    kodu.arrastrar(document.getElementById('perilla-posicion-html'), {
+      min: 0, max: 10, paso: 1,
+      valor: function () { return valorPosicionHtml; },
+      alCambiar: function (v) { valorPosicionHtml = v; }
+    });
+    window.__test.posicionHtmlIzqInicial = document.getElementById('perilla-posicion-html').style.left;
+
+    var valorPosicionSvg = 7;
+    kodu.arrastrar(document.getElementById('punto-posicion-svg'), {
+      min: 0, max: 10, paso: 1,
+      valor: function () { return valorPosicionSvg; },
+      alCambiar: function (v) { valorPosicionSvg = v; }
+    });
+    window.__test.posicionSvgCxInicial = Number(document.getElementById('punto-posicion-svg').getAttribute('cx'));
+
+    var valorPosicionRect = 0;
+    kodu.arrastrar(document.getElementById('rect-posicion-svg'), {
+      min: 0, max: 10, paso: 1,
+      valor: function () { return valorPosicionRect; },
+      alCambiar: function (v) { valorPosicionRect = v; }
+    });
+
+    var valorSinMover = 0;
+    kodu.arrastrar(document.getElementById('perilla-sin-mover'), {
+      mover: false,
+      min: 0, max: 10, paso: 1,
+      valor: function () { return valorSinMover; },
+      alCambiar: function (v) { valorSinMover = v; }
+    });
+    window.__test.sinMoverIzqInicial = document.getElementById('perilla-sin-mover').style.left;
+
+    // ── Round 3, T9: zona mínima de 44px (modo bajo nivel, más simple) ──
+    kodu.arrastrar(document.getElementById('punto-chico-mouse'), {
+      mover: function (p) { window.__test.moverChicoToqueMouse.push(p); }
+    });
+    kodu.arrastrar(document.getElementById('punto-chico-touch'), {
+      mover: function (p) { window.__test.moverChicoToqueTouch.push(p); }
+    });
+    kodu.arrastrar(document.getElementById('punto-zona-a'), {
+      mover: function (p) { window.__test.moverZonaA.push(p); }
+    });
+    kodu.arrastrar(document.getElementById('punto-zona-b'), {
+      mover: function (p) { window.__test.moverZonaB.push(p); }
+    });
+
+    document.getElementById('boton-cerca-punto').addEventListener('click', function () {
+      window.__test.clicksBotonCerca++;
+    });
+    kodu.arrastrar(document.getElementById('punto-cerca-boton'), {
+      mover: function (p) { window.__test.moverPuntoCercaBoton.push(p); }
     });
 
     // ── Corrección post-review de T6: hit-test real ─────────────────────
@@ -952,6 +1069,122 @@ async function main(): Promise<void> {
       },
     );
 
+    // ── Round 3, T9: modo unidad posiciona el propio elemento ───────────
+    await prueba('kodu.arrastrar (modo unidad, HTML): posiciona el propio elemento al inicio (valor 4 de 0..10 -> 40%)', async () => {
+      const izq = await page.evaluate(() => window.__test.posicionHtmlIzqInicial);
+      assert.equal(izq, '40%', `left inicial tenía que ser 40%, fue ${izq}`);
+    });
+
+    await prueba('kodu.arrastrar (modo unidad, SVG circle): posiciona cx al inicio (valor 7 de 0..10 -> cx=70)', async () => {
+      const cx = await page.evaluate(() => window.__test.posicionSvgCxInicial);
+      assert.equal(cx, 70, `cx inicial tenía que ser 70, fue ${cx}`);
+    });
+
+    await prueba('kodu.arrastrar (modo unidad, HTML): el mouse reposiciona el propio elemento (no sólo el valor)', async () => {
+      const caja = await cajaDe(page, '#perilla-posicion-html');
+      const gx = caja.x + caja.width / 2;
+      const gy = caja.y + caja.height / 2;
+      await page.mouse.move(gx, gy);
+      await page.mouse.down();
+      await page.mouse.move(gx + 80, gy, { steps: 8 }); // pista 400px, 0..10 -> 40px/unidad: +80px = +2 (4 -> 6)
+      await page.mouse.up();
+      const izq = await page.locator('#perilla-posicion-html').evaluate((el) => (el as HTMLElement).style.left);
+      assert.equal(izq, '60%', `left tras arrastrar tenía que ser 60%, fue ${izq}`);
+    });
+
+    await prueba('kodu.arrastrar (modo unidad, SVG circle): el teclado reposiciona cx (no sólo el valor)', async () => {
+      await page.locator('#punto-posicion-svg').focus();
+      await page.keyboard.press('ArrowRight'); // 7 -> 8
+      const cx = await page.locator('#punto-posicion-svg').evaluate((el) => Number(el.getAttribute('cx')));
+      assert.equal(cx, 80, `cx tras ArrowRight tenía que ser 80, fue ${cx}`);
+    });
+
+    await prueba('kodu.arrastrar (modo unidad, forma SVG genérica sin cx/cy): se posiciona con transform', async () => {
+      // valorPosicionRect arranca en 0 (el mínimo): el propio setup YA lo
+      // desplazó con transform al construir la página (pos=0 -> x=0 del
+      // viewBox, lejos del centro original x=50). "antes" ya refleja eso.
+      const antes = await cajaDe(page, '#rect-posicion-svg');
+      await page.locator('#rect-posicion-svg').focus();
+      await page.keyboard.press('ArrowRight'); // 0 -> 1 de 0..10: pos 0 -> 0.1, destino x 0 -> 10 (viewBox 100) = +10 unidades = +20px de pantalla (escala 2x), hacia la DERECHA
+      const despues = await cajaDe(page, '#rect-posicion-svg');
+      const deltaX = despues.x - antes.x;
+      assert.ok(deltaX > 0, `el corrimiento tenía que ser hacia la derecha (positivo), fue ${deltaX}`);
+      assert.ok(Math.abs(deltaX - 20) <= 3, `esperaba un corrimiento de pantalla de ~20px, fue ${deltaX}`);
+      assert.ok(Math.abs(despues.y - antes.y) <= 1, 'el eje x no puede mover el eje y');
+    });
+
+    await prueba('kodu.arrastrar (modo unidad, mover:false): NO toca la posición del elemento', async () => {
+      const izqInicial = await page.evaluate(() => window.__test.sinMoverIzqInicial);
+      assert.equal(izqInicial, '5px', 'con mover:false, el estilo del autor no se puede tocar al inicializar');
+
+      const caja = await cajaDe(page, '#perilla-sin-mover');
+      const gy = caja.y + caja.height / 2;
+      await page.mouse.move(caja.x + caja.width / 2, gy);
+      await page.mouse.down();
+      await page.mouse.move(caja.x + caja.width / 2 + 90, gy, { steps: 6 }); // dispara varios alCambiar
+      await page.mouse.up();
+      const izqFinal = await page.locator('#perilla-sin-mover').evaluate((el) => (el as HTMLElement).style.left);
+      assert.equal(izqFinal, '5px', 'con mover:false, arrastrar() no puede haber tocado left aunque el valor haya cambiado');
+    });
+
+    // ── Round 3, T9: zona mínima de 44px ─────────────────────────────────
+    await prueba('kodu.arrastrar: zona mínima de 44px — agarrable 18px afuera del punto (8px de diámetro) con mouse', async () => {
+      const cajaPunto = await cajaDe(page, '#punto-chico-mouse');
+      const cx = cajaPunto.x + cajaPunto.width / 2;
+      const cy = cajaPunto.y + cajaPunto.height / 2;
+      await page.mouse.move(cx + 18, cy); // 18px < 22 (mitad de 44), pero bien afuera del punto real (radio 4px)
+      await page.mouse.down();
+      await page.mouse.move(cx + 10, cy, { steps: 3 });
+      await page.mouse.up();
+      const movidas = await page.evaluate(() => window.__test.moverChicoToqueMouse.length);
+      assert.ok(movidas > 0, 'agarrar 18px afuera de un punto de 8px tiene que arrancar el arrastre (zona mínima de 44px)');
+    });
+
+    await prueba('kodu.arrastrar: zona mínima de 44px — agarrable 18px afuera del punto con touch real (CDP)', async () => {
+      const cajaPunto = await cajaDe(page, '#punto-chico-touch');
+      const cx = cajaPunto.x + cajaPunto.width / 2;
+      const cy = cajaPunto.y + cajaPunto.height / 2;
+      const cdp = await page.context().newCDPSession(page);
+      try {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx + 18, y: cy }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx + 10, y: cy }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      } finally {
+        await cdp.detach();
+      }
+      const movidas = await page.evaluate(() => window.__test.moverChicoToqueTouch.length);
+      assert.ok(movidas > 0, 'lo mismo con un dedo real: 18px afuera de un punto de 8px tiene que arrancar el arrastre');
+    });
+
+    await prueba('kodu.arrastrar: dos zonas mínimas de 44px superpuestas (sin golpear ninguna forma real) — gana la más cercana', async () => {
+      const cajaArea = await cajaDe(page, '#area-zonas-superpuestas');
+      // punto-zona-a: cx=40,cy=50 (escala 2x -> 80,100); punto-zona-b: cx=60,cy=50 (-> 120,100).
+      // (99,100) cae en las DOS zonas mínimas de 44px (rango 58-102 y 98-142) pero en NINGUNA forma real
+      // (radio real en pantalla 6px): distancia a A=19, a B=21 -> A tiene que ganar.
+      const px = cajaArea.x + 99;
+      const py = cajaArea.y + 100;
+      await page.mouse.move(px, py);
+      await page.mouse.down();
+      await page.mouse.move(px + 5, py, { steps: 2 });
+      await page.mouse.up();
+      const estado = await page.evaluate(() => ({ a: window.__test.moverZonaA.length, b: window.__test.moverZonaB.length }));
+      assert.ok(estado.a > 0, 'el punto A (más cerca del agarre) tiene que recibir el arrastre');
+      assert.equal(estado.b, 0, 'el punto B (más lejos) no puede recibir el arrastre aunque su zona mínima también incluya el punto');
+    });
+
+    await prueba('kodu.arrastrar: un botón cuyo centro cae en la zona mínima de 44px de un punto cercano conserva su click', async () => {
+      const caja = await cajaDe(page, '#boton-cerca-punto');
+      const cx = caja.x + caja.width / 2;
+      const cy = caja.y + caja.height / 2;
+      await page.mouse.click(cx, cy);
+      const estado = await page.evaluate(() => ({
+        clicks: window.__test.clicksBotonCerca,
+        movidas: window.__test.moverPuntoCercaBoton.length,
+      }));
+      assert.equal(estado.clicks, 1, 'el click del botón tiene que llegar aunque su centro caiga en la zona mínima de un punto cercano');
+      assert.equal(estado.movidas, 0, 'no puede haber arrancado un arrastre sobre el botón');
+    });
+
     // ── temporizadores cancelables (defecto 4) ──────────────────────────
     await prueba('kodu.despues + kodu.cancelarTemporizadores: el callback cancelado nunca dispara', async () => {
       await page.waitForTimeout(250); // bien por encima de los 100ms del timer agendado al cargar
@@ -1048,7 +1281,405 @@ async function main(): Promise<void> {
   }
 }
 
+// ─────────────────────────────────────────────────────────────
+// Round 3, T11 (arnes-robustez): centinela + autoprueba
+//
+// El editor NO puede tocar el DOM de un recurso publicado (sandbox
+// `allow-scripts` SIN `allow-same-origin`): estas pruebas reproducen
+// exactamente esa condición, alojando cada recurso de ejemplo (construido
+// con el `aplicarKit` REAL, mismo CDN real que el resto de este archivo) en
+// un `<iframe sandbox="allow-scripts" srcdoc="…">` dentro de una página
+// padre, y manejando todo el protocolo (mandar `kodu:autoprueba`, juntar
+// `kodu:error` y `kodu:autoprueba:resultado`) desde ESA página padre — el
+// mismo lugar donde T12 (no esta tarea) va a vivir de verdad.
+// ─────────────────────────────────────────────────────────────
+
+interface DetalleErrorAutoprueba {
+  tipo: 'error' | 'promesa' | 'consola';
+  mensaje: string;
+  linea: number | null;
+  columna: number | null;
+  accion: string;
+}
+
+interface AutopruebaResultado {
+  kodu: 'autoprueba:resultado';
+  id: number;
+  errores: DetalleErrorAutoprueba[];
+  reinicioOk: boolean | null;
+  exitoVisibleAlInicio: boolean;
+  detalles: {
+    botonesTocados: string[];
+    rangosMovidos: string[];
+    reinicio: 'vuelve al inicio' | 'quedan restos' | 'sin boton';
+    diferencias: {
+      textoQueFalta: string[];
+      textoQueSobra: string[];
+      controles: { etiqueta: string; antes: unknown; despues: unknown }[];
+      truncado: { textoQueFalta: boolean; textoQueSobra: boolean; controles: boolean };
+    };
+    volatiles: { lineas: number; controles: number };
+    duracionMs: number;
+    incompleta: boolean;
+  };
+}
+
+/** Recurso mínimo con el kit REAL aplicado (mismo `aplicarKit` que usa el servidor). */
+function construirRecurso(cuerpo: string): string {
+  const html =
+    '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n' +
+    '<meta name="kodu-tema" content="pizarron">\n</head>\n<body>\n' +
+    cuerpo +
+    '\n</body>\n</html>';
+  return aplicarKit(html);
+}
+
+/** Línea 1-based donde empieza `buscado` dentro de `html` — para verificar que `linea` del centinela apunta al lugar real. */
+function numeroDeLinea(html: string, buscado: string): number {
+  const idx = html.indexOf(buscado);
+  if (idx === -1) throw new Error(`no se encontró "${buscado}" en el documento`);
+  return html.slice(0, idx).split('\n').length;
+}
+
+/**
+ * Aloja `html` en un iframe sandbox NUEVO (sin allow-same-origin, igual que
+ * un recurso publicado de verdad), manda `{kodu:'autoprueba', id, botones}`
+ * apenas termina de cargar, y junta todo lo que el iframe reenvía por
+ * postMessage hasta encontrar el `autoprueba:resultado` de ese `id` o
+ * agotar `timeoutMs`. `srcdoc` se pone ANTES de conectar el iframe al DOM
+ * (si no, dispara un primer `load` de about:blank que mandaría el mensaje
+ * a un frame sin nadie escuchando).
+ */
+async function correrAutoprueba(
+  page: Page,
+  html: string,
+  opciones?: { botones?: number; id?: number; timeoutMs?: number },
+): Promise<{ resultado: AutopruebaResultado | null; erroresReenviados: DetalleErrorAutoprueba[] }> {
+  const id = opciones?.id ?? Math.floor(Math.random() * 1_000_000_000);
+  const botones = opciones?.botones;
+  const timeoutMs = opciones?.timeoutMs ?? 25_000;
+  // OJO tsx/esbuild: una función NOMBRADA (declaración, o asignada a una
+  // const/let/var) adentro de un page.evaluate rompe en runtime con
+  // "ReferenceError: __name is not defined" — esbuild envuelve los
+  // bindings nombrados con un helper `__name` (para conservar `.name` en
+  // los stack traces) que sólo existe en el módulo de Node, no en el string
+  // que Playwright manda al navegador. Función anónima INLINE (pasada
+  // directo como argumento) o guardada en una propiedad de objeto, no en
+  // una variable con nombre, evita el problema — por eso todo lo de abajo
+  // vive en `estado.*` y el polling usa setInterval en vez de una función
+  // recursiva con nombre.
+  return page.evaluate(
+    ({ html, id, botones, timeoutMs }) => {
+      return new Promise<{ resultado: unknown; erroresReenviados: unknown[] }>((resolve) => {
+        const estado: Record<string, any> = { erroresReenviados: [], resultado: null };
+
+        estado.iframe = document.createElement('iframe');
+        estado.iframe.setAttribute('sandbox', 'allow-scripts');
+        estado.iframe.style.width = '900px';
+        estado.iframe.style.height = '700px';
+
+        estado.onMessage = function (evento: MessageEvent) {
+          if (evento.source !== estado.iframe.contentWindow) return;
+          const datos = evento.data as { kodu?: string; id?: number } | null;
+          if (!datos || !datos.kodu) return;
+          if (datos.kodu === 'error') estado.erroresReenviados.push(datos);
+          else if (datos.kodu === 'autoprueba:resultado' && datos.id === id) estado.resultado = datos;
+        };
+        window.addEventListener('message', estado.onMessage);
+
+        estado.iframe.addEventListener('load', function () {
+          const mensaje: Record<string, unknown> = { kodu: 'autoprueba', id };
+          if (typeof botones === 'number') mensaje.botones = botones;
+          estado.iframe.contentWindow!.postMessage(mensaje, '*');
+        });
+
+        estado.iframe.srcdoc = html;
+        document.body.appendChild(estado.iframe);
+
+        const inicio = Date.now();
+        const iv = setInterval(function () {
+          if (!estado.resultado && Date.now() - inicio <= timeoutMs) return;
+          clearInterval(iv);
+          window.removeEventListener('message', estado.onMessage);
+          estado.iframe.remove();
+          resolve({ resultado: estado.resultado, erroresReenviados: estado.erroresReenviados });
+        }, 100);
+      });
+    },
+    { html, id, botones, timeoutMs },
+  ) as Promise<{ resultado: AutopruebaResultado | null; erroresReenviados: DetalleErrorAutoprueba[] }>;
+}
+
+// ── Muestra 1: recurso sano ──────────────────────────────────────────────
+const RECURSO_SANO = construirRecurso(`
+  <input id="rango" type="range" min="0" max="10" value="0" aria-label="Velocidad">
+  <button id="comprobar" type="button">Comprobar</button>
+  <button id="reiniciar" type="button">Reiniciar</button>
+  <p id="mensaje"></p>
+  <span id="contador">0</span>
+  <script>
+    var intentos = 0;
+    document.getElementById('comprobar').addEventListener('click', function () {
+      intentos++;
+      document.getElementById('contador').textContent = String(intentos);
+      var v = Number(document.getElementById('rango').value);
+      document.getElementById('mensaje').textContent = v >= 5 ? '¡Correcto!' : 'Probá de nuevo';
+    });
+    document.getElementById('reiniciar').addEventListener('click', function () {
+      document.getElementById('rango').value = '0';
+      document.getElementById('mensaje').textContent = '';
+      intentos = 0;
+      document.getElementById('contador').textContent = '0';
+    });
+  </script>
+`);
+
+// ── Muestra 2: tira un error al tocar un botón ──────────────────────────
+const LLAMADA_ROTA = 'funcionQueNoExiste();';
+const RECURSO_ROTO_AL_CLIC = construirRecurso(`
+  <button id="feo" type="button">Feo</button>
+  <script>
+    document.getElementById('feo').addEventListener('click', function () {
+      ${LLAMADA_ROTA}
+    });
+  </script>
+`);
+
+// ── Muestra 3: el reinicio deja restos (un mensaje que no se limpia) ────
+const RECURSO_REINICIO_PARCIAL = construirRecurso(`
+  <input id="rango" type="range" min="0" max="10" value="0">
+  <button id="comprobar" type="button">Comprobar</button>
+  <button id="reiniciar" type="button">Reiniciar</button>
+  <p id="msg"></p>
+  <script>
+    document.getElementById('comprobar').addEventListener('click', function () {
+      document.getElementById('msg').textContent = 'Intentaste';
+    });
+    document.getElementById('reiniciar').addEventListener('click', function () {
+      document.getElementById('rango').value = '0';
+      // A propósito (defecto de round 3): se olvida de limpiar msg.
+    });
+  </script>
+`);
+
+// ── Muestra 4: contenido al azar (opciones mezcladas + número random), ──
+// pero el reinicio en sí es correcto — no tiene que verse como un defecto.
+const RECURSO_CONTENIDO_ALEATORIO = construirRecurso(`
+  <div id="opciones"></div>
+  <div id="numero"></div>
+  <button id="elegir" type="button">Elegir</button>
+  <button id="reiniciar" type="button">Reiniciar</button>
+  <p id="msg"></p>
+  <script>
+    var base = ['Rojo', 'Verde', 'Azul', 'Amarillo'];
+    function pintar() {
+      document.getElementById('opciones').textContent = window.kodu.mezclar(base).join(', ');
+      document.getElementById('numero').textContent = String(1 + Math.floor(Math.random() * 1000));
+    }
+    pintar();
+    document.getElementById('elegir').addEventListener('click', function () {
+      document.getElementById('msg').textContent = 'Elegiste';
+    });
+    document.getElementById('reiniciar').addEventListener('click', function () {
+      document.getElementById('msg').textContent = '';
+      pintar();
+    });
+  </script>
+`);
+
+// ── Muestra 5: sólo centinela (consola, carga, promesa) ─────────────────
+const RECURSO_CENTINELA = construirRecurso(`
+  <script>console.error('mensaje de consola de prueba');</script>
+  <script>throw new Error('falla al cargar');</script>
+  <script>Promise.reject(new Error('promesa rota'));</script>
+`);
+
+// ── Muestra 6: pantalla de inicio — los controles del juego aparecen ────
+// recién después de "Empezar".
+const RECURSO_PANTALLA_INICIO = construirRecurso(`
+  <div id="pantalla-inicio">
+    <button id="empezar" type="button">Empezar</button>
+  </div>
+  <div id="juego" hidden>
+    <button id="jugar" type="button">Jugar</button>
+    <button id="reiniciar" type="button">Reiniciar</button>
+    <p id="msg"></p>
+  </div>
+  <script>
+    document.getElementById('empezar').addEventListener('click', function () {
+      document.getElementById('pantalla-inicio').setAttribute('hidden', '');
+      document.getElementById('juego').removeAttribute('hidden');
+    });
+    document.getElementById('jugar').addEventListener('click', function () {
+      document.getElementById('msg').textContent = 'Jugando';
+    });
+    document.getElementById('reiniciar').addEventListener('click', function () {
+      document.getElementById('msg').textContent = '';
+      document.getElementById('juego').setAttribute('hidden', '');
+      document.getElementById('pantalla-inicio').removeAttribute('hidden');
+    });
+  </script>
+`);
+
+async function mainAutoprueba(): Promise<void> {
+  const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--disable-gpu'] });
+  const page = await (await browser.newContext()).newPage();
+
+  try {
+    await prueba('autoprueba: recurso sano → sin errores, reinicioOk true', async () => {
+      const { resultado, erroresReenviados } = await correrAutoprueba(page, RECURSO_SANO, { botones: 4 });
+      assert.ok(resultado, 'tiene que llegar un autoprueba:resultado');
+      assert.deepEqual(resultado!.errores, [], `no puede haber errores: ${JSON.stringify(resultado!.errores)}`);
+      assert.deepEqual(erroresReenviados, [], 'sin errores, no se reenvía ningún kodu:error');
+      assert.equal(resultado!.reinicioOk, true);
+      assert.equal(resultado!.detalles.reinicio, 'vuelve al inicio');
+      assert.equal(resultado!.exitoVisibleAlInicio, false, 'el mensaje de éxito arranca vacío');
+      assert.ok(resultado!.detalles.botonesTocados.includes('Comprobar'), 'tiene que haber tocado "Comprobar"');
+      assert.ok(!resultado!.detalles.botonesTocados.includes('Reiniciar'), 'nunca toca el botón de reiniciar en el paso de clicks');
+      assert.ok(resultado!.detalles.rangosMovidos.length >= 1, 'tiene que haber movido el input[type=range]');
+      assert.equal(resultado!.detalles.incompleta, false);
+      assert.ok(resultado!.detalles.duracionMs > 0);
+    });
+
+    await prueba('autoprueba: un botón que tira una excepción queda registrado con accion y linea correctas', async () => {
+      const { resultado } = await correrAutoprueba(page, RECURSO_ROTO_AL_CLIC);
+      assert.ok(resultado, 'tiene que llegar un autoprueba:resultado');
+      assert.equal(resultado!.errores.length, 1, `esperaba un solo error: ${JSON.stringify(resultado!.errores)}`);
+      const error = resultado!.errores[0];
+      assert.equal(error.tipo, 'error');
+      assert.equal(error.accion, "al tocar el botón 'Feo'");
+      assert.equal(error.linea, numeroDeLinea(RECURSO_ROTO_AL_CLIC, LLAMADA_ROTA), 'linea tiene que apuntar a la llamada rota');
+      assert.equal(resultado!.reinicioOk, null, 'este recurso no tiene botón de reiniciar');
+      assert.equal(resultado!.detalles.reinicio, 'sin boton');
+    });
+
+    await prueba('autoprueba: reinicio parcial → reinicioOk false, el mensaje que sobra queda en diferencias', async () => {
+      const { resultado } = await correrAutoprueba(page, RECURSO_REINICIO_PARCIAL, { botones: 2 });
+      assert.ok(resultado);
+      assert.deepEqual(resultado!.errores, []);
+      assert.equal(resultado!.reinicioOk, false);
+      assert.equal(resultado!.detalles.reinicio, 'quedan restos');
+      assert.ok(
+        resultado!.detalles.diferencias.textoQueSobra.includes('Intentaste'),
+        `"Intentaste" tiene que aparecer en textoQueSobra: ${JSON.stringify(resultado!.detalles.diferencias)}`,
+      );
+    });
+
+    await prueba('autoprueba: contenido al azar (mezclar + número) no cuenta como defecto de reinicio', async () => {
+      const { resultado } = await correrAutoprueba(page, RECURSO_CONTENIDO_ALEATORIO, { botones: 2 });
+      assert.ok(resultado);
+      assert.deepEqual(resultado!.errores, []);
+      assert.ok(resultado!.detalles.volatiles.lineas >= 2, 'opciones y número tienen que quedar marcados volátiles');
+      assert.equal(
+        resultado!.reinicioOk,
+        true,
+        `el azar no puede aparecer como defecto: ${JSON.stringify(resultado!.detalles.diferencias)}`,
+      );
+      assert.equal(resultado!.detalles.reinicio, 'vuelve al inicio');
+    });
+
+    await prueba('autoprueba: pantalla de inicio — el self-test llega a los controles detrás de "Empezar"', async () => {
+      const { resultado } = await correrAutoprueba(page, RECURSO_PANTALLA_INICIO, { botones: 3 });
+      assert.ok(resultado);
+      assert.deepEqual(resultado!.errores, []);
+      assert.deepEqual(resultado!.detalles.botonesTocados, ['Empezar', 'Jugar']);
+      assert.equal(resultado!.reinicioOk, true, 'reiniciar tiene que volver a la pantalla de inicio');
+    });
+
+    // ── Centinela sin autoprueba: los tres tipos de error llegan solos ──
+    await prueba('centinela: consola, carga y promesa rota llegan como kodu:error sin pedir autoprueba', async () => {
+      const erroresRecibidos = await page.evaluate((html) => {
+        return new Promise((resolve) => {
+          const estado: Record<string, any> = { recibidos: [] };
+          estado.iframe = document.createElement('iframe');
+          estado.iframe.setAttribute('sandbox', 'allow-scripts');
+          estado.onMessage = function (evento: MessageEvent) {
+            if (evento.source !== estado.iframe.contentWindow) return;
+            const datos = evento.data as { kodu?: string } | null;
+            if (datos && datos.kodu === 'error') estado.recibidos.push(datos);
+          };
+          window.addEventListener('message', estado.onMessage);
+          estado.iframe.srcdoc = html;
+          document.body.appendChild(estado.iframe);
+          setTimeout(function () {
+            window.removeEventListener('message', estado.onMessage);
+            estado.iframe.remove();
+            resolve(estado.recibidos);
+          }, 2000);
+        });
+      }, RECURSO_CENTINELA);
+
+      const errores = erroresRecibidos as DetalleErrorAutoprueba[];
+      assert.equal(errores.length, 3, `esperaba 3 errores reenviados: ${JSON.stringify(errores)}`);
+      const tipos = errores.map((e) => e.tipo).sort();
+      assert.deepEqual(tipos, ['consola', 'error', 'promesa']);
+      const deConsola = errores.find((e) => e.tipo === 'consola')!;
+      assert.ok(deConsola.mensaje.includes('mensaje de consola de prueba'));
+      const deError = errores.find((e) => e.tipo === 'error')!;
+      assert.ok(deError.mensaje.includes('falla al cargar'));
+      const dePromesa = errores.find((e) => e.tipo === 'promesa')!;
+      assert.ok(dePromesa.mensaje.includes('promesa rota'));
+    });
+
+    // ── El source check: un mensaje que NO viene de window.parent se ignora ──
+    await prueba('autoprueba: un kodu:autoprueba que no viene de window.parent se ignora (source check)', async () => {
+      const resultadoFinal = await page.evaluate((html) => {
+        return new Promise((resolve) => {
+          const estado: Record<string, any> = { respuestas: {} };
+          estado.objetivo = document.createElement('iframe');
+          estado.objetivo.setAttribute('sandbox', 'allow-scripts');
+          estado.objetivo.setAttribute('name', 'objetivo-fuente');
+
+          estado.onMessage = function (evento: MessageEvent) {
+            if (evento.source !== estado.objetivo.contentWindow) return;
+            const datos = evento.data as { kodu?: string; id?: number } | null;
+            if (datos && datos.kodu === 'autoprueba:resultado' && typeof datos.id === 'number') {
+              estado.respuestas[datos.id] = datos;
+            }
+          };
+          window.addEventListener('message', estado.onMessage);
+
+          estado.objetivo.addEventListener('load', function () {
+            // Hermano NO sandbox, mismo padre: llama a postMessage desde SU
+            // propio contexto, así evento.source adentro de "objetivo" es
+            // el hermano, no window.parent (el objetivo lo tiene que ignorar).
+            const hermano = document.createElement('iframe');
+            hermano.srcdoc =
+              '<script>window.parent.frames["objetivo-fuente"].postMessage({kodu:"autoprueba", id:111}, "*");</script>';
+            document.body.appendChild(hermano);
+
+            setTimeout(function () {
+              // Control positivo: UN mensaje de verdad, desde window.parent,
+              // tiene que funcionar sobre el MISMO iframe.
+              estado.objetivo.contentWindow!.postMessage({ kodu: 'autoprueba', id: 222, botones: 1 }, '*');
+            }, 1500);
+          });
+
+          estado.objetivo.srcdoc = html;
+          document.body.appendChild(estado.objetivo);
+
+          const inicio = Date.now();
+          const iv = setInterval(function () {
+            if (!estado.respuestas[222] && Date.now() - inicio <= 15000) return;
+            clearInterval(iv);
+            window.removeEventListener('message', estado.onMessage);
+            estado.objetivo.remove();
+            resolve(estado.respuestas);
+          }, 100);
+        });
+      }, RECURSO_CENTINELA);
+
+      const respuestas = resultadoFinal as Record<number, { id: number }>;
+      assert.ok(!respuestas[111], 'el mensaje spoofeado (id 111) nunca tiene que producir una respuesta');
+      assert.ok(respuestas[222], 'el mensaje real de window.parent (id 222) sí tiene que responder');
+    });
+  } finally {
+    await browser.close();
+  }
+}
+
 await main();
+await mainAutoprueba();
 
 if (fallas > 0) {
   console.error(`\n✖ e2e/navegador-kit.ts: ${fallas} prueba(s) fallaron`);

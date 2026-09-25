@@ -473,6 +473,104 @@ await prueba('bloqueKit: mezclar() nunca deja el mismo orden de entrada (longitu
 });
 
 // ─────────────────────────────────────────────────────────────
+// Round 3, T9 (arnes-robustez): modo unidad posiciona el propio elemento,
+// zona mínima de 44px
+// ─────────────────────────────────────────────────────────────
+
+await prueba('bloqueKit: arrastrar() en modo unidad posiciona el propio elemento (cx/cy, transform o left/top)', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    for (const fragmento of ['posicionarElemento', 'moverActivo', 'medidasAreaLocal', 'fraccionPosicion']) {
+      assert.ok(bloque.includes(fragmento), `${tema.id}: falta "${fragmento}" del posicionamiento del modo unidad`);
+    }
+    // SVG circle/ellipse: cx/cy directo. Forma genérica: transform. HTML: left/top + transform.
+    assert.ok(bloque.includes("el.setAttribute(eje === 'x' ? 'cx' : 'cy'"), `${tema.id}: falta setear cx/cy`);
+    assert.ok(bloque.includes("el.style.left = pct"), `${tema.id}: falta posicionar left en HTML`);
+    assert.ok(bloque.includes("el.style.top = pct"), `${tema.id}: falta posicionar top en HTML`);
+  }
+});
+
+await prueba('bloqueKit: arrastrar() opt-out mover:false no reposiciona el elemento', () => {
+  for (const tema of TEMAS) {
+    assert.ok(bloqueKit(tema.id).includes('opciones.mover !== false'), `${tema.id}: falta el opt-out mover:false`);
+  }
+});
+
+await prueba('bloqueKit: elegirArrastrable respeta una zona mínima de 44px además del hit-test real', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes('TAMANO_MINIMO_TOQUE = 44'), `${tema.id}: falta el mínimo de 44px`);
+    assert.ok(bloque.includes('golpeaZonaMinima'), `${tema.id}: falta la función de zona mínima`);
+    assert.ok(
+      bloque.includes('elementoFueGolpeado(entrada.el, golpeados) || golpeaZonaMinima('),
+      `${tema.id}: la zona mínima tiene que ser un OR con el hit-test real, no reemplazarlo`,
+    );
+  }
+});
+
+// ─────────────────────────────────────────────────────────────
+// Round 3, T11 (arnes-robustez): centinela + autoprueba
+// ─────────────────────────────────────────────────────────────
+
+await prueba('bloqueKit: el centinela va PRIMERO del bloque, antes de Tailwind/Lucide por CDN', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    const posCentinela = bloque.indexOf("kodu: 'error'");
+    const posTailwindCdn = bloque.indexOf('cdn.tailwindcss.com');
+    const posLucideCdn = bloque.indexOf('cdn.jsdelivr.net/npm/lucide');
+    assert.ok(posCentinela !== -1, `${tema.id}: falta el centinela`);
+    assert.ok(posCentinela < posTailwindCdn, `${tema.id}: el centinela tiene que ir antes que el <script src> de Tailwind`);
+    assert.ok(posCentinela < posLucideCdn, `${tema.id}: el centinela tiene que ir antes que el <script src> de Lucide`);
+  }
+});
+
+await prueba('bloqueKitLegado: no lleva centinela ni autoprueba (es el bloque de antes de T11)', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKitLegado(tema.id);
+    assert.ok(!bloque.includes("kodu: 'error'"), `${tema.id}: el legado no puede llevar el centinela`);
+    assert.ok(!bloque.includes('autoprueba'), `${tema.id}: el legado no puede llevar la autoprueba`);
+  }
+});
+
+await prueba('bloqueKit: el centinela captura onerror, unhandledrejection y console.error', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes("window.addEventListener('error'"), `${tema.id}: falta el listener de error`);
+    assert.ok(bloque.includes("window.addEventListener('unhandledrejection'"), `${tema.id}: falta unhandledrejection`);
+    assert.ok(bloque.includes('console.error = function'), `${tema.id}: falta envolver console.error`);
+    assert.ok(bloque.includes("kodu: 'error'"), `${tema.id}: falta el postMessage de error hacia el padre`);
+  }
+});
+
+await prueba('bloqueKit: la autoprueba escucha kodu:autoprueba del padre y responde kodu:autoprueba:resultado', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    assert.ok(bloque.includes("datos.kodu !== 'autoprueba'"), `${tema.id}: falta escuchar el mensaje de autoprueba`);
+    assert.ok(bloque.includes("evento.source !== window.parent"), `${tema.id}: falta validar que el mensaje venga del padre`);
+    assert.ok(bloque.includes("kodu: 'autoprueba:resultado'"), `${tema.id}: falta responder con el resultado`);
+    assert.ok(bloque.includes('ejecutadas[id]'), `${tema.id}: falta correr una sola vez por id`);
+  }
+});
+
+await prueba('bloqueKit: la autoprueba usa temporizadores nativos capturados al inicio del script', () => {
+  for (const tema of TEMAS) {
+    assert.ok(
+      bloqueKit(tema.id).includes('var setTimeoutNativo = window.setTimeout;'),
+      `${tema.id}: falta capturar setTimeout nativo antes que nada`,
+    );
+  }
+});
+
+await prueba('bloqueKit: la autoprueba reporta duracionMs, incompleta y el detalle de reinicio/diferencias', () => {
+  for (const tema of TEMAS) {
+    const bloque = bloqueKit(tema.id);
+    for (const campo of ['reinicioOk', 'exitoVisibleAlInicio', 'botonesTocados', 'rangosMovidos', 'diferencias', 'volatiles', 'duracionMs', 'incompleta']) {
+      assert.ok(bloque.includes(campo), `${tema.id}: falta el campo "${campo}" en el resultado`);
+    }
+  }
+});
+
+// ─────────────────────────────────────────────────────────────
 // T11: red de seguridad — usaClasesDeTailwind y aplicarKitConRedDeSeguridad
 // ─────────────────────────────────────────────────────────────
 
