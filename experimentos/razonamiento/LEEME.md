@@ -87,6 +87,72 @@ frenando por presupuesto si `BUDGET_USD`/`BALANCE_URL` están seteadas.
 pico de DeepSeek (evitar 01-04 y 06-10 UTC en días de semana) — el runner no
 lo bloquea solo, es criterio de quien lo invoca.
 
+### Corrida con el editor real (`correr-ui.ts`)
+
+`correr.ts` le pega directo a `POST /api/chat/stream`: nunca pasa por el
+ciclo de autoprueba + autocorrección de T12/T13 (`ejecutarAutopruebaYCorreccion`
+en `src/components/workspace/Workspace.tsx`), que sólo corre del lado del
+CLIENTE, después de que el navegador termina de leer el SSE del turno.
+`correr-ui.ts` es el mismo experimento pero manejando el editor real en
+Chromium (Playwright), como si fuera un docente común: abre
+`/app/project/:id`, escribe el prompt, aprieta "Enviar" y espera a que el
+turno ENTERO termine (normal + autoprueba + hasta 2 rondas de corrección).
+
+Comparte con `correr.ts` todo el setup (`comun.ts`): mismo `AiProvider`/
+`AiModel` por nivel, misma cuenta docente (no-prime), mismo guardia de
+presupuesto, mismo `--limpiar`. Usa los MISMOS flags:
+
+```
+npx tsx experimentos/razonamiento/correr-ui.ts \
+  --etiqueta <etiqueta> \
+  --niveles none,low,high,max \
+  --prompts all \
+  [--forzar] [--limpiar]
+```
+
+El motor de cada turno se fija con `PATCH /api/projects/:id { aiModelId }`
+(la misma llamada que dispara el desplegable de motor de la UI al elegir
+uno) ANTES de navegar al proyecto — no se automatiza el `<SelectorDeMotor>`
+en sí (es un desplegable propio, no un `<select>` nativo): sería frágil
+contra cambios de layout/texto sin ejercitar nada que esta llamada no
+ejercite ya.
+
+Por cada `prompt × nivel` guarda, además de `recurso.html` (el HTML FINAL,
+después de cualquier corrección) y `meta.json` de siempre:
+
+- `recurso-primera-pasada.html`: el HTML tal cual lo dejó el turno normal,
+  ANTES de la autoprueba/corrección — se lee del propio evento `code` de la
+  respuesta de `/api/chat/stream` que intercepta Playwright (nunca puede
+  haber una corrección de por medio: la autoprueba recién arranca en el
+  cliente después de que esa respuesta ya terminó).
+- en `meta.json`: `rondasCorreccion` (cuántas veces se llamó a
+  `/api/chat/autocorreccion`, contado por red), `autopruebaRondas` (un
+  resumen por ronda: cantidad de errores, `reinicioOk`,
+  `exitoVisibleAlInicio` — del body que mandó el cliente), `avisoFinal`
+  (si quedó el aviso discreto "Probamos el recurso y algo puede no
+  funcionar bien." después de agotar las 2 rondas), `segundosHastaListo`
+  (desde que se apretó "Enviar" hasta que el ciclo ENTERO terminó) y
+  `costoCorreccionesUsd` (sólo el costo de las rondas de corrección — el
+  `costUsd` de siempre sigue siendo el total, turno + correcciones).
+
+**Aviso sobre `AppSettings` global**: si `autoReviewForAll`/
+`deepModeForAll`/`primeEnabled` están prendidos en esta instancia de
+desarrollo, `correr-ui.ts` lo avisa por consola pero NO los apaga solo (son
+interruptores de TODA la instancia, no de este experimento) — con
+`autoReviewForAll` prendido, `stream.ts` corre su PROPIA corrección
+automática por lint (T7, distinta de la de T12) DENTRO del mismo turno,
+antes de que este runner lea "primera pasada", así que esa captura ya no
+sería el HTML crudo del modelo sino el que dejó esa corrección previa.
+
+**Probarlo con el mock**: el mock standalone (`npx tsx
+e2e/mock-proveedor.ts`, ver más abajo) sólo sirve la respuesta por
+defecto (`htmlDeEjemplo()`, sano) — alcanza para un healthy run, pero para
+scriptear "roto → corregido" hace falta un proceso que programe
+`mock.programarRespuesta`/`programarRespuestaCondicional` ANTES de invocar
+el turno (mismo patrón que `e2e/t11-autoprueba.ts`); `correr-ui.ts` expone
+`correrUi(opts, cfg)` (exportada) para que un script así la llame directo,
+en el mismo proceso que arrancó el mock, sin pasar por `argv`.
+
 ### 2. `evaluar.ts` — batería automática
 
 ```
