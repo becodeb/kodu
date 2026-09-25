@@ -1,0 +1,129 @@
+{
+ "N1-tiro-oblicuo": {
+  "gpt-6-luna-high": [
+   1,
+   1,
+   1,
+   1,
+   "Con los valores iniciales ya acierta; no hay botón de reinicio; la trayectoria se corta en los extremos; un solo blanco fijo."
+  ],
+  "gpt-6-luna-low": [
+   2,
+   0,
+   0,
+   1,
+   "El aro dibujado no coincide con el blanco lógico (gana sin tocarlo y falla pasando por él); sin niveles ni blanco que cambie; pruebas c3/c4 con espera corta."
+  ],
+  "ds-flash-low": [
+   1,
+   2,
+   2,
+   1,
+   "Etiquetas '100' y 'metros' superpuestas en la regla; 'Disparar' deshabilitado tras acertar sin señal visual."
+  ],
+  "glm-5.3-flash": [
+   2,
+   1,
+   2,
+   1,
+   "Con velocidad alta la pelota sale del canvas y no se ve dónde cae; en tiros cortos el cartel tapa la trayectoria; las 6 pruebas propias cuelgan (cancelarTemporizadores corta su sondeo)."
+  ],
+  "kimi-k3": [
+   2,
+   1,
+   2,
+   1,
+   "(evaluado aparte, sin mezclar) El blanco puede quedar fuera del canvas; no cambia tras acertar, así que se repite el mismo tiro ganador; c1 mal escrita."
+  ]
+ },
+ "N2-revolucion-de-mayo": {
+  "gpt-6-luna-high": [
+   2,
+   1,
+   1,
+   2,
+   "El campo 'coincide' nunca se muestra; el final es idéntico elijas lo que elijas; solo 3 decisiones (menos de 2 min); c4 falla por una referencia obsoleta tras reiniciar."
+  ],
+  "gpt-6-luna-low": [
+   2,
+   1,
+   1,
+   2,
+   "Las decisiones no tienen consecuencias: el final es idéntico acertando o no; sin puntaje ni resumen ('resueltas' es código muerto); no marca la correcta al errar."
+  ],
+  "ds-flash-low": [
+   2,
+   2,
+   1,
+   2,
+   "El resumen dice '3 acciones de presión en 4 decisiones' aunque se eligieron 4 (usa el contador tapado); las pruebas c1-c4 fallan por el candado de 400 ms del kit."
+  ],
+  "glm-5.3-flash": [
+   1,
+   1,
+   0,
+   1,
+   "Opciones del Cabildo sin bloquear (decisiones contradictorias y carrera de transiciones); reiniciar no cancela temporizadores; el botón de Belgrano muestra a Castelli, llamado 'Manuel'; una sola decisión real."
+  ]
+ },
+ "D1-fracciones-equivalentes": {
+  "ds-flash-low": [
+   1,
+   2,
+   2,
+   2,
+   "Re-tocar el número de partes activo borra el pintado sin aviso; los desafíos no se encadenan en orden (no lo penalizó)."
+  ],
+  "gpt-6-luna-low": [
+   1,
+   1,
+   1,
+   1,
+   "Arranca con 0/4 y 0/4 marcadas 'equivalentes'; el 'Correcto.' de los desafíos se borra antes de verse; franja oscura en tablet; selectores de 24 px; sin botón de reinicio."
+  ],
+  "glm-5.3-flash": [
+   1,
+   1,
+   1,
+   1,
+   "El desafío 2 no se acredita si se invierten las barras; los 3 desafíos se desbloquean desde el arranque; el festejo final es inalcanzable; partes de ~29 px con 12 divisiones en tablet."
+  ],
+  "gpt-6-luna-high": [
+   1,
+   1,
+   1,
+   2,
+   "Arranca marcando 0/4 y 0/4 como equivalentes (0=0 en el producto cruzado); sin botón de reinicio; el desafío 3 arranca con denominador 4, sin solución."
+  ]
+ },
+ "D3-media-mediana-moda": {
+  "gpt-6-luna-low": [
+   0,
+   0,
+   0,
+   0,
+   "Roto: error de sintaxis en window.__koduPruebas (faltan llaves) que tira abajo todo el script; no aparece nada."
+  ],
+  "ds-flash-low": [
+   1,
+   2,
+   1,
+   1,
+   "Con 4 modas solo dibuja 3 líneas; Agregar/Quitar sin feedback en los topes; una fila seleccionada que es moda queda naranja en vez de verde."
+  ],
+  "gpt-6-luna-high": [
+   1,
+   1,
+   1,
+   2,
+   "La mediana con cantidad par toma solo el valor superior (no promedia); reiniciar a mitad de un arrastre deja un dato corrompido; prueba c2 mal escrita."
+  ],
+  "glm-5.3-flash": [
+   1,
+   1,
+   1,
+   2,
+   "El mensaje de 'consigna lograda' se pisa en el mismo tick con el de la siguiente; el check nunca aparece (busca <i> ya reemplazado por Lucide); redondeo 146.95 -> 146.9."
+  ]
+ }
+}

@@ -279,6 +279,8 @@ Para comparar otro motor, conviene mezclar sus recursos con los de `ds-flash` en
   - Con `PROXY_DESTINO=https://api.openai.com PROXY_OPENAI=1 PROXY_GO_PORT=4792` adapta los modelos de razonamiento
     de OpenAI (`max_completion_tokens` y sin `temperature`).
   - El `baseUrl` del proveedor es `http://127.0.0.1:<puerto>`.
+- `proxy-responses.mjs` (puerto 4793): traduce Chat Completions a la Responses API de OpenAI, la única que acepta
+  herramientas y razonamiento juntos en gpt-6-luna y gpt-5.4-mini. Registra en `/tmp/proxy-4793.jsonl`.
 - `sonda-generador.ts <modelo>`: antes de una tanda, prueba tool calling (auto y forzado), streaming y el parámetro
   de razonamiento con una llamada real barata por forma de pedido.
 

@@ -9,8 +9,8 @@ Gasto en proveedores:
 | Cuenta | Gasto | Detalle |
 |---|---|---|
 | DeepSeek (clave de prueba) | USD 0,10 | 5 verificaciones fallidas de Flash y sondas. Saldo 3,02 → 2,92 |
-| OpenAI (clave de echo) | ~USD 0,12 | gpt-6-luna: 16 verificaciones (USD 0,032) y sondas; gpt-6-sol: 2 verificaciones (USD 0,084) |
-| OpenCode Go | USD 0 extra | Plan fijo: el resto de los modelos |
+| OpenAI (clave de echo) | ~USD 0,17 | gpt-6-luna: 16 verificaciones (USD 0,032), 8 generaciones (USD 0,046) y sondas; gpt-6-sol: 2 verificaciones (USD 0,084) |
+| OpenCode Go | USD 0 extra | Plan fijo: el resto de los modelos. **Se agotó el cupo de 5 horas** a las ~23:20 UTC |
 
 Los costos "a precio de lista" de las tablas se recalculan con los tokens medidos y el precio público de cada modelo
 en su proveedor (ver `resumen-verif.py`). Go no los cobra.
@@ -104,6 +104,46 @@ Chromium real y la rúbrica de siempre. Puntajes en `resultados/ronda7-modelos-p
 - gpt-6-luna no se pudo probar como generador. En `/v1/chat/completions` no acepta herramientas con razonamiento; hay
   que usar la Responses API o razonamiento `none`, y sin razonamiento la lógica se rompe (ronda 1). Kimi K3, GLM-5.3 y
   Qwen3.8-Max no se probaron: por velocidad (45–75 tok/s) o por precio (Kimi, USD 15/M de salida) no podían ganar.
+
+## 2b. Ronda 8: roles abiertos (¿alguien reemplaza a DeepSeek como generador?)
+
+El dueño abrió la puerta a cambiar los modelos y los roles. Se probaron como generador:
+
+- **gpt-6-luna** en `low` y en `high`. Va por la Responses API con `proxy-responses.mjs`, que traduce Chat
+  Completions a Responses; es la única vía de OpenAI que acepta herramientas y razonamiento juntos.
+- **GLM-5.3-Flash** y **MiniMax M3** por Go.
+- **Kimi K3**, hasta que se agotó el cupo de Go.
+
+Se evaluaron a ciegas con 4 recursos por pedido, junto a la misma referencia de DeepSeek Flash `low` (ronda 6).
+Puntajes en `resultados/ronda8-modelos-puntajes.json` y clave en `resultados/clave-ciego-ronda8.json`.
+
+| Pedido | DeepSeek Flash `low` (ref.) | gpt-6-luna `high` | GLM-5.3-Flash | gpt-6-luna `low` |
+|---|---|---|---|---|
+| N1 Tiro oblicuo | 6 | 4 | 6 | 3 |
+| N2 Revolución de Mayo | 7 | 6 | 3 | 6 |
+| D1 Fracciones | 7 | 5 | 4 | 4 |
+| D3 Estadística | 5 | 5 | 5 | **0** (roto) |
+| **Promedio** | **6,25** | 5,0 | 4,5 | 3,25 |
+| Tiempo por recurso | 94–216 s | 86–256 s | 99–173 s | 38–86 s |
+| Costo por recurso (lista) | USD 0,020 | USD 0,004–0,015 | USD 0,003–0,007 | USD 0,002–0,006 |
+| Recursos con aviso final | 1 de 8 (ronda 6) | 2 de 4 | 1 de 4 | 2 de 4 |
+
+- **DeepSeek Flash `low` sigue siendo el mejor generador.** Es la tercera ronda seguida en que la referencia da
+  6,25–6,5 con otro lote de evaluadores.
+- **gpt-6-luna genera recursos más chicos y con más lógica rota**, aunque sea 2 veces más rápido y de 2 a 10 veces más
+  barato. En `low` casi no razona (0 tokens de razonamiento en el turno principal) y su D3 salió **roto**: un error de
+  sintaxis en sus propias pruebas tiró abajo todo el script, y sus 2 correcciones no lo arreglaron. En `high` mejora
+  (5,0), pero no alcanza. Su lugar es el de verificador.
+- **GLM-5.3-Flash** es barato (USD 0,15 / 0,50 por M, verificado en docs.z.ai), pero en N2 no ramifica y en D1 tiene
+  errores de lógica.
+- **MiniMax M3:** 2 de 4 recursos salieron en un formato que la app no pudo leer, así que el docente no recibió nada.
+  D3 costó 102K tokens (USD 0,12 y 7 min). Descartado.
+- **Kimi K3:** hizo 1 de 4 antes de que se agotara el cupo de 5 horas del plan Go ("Go usage limit exceeded", para
+  todos los modelos). Ese N1, evaluado aparte, sacó 6/8, igual que la referencia, a 3,5 veces el precio (USD 0,072)
+  y en 179 s. Nada indica que un modelo más caro genere mejor con este arnés.
+- **Lección para el arnés, sea cual sea el modelo:** una prueba de `__koduPruebas` mal escrita puede romper todo el
+  recurso, porque vive en el mismo `<script>`. El kit debería aislarla: bloque aparte, o `try` alrededor de la
+  declaración.
 
 ## 3. Trampas de esta ronda
 

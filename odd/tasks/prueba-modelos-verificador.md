@@ -35,6 +35,10 @@ cheaply. A school found USD 100/month "very cheap", so there is room for better 
 - [x] T3 Verifier effect: run the best verifier on round 6 resources and count how many evaluator-found defects it catches.
 - [x] T4 `RESULTADOS-modelos.md` + production plan and price grid.
 
+- [x] T5 Open roles (owner, 2026-09-25: "if luna or anything else is better, replace DeepSeek"): gpt-6-luna low/high via
+      the Responses API (`proxy-responses.mjs`), GLM-5.3-Flash, MiniMax M3, Kimi K3 as generators; blind round 8.
+      Route: runs inline, 16 + 1 delegated blind evaluators.
+
 ## Acceptance
 
 - Each model has: known defect found (y/n per case), false alarms on the control, cost and seconds per verification.
@@ -63,6 +67,11 @@ cheaply. A school found USD 100/month "very cheap", so there is room for better 
 
 Routes: T1 inline script + delegated adjudication (4 sonnet agents, 4+ files); T2 runs inline, 12 delegated blind
 evaluators; T3 delegated comparison; T4 inline (single-file docs).
+
+- T5 (round 8, `resultados/ronda8-modelos-puntajes.json`): DeepSeek Flash low 6.25 (reference), gpt-6-luna high 5.0,
+  GLM-5.3-Flash 4.5, gpt-6-luna low 3.25 (one resource broken by a syntax error inside `__koduPruebas`), MiniMax M3
+  2/4 unreadable outputs, Kimi K3 1 sample 6/8 at 3.5x the price before the Go 5-hour quota ran out. No role change:
+  DeepSeek generates, luna verifies. OpenAI spend now ~USD 0.17 in total.
 
 ## Next step
 

@@ -8,7 +8,7 @@ está marcado.
 
 | Rol | Modelo | Por qué |
 |---|---|---|
-| **Generador por defecto** | DeepSeek V4.1 Flash, razonamiento `low`, con el arnés de `feat/arnes-robustez` | 6,5/8 a ciegas en esta ronda, empatado con MiMo Pro; USD 0,020 por recurso nuevo y ~2 min (134 s de mediana, máximo 216 s). Ninguno de los probados lo supera en calidad sin costar de 3 a 6 veces más o tardar de 3 a 24 minutos |
+| **Generador por defecto** | DeepSeek V4.1 Flash, razonamiento `low`, con el arnés de `feat/arnes-robustez` | 6,25–6,5/8 a ciegas en las rondas 6 a 8; ninguno de los 7 modelos probados lo superó; USD 0,020 por recurso nuevo y ~2 min (134 s de mediana, máximo 216 s). Ninguno de los probados lo supera en calidad sin costar de 3 a 6 veces más o tardar de 3 a 24 minutos |
 | **Verificador** | gpt-6-luna (OpenAI), `reasoning_effort: medium`, 2 pasadas en paralelo | Encuentra defectos reales que ni el arnés ni los evaluadores vieron, sin inventar ninguno en 16 corridas. USD 0,002 por pasada y ~30 s |
 | **Fallback** | El mismo DeepSeek V4.1 Flash en un segundo host | Ningún otro modelo probado sirve como reemplazo directo (ver abajo). El campo `fallbackModelId` ya existe |
 | Correcciones | DeepSeek V4.1 Flash `low` (el endpoint actual `/api/chat/autocorreccion`) | Ya medido en las rondas 4-6 |
@@ -18,9 +18,10 @@ Descartados como generador:
 - **MiMo V2.6 Pro:** misma calidad a ciegas (6,5), pero de 8 a 24 minutos por recurso (~48 tok/s por Go). Aun con un
   host 4 veces más rápido, seguiría por encima de 2 minutos.
 - **DeepSeek V4 Pro:** peor a ciegas (5,75), de 2,5 a 7 minutos y de USD 0,05 a 0,13 por recurso, o sea 4 veces Flash.
-- **gpt-6-luna:** en `/v1/chat/completions` no acepta herramientas con razonamiento. Habría que migrar a la Responses
-  API, y sin razonamiento la lógica se rompe (ronda 1).
-- **Kimi K3:** USD 3/15 por millón, unas 15 veces el costo de Flash por recurso.
+- **gpt-6-luna:** probado por la Responses API (ronda 8): 5,0 en `high` y 3,25 en `low` contra 6,25 de DeepSeek, con un
+  recurso roto. Es más rápido y barato, pero genera peor.
+- **Kimi K3:** una muestra (se agotó el cupo de Go) sacó 6/8, igual que DeepSeek, a 3,5 veces el precio.
+- **GLM-5.3-Flash:** 4,5 a ciegas. **MiniMax M3:** 2 de 4 recursos en un formato ilegible.
 - **GLM-5.3 y Qwen3.8-Max:** entre 45 y 60 tok/s, más de 4 minutos por recurso.
 
 Descartado como verificador:
@@ -128,4 +129,6 @@ Protecciones de margen, que ya existen o son baratas de agregar:
 3. Crear la cuenta del gateway o del host de EE.UU. Hacer una llamada real con tool calling y streaming, y medir los
    tok/s: con menos de ~150 tok/s, el recurso pasa de 2 minutos.
 4. Implementar el verificador (§2) y medir el ciclo verificar → corregir → reevaluar a ciegas con 4 pedidos.
-5. Rotar las claves de prueba (DeepSeek de prueba y la de echo que se usó para gpt-6-luna y gpt-6-sol).
+5. Aislar `window.__koduPruebas` en el kit (bloque `<script>` aparte o `try` alrededor de la declaración): en la ronda 8,
+   una prueba mal escrita rompió un recurso entero y la corrección no lo arregló. Vale para cualquier modelo.
+6. Rotar las claves de prueba (DeepSeek de prueba y la de echo que se usó para gpt-6-luna y gpt-6-sol).

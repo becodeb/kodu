@@ -1,0 +1,18 @@
+{
+ "N1-tiro-oblicuo/B": "ds-flash-low",
+ "N1-tiro-oblicuo/C": "gpt-6-luna-low",
+ "N1-tiro-oblicuo/A": "gpt-6-luna-high",
+ "N1-tiro-oblicuo/D": "glm-5.3-flash",
+ "N2-revolucion-de-mayo/A": "ds-flash-low",
+ "N2-revolucion-de-mayo/D": "gpt-6-luna-low",
+ "N2-revolucion-de-mayo/C": "gpt-6-luna-high",
+ "N2-revolucion-de-mayo/B": "glm-5.3-flash",
+ "D1-fracciones-equivalentes/B": "ds-flash-low",
+ "D1-fracciones-equivalentes/D": "gpt-6-luna-low",
+ "D1-fracciones-equivalentes/C": "gpt-6-luna-high",
+ "D1-fracciones-equivalentes/A": "glm-5.3-flash",
+ "D3-media-mediana-moda/D": "ds-flash-low",
+ "D3-media-mediana-moda/C": "gpt-6-luna-low",
+ "D3-media-mediana-moda/B": "gpt-6-luna-high",
+ "D3-media-mediana-moda/A": "glm-5.3-flash"
+}
