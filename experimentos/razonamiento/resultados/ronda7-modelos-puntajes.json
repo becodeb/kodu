@@ -1,0 +1,94 @@
+{
+ "N1-tiro-oblicuo": {
+  "deepseek-v4-pro": [
+   1,
+   2,
+   2,
+   1,
+   "Las unidades (°, m/s) desaparecen al tocar un slider o reiniciar; el cartel de acierto queda al pasar de nivel; la bala sale del canvas en tiros altos."
+  ],
+  "mimo-v2.6-pro": [
+   2,
+   2,
+   1,
+   2,
+   "El acierto mide la distancia mínima de toda la trayectoria al blanco: tiros rasantes que lo sobrevuelan y caen 10 m fuera cuentan como gol."
+  ],
+  "ds-flash-low": [
+   2,
+   2,
+   2,
+   1,
+   "El resultado, el puntaje y el confeti aparecen al hacer clic, mientras la pelota todavía vuela; la curva se dibuja entera de golpe."
+  ]
+ },
+ "D1-fracciones-equivalentes": {
+  "ds-flash-low": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos visibles; el tilde de un desafío queda aunque la barra cambie (logro); no penalizó el orden libre de los desafíos."
+  ],
+  "deepseek-v4-pro": [
+   2,
+   1,
+   2,
+   2,
+   "Si se invierte qué barra es la dada y cuál la respuesta, aparece el cartel de equivalencia pero el desafío no se acredita."
+  ],
+  "mimo-v2.6-pro": [
+   2,
+   2,
+   2,
+   1,
+   "La tarjeta del desafío actual usa var(--suave) como fondo: texto casi ilegible (~2,4:1)."
+  ]
+ },
+ "N2-revolucion-de-mayo": {
+  "mimo-v2.6-pro": [
+   2,
+   1,
+   1,
+   2,
+   "El encabezado queda en '22 de mayo' aunque el tema 4 diga 'es el 25'; la propuesta rechazada de Cisneros figura como decisión en el resumen."
+  ],
+  "deepseek-v4-pro": [
+   1,
+   1,
+   1,
+   1,
+   "Las escarapelas arrancan superpuestas (se posicionan con la sección oculta); el final festeja siempre; ofrece 'apoyar a la Primera Junta' el 22; escarapela de 1812 en 1810; sin fechas."
+  ],
+  "ds-flash-low": [
+   1,
+   2,
+   1,
+   2,
+   "El final 'malo' dice 'sin vecinos que presionaran' aunque el resumen muestra 3 acciones de presión; un clic dentro de los 400 ms tras reiniciar se ignora (candado del kit) y hace fallar 4 pruebas propias."
+  ]
+ },
+ "D3-media-mediana-moda": {
+  "deepseek-v4-pro": [
+   1,
+   2,
+   2,
+   1,
+   "Las etiquetas de las líneas se superponen e ilegibles cuando valores coinciden; un arrastre vivo tras Reiniciar/Agregar corrompe el dato sin refrescar la recta."
+  ],
+  "ds-flash-low": [
+   1,
+   2,
+   1,
+   1,
+   "Reiniciar a mitad de arrastre deja el dataset corrompido; con 4 modas solo dibuja 3 líneas; Agregar/Quitar sin feedback en los topes."
+  ],
+  "mimo-v2.6-pro": [
+   1,
+   2,
+   2,
+   1,
+   "Las etiquetas de los puntos se pisan desde la carga; con datos repetidos la pila sale del lienzo y tapa el título; Reiniciar saca del modo Desafío."
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "N1-tiro-oblicuo/C": "ds-flash-low",
+ "N1-tiro-oblicuo/B": "mimo-v2.6-pro",
+ "N1-tiro-oblicuo/A": "deepseek-v4-pro",
+ "N2-revolucion-de-mayo/C": "ds-flash-low",
+ "N2-revolucion-de-mayo/A": "mimo-v2.6-pro",
+ "N2-revolucion-de-mayo/B": "deepseek-v4-pro",
+ "D1-fracciones-equivalentes/A": "ds-flash-low",
+ "D1-fracciones-equivalentes/C": "mimo-v2.6-pro",
+ "D1-fracciones-equivalentes/B": "deepseek-v4-pro",
+ "D3-media-mediana-moda/C": "ds-flash-low",
+ "D3-media-mediana-moda/B": "mimo-v2.6-pro",
+ "D3-media-mediana-moda/A": "deepseek-v4-pro"
+}

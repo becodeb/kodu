@@ -266,3 +266,22 @@ La primera corrida (`ds-flash`) se evaluó a ciegas. El procedimiento está en `
 4. Recién después se revela la clave y se carga `resultados/<etiqueta>/evaluacion-manual.json`.
 
 Para comparar otro motor, conviene mezclar sus recursos con los de `ds-flash` en la misma evaluación a ciegas.
+
+## Verificador y otros proveedores (`RESULTADOS-modelos.md`)
+
+- `verificar.ts`: manda el pedido del docente y el HTML plegado a un modelo, sin herramientas, y guarda los problemas
+  que devuelve junto con el tiempo y los tokens. `--casos v1,v2,v3,v4` corre los casos de respuesta conocida
+  (`verificacion-esperada.json`) y `--dirs v4b-s1,v4b-s2` corre todos los recursos de esas corridas. `--sonda` hace
+  una sola llamada real mínima. `--volcar <dir>` escribe los prompts en texto plano para probarlos en un chat web.
+- `resumen-verif.py resultados/<etiqueta> [--problemas]`: vista compacta, con los costos recalculados a precio de lista.
+- `proxy-go.mjs`: proxy local para que la app use proveedores que piden algo que `provider.ts` no manda.
+  - Por defecto apunta a OpenCode Go (puerto 4791) y agrega `x-opencode-session` y el `User-Agent`.
+  - Con `PROXY_DESTINO=https://api.openai.com PROXY_OPENAI=1 PROXY_GO_PORT=4792` adapta los modelos de razonamiento
+    de OpenAI (`max_completion_tokens` y sin `temperature`).
+  - El `baseUrl` del proveedor es `http://127.0.0.1:<puerto>`.
+- `sonda-generador.ts <modelo>`: antes de una tanda, prueba tool calling (auto y forzado), streaming y el parámetro
+  de razonamiento con una llamada real barata por forma de pedido.
+
+**Ojo con `correr-ui.ts`:** Vite vigila `experimentos/`. Si algo escribe en esa carpeta mientras corre (incluidos los
+resultados del pedido anterior), el editor se recarga y el pedido siguiente falla por timeout. Corré un pedido por
+invocación o no escribas nada en el árbol mientras corre.
