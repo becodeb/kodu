@@ -17,10 +17,13 @@ import {
   lineaFuente,
   necesitaCorreccion,
   type ErrorAutoprueba,
+  type ResultadoPrueba,
 } from '../src/lib/ai/autoprueba.ts';
+import type { ItemChecklist } from '../src/lib/ai/checklist.ts';
 import { pideCambio, aplicarKitAlTurno } from '../src/pages/api/chat/stream.ts';
 import { mensajeParaDeshacer } from '../src/lib/client/undo.ts';
 import { esVelocidadValida } from '../src/lib/client/velocidad.ts';
+import { contarChecklistOk, estadoDeChecklist } from '../src/lib/client/checklist.ts';
 import type { WorkspaceMessage } from '../src/lib/workspace-types.ts';
 
 /**
@@ -692,6 +695,37 @@ await prueba('buildSystemPrompt: lleva las tres reglas nuevas de "Que funcione d
   }
 });
 
+// ── Round 4, T15 (arnes-robustez): window.__koduPruebas (Part A) y las
+// cinco reglas/helpers de Part B (kodu.pantalla, progreso en ramas, festejar
+// en finales negativos, atajos de teclado, evaluar al entrar) ──
+
+await prueba('buildSystemPrompt: documenta window.__koduPruebas con un ejemplo corto (Part A, T15)', () => {
+  const prompt = buildSystemPrompt(contextoDePrueba(2, false));
+  assert.ok(prompt.includes('window.__koduPruebas'), 'falta mencionar window.__koduPruebas');
+  assert.ok(prompt.includes('t.clic'), 'falta documentar el ayudante t.clic');
+  assert.ok(prompt.includes('t.texto'), 'falta documentar el ayudante t.texto');
+  assert.ok(prompt.includes('t.esperar'), 'falta documentar el ayudante t.esperar');
+  assert.ok(prompt.includes('nunca debilites una prueba'), 'falta la advertencia de no debilitar una prueba para que pase');
+  assert.ok(
+    prompt.includes("window.__koduPruebas=[{id:'c1',prueba:async t=>"),
+    'falta el ejemplo corto de window.__koduPruebas',
+  );
+});
+
+await prueba('buildSystemPrompt: lleva las cinco reglas/helpers de Part B (T15)', () => {
+  const prompt = buildSystemPrompt(contextoDePrueba(2, false));
+  const marcas = [
+    'kodu.pantalla(nombre)', // helper: pantallas + candado del doble toque
+    'contador fijo tipo "3 de 10"', // 14: progreso en caminos ramificados
+    'ni en un final negativo', // 8 (actualizada): festejar sólo en positivo
+    'nada dispara con `kodu.ocupado()`', // 15: atajos de teclado respetan el mismo estado
+    'evaluá al toque si ya está resuelto', // 16: evaluar al entrar a un paso/desafío
+  ];
+  for (const marca of marcas) {
+    assert.ok(prompt.includes(marca), `falta la marca de una regla/helper de Part B (T15): "${marca}"`);
+  }
+});
+
 await prueba('buildCurrentResourceBlock: el HTML actual viaja con el bloque del kit plegado', () => {
   // Marca del JSON embebido en `tailwind.config = {...}` (construirTailwindConfig):
   // NO se puede usar la cadena "tailwind.config" sola para probar el plegado,
@@ -1232,6 +1266,110 @@ await prueba('construirMensajeCorreccion: exitoVisibleAlInicio agrega la nota, s
   assert.ok(!/completado|logrado/i.test(sinExito), 'sin exitoVisibleAlInicio no tiene que aparecer la nota');
 });
 
+// ─────────────────────────────────────────────────────────────
+// Checklist del docente + pruebas fallidas (T17, round 4 de arnes-robustez)
+// ─────────────────────────────────────────────────────────────
+
+function pruebaDePrueba(extra: Partial<ResultadoPrueba> = {}): ResultadoPrueba {
+  return { id: 'c1', ok: false, detalle: 'el veredicto no dice "equivalentes"', ...extra };
+}
+
+await prueba('necesitaCorreccion: una prueba de window.__koduPruebas con ok:false dispara igual que un error', () => {
+  assert.equal(
+    necesitaCorreccion({ errores: [], reinicioOk: true, pruebas: [pruebaDePrueba()] }),
+    true,
+  );
+});
+
+await prueba('necesitaCorreccion: pruebas todas ok:true no dispara nada por sí solas', () => {
+  assert.equal(
+    necesitaCorreccion({ errores: [], reinicioOk: true, pruebas: [pruebaDePrueba({ ok: true, detalle: 'ok' })] }),
+    false,
+  );
+});
+
+await prueba('necesitaCorreccion: pruebas ausentes o null se tratan igual que "sin checklist"', () => {
+  assert.equal(necesitaCorreccion({ errores: [], reinicioOk: true }), false);
+  assert.equal(necesitaCorreccion({ errores: [], reinicioOk: true, pruebas: null }), false);
+});
+
+await prueba(
+  'construirMensajeCorreccion: cita el id, el TEXTO del ítem (por checklist) y el detalle de cada prueba fallida',
+  () => {
+    const checklist: ItemChecklist[] = [
+      { id: 'c1', texto: 'Si pinto 1/2 y 3/6, dice que son equivalentes' },
+      { id: 'c2', texto: 'Mover dos datos no cumple el desafío 1' },
+    ];
+    const mensaje = construirMensajeCorreccion({
+      html: 'x',
+      informe: {
+        errores: [],
+        reinicioOk: null,
+        exitoVisibleAlInicio: false,
+        diferencias: { textoQueFalta: [], textoQueSobra: [], controles: [] },
+        pruebas: [
+          pruebaDePrueba({ id: 'c1', ok: false, detalle: 'el veredicto no dice "equivalentes"' }),
+          pruebaDePrueba({ id: 'c2', ok: true, detalle: 'todo bien' }),
+        ],
+      },
+      ronda: 1,
+      checklist,
+    });
+
+    assert.ok(mensaje.includes('c1'), 'tiene que citar el id de la prueba fallida');
+    assert.ok(
+      mensaje.includes('Si pinto 1/2 y 3/6, dice que son equivalentes'),
+      'tiene que citar el TEXTO del ítem, no sólo el id',
+    );
+    assert.ok(
+      mensaje.includes('el veredicto no dice "equivalentes"'),
+      'tiene que citar el detalle exacto que devolvió la prueba',
+    );
+    assert.ok(!mensaje.includes('c2'), 'una prueba con ok:true no se cita');
+    assert.ok(
+      /nunca debilites|nunca.*borres/i.test(mensaje),
+      'tiene que instruir a no debilitar ni borrar una prueba para que pase',
+    );
+    assert.ok(
+      /RECURSO.*PRUEBA|recurso.*prueba/i.test(mensaje),
+      'tiene que pedir decidir primero cuál de los dos (recurso o prueba) está mal',
+    );
+  },
+);
+
+await prueba('construirMensajeCorreccion: sin checklist, cita igual el id y el detalle (sin el texto del ítem)', () => {
+  const mensaje = construirMensajeCorreccion({
+    html: 'x',
+    informe: {
+      errores: [],
+      reinicioOk: null,
+      exitoVisibleAlInicio: false,
+      diferencias: { textoQueFalta: [], textoQueSobra: [], controles: [] },
+      pruebas: [pruebaDePrueba({ id: 'c9', detalle: 'no coincide' })],
+    },
+    ronda: 1,
+  });
+
+  assert.ok(mensaje.includes('c9'));
+  assert.ok(mensaje.includes('no coincide'));
+});
+
+await prueba('construirMensajeCorreccion: sin pruebas fallidas, no aparece ninguna sección de checklist', () => {
+  const mensaje = construirMensajeCorreccion({
+    html: 'x',
+    informe: {
+      errores: [errorDePrueba()],
+      reinicioOk: null,
+      exitoVisibleAlInicio: false,
+      diferencias: { textoQueFalta: [], textoQueSobra: [], controles: [] },
+      pruebas: [pruebaDePrueba({ ok: true })],
+    },
+    ronda: 1,
+  });
+
+  assert.ok(!/checklist/i.test(mensaje));
+});
+
 await prueba('esVelocidadValida: sólo "fast"/"deep" (el vocabulario del wire) son válidas', () => {
   assert.equal(esVelocidadValida('fast'), true);
   assert.equal(esVelocidadValida('deep'), true);
@@ -1239,6 +1377,52 @@ await prueba('esVelocidadValida: sólo "fast"/"deep" (el vocabulario del wire) s
   assert.equal(esVelocidadValida('a_fondo'), false);
   assert.equal(esVelocidadValida(null), false);
   assert.equal(esVelocidadValida(''), false);
+});
+
+// ─────────────────────────────────────────────────────────────
+// estadoDeChecklist / contarChecklistOk (T18, "Esto es lo que probé")
+// ─────────────────────────────────────────────────────────────
+
+const ITEMS_CHECKLIST_UI: ItemChecklist[] = [
+  { id: 'c1', texto: 'Si arrastro el punto a 3/4, el texto muestra 3/4.' },
+  { id: 'c2', texto: 'Tocar "Reiniciar" borra el mensaje de la ronda anterior.' },
+  { id: 'c3', texto: 'Con 0 aciertos no aparece el festejo.' },
+];
+
+await prueba('estadoDeChecklist: sin ninguna corrida todavía (undefined), todos "sinProbar"', () => {
+  const resultado = estadoDeChecklist(ITEMS_CHECKLIST_UI, undefined);
+  assert.equal(resultado.length, 3);
+  assert.ok(resultado.every((item) => item.estado === 'sinProbar'));
+  assert.ok(resultado.every((item) => item.detalle === null));
+  assert.equal(contarChecklistOk(resultado), 0);
+});
+
+await prueba('estadoDeChecklist: corrida sin window.__koduPruebas (null), todos "sinPrueba"', () => {
+  const resultado = estadoDeChecklist(ITEMS_CHECKLIST_UI, null);
+  assert.ok(resultado.every((item) => item.estado === 'sinPrueba'));
+  assert.equal(contarChecklistOk(resultado), 0);
+});
+
+await prueba('estadoDeChecklist: cruza por id — ok/falla/sin prueba propia, nunca por posición', () => {
+  const pruebas: ResultadoPrueba[] = [
+    { id: 'c1', ok: true, detalle: '' },
+    { id: 'c3', ok: false, detalle: 'sigue apareciendo el festejo con 0 aciertos' },
+    // c2 sin entrada: el modelo no escribió una prueba para ese ítem.
+  ];
+  const resultado = estadoDeChecklist(ITEMS_CHECKLIST_UI, pruebas);
+
+  const porId = Object.fromEntries(resultado.map((item) => [item.id, item]));
+  assert.equal(porId.c1!.estado, 'ok');
+  assert.equal(porId.c1!.detalle, null, 'una prueba que pasó no lleva detalle');
+  assert.equal(porId.c2!.estado, 'sinPrueba', 'sin entrada con ese id, aunque SÍ corrieron pruebas');
+  assert.equal(porId.c3!.estado, 'falla');
+  assert.equal(porId.c3!.detalle, 'sigue apareciendo el festejo con 0 aciertos');
+  assert.equal(contarChecklistOk(resultado), 1, 'sólo c1 cuenta para el resumen "N de TOTAL"');
+});
+
+await prueba('estadoDeChecklist: [] de checklist da [] de resultado (nunca revienta con corrida vacía)', () => {
+  assert.deepEqual(estadoDeChecklist([], undefined), []);
+  assert.deepEqual(estadoDeChecklist([], []), []);
 });
 
 await prisma.$disconnect();
