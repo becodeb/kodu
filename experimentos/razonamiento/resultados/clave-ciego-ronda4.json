@@ -1,0 +1,18 @@
+{
+ "D3-media-mediana-moda/A": "v2-high",
+ "D3-media-mediana-moda/C": "v3-low-1",
+ "D3-media-mediana-moda/D": "v3-high",
+ "D3-media-mediana-moda/B": "v3-low-2",
+ "D1-fracciones-equivalentes/B": "v2-high",
+ "D1-fracciones-equivalentes/C": "v3-low-1",
+ "D1-fracciones-equivalentes/D": "v3-high",
+ "D1-fracciones-equivalentes/A": "v3-low-2",
+ "N2-revolucion-de-mayo/A": "v2-high",
+ "N2-revolucion-de-mayo/C": "v3-low-1",
+ "N2-revolucion-de-mayo/B": "v3-high",
+ "N2-revolucion-de-mayo/D": "v3-low-2",
+ "N1-tiro-oblicuo/C": "v2-high",
+ "N1-tiro-oblicuo/D": "v3-low-1",
+ "N1-tiro-oblicuo/B": "v3-high",
+ "N1-tiro-oblicuo/A": "v3-low-2"
+}

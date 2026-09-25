@@ -1,0 +1,30 @@
+{
+ "D3-media-mediana-moda__low": {
+  "funciona": 1,
+  "cumple": 1,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Etiquetas superpuestas con valores cercanos; una consigna ya cumplida no se marca al entrar."
+ },
+ "D1-fracciones-equivalentes__low": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 1,
+  "ui": 2,
+  "nota": "Con chocolate; el desafío 3 ya cumplido no se marca hasta el siguiente toque."
+ },
+ "N2-revolucion-de-mayo__low": {
+  "funciona": 1,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Ramificación real y sin errores históricos; el contador de progreso asume 3 pasos."
+ },
+ "N1-tiro-oblicuo__low": {
+  "funciona": 2,
+  "cumple": 2,
+  "logica": 2,
+  "ui": 1,
+  "nota": "Todo correcto; la etiqueta \"100 m\" queda cortada."
+ }
+}

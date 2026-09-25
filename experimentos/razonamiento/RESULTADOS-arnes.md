@@ -105,3 +105,40 @@ USD 0,024 y 152 s de `high`.
    del tema le ganan a la metáfora visual que pidió la docente. Es un conflicto del arnés.
 5. **Los errores de contenido persisten:** la junta del 24 que aparece el 23, Moreno como vocal. El arnés no los arregla.
 6. **Revolución de Mayo nunca ramifica:** todas las versiones son un cuestionario con devolución.
+
+# Ronda 4: arnés vuelta 3, con el editor real
+
+Fecha: 25/9/2026, 13:30–14:10 UTC. Arnés en b47d075: helper de arrastre que mueve solo el elemento, área táctil de 44 px,
+colores del contenido según el pedido, 3 reglas nuevas, y el centinela más la autoprueba con corrección automática en el
+editor. Generado con `correr-ui.ts`, que maneja el editor real, así que la autoprueba corre como la vería un docente.
+Pedidos D3, D1, N2 y N1: `low` ×2 y `high` ×1. Referencia a ciegas: el `high` de la vuelta 2. Gasto de DeepSeek: ~USD 0,22.
+
+**La autoprueba corrió en las 12 generaciones y ninguna necesitó corrección.** Se verificó aparte, con el mismo
+protocolo del kit: cero errores de JS y el reinicio vuelve al inicio en todas. Es una red de seguridad contra roturas,
+no detecta errores de lógica.
+
+| Pedido | vuelta 2 high | vuelta 3 high | vuelta 3 low 1 | vuelta 3 low 2 |
+|---|---|---|---|---|
+| D3 Estadística | 8 | 7 | 6 | 5 |
+| D1 Fracciones | 6 | **8** | 6 | 6 |
+| N2 Revolución de Mayo | 4 | 5 | 5 | 6 |
+| N1 Tiro oblicuo | 7 | 6 | **8** | 7 |
+| **Promedio** | 6,25 | 6,5 | 6,25 | 6,0 |
+
+## Conclusión
+
+1. **`low` y `high` rinden igual con este arnés.** Sumando las rondas 3 y 4, con 12 muestras de cada uno: `low` 6,3 y
+   `high` 6,2. Ningún `low` volvió a salir roto desde la vuelta 2 (el peor sacó 5). `low` cuesta la mitad y tarda la mitad.
+2. **Se arreglaron el chocolate y la ramificación.** Las tres fracciones de la vuelta 3 salieron marrones, y la
+   Revolución de Mayo empezó a ramificar de verdad: dos de las tres versiones tienen caminos y finales distintos.
+3. **La vuelta 3 no mejora el promedio frente a la vuelta 2** (6,5 contra 6,25, dentro del ruido). Los defectos que quedan son
+   de lógica fina y de UX, y ni las reglas ni la autoprueba los atrapan:
+   - un desafío trabado cuando después se mueven dos datos;
+   - una consigna ya cumplida que no se marca al entrar;
+   - con doble clic, el segundo toque cae en la pantalla siguiente;
+   - un contador de progreso fijo en un recorrido que ramifica;
+   - festejo en un final negativo;
+   - disparar con Espacio durante la pausa de victoria;
+   - etiquetas superpuestas.
+4. **Contenido histórico:** siguen apareciendo imprecisiones (la causa de mayo de 1810 atribuida a la prisión del rey,
+   Moreno como vocal). No es un problema del arnés.

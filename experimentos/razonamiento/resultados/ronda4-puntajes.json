@@ -1,0 +1,122 @@
+{
+ "D3-media-mediana-moda": {
+  "v2-high": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos; puntos de 34 px."
+  ],
+  "v3-low-1": [
+   2,
+   1,
+   1,
+   2,
+   "El desafío 1 queda trabado aunque después se mueva un segundo dato."
+  ],
+  "v3-high": [
+   2,
+   2,
+   2,
+   1,
+   "Casi perfecto; en tablet se corta el panel de desafíos."
+  ],
+  "v3-low-2": [
+   1,
+   1,
+   2,
+   1,
+   "Etiquetas superpuestas con valores cercanos; una consigna ya cumplida no se marca al entrar."
+  ]
+ },
+ "D1-fracciones-equivalentes": {
+  "v2-high": [
+   2,
+   1,
+   2,
+   1,
+   "Lógica exacta; no parece chocolate y arranca con partes pintadas."
+  ],
+  "v3-low-1": [
+   2,
+   1,
+   1,
+   2,
+   "Con chocolate; trata 3/4 y 3/4 como \"la misma fracción\", no como equivalentes."
+  ],
+  "v3-high": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos y con aspecto de chocolate."
+  ],
+  "v3-low-2": [
+   1,
+   2,
+   1,
+   2,
+   "Con chocolate; el desafío 3 ya cumplido no se marca hasta el siguiente toque."
+  ]
+ },
+ "N2-revolucion-de-mayo": {
+  "v2-high": [
+   1,
+   1,
+   1,
+   1,
+   "Moreno como vocal; sin ramificación; los colores de estado pierden contra Tailwind."
+  ],
+  "v3-low-1": [
+   1,
+   1,
+   1,
+   2,
+   "El doble clic saltea una decisión; sin ramificación real; causa de mayo de 1810 imprecisa."
+  ],
+  "v3-high": [
+   2,
+   1,
+   1,
+   1,
+   "Ramifica con dos finales; causa de mayo imprecisa; festeja también el final pasivo."
+  ],
+  "v3-low-2": [
+   1,
+   2,
+   2,
+   1,
+   "Ramificación real y sin errores históricos; el contador de progreso asume 3 pasos."
+  ]
+ },
+ "N1-tiro-oblicuo": {
+  "v2-high": [
+   2,
+   2,
+   1,
+   2,
+   "Casi perfecto; el muro dibujado es más ancho que el de la colisión."
+  ],
+  "v3-low-1": [
+   2,
+   2,
+   2,
+   2,
+   "Sin defectos."
+  ],
+  "v3-high": [
+   1,
+   2,
+   1,
+   2,
+   "Con la tecla Espacio se puede disparar en la pausa de victoria y el blanco cuenta doble."
+  ],
+  "v3-low-2": [
+   2,
+   2,
+   2,
+   1,
+   "Todo correcto; la etiqueta \"100 m\" queda cortada."
+  ]
+ }
+}
