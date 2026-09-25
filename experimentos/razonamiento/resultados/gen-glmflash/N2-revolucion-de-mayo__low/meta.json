@@ -1,0 +1,40 @@
+{
+  "modo": "ui",
+  "promptId": "N2-revolucion-de-mayo",
+  "tipo": "normal",
+  "materia": "Ciencias Sociales, 5.º grado",
+  "logica": false,
+  "etiqueta": "gen-glmflash",
+  "nivel": "low",
+  "modelId": "8e18b2d7-72f0-4a9f-a575-6632eeea19b3",
+  "providerModel": "glm-5.3-flash",
+  "projectId": "c0c5db17-02bf-4696-87a6-5431d411da21",
+  "inicioISO": "2026-09-25T22:19:21.242Z",
+  "finISO": "2026-09-25T22:21:00.500Z",
+  "segundosHastaListo": 98.865,
+  "ok": true,
+  "notices": [],
+  "errores": [],
+  "assistantText": "Actualicé el recurso.",
+  "htmlChars": 72452,
+  "htmlPrimeraPasadaChars": 72452,
+  "eventos": [
+    "phase",
+    "checklist",
+    "code_start",
+    "code_delta",
+    "code",
+    "done"
+  ],
+  "rondasCorreccion": 0,
+  "autopruebaRondas": [],
+  "avisoFinal": false,
+  "tokens": {
+    "promptTokens": 5061,
+    "cachedInputTokens": 0,
+    "completionTokens": 4617,
+    "llamadas": 2
+  },
+  "costUsd": 0.0023529000000000002,
+  "costoCorreccionesUsd": 0
+}

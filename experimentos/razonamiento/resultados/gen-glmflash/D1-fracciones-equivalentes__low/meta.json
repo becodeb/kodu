@@ -1,0 +1,47 @@
+{
+  "modo": "ui",
+  "promptId": "D1-fracciones-equivalentes",
+  "tipo": "detallado",
+  "materia": "Matemática, 4.º grado",
+  "logica": true,
+  "etiqueta": "gen-glmflash",
+  "nivel": "low",
+  "modelId": "8e18b2d7-72f0-4a9f-a575-6632eeea19b3",
+  "providerModel": "glm-5.3-flash",
+  "projectId": "258d2457-062a-4a16-b456-312ae00dc7b0",
+  "inicioISO": "2026-09-25T22:21:12.708Z",
+  "finISO": "2026-09-25T22:23:34.991Z",
+  "segundosHastaListo": 141.861,
+  "ok": true,
+  "notices": [],
+  "errores": [],
+  "assistantText": "Actualicé el recurso.",
+  "htmlChars": 70823,
+  "htmlPrimeraPasadaChars": 70678,
+  "eventos": [
+    "phase",
+    "checklist",
+    "code_start",
+    "code_delta",
+    "code",
+    "done"
+  ],
+  "rondasCorreccion": 1,
+  "autopruebaRondas": [
+    {
+      "ronda": 1,
+      "cantidadErrores": 0,
+      "reinicioOk": true,
+      "exitoVisibleAlInicio": false
+    }
+  ],
+  "avisoFinal": false,
+  "tokens": {
+    "promptTokens": 13602,
+    "cachedInputTokens": 0,
+    "completionTokens": 10072,
+    "llamadas": 3
+  },
+  "costUsd": 0.005389,
+  "costoCorreccionesUsd": 0.0025932
+}

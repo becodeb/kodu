@@ -1,0 +1,46 @@
+{
+  "modo": "ui",
+  "promptId": "D3-media-mediana-moda",
+  "tipo": "detallado",
+  "materia": "Matemática, 1.º año secundaria",
+  "logica": true,
+  "etiqueta": "gen-glmflash",
+  "nivel": "low",
+  "modelId": "8e18b2d7-72f0-4a9f-a575-6632eeea19b3",
+  "providerModel": "glm-5.3-flash",
+  "projectId": "727d4544-6519-415a-abf8-2869847fb31b",
+  "inicioISO": "2026-09-25T22:23:46.975Z",
+  "finISO": "2026-09-25T22:26:25.700Z",
+  "segundosHastaListo": 158.313,
+  "ok": true,
+  "notices": [],
+  "errores": [],
+  "assistantText": "Actualicé el recurso.",
+  "htmlChars": 72248,
+  "htmlPrimeraPasadaChars": 72068,
+  "eventos": [
+    "phase",
+    "code_start",
+    "code_delta",
+    "code",
+    "done"
+  ],
+  "rondasCorreccion": 1,
+  "autopruebaRondas": [
+    {
+      "ronda": 1,
+      "cantidadErrores": 0,
+      "reinicioOk": true,
+      "exitoVisibleAlInicio": false
+    }
+  ],
+  "avisoFinal": false,
+  "tokens": {
+    "promptTokens": 13183,
+    "cachedInputTokens": 0,
+    "completionTokens": 9418,
+    "llamadas": 2
+  },
+  "costUsd": 0.0050855,
+  "costoCorreccionesUsd": 0.0027653
+}

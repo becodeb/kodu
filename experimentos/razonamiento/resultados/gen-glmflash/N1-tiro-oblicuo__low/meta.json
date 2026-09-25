@@ -1,0 +1,53 @@
+{
+  "modo": "ui",
+  "promptId": "N1-tiro-oblicuo",
+  "tipo": "normal",
+  "materia": "Física, 4.º año secundaria",
+  "logica": true,
+  "etiqueta": "gen-glmflash",
+  "nivel": "low",
+  "modelId": "8e18b2d7-72f0-4a9f-a575-6632eeea19b3",
+  "providerModel": "glm-5.3-flash",
+  "projectId": "40882717-e9b0-46af-8536-112c554a2da6",
+  "inicioISO": "2026-09-25T22:37:42.323Z",
+  "finISO": "2026-09-25T22:40:35.619Z",
+  "segundosHastaListo": 172.722,
+  "ok": true,
+  "notices": [],
+  "errores": [],
+  "assistantText": "Actualicé el recurso.",
+  "htmlChars": 70604,
+  "htmlPrimeraPasadaChars": 70362,
+  "eventos": [
+    "phase",
+    "checklist",
+    "code_start",
+    "code_delta",
+    "code",
+    "done"
+  ],
+  "rondasCorreccion": 2,
+  "autopruebaRondas": [
+    {
+      "ronda": 1,
+      "cantidadErrores": 0,
+      "reinicioOk": true,
+      "exitoVisibleAlInicio": false
+    },
+    {
+      "ronda": 2,
+      "cantidadErrores": 0,
+      "reinicioOk": true,
+      "exitoVisibleAlInicio": false
+    }
+  ],
+  "avisoFinal": true,
+  "tokens": {
+    "promptTokens": 13278,
+    "cachedInputTokens": 0,
+    "completionTokens": 10113,
+    "llamadas": 3
+  },
+  "costUsd": 0.005373,
+  "costoCorreccionesUsd": 0.005275
+}
