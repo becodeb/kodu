@@ -1,0 +1,149 @@
+[
+  {
+    "id": "H1-sistema-solar-3d",
+    "materia": "Ciencias Naturales, 6.º grado",
+    "logica": false,
+    "duro": true,
+    "turnos": [
+      "Quiero un sistema solar en 3D para mis alumnos de 6° grado. Que se pueda girar con el mouse, que los planetas orbiten alrededor del sol y que al tocar un planeta aparezca un dato curioso.",
+      "Está muy bueno, pero hacelo más grande para proyectarlo en el pizarrón: que las letras se lean desde el fondo del aula.",
+      "Agregá un modo desafío: el juego nombra un planeta y los chicos lo tienen que tocar. Que cuente los aciertos."
+    ],
+    "checklist": [
+      "Escena 3D que se puede girar/orbitar con el mouse",
+      "Los planetas orbitan alrededor del sol con movimiento continuo",
+      "Tocar un planeta muestra un dato curioso sobre él",
+      "Tras el segundo pedido, el texto y los elementos se leen desde el fondo de un aula proyectados",
+      "El modo desafío nombra un planeta, detecta el toque correcto y cuenta aciertos"
+    ]
+  },
+  {
+    "id": "H2-ciclo-del-agua",
+    "materia": "Ciencias Naturales, 4.º grado",
+    "logica": false,
+    "duro": true,
+    "turnos": [
+      "Necesito una animación del ciclo del agua para 4° grado: evaporación, condensación, precipitación y escurrimiento, con un texto corto que explique cada etapa mientras pasa.",
+      "Que se pueda pausar y avanzar etapa por etapa con botones, así lo voy explicando.",
+      "Al final agregá 3 preguntas de opción múltiple para repasar."
+    ],
+    "checklist": [
+      "Animación que recorre las cuatro etapas (evaporación, condensación, precipitación, escurrimiento)",
+      "Texto corto y correcto para cada etapa mientras se muestra",
+      "Botones de pausa y de avance etapa por etapa funcionan",
+      "Tres preguntas de opción múltiple al final, con corrección"
+    ]
+  },
+  {
+    "id": "H3-juego-fracciones",
+    "materia": "Matemática, 5.º grado",
+    "logica": true,
+    "duro": true,
+    "turnos": [
+      "Armame un juego de fracciones para 5° grado con niveles: en cada nivel aparece una pizza o una torta y tienen que elegir la fracción que representa la parte pintada. Que tenga puntaje y que se ponga más difícil.",
+      "Agregá un nivel final con fracciones mayores que uno (por ejemplo 5/4), con dos pizzas.",
+      "Que guarde el mejor puntaje y festeje cuando alguien lo supera."
+    ],
+    "checklist": [
+      "Niveles con pizza/torta pintada y opciones de fracción para elegir",
+      "La dificultad aumenta entre niveles",
+      "Puntaje que se acumula correctamente",
+      "Nivel final con fracciones mayores que uno usando dos pizzas, bien representadas",
+      "Guarda el mejor puntaje (persiste entre partidas) y festeja al superarlo"
+    ]
+  },
+  {
+    "id": "H4-plano-inclinado",
+    "materia": "Física, 3.º año secundario",
+    "logica": true,
+    "duro": true,
+    "turnos": [
+      "Simulación de un plano inclinado para 3° año de secundaria: que puedan cambiar el ángulo, la masa y el rozamiento, y vean las fuerzas con flechas y un gráfico de la velocidad en el tiempo.",
+      "Las flechas no se distinguen entre sí: ponele un color a cada fuerza y una leyenda.",
+      "Agregá un desafío: que encuentren el ángulo máximo para que el bloque no se deslice con el rozamiento que elijan."
+    ],
+    "checklist": [
+      "Controles para ángulo, masa y coeficiente de rozamiento",
+      "Flechas de fuerzas (peso, normal, rozamiento, componentes) coherentes con la física",
+      "Gráfico de velocidad en el tiempo que se actualiza con la simulación",
+      "Cada fuerza tiene un color distinto y hay una leyenda que lo explica",
+      "El desafío calcula/valida el ángulo máximo sin deslizamiento para el rozamiento elegido (tan⁻¹(μ))"
+    ]
+  },
+  {
+    "id": "H5-sorprendeme",
+    "materia": "Ciencias Sociales, 5.º grado",
+    "logica": false,
+    "duro": true,
+    "turnos": [
+      "Tengo que dar la Revolución de Mayo en 5° grado y quiero algo distinto que los enganche, no un texto. Sorprendeme.",
+      "Me encanta. ¿Podés hacerlo más corto? Tengo 15 minutos de clase.",
+      "Agregá al final una consigna para que trabajen en parejas."
+    ],
+    "checklist": [
+      "No es un texto plano: hay alguna mecánica interactiva o narrativa",
+      "Los datos históricos de la Revolución de Mayo son correctos",
+      "Tras el segundo pedido, el recurso se puede recorrer en una clase de 15 minutos",
+      "Hay una consigna final pensada para trabajar en parejas"
+    ]
+  },
+  {
+    "id": "D1-fracciones-equivalentes",
+    "materia": "Matemática, 4.º grado",
+    "logica": true,
+    "duro": false,
+    "turnos": [
+      "Para 4to grado, estamos trabajando fracciones equivalentes. Quiero dos barras de chocolate una arriba de la otra. En cada barra el alumno elige en cuántas partes dividirla (de 2 a 12) y toca las partes para pintarlas. Al costado de cada barra se ve la fracción que quedó (por ejemplo 3/4). Cuando las dos barras representan la misma cantidad aparece un mensaje de que son equivalentes y las barras se marcan en verde. Abajo, tres desafíos en orden: 1) encontrá una fracción equivalente a 1/2 con denominador 6, 2) encontrá una equivalente a 3/4 con denominador 8, 3) encontrá una equivalente a 2/3 que no tenga denominador 3. Letras grandes, colores suaves, y que funcione bien en tablet con el dedo.",
+      "Hacelo más grande para proyectarlo en el pizarrón.",
+      "Agregá al final 3 ejercicios más difíciles con su corrección."
+    ],
+    "checklist": [
+      "Dos barras apiladas, divisibles de 2 a 12 partes",
+      "Tocar una parte la pinta o despinta y la fracción se actualiza",
+      "Detecta la equivalencia con aritmética correcta (no por aproximación visual)",
+      "Los tres desafíos existen, van en orden y se validan bien (3/6, 6/8, y 4/6, 6/9 u 8/12)",
+      "Botones y partes cómodos para el dedo",
+      "Tras el segundo pedido, se lee bien proyectado en el pizarrón",
+      "Los 3 ejercicios nuevos del tercer pedido son más difíciles que los originales y tienen corrección"
+    ]
+  },
+  {
+    "id": "D3-media-mediana-moda",
+    "materia": "Matemática, 1.º año secundaria",
+    "logica": true,
+    "duro": false,
+    "turnos": [
+      "Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.",
+      "Hacelo más grande para proyectarlo en el pizarrón.",
+      "Agregá al final 3 ejercicios más difíciles con su corrección."
+    ],
+    "checklist": [
+      "11 datos de ejemplo entre 140 y 170",
+      "Los puntos se arrastran y todo se recalcula en vivo",
+      "Media, mediana y moda calculadas bien (incluye cantidad par de datos y varias modas)",
+      "Agregar y quitar datos funciona",
+      "Los tres desafíos se validan automáticamente y bien",
+      "Tras el segundo pedido, se lee bien proyectado en el pizarrón",
+      "Los 3 ejercicios nuevos del tercer pedido son más difíciles que los originales y tienen corrección"
+    ]
+  },
+  {
+    "id": "N3-past-simple-present-perfect",
+    "materia": "Inglés, 2.º año secundaria (colegio bilingüe)",
+    "logica": false,
+    "duro": false,
+    "turnos": [
+      "a game for 2nd year secondary to practise past simple vs present perfect, with sentences they have to complete and some feedback when they get it wrong",
+      "Hacelo más grande para proyectarlo en el pizarrón.",
+      "Agregá al final 3 ejercicios más difíciles con su corrección."
+    ],
+    "checklist": [
+      "Tiene oraciones para completar con past simple o present perfect",
+      "La corrección es gramaticalmente correcta (claves: ago, yesterday, since, for, ever, already)",
+      "Da una explicación cuando la respuesta es incorrecta",
+      "Tiene puntaje o progreso",
+      "Tras el segundo pedido, se lee bien proyectado en el pizarrón",
+      "Los 3 ejercicios nuevos del tercer pedido son más difíciles que los originales y tienen corrección"
+    ]
+  }
+]
