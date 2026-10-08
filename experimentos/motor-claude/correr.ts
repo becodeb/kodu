@@ -512,6 +512,27 @@ async function capturarScreenshots(
 // Un caso × repetición: proyecto nuevo, 3 turnos en el MISMO chat.
 // ─────────────────────────────────────────────────────────────
 
+/**
+ * T5 (motor-claude, revisor visual): el verificador corre DESPUÉS de que
+ * "Enviar" ya reapareció — `iniciarVerificacion`, del lado del cliente, es
+ * `void` a propósito (Workspace.tsx) — así que su `AiTrace`/`TokenUsage`
+ * NUNCA está adentro de la ventana de 300ms que ya esperaba este runner.
+ * `null` = no corrió (motor sin `isVerifier`, o este turno no calificaba —
+ * `decidirTipoVerificacion`/la heurística de "cambio mínimo" de
+ * Workspace.tsx) o no se pudo confirmar dentro de `ESPERA_REVISOR_MS`.
+ */
+interface ResumenRevisor {
+  segundos: number;
+  problemas: number | null;
+  usoVision: boolean | null;
+  /** El HTML del proyecto cambió entre el snapshot de este turno y el fin
+   *  de la espera del revisor — evidencia de que el arreglo automático
+   *  (T5, "una corrección + un self-test, nunca más") de verdad se aplicó. */
+  corrigioHtml: boolean;
+  tokens: { promptTokens: number; cachedInputTokens: number; cacheWriteTokens: number; completionTokens: number; llamadas: number };
+  costUsd: number | null;
+}
+
 interface ResumenTurno {
   numero: 1 | 2 | 3;
   mensaje: string;
@@ -523,6 +544,9 @@ interface ResumenTurno {
   avisoFinal: boolean;
   tokens: { promptTokens: number; cachedInputTokens: number; cacheWriteTokens: number; completionTokens: number; llamadas: number };
   costUsd: number | null;
+  /** T5: aparte de `costUsd`/`tokens` de arriba (que son SÓLO de la
+   *  generación/autocorrección de este turno) — ver `ResumenRevisor`. */
+  revisor: ResumenRevisor | null;
 }
 
 interface ResumenCaso {
@@ -544,6 +568,84 @@ interface ResumenCaso {
   finISO: string;
   turnos: ResumenTurno[];
   costoTotalUsd: number | null;
+}
+
+/** T5: hasta cuánto se espera a que el `AiTrace` del revisor visual
+ *  aparezca para ESTE proyecto antes de dar "no corrió" — generoso contra
+ *  el presupuesto de ~25s que pide motor-claude.md T5 (margen para la
+ *  pasada de 150s de tope del endpoint, aunque en la práctica con "low" y
+ *  un motor Haiku debería ser mucho más rápida), nunca tan largo como para
+ *  trabar el runner si de verdad no corrió (motor sin `isVerifier`, turno
+ *  sin cambio estructural). */
+const ESPERA_REVISOR_MS = 40_000;
+const INTERVALO_POLL_REVISOR_MS = 500;
+
+/**
+ * T5 (motor-claude, revisor visual): espera a que aparezca una fila nueva
+ * de `AiTrace` con `turnKind: 'VERIFICATION'` para `projectId` (más allá de
+ * `trazasVistas`), y junta el `TokenUsage` que se generó desde
+ * `filasVistas` (el revisor Y, si corrigió algo, la corrección — las dos
+ * cuentan como "costo del revisor" para este resumen, nunca como costo de
+ * generación del turno). Devuelve `null` sin tirar si no aparece nada
+ * dentro de `ESPERA_REVISOR_MS` — eso es "no corrió", no un error.
+ *
+ * Avanza `filasVistas` (por referencia, vía el valor devuelto) hasta el
+ * total de filas de `TokenUsage` en ese momento, para que el PRÓXIMO turno
+ * no vuelva a contar esas filas como su propia generación.
+ */
+async function esperarRevisor(
+  projectId: string,
+  trazasVistas: number,
+  filasVistas: number,
+  htmlAntes: string,
+): Promise<{ resumen: ResumenRevisor | null; trazasVistas: number; filasVistas: number }> {
+  const arranque = Date.now();
+
+  for (;;) {
+    const trazas = await prisma.aiTrace.findMany({
+      where: { projectId, turnKind: 'VERIFICATION' },
+      orderBy: { createdAt: 'asc' },
+      select: { durationMs: true, verifierFindings: true, createdAt: true },
+    });
+
+    if (trazas.length > trazasVistas) {
+      const traza = trazas[trazas.length - 1]!;
+      const filasUso = await prisma.tokenUsage.findMany({ where: { projectId }, orderBy: { createdAt: 'asc' } });
+      const filasRevisor = filasUso.slice(filasVistas);
+
+      const promptTokens = filasRevisor.reduce((total, f) => total + f.promptTokens, 0);
+      const cachedInputTokens = filasRevisor.reduce((total, f) => total + f.cachedInputTokens, 0);
+      const completionTokens = filasRevisor.reduce((total, f) => total + f.completionTokens, 0);
+      const algunaSinCosto = filasRevisor.some((f) => f.costUsd === null);
+      const costUsd =
+        filasRevisor.length === 0 || algunaSinCosto ? null : filasRevisor.reduce((total, f) => total + Number(f.costUsd), 0);
+      const cacheWriteTokens = await sumaCacheWriteTokensPorIds(filasRevisor.map((f) => f.id));
+
+      const filaProyecto = await prisma.project.findUniqueOrThrow({ where: { id: projectId }, select: { currentHtml: true } });
+
+      return {
+        resumen: {
+          // Cuánto tardó ESTE polling en ver la fila nueva — aproxima bien
+          // el tiempo de pared del revisor, porque arranca apenas termina
+          // el turno (mismo punto que el runner ya usaba para medir
+          // `segundos` de generación).
+          segundos: (Date.now() - arranque) / 1000,
+          problemas: traza.verifierFindings,
+          usoVision: null, // el endpoint no persiste esto en AiTrace — ver la nota del smoke test en motor-claude.md.
+          corrigioHtml: filaProyecto.currentHtml !== htmlAntes,
+          tokens: { promptTokens, cachedInputTokens, cacheWriteTokens, completionTokens, llamadas: filasRevisor.length },
+          costUsd,
+        },
+        trazasVistas: trazas.length,
+        filasVistas: filasUso.length,
+      };
+    }
+
+    if (Date.now() - arranque > ESPERA_REVISOR_MS) {
+      return { resumen: null, trazasVistas, filasVistas };
+    }
+    await new Promise((resolve) => setTimeout(resolve, INTERVALO_POLL_REVISOR_MS));
+  }
 }
 
 async function correrUnCaso(
@@ -571,6 +673,30 @@ async function correrUnCaso(
     erroresPorTurno[turnoActual - 1]!.push(String(error.message ?? error).slice(0, 500));
   });
 
+  // T5 (motor-claude, revisor visual): `iniciarVerificacion` (Workspace.tsx)
+  // es `void` — este runner no puede "esperar" la llamada desde el lado del
+  // navegador, pero SÍ puede escuchar la respuesta real de
+  // `POST /api/chat/verificar` para saber si usó visión de verdad
+  // (`usoVision`), en el mismo orden en que el cliente la pidió — a lo
+  // sumo una por turno que calificó. `esperarRevisor` combina esto con el
+  // `AiTrace`/`TokenUsage` de la base.
+  const respuestasVerificador: Array<{ usoVision: boolean; problemas: number }> = [];
+  page.on('response', (res) => {
+    if (res.request().method() !== 'POST' || !res.url().endsWith('/api/chat/verificar')) return;
+    res
+      .json()
+      .then((data: unknown) => {
+        const d = data as Record<string, unknown>;
+        if (d?.estado === 'ok') {
+          respuestasVerificador.push({
+            usoVision: d.usoVision === true,
+            problemas: Array.isArray(d.problemas) ? d.problemas.length : 0,
+          });
+        }
+      })
+      .catch(() => {}); // respuesta no-JSON o conexión cortada: sin esto no hay nada que sumar.
+  });
+
   try {
     await iniciarSesionNavegador(page, { email: DOCENTE_EMAIL, password: DOCENTE_PASSWORD });
 
@@ -590,6 +716,7 @@ async function correrUnCaso(
     await page.goto(`${BASE_URL}/app/project/${project.id}`, { waitUntil: 'load', timeout: 120_000 });
 
     let filasVistas = 0;
+    let trazasVistas = 0;
     const turnos: ResumenTurno[] = [];
 
     for (let i = 0; i < caso.turnos.length; i++) {
@@ -624,6 +751,19 @@ async function correrUnCaso(
       await writeFile(rutaHtml, html, 'utf8');
       await capturarScreenshots(browser, rutaHtml, path.join(carpetaCaso, `turno-${turnoActual}`));
 
+      // T5: se espera (best-effort, ver `esperarRevisor`) a que el revisor
+      // visual termine SU parte — nunca bloquea el turno en sí (ya terminó,
+      // "Enviar" ya volvió), sólo retrasa cuándo este runner pasa al
+      // PRÓXIMO turno, para no mezclar el costo del revisor con el de la
+      // próxima generación.
+      const espera = await esperarRevisor(project.id, trazasVistas, filasVistas, html);
+      trazasVistas = espera.trazasVistas;
+      filasVistas = espera.filasVistas;
+      const respuestaVerificador = espera.resumen ? respuestasVerificador.shift() ?? null : null;
+      const revisor: ResumenRevisor | null = espera.resumen
+        ? { ...espera.resumen, usoVision: respuestaVerificador?.usoVision ?? null }
+        : null;
+
       turnos.push({
         numero: turnoActual as 1 | 2 | 3,
         mensaje,
@@ -635,6 +775,7 @@ async function correrUnCaso(
         avisoFinal,
         tokens: { promptTokens, cachedInputTokens, cacheWriteTokens, completionTokens, llamadas: filasTurno.length },
         costUsd,
+        revisor,
       });
 
       console.log(
@@ -642,10 +783,22 @@ async function correrUnCaso(
           `${erroresPorTurno[i]!.length} error(es) consola${rondasCorreccion > 0 ? `, ${rondasCorreccion} corrección(es)` : ''}` +
           `${avisoFinal ? ' — ⚠ aviso final' : ''}`,
       );
+      if (revisor) {
+        console.log(
+          `    ↳ revisor: ${revisor.segundos.toFixed(1)}s, visión=${revisor.usoVision ?? 'desconocido'}, ` +
+            `${revisor.problemas ?? '?'} problema(s), ${revisor.corrigioHtml ? 'corrigió el HTML' : 'sin corrección'}, ` +
+            `${revisor.costUsd !== null ? `USD ${revisor.costUsd.toFixed(4)}` : 'sin precio'}`,
+        );
+      }
     }
 
-    const algunTurnoSinCosto = turnos.some((t) => t.costUsd === null);
-    const costoTotalUsd = algunTurnoSinCosto ? null : turnos.reduce((total, t) => total + (t.costUsd ?? 0), 0);
+    // T5: `costoTotalUsd` (lo que entra al ledger y al guardia de
+    // presupuesto) incluye el revisor visual cuando corrió — el ledger
+    // tiene que reflejar el gasto REAL de la cuenta, generación + revisor.
+    const algunTurnoSinCosto = turnos.some((t) => t.costUsd === null || (t.revisor && t.revisor.costUsd === null));
+    const costoTotalUsd = algunTurnoSinCosto
+      ? null
+      : turnos.reduce((total, t) => total + (t.costUsd ?? 0) + (t.revisor?.costUsd ?? 0), 0);
 
     return {
       modo: 'motor-claude',
