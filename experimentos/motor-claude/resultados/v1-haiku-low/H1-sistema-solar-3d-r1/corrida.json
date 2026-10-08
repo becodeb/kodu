@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H1-sistema-solar-3d",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 6.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v1-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "e1ea5ce7-2898-4ffd-9152-6a9d160da819",
+  "asesor": null,
+  "projectId": "aec81b1e-0326-46be-ad28-22fe4cadd90f",
+  "inicioISO": "2026-10-08T20:06:59.491Z",
+  "finISO": "2026-10-08T20:08:16.192Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Quiero un sistema solar en 3D para mis alumnos de 6° grado. Que se pueda girar con el mouse, que los planetas orbiten alrededor del sol y que al tocar un planeta aparezca un dato curioso.",
+      "segundos": 28.324,
+      "htmlChars": 79905,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8399,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 7271,
+        "completionTokens": 5024,
+        "llamadas": 2
+      },
+      "costUsd": 0.003533675
+    },
+    {
+      "numero": 2,
+      "mensaje": "Está muy bueno, pero hacelo más grande para proyectarlo en el pizarrón: que las letras se lean desde el fondo del aula.",
+      "segundos": 10.819,
+      "htmlChars": 79918,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 13590,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 7538,
+        "completionTokens": 498,
+        "llamadas": 1
+      },
+      "costUsd": 0.00179645
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá un modo desafío: el juego nombra un planeta y los chicos lo tienen que tocar. Que cuente los aciertos.",
+      "segundos": 14.919,
+      "htmlChars": 82824,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 13657,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2005,
+        "llamadas": 1
+      },
+      "costUsd": 0.00168978
+    }
+  ],
+  "costoTotalUsd": 0.007019905
+}

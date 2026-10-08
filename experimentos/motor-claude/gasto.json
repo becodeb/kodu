@@ -1,0 +1,206 @@
+[
+  {
+    "etiqueta": "piloto",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.010957979999999999,
+    "timestamp": "2026-10-08T19:34:08.401Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0057874400000000005,
+    "timestamp": "2026-10-08T19:35:57.160Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0046529399999999995,
+    "timestamp": "2026-10-08T19:36:57.983Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00729914,
+    "timestamp": "2026-10-08T19:38:08.944Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01395294,
+    "timestamp": "2026-10-08T19:40:19.861Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00822052,
+    "timestamp": "2026-10-08T19:41:45.752Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00956686,
+    "timestamp": "2026-10-08T19:43:31.262Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0068378399999999995,
+    "timestamp": "2026-10-08T19:44:56.690Z"
+  },
+  {
+    "etiqueta": "base-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.005100309999999999,
+    "timestamp": "2026-10-08T19:46:03.149Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.007019905,
+    "timestamp": "2026-10-08T20:08:16.279Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00450345,
+    "timestamp": "2026-10-08T20:09:17.554Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.010538775,
+    "timestamp": "2026-10-08T20:10:32.405Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00623907,
+    "timestamp": "2026-10-08T20:11:49.398Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00474957,
+    "timestamp": "2026-10-08T20:12:39.557Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0102207,
+    "timestamp": "2026-10-08T20:14:27.636Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01196892,
+    "timestamp": "2026-10-08T20:16:37.945Z"
+  },
+  {
+    "etiqueta": "v1-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0061992,
+    "timestamp": "2026-10-08T20:17:37.011Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00541047,
+    "timestamp": "2026-10-08T20:19:03.298Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.012527050000000001,
+    "timestamp": "2026-10-08T20:22:26.181Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.013065195,
+    "timestamp": "2026-10-08T20:24:10.909Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01178394,
+    "timestamp": "2026-10-08T20:25:55.315Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01254115,
+    "timestamp": "2026-10-08T20:27:59.084Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00476997,
+    "timestamp": "2026-10-08T20:28:57.525Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00801277,
+    "timestamp": "2026-10-08T20:30:28.879Z"
+  },
+  {
+    "etiqueta": "v1-haiku-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00490085,
+    "timestamp": "2026-10-08T20:31:20.959Z"
+  },
+  {
+    "etiqueta": "debug-corr-1",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.008279285,
+    "timestamp": "2026-10-08T20:39:38.820Z"
+  },
+  {
+    "etiqueta": "debug-corr-2",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.005948215,
+    "timestamp": "2026-10-08T20:41:55.719Z"
+  },
+  {
+    "etiqueta": "debug-corr-3",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0048525700000000005,
+    "timestamp": "2026-10-08T20:43:12.950Z"
+  },
+  {
+    "etiqueta": "debug-corr-3",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00509684,
+    "timestamp": "2026-10-08T20:44:32.880Z"
+  },
+  {
+    "etiqueta": "debug-corr-4",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00523467,
+    "timestamp": "2026-10-08T20:45:58.683Z"
+  },
+  {
+    "etiqueta": "debug-corr-4",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.005528270000000001,
+    "timestamp": "2026-10-08T20:47:05.418Z"
+  },
+  {
+    "etiqueta": "debug-corr-4",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.005786369999999999,
+    "timestamp": "2026-10-08T20:48:17.927Z"
+  },
+  {
+    "etiqueta": "final-corr",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.007260805,
+    "timestamp": "2026-10-08T20:58:43.188Z"
+  },
+  {
+    "etiqueta": "final-corr",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.006033070000000001,
+    "timestamp": "2026-10-08T21:00:04.364Z"
+  }
+]

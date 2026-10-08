@@ -1,0 +1,23 @@
+{
+  "etiqueta": "debug-corr-4",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-08T20:49:48.369Z",
+  "casos": 2,
+  "corridas": 3,
+  "costoTotalUsd": 0.01654931,
+  "segundosTotales": 170.598,
+  "porCaso": {
+    "D1-fracciones-equivalentes": {
+      "corridas": 1,
+      "costoUsd": 0.005786369999999999,
+      "segundosPromedio": 60.513000000000005
+    },
+    "H4-plano-inclinado": {
+      "corridas": 2,
+      "costoUsd": 0.010762940000000002,
+      "segundosPromedio": 55.042500000000004
+    }
+  }
+}

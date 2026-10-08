@@ -1,0 +1,76 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H3-juego-fracciones",
+  "repeticion": 1,
+  "materia": "Matemática, 5.º grado",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v1-haiku-medium",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "modelId": "1324bd65-65e7-4c12-b356-15aa2e54e3b7",
+  "asesor": null,
+  "projectId": "8cb79f4b-d5db-4493-9e22-a3893dc52d5f",
+  "inicioISO": "2026-10-08T20:22:26.186Z",
+  "finISO": "2026-10-08T20:24:10.862Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Armame un juego de fracciones para 5° grado con niveles: en cada nivel aparece una pizza o una torta y tienen que elegir la fracción que representa la parte pintada. Que tenga puntaje y que se ponga más difícil.",
+      "segundos": 45.745,
+      "htmlChars": 83474,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 38246,
+        "cachedInputTokens": 22347,
+        "cacheWriteTokens": 0,
+        "completionTokens": 7498,
+        "llamadas": 4
+      },
+      "costUsd": 0.0055623700000000005
+    },
+    {
+      "numero": 2,
+      "mensaje": "Agregá un nivel final con fracciones mayores que uno (por ejemplo 5/4), con dos pizzas.",
+      "segundos": 24.936,
+      "htmlChars": 84870,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 46144,
+        "cachedInputTokens": 22614,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2156,
+        "llamadas": 3
+      },
+      "costUsd": 0.0036571399999999997
+    },
+    {
+      "numero": 3,
+      "mensaje": "Que guarde el mejor puntaje y festeje cuando alguien lo supera.",
+      "segundos": 22.266,
+      "htmlChars": 84870,
+      "consoleErrors": [
+        "mejorPuntaje is not defined",
+        "mejorPuntaje is not defined"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 47654,
+        "cachedInputTokens": 15076,
+        "cacheWriteTokens": 7745,
+        "completionTokens": 487,
+        "llamadas": 3
+      },
+      "costUsd": 0.0038456849999999997
+    }
+  ],
+  "costoTotalUsd": 0.013065195
+}

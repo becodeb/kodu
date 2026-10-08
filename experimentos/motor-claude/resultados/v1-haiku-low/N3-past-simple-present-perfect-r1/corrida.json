@@ -1,0 +1,89 @@
+{
+  "modo": "motor-claude",
+  "casoId": "N3-past-simple-present-perfect",
+  "repeticion": 1,
+  "materia": "Inglés, 2.º año secundaria (colegio bilingüe)",
+  "logica": false,
+  "duro": false,
+  "etiqueta": "v1-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "e1ea5ce7-2898-4ffd-9152-6a9d160da819",
+  "asesor": null,
+  "projectId": "54e422c7-8d09-4f89-aad0-6c1c048e8a16",
+  "inicioISO": "2026-10-08T20:16:37.948Z",
+  "finISO": "2026-10-08T20:17:36.958Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "a game for 2nd year secondary to practise past simple vs present perfect, with sentences they have to complete and some feedback when they get it wrong",
+      "segundos": 23.937,
+      "htmlChars": 79608,
+      "consoleErrors": [
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set."
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8448,
+        "cachedInputTokens": 7271,
+        "cacheWriteTokens": 0,
+        "completionTokens": 4498,
+        "llamadas": 2
+      },
+      "costUsd": 0.00243941
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 8.762,
+      "htmlChars": 79633,
+      "consoleErrors": [
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set."
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 12982,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1477,
+        "llamadas": 1
+      },
+      "costUsd": 0.00135828
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 14.575,
+      "htmlChars": 80348,
+      "consoleErrors": [
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+        "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set."
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 39679,
+        "cachedInputTokens": 22821,
+        "cacheWriteTokens": 0,
+        "completionTokens": 975,
+        "llamadas": 3
+      },
+      "costUsd": 0.00240151
+    }
+  ],
+  "costoTotalUsd": 0.0061992
+}

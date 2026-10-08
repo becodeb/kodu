@@ -1,0 +1,18 @@
+{
+  "etiqueta": "piloto",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-08T19:34:08.502Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.010957979999999999,
+  "segundosTotales": 105.635,
+  "porCaso": {
+    "D1-fracciones-equivalentes": {
+      "corridas": 1,
+      "costoUsd": 0.010957979999999999,
+      "segundosPromedio": 105.635
+    }
+  }
+}

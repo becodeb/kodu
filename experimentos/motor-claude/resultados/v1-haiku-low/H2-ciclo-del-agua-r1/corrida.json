@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H2-ciclo-del-agua",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 4.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v1-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "e1ea5ce7-2898-4ffd-9152-6a9d160da819",
+  "asesor": null,
+  "projectId": "50dccfd9-268f-4bcb-8436-4c35baae3c10",
+  "inicioISO": "2026-10-08T20:08:16.284Z",
+  "finISO": "2026-10-08T20:09:17.498Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Necesito una animación del ciclo del agua para 4° grado: evaporación, condensación, precipitación y escurrimiento, con un texto corto que explique cada etapa mientras pasa.",
+      "segundos": 30.374,
+      "htmlChars": 76519,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 20125,
+        "cachedInputTokens": 14809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 3679,
+        "llamadas": 3
+      },
+      "costUsd": 0.00251919
+    },
+    {
+      "numero": 2,
+      "mensaje": "Que se pueda pausar y avanzar etapa por etapa con botones, así lo voy explicando.",
+      "segundos": 7.606,
+      "htmlChars": 77110,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 11975,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 524,
+        "llamadas": 1
+      },
+      "costUsd": 0.00078108
+    },
+    {
+      "numero": 3,
+      "mensaje": "Al final agregá 3 preguntas de opción múltiple para repasar.",
+      "segundos": 11.574,
+      "htmlChars": 79055,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 12296,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1304,
+        "llamadas": 1
+      },
+      "costUsd": 0.00120318
+    }
+  ],
+  "costoTotalUsd": 0.00450345
+}

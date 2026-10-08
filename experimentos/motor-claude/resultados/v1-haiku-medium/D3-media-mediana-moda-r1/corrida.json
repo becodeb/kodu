@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "D3-media-mediana-moda",
+  "repeticion": 1,
+  "materia": "Matemática, 1.º año secundaria",
+  "logica": true,
+  "duro": false,
+  "etiqueta": "v1-haiku-medium",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "modelId": "1324bd65-65e7-4c12-b356-15aa2e54e3b7",
+  "asesor": null,
+  "projectId": "447cdf57-4c99-448b-baa9-d422e0632b0e",
+  "inicioISO": "2026-10-08T20:28:57.526Z",
+  "finISO": "2026-10-08T20:30:28.827Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.",
+      "segundos": 48.842,
+      "htmlChars": 87364,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8928,
+        "cachedInputTokens": 7271,
+        "cacheWriteTokens": 0,
+        "completionTokens": 8062,
+        "llamadas": 2
+      },
+      "costUsd": 0.00426941
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 14.319,
+      "htmlChars": 87410,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 16740,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1902,
+        "llamadas": 1
+      },
+      "costUsd": 0.00194658
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 16.21,
+      "htmlChars": 90098,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 16807,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1589,
+        "llamadas": 1
+      },
+      "costUsd": 0.00179678
+    }
+  ],
+  "costoTotalUsd": 0.00801277
+}

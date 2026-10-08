@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "N3-past-simple-present-perfect",
+  "repeticion": 1,
+  "materia": "Inglés, 2.º año secundaria (colegio bilingüe)",
+  "logica": false,
+  "duro": false,
+  "etiqueta": "base-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "b859760a-c977-4f98-a874-249374d4bac7",
+  "asesor": null,
+  "projectId": "6b5fead4-0a58-4f48-bd79-fcdfb8c4bd3c",
+  "inicioISO": "2026-10-08T19:44:56.692Z",
+  "finISO": "2026-10-08T19:46:03.101Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "a game for 2nd year secondary to practise past simple vs present perfect, with sentences they have to complete and some feedback when they get it wrong",
+      "segundos": 22.946,
+      "htmlChars": 73291,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8136,
+        "cachedInputTokens": 6940,
+        "cacheWriteTokens": 0,
+        "completionTokens": 3769,
+        "llamadas": 2
+      },
+      "costUsd": 0.0020735
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 20.465,
+      "htmlChars": 73486,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 23481,
+        "cachedInputTokens": 14414,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1842,
+        "llamadas": 2
+      },
+      "costUsd": 0.00197184
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 11.061,
+      "htmlChars": 74776,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 12091,
+        "cachedInputTokens": 7207,
+        "cacheWriteTokens": 0,
+        "completionTokens": 989,
+        "llamadas": 1
+      },
+      "costUsd": 0.00105497
+    }
+  ],
+  "costoTotalUsd": 0.005100309999999999
+}

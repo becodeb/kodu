@@ -1,0 +1,53 @@
+{
+  "etiqueta": "v1-haiku-medium",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "asesor": null,
+  "generadoEn": "2026-10-08T20:31:21.023Z",
+  "casos": 8,
+  "corridas": 8,
+  "costoTotalUsd": 0.07301139499999999,
+  "segundosTotales": 714.855,
+  "porCaso": {
+    "D1-fracciones-equivalentes": {
+      "corridas": 1,
+      "costoUsd": 0.00476997,
+      "segundosPromedio": 46.211
+    },
+    "D3-media-mediana-moda": {
+      "corridas": 1,
+      "costoUsd": 0.00801277,
+      "segundosPromedio": 79.37100000000001
+    },
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.00541047,
+      "segundosPromedio": 60.098
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.012527050000000001,
+      "segundosPromedio": 191.342
+    },
+    "H3-juego-fracciones": {
+      "corridas": 1,
+      "costoUsd": 0.013065195,
+      "segundosPromedio": 92.947
+    },
+    "H4-plano-inclinado": {
+      "corridas": 1,
+      "costoUsd": 0.01178394,
+      "segundosPromedio": 92.622
+    },
+    "H5-sorprendeme": {
+      "corridas": 1,
+      "costoUsd": 0.01254115,
+      "segundosPromedio": 112.09200000000001
+    },
+    "N3-past-simple-present-perfect": {
+      "corridas": 1,
+      "costoUsd": 0.00490085,
+      "segundosPromedio": 40.172000000000004
+    }
+  }
+}

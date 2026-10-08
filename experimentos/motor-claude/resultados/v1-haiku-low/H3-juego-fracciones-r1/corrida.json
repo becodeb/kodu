@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H3-juego-fracciones",
+  "repeticion": 1,
+  "materia": "Matemática, 5.º grado",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v1-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "e1ea5ce7-2898-4ffd-9152-6a9d160da819",
+  "asesor": null,
+  "projectId": "6150560d-84ec-4210-bcac-1f2e1758f33c",
+  "inicioISO": "2026-10-08T20:09:17.557Z",
+  "finISO": "2026-10-08T20:10:32.355Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Armame un juego de fracciones para 5° grado con niveles: en cada nivel aparece una pizza o una torta y tienen que elegir la fracción que representa la parte pintada. Que tenga puntaje y que se ponga más difícil.",
+      "segundos": 33.121,
+      "htmlChars": 81041,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 22864,
+        "cachedInputTokens": 7271,
+        "cacheWriteTokens": 7745,
+        "completionTokens": 5785,
+        "llamadas": 3
+      },
+      "costUsd": 0.004718135
+    },
+    {
+      "numero": 2,
+      "mensaje": "Agregá un nivel final con fracciones mayores que uno (por ejemplo 5/4), con dos pizzas.",
+      "segundos": 18.884,
+      "htmlChars": 82868,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 44604,
+        "cachedInputTokens": 22821,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2119,
+        "llamadas": 3
+      },
+      "costUsd": 0.00346601
+    },
+    {
+      "numero": 3,
+      "mensaje": "Que guarde el mejor puntaje y festeje cuando alguien lo supera.",
+      "segundos": 11.047,
+      "htmlChars": 83589,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 31111,
+        "cachedInputTokens": 15283,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1238,
+        "llamadas": 2
+      },
+      "costUsd": 0.00235463
+    }
+  ],
+  "costoTotalUsd": 0.010538775
+}

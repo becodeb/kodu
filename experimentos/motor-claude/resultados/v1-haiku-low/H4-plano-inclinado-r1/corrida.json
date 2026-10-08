@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H4-plano-inclinado",
+  "repeticion": 1,
+  "materia": "Física, 3.º año secundario",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v1-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "e1ea5ce7-2898-4ffd-9152-6a9d160da819",
+  "asesor": null,
+  "projectId": "a5b22c21-a521-4404-92bf-db9de3925d6e",
+  "inicioISO": "2026-10-08T20:10:32.408Z",
+  "finISO": "2026-10-08T20:11:49.347Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Simulación de un plano inclinado para 3° año de secundaria: que puedan cambiar el ángulo, la masa y el rozamiento, y vean las fuerzas con flechas y un gráfico de la velocidad en el tiempo.",
+      "segundos": 35.765,
+      "htmlChars": 81957,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8576,
+        "cachedInputTokens": 7271,
+        "cacheWriteTokens": 0,
+        "completionTokens": 6162,
+        "llamadas": 2
+      },
+      "costUsd": 0.00328421
+    },
+    {
+      "numero": 2,
+      "mensaje": "Las flechas no se distinguen entre sí: ponele un color a cada fuerza y una leyenda.",
+      "segundos": 15.272,
+      "htmlChars": 83206,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14720,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1646,
+        "llamadas": 1
+      },
+      "costUsd": 0.00161658
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá un desafío: que encuentren el ángulo máximo para que el bloque no se deslice con el rozamiento que elijan.",
+      "segundos": 13.831,
+      "htmlChars": 84269,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 15417,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 950,
+        "llamadas": 1
+      },
+      "costUsd": 0.00133828
+    }
+  ],
+  "costoTotalUsd": 0.00623907
+}

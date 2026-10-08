@@ -1,0 +1,73 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H5-sorprendeme",
+  "repeticion": 1,
+  "materia": "Ciencias Sociales, 5.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v1-haiku-medium",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "modelId": "1324bd65-65e7-4c12-b356-15aa2e54e3b7",
+  "asesor": null,
+  "projectId": "550392b3-8ddd-4a94-9e07-f29cd4dff8c2",
+  "inicioISO": "2026-10-08T20:25:55.317Z",
+  "finISO": "2026-10-08T20:27:59.038Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Tengo que dar la Revolución de Mayo en 5° grado y quiero algo distinto que los enganche, no un texto. Sorprendeme.",
+      "segundos": 54.668,
+      "htmlChars": 86461,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 40303,
+        "cachedInputTokens": 22347,
+        "cacheWriteTokens": 0,
+        "completionTokens": 7953,
+        "llamadas": 4
+      },
+      "costUsd": 0.00599557
+    },
+    {
+      "numero": 2,
+      "mensaje": "Me encanta. ¿Podés hacerlo más corto? Tengo 15 minutos de clase.",
+      "segundos": 28.661,
+      "htmlChars": 87012,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 48278,
+        "cachedInputTokens": 22614,
+        "cacheWriteTokens": 0,
+        "completionTokens": 603,
+        "llamadas": 3
+      },
+      "costUsd": 0.0030940399999999997
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final una consigna para que trabajen en parejas.",
+      "segundos": 28.763,
+      "htmlChars": 87319,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 49073,
+        "cachedInputTokens": 22614,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1159,
+        "llamadas": 3
+      },
+      "costUsd": 0.0034515399999999995
+    }
+  ],
+  "costoTotalUsd": 0.01254115
+}
