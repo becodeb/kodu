@@ -1,0 +1,127 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H2-ciclo-del-agua",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 4.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v3-fix-espera",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "c0d375c5-c27b-4366-8f56-4515020617d7",
+  "asesor": null,
+  "projectId": "ba5a8384-34a3-4382-98da-db0ffd71c78c",
+  "inicioISO": "2026-10-08T22:05:51.963Z",
+  "finISO": "2026-10-08T22:09:47.323Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Necesito una animación del ciclo del agua para 4° grado: evaporación, condensación, precipitación y escurrimiento, con un texto corto que explique cada etapa mientras pasa.",
+      "segundos": 42.624,
+      "htmlChars": 79958,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 22312,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 15016,
+        "completionTokens": 5337,
+        "llamadas": 3
+      },
+      "costUsd": 0.0052751,
+      "revisor": {
+        "segundos": 35.215,
+        "problemas": 5,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 8323,
+          "cachedInputTokens": 3085,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3426,
+          "llamadas": 1
+        },
+        "costUsd": 0.00226765
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Que se pueda pausar y avanzar etapa por etapa con botones, así lo voy explicando.",
+      "segundos": 34.243,
+      "htmlChars": 81166,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 42120,
+        "cachedInputTokens": 23028,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1830,
+        "llamadas": 3
+      },
+      "costUsd": 0.00305448,
+      "revisor": {
+        "segundos": 32.205,
+        "problemas": 3,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 8900,
+          "cachedInputTokens": 3085,
+          "cacheWriteTokens": 0,
+          "completionTokens": 2938,
+          "llamadas": 1
+        },
+        "costUsd": 0.00208135
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Al final agregá 3 preguntas de opción múltiple para repasar.",
+      "segundos": 42.31,
+      "htmlChars": 84434,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 44776,
+        "cachedInputTokens": 22821,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2331,
+        "llamadas": 3
+      },
+      "costUsd": 0.00358921,
+      "revisor": {
+        "segundos": 36.194,
+        "problemas": 5,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 10384,
+          "cachedInputTokens": 3085,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3743,
+          "llamadas": 1
+        },
+        "costUsd": 0.00263225
+      }
+    }
+  ],
+  "costoTotalUsd": 0.018900039999999996
+}

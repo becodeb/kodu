@@ -1,0 +1,93 @@
+{
+  "modo": "motor-claude",
+  "casoId": "D3-media-mediana-moda",
+  "repeticion": 1,
+  "materia": "Matemática, 1.º año secundaria",
+  "logica": true,
+  "duro": false,
+  "etiqueta": "smoke-revisor",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "30b96639-bdce-408c-87d1-a79798cdde39",
+  "asesor": null,
+  "projectId": "c65848be-e349-4d32-9348-eda71ef8dc4a",
+  "inicioISO": "2026-10-08T21:32:53.090Z",
+  "finISO": "2026-10-08T21:35:35.370Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.",
+      "segundos": 44.953,
+      "htmlChars": 84556,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8907,
+        "cachedInputTokens": 7271,
+        "cacheWriteTokens": 0,
+        "completionTokens": 7043,
+        "llamadas": 2
+      },
+      "costUsd": 0.00375781,
+      "revisor": {
+        "segundos": 11.569,
+        "problemas": 4,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 9637,
+          "cachedInputTokens": 2560,
+          "cacheWriteTokens": 0,
+          "completionTokens": 2829,
+          "llamadas": 1
+        },
+        "costUsd": 0.0021478
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 10.344,
+      "htmlChars": 84835,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 15621,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 229,
+        "llamadas": 1
+      },
+      "costUsd": 0.00099818,
+      "revisor": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 2.979,
+      "htmlChars": 84835,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 15800,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 72,
+        "llamadas": 1
+      },
+      "costUsd": 0.00093758,
+      "revisor": null
+    }
+  ],
+  "costoTotalUsd": 0.00784137
+}

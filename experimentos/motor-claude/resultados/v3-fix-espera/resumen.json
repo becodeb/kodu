@@ -1,0 +1,18 @@
+{
+  "etiqueta": "v3-fix-espera",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-08T22:09:47.442Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.018900039999999996,
+  "segundosTotales": 119.177,
+  "porCaso": {
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.018900039999999996,
+      "segundosPromedio": 119.177
+    }
+  }
+}

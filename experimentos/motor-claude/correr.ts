@@ -581,6 +581,27 @@ const ESPERA_REVISOR_MS = 40_000;
 const INTERVALO_POLL_REVISOR_MS = 500;
 
 /**
+ * T4 round 3 (motor-claude): cuánto más se espera, DESPUÉS de ver la traza
+ * de `VERIFICATION`, a que aparezca la `CORRECTION` que el revisor visual
+ * dispara en silencio (`Workspace.tsx#iniciarVerificacion`, fire-and-forget
+ * respecto de `handleSend` — por diseño de T5, nunca bloquea el turno).
+ *
+ * Por qué hace falta: sin esto, `esperarRevisor` volvía apenas aparecía la
+ * traza de VERIFICATION (que `recordAiTrace` graba ANTES de que el cliente
+ * siquiera reciba la respuesta y decida llamar a la corrección) y el runner
+ * pasaba al turno SIGUIENTE de inmediato — que sí cambia
+ * `project.currentHtml` legítimamente. La corrección en vuelo, cuando por
+ * fin llegaba, se encontraba con una huella vieja y el endpoint la
+ * rechazaba con 409 ("El recurso cambió después de la autoprueba") — NO
+ * por un bug de la corrección en sí, sino porque este runner nunca le dio
+ * tiempo de terminar antes de adelantarse. Medido contra Haiku 5.5 real
+ * (etiqueta `v3-smoke`, T4 round 3): 8 de 9 turnos revisados dispararon una
+ * corrección (gravedad `alta`/`media` tras calibrar el prompt del revisor,
+ * ver `verificador.ts`) y CASI TODAS pisaron este 409 antes del fix.
+ */
+const ESPERA_CORRECCION_MS = 20_000;
+
+/**
  * T5 (motor-claude, revisor visual): espera a que aparezca una fila nueva
  * de `AiTrace` con `turnKind: 'VERIFICATION'` para `projectId` (más allá de
  * `trazasVistas`), y junta el `TokenUsage` que se generó desde
@@ -610,6 +631,34 @@ async function esperarRevisor(
 
     if (trazas.length > trazasVistas) {
       const traza = trazas[trazas.length - 1]!;
+
+      // T4 round 3: la corrección (si el revisor encontró algo accionable)
+      // todavía puede estar en vuelo acá — ver `ESPERA_CORRECCION_MS`. Se
+      // espera a que aparezca una `CORRECTION` más nueva que ESTA traza de
+      // VERIFICATION (nunca una de un turno anterior: el self-test de ESTE
+      // turno, si corrió, ya grabó la suya ANTES de que la verificación
+      // arrancara) antes de leer `project.currentHtml` y el `TokenUsage` —
+      // si no, el costo de la corrección se perdía (quedaba fuera de
+      // `filasRevisor`) Y `corrigioHtml` podía dar falso negativo contra
+      // una corrección que todavía no había terminado de escribir.
+      const arranqueCorreccion = Date.now();
+      for (;;) {
+        const huboCorreccionNueva = await prisma.aiTrace.findFirst({
+          where: { projectId, turnKind: 'CORRECTION', createdAt: { gt: traza.createdAt } },
+          select: { id: true },
+        });
+        if (huboCorreccionNueva) {
+          // `recordAiTrace` graba ANTES del `prisma.project.update` que
+          // persiste el HTML corregido (mismo orden que el turno principal)
+          // — un respiro corto para no leer `currentHtml` a mitad del
+          // `await` siguiente de ESE mismo handler.
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          break;
+        }
+        if (Date.now() - arranqueCorreccion > ESPERA_CORRECCION_MS) break;
+        await new Promise((resolve) => setTimeout(resolve, INTERVALO_POLL_REVISOR_MS));
+      }
+
       const filasUso = await prisma.tokenUsage.findMany({ where: { projectId }, orderBy: { createdAt: 'asc' } });
       const filasRevisor = filasUso.slice(filasVistas);
 

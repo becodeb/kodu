@@ -1,0 +1,110 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H2-ciclo-del-agua",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 4.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "smoke-revisor",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "30b96639-bdce-408c-87d1-a79798cdde39",
+  "asesor": null,
+  "projectId": "7853d3d5-b708-4301-adea-b3d36a2ec795",
+  "inicioISO": "2026-10-08T21:30:14.632Z",
+  "finISO": "2026-10-08T21:32:27.520Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Necesito una animación del ciclo del agua para 4° grado: evaporación, condensación, precipitación y escurrimiento, con un texto corto que explique cada etapa mientras pasa.",
+      "segundos": 37.035,
+      "htmlChars": 80533,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 35698,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 14809,
+        "completionTokens": 6108,
+        "llamadas": 4
+      },
+      "costUsd": 0.006315604999999999,
+      "revisor": {
+        "segundos": 11.587,
+        "problemas": 4,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 8118,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2560,
+          "completionTokens": 2800,
+          "llamadas": 1
+        },
+        "costUsd": 0.0022758
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Que se pueda pausar y avanzar etapa por etapa con botones, así lo voy explicando.",
+      "segundos": 17.469,
+      "htmlChars": 81333,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128",
+        "Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 41737,
+        "cachedInputTokens": 22614,
+        "cacheWriteTokens": 0,
+        "completionTokens": 811,
+        "llamadas": 3
+      },
+      "costUsd": 0.00254394,
+      "revisor": {
+        "segundos": 12.58,
+        "problemas": 4,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 8543,
+          "cachedInputTokens": 2560,
+          "cacheWriteTokens": 0,
+          "completionTokens": 2754,
+          "llamadas": 1
+        },
+        "costUsd": 0.0020009
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Al final agregá 3 preguntas de opción múltiple para repasar.",
+      "segundos": 2.408,
+      "htmlChars": 81333,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14093,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 148,
+        "llamadas": 1
+      },
+      "costUsd": 0.00080488,
+      "revisor": null
+    }
+  ],
+  "costoTotalUsd": 0.013941124999999999
+}

@@ -1,0 +1,23 @@
+{
+  "etiqueta": "smoke-revisor",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-08T21:35:35.469Z",
+  "casos": 2,
+  "corridas": 2,
+  "costoTotalUsd": 0.021782495,
+  "segundosTotales": 115.188,
+  "porCaso": {
+    "D3-media-mediana-moda": {
+      "corridas": 1,
+      "costoUsd": 0.00784137,
+      "segundosPromedio": 58.276
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.013941124999999999,
+      "segundosPromedio": 56.912
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "etiqueta": "r3-repro-pre",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-08T21:46:59.017Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.00885643,
+  "segundosTotales": 79.854,
+  "porCaso": {
+    "D3-media-mediana-moda": {
+      "corridas": 1,
+      "costoUsd": 0.00885643,
+      "segundosPromedio": 79.854
+    }
+  }
+}

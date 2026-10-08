@@ -202,5 +202,53 @@
     "motor": "claude-haiku-5-5",
     "usd": 0.006033070000000001,
     "timestamp": "2026-10-08T21:00:04.364Z"
+  },
+  {
+    "etiqueta": "smoke-revisor",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.013941124999999999,
+    "timestamp": "2026-10-08T21:32:27.551Z"
+  },
+  {
+    "etiqueta": "smoke-revisor",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00784137,
+    "timestamp": "2026-10-08T21:35:35.404Z"
+  },
+  {
+    "etiqueta": "r3-repro-pre",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.00885643,
+    "timestamp": "2026-10-08T21:46:58.951Z"
+  },
+  {
+    "etiqueta": "v3-smoke",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01916371,
+    "timestamp": "2026-10-08T21:57:30.345Z"
+  },
+  {
+    "etiqueta": "v3-smoke",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.011141795,
+    "timestamp": "2026-10-08T21:59:20.354Z"
+  },
+  {
+    "etiqueta": "v3-smoke",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0183677,
+    "timestamp": "2026-10-08T22:02:12.788Z"
+  },
+  {
+    "etiqueta": "v3-fix-espera",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.018900039999999996,
+    "timestamp": "2026-10-08T22:09:47.373Z"
+  },
+  {
+    "etiqueta": "v3-smoke",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.022481275000000002,
+    "timestamp": "2026-10-08T22:17:09.528Z"
   }
 ]

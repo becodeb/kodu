@@ -1,0 +1,18 @@
+{
+  "etiqueta": "v3-smoke",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-08T22:17:09.618Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.022481275000000002,
+  "segundosTotales": 86.567,
+  "porCaso": {
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.022481275000000002,
+      "segundosPromedio": 86.567
+    }
+  }
+}
