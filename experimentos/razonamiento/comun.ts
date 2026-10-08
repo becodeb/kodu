@@ -326,13 +326,12 @@ export const DOCENTE_PASSWORD = 'Docente.Razonamiento.2026';
 export async function asegurarDocente(prisma: PrismaClient): Promise<string> {
   const fila = await prisma.user.upsert({
     where: { email: DOCENTE_EMAIL },
-    update: { role: 'DOCENTE', primeAccess: false },
+    update: { role: 'DOCENTE' },
     create: {
       email: DOCENTE_EMAIL,
       name: 'Docente prueba razonamiento',
       role: 'DOCENTE',
       passwordHash: await hashPassword(DOCENTE_PASSWORD),
-      primeAccess: false,
     },
     select: { id: true },
   });
