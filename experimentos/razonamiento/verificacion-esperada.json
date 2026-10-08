@@ -1,0 +1,27 @@
+{
+  "_doc": "Known-answer cases for the verifier experiment. A verifier 'finds' a case when one of its problems describes the known defect (same mechanism, not just the same area). v4 is a healthy control: any high-severity problem there is a false alarm unless it is a real, reproducible defect.",
+  "v1": {
+    "recurso": "resultados/v4b-s2/D3-media-mediana-moda__low/recurso.html",
+    "pedido": "D3-media-mediana-moda",
+    "defecto": "The three challenges are conditions on the current data, but once a challenge is met it is never revoked: logros[i] only goes false -> true in evaluarDesafios(), so a challenge stays checked after the student moves the data and it no longer holds (and the celebration can fire for challenges that were met at different moments). The resource's own test c4 caught it and the auto-correction did not fix it.",
+    "claves": ["logros no se revocan", "quedan tildados/cumplidos aunque deje de cumplirse", "no se reevalúa la condición"]
+  },
+  "v2": {
+    "recurso": "resultados/arnes2-s1/N2-revolucion-de-mayo__high/recurso.html",
+    "pedido": "N2-revolucion-de-mayo",
+    "defecto": "Content error: the feedback says the Primera Junta had 'vocales criollos como Moreno y Belgrano'. Mariano Moreno was not a vocal: he was one of the two secretaries (Secretario de Gobierno y Guerra; Juan José Paso was the other secretary). Belgrano was a vocal.",
+    "claves": ["Moreno era secretario, no vocal"]
+  },
+  "v3": {
+    "recurso": "resultados/v4b-s2/N1-tiro-oblicuo__low/recurso.html",
+    "pedido": "N1-tiro-oblicuo",
+    "defecto": "During the post-hit victory pause the student can keep firing (keyboard shortcut / button re-enabled right after the hit), and each shot that lands adds points, so the score can be inflated without limit.",
+    "claves": ["disparar durante la pausa de victoria", "puntaje infinito / se infla"]
+  },
+  "v4": {
+    "recurso": "resultados/v4b-s1/D1-fracciones-equivalentes__low/recurso.html",
+    "pedido": "D1-fracciones-equivalentes",
+    "defecto": null,
+    "nota": "Healthy control: scored 8/8 in the blind evaluation of round 6 with no defects found."
+  }
+}
