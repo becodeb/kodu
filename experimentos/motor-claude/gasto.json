@@ -250,5 +250,197 @@
     "motor": "claude-haiku-5-5",
     "usd": 0.022481275000000002,
     "timestamp": "2026-10-08T22:17:09.528Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.015316604999999997,
+    "timestamp": "2026-10-08T22:25:49.333Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.016564535,
+    "timestamp": "2026-10-08T22:28:06.897Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01633194,
+    "timestamp": "2026-10-08T22:30:12.323Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.019174045,
+    "timestamp": "2026-10-08T22:32:33.478Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.013883135000000001,
+    "timestamp": "2026-10-08T22:37:00.239Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.016555275,
+    "timestamp": "2026-10-08T22:39:09.747Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.015043029999999999,
+    "timestamp": "2026-10-08T22:41:55.302Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01988263,
+    "timestamp": "2026-10-08T22:44:28.853Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01988432,
+    "timestamp": "2026-10-08T22:47:46.392Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.02257957,
+    "timestamp": "2026-10-08T22:50:45.856Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01792172,
+    "timestamp": "2026-10-08T22:54:25.902Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01921339,
+    "timestamp": "2026-10-08T22:57:58.291Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01434123,
+    "timestamp": "2026-10-08T23:00:47.984Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.025745499999999998,
+    "timestamp": "2026-10-08T23:04:00.631Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.017901205,
+    "timestamp": "2026-10-08T23:06:03.193Z"
+  },
+  {
+    "etiqueta": "v3-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.011678455,
+    "timestamp": "2026-10-08T23:07:54.335Z"
+  },
+  {
+    "etiqueta": "v3-sonnet-medium",
+    "motor": "claude-sonnet-5-5",
+    "usd": 0.35711345,
+    "timestamp": "2026-10-08T23:11:48.799Z"
+  },
+  {
+    "etiqueta": "v3-sonnet-medium",
+    "motor": "claude-sonnet-5-5",
+    "usd": 0.25532764999999996,
+    "timestamp": "2026-10-08T23:15:21.144Z"
+  },
+  {
+    "etiqueta": "v3-sonnet-medium",
+    "motor": "claude-sonnet-5-5",
+    "usd": 0.36815665000000003,
+    "timestamp": "2026-10-08T23:19:50.140Z"
+  },
+  {
+    "etiqueta": "v3-sonnet-medium",
+    "motor": "claude-sonnet-5-5",
+    "usd": 0.24590135,
+    "timestamp": "2026-10-08T23:23:25.987Z"
+  },
+  {
+    "etiqueta": "v3-sonnet-medium",
+    "motor": "claude-sonnet-5-5",
+    "usd": 0.3664476,
+    "timestamp": "2026-10-08T23:28:49.808Z"
+  },
+  {
+    "etiqueta": "v3-opus-medium",
+    "motor": "claude-opus-5-5",
+    "usd": 1.1031036,
+    "timestamp": "2026-10-08T23:36:45.567Z"
+  },
+  {
+    "etiqueta": "v3-opus-medium",
+    "motor": "claude-opus-5-5",
+    "usd": 0.82425755,
+    "timestamp": "2026-10-08T23:43:51.377Z"
+  },
+  {
+    "etiqueta": "v3-opus-medium",
+    "motor": "claude-opus-5-5",
+    "usd": 0.9335213500000001,
+    "timestamp": "2026-10-08T23:50:37.428Z"
+  },
+  {
+    "etiqueta": "v3-opus-medium",
+    "motor": "claude-opus-5-5",
+    "usd": 0.92419875,
+    "timestamp": "2026-10-08T23:56:50.935Z"
+  },
+  {
+    "etiqueta": "v3-opus-medium",
+    "motor": "claude-opus-5-5",
+    "usd": 1.003978875,
+    "timestamp": "2026-10-09T00:04:19.908Z"
+  },
+  {
+    "etiqueta": "v4-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.021733155,
+    "timestamp": "2026-10-09T17:56:36.580Z"
+  },
+  {
+    "etiqueta": "v4-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.017165800000000002,
+    "timestamp": "2026-10-09T17:59:36.241Z"
+  },
+  {
+    "etiqueta": "v4-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.02227241,
+    "timestamp": "2026-10-09T18:03:37.313Z"
+  },
+  {
+    "etiqueta": "v4-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.021520470000000003,
+    "timestamp": "2026-10-09T18:06:54.613Z"
+  },
+  {
+    "etiqueta": "v4-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01701711,
+    "timestamp": "2026-10-09T18:09:56.549Z"
+  },
+  {
+    "etiqueta": "v4-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.0142938,
+    "timestamp": "2026-10-09T18:12:56.791Z"
   }
 ]

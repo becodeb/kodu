@@ -1,0 +1,105 @@
+{
+  "modo": "motor-claude",
+  "casoId": "D1-fracciones-equivalentes",
+  "repeticion": 1,
+  "materia": "Matemática, 4.º grado",
+  "logica": true,
+  "duro": false,
+  "etiqueta": "v4-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "b4429957-c15f-46ca-957a-e116c2c66071",
+  "asesor": null,
+  "projectId": "7faab6be-22af-454c-882d-a721c75e9a04",
+  "inicioISO": "2026-10-09T18:09:56.553Z",
+  "finISO": "2026-10-09T18:12:56.758Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Para 4to grado, estamos trabajando fracciones equivalentes. Quiero dos barras de chocolate una arriba de la otra. En cada barra el alumno elige en cuántas partes dividirla (de 2 a 12) y toca las partes para pintarlas. Al costado de cada barra se ve la fracción que quedó (por ejemplo 3/4). Cuando las dos barras representan la misma cantidad aparece un mensaje de que son equivalentes y las barras se marcan en verde. Abajo, tres desafíos en orden: 1) encontrá una fracción equivalente a 1/2 con denominador 6, 2) encontrá una equivalente a 3/4 con denominador 8, 3) encontrá una equivalente a 2/3 que no tenga denominador 3. Letras grandes, colores suaves, y que funcione bien en tablet con el dedo.",
+      "segundos": 44.366,
+      "htmlChars": 82509,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Andika:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 24054,
+        "cachedInputTokens": 15611,
+        "cacheWriteTokens": 0,
+        "completionTokens": 6352,
+        "llamadas": 3
+      },
+      "costUsd": 0.00417641,
+      "revisor": {
+        "segundos": 17.09,
+        "problemas": 2,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 24220,
+          "cachedInputTokens": 11375,
+          "cacheWriteTokens": 0,
+          "completionTokens": 4228,
+          "llamadas": 2
+        },
+        "costUsd": 0.0035122499999999997
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 16.991,
+      "htmlChars": 83014,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 30331,
+        "cachedInputTokens": 15878,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2268,
+        "llamadas": 2
+      },
+      "costUsd": 0.0027380800000000004,
+      "revisor": {
+        "segundos": 38.799,
+        "problemas": 2,
+        "usoVision": false,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 7567,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2592,
+          "completionTokens": 4215,
+          "llamadas": 1
+        },
+        "costUsd": 0.002929
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 9.397,
+      "htmlChars": 83014,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 15887,
+        "cachedInputTokens": 8146,
+        "cacheWriteTokens": 0,
+        "completionTokens": 165,
+        "llamadas": 1
+      },
+      "costUsd": 0.00093806,
+      "revisor": null
+    }
+  ],
+  "costoTotalUsd": 0.0142938
+}
