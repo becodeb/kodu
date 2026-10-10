@@ -1,0 +1,121 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H1-sistema-solar-3d",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 6.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v5-haiku-ajuste-medium",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "modelId": "f64059a1-0d46-4c5f-b94e-796d2b9581c0",
+  "asesor": null,
+  "projectId": "aa9e8fc8-8637-4f42-b15c-8425e1424c78",
+  "inicioISO": "2026-10-10T03:24:28.196Z",
+  "finISO": "2026-10-10T03:26:59.262Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Quiero un sistema solar en 3D para mis alumnos de 6° grado. Que se pueda girar con el mouse, que los planetas orbiten alrededor del sol y que al tocar un planeta aparezca un dato curioso.",
+      "segundos": 34.969,
+      "htmlChars": 80563,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 9012,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 5424,
+        "llamadas": 2
+      },
+      "costUsd": 0.0029103899999999997,
+      "revisor": {
+        "segundos": 11.138,
+        "problemas": 2,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 23710,
+          "cachedInputTokens": 11698,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3392,
+          "llamadas": 2
+        },
+        "costUsd": 0.00301418
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Está muy bueno, pero hacelo más grande para proyectarlo en el pizarrón: que las letras se lean desde el fondo del aula.",
+      "segundos": 17.87,
+      "htmlChars": 80965,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14836,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 820,
+        "llamadas": 1
+      },
+      "costUsd": 0.00115002,
+      "revisor": {
+        "segundos": 26.712,
+        "problemas": 2,
+        "usoVision": false,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 7239,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2592,
+          "completionTokens": 2873,
+          "llamadas": 1
+        },
+        "costUsd": 0.0022252
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá un modo desafío: el juego nombra un planeta y los chicos lo tienen que tocar. Que cuente los aciertos.",
+      "segundos": 20.778,
+      "htmlChars": 83267,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14897,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2043,
+        "llamadas": 1
+      },
+      "costUsd": 0.00176762,
+      "revisor": {
+        "segundos": 12.105,
+        "problemas": 2,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 26441,
+          "cachedInputTokens": 11698,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3558,
+          "llamadas": 2
+        },
+        "costUsd": 0.00337028
+      }
+    }
+  ],
+  "costoTotalUsd": 0.014437689999999998
+}

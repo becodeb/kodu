@@ -1,0 +1,110 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H5-sorprendeme",
+  "repeticion": 1,
+  "materia": "Ciencias Sociales, 5.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v5-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "f243241a-14cf-425f-90c5-75eaca890eaa",
+  "asesor": null,
+  "projectId": "1fe91e39-6816-48ed-b2c7-5d9f4146ae6b",
+  "inicioISO": "2026-10-10T03:21:50.335Z",
+  "finISO": "2026-10-10T03:24:05.231Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Tengo que dar la Revolución de Mayo en 5° grado y quiero algo distinto que los enganche, no un texto. Sorprendeme.",
+      "segundos": 26.363,
+      "htmlChars": 82286,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 8958,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 5738,
+        "llamadas": 2
+      },
+      "costUsd": 0.0030619899999999997,
+      "revisor": {
+        "segundos": 13.074,
+        "problemas": 5,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 24364,
+          "cachedInputTokens": 11698,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3088,
+          "llamadas": 2
+        },
+        "costUsd": 0.00292758
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Me encanta. ¿Podés hacerlo más corto? Tengo 15 minutos de clase.",
+      "segundos": 18.718,
+      "htmlChars": 82365,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 15213,
+        "cachedInputTokens": 8469,
+        "cacheWriteTokens": 0,
+        "completionTokens": 5456,
+        "llamadas": 1
+      },
+      "costUsd": 0.00348709,
+      "revisor": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final una consigna para que trabajen en parejas.",
+      "segundos": 6.937,
+      "htmlChars": 82639,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 14930,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 354,
+        "llamadas": 1
+      },
+      "costUsd": 0.00092642,
+      "revisor": {
+        "segundos": 18.093,
+        "problemas": 2,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 24192,
+          "cachedInputTokens": 11698,
+          "cacheWriteTokens": 0,
+          "completionTokens": 4675,
+          "llamadas": 2
+        },
+        "costUsd": 0.0037038799999999997
+      }
+    }
+  ],
+  "costoTotalUsd": 0.01410696
+}

@@ -1,0 +1,38 @@
+{
+  "etiqueta": "v5-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "asesor": null,
+  "generadoEn": "2026-10-10T03:24:05.360Z",
+  "casos": 5,
+  "corridas": 5,
+  "costoTotalUsd": 0.08222710999999999,
+  "segundosTotales": 332.14599999999996,
+  "porCaso": {
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.019467715,
+      "segundosPromedio": 83.929
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.01081379,
+      "segundosPromedio": 54.444
+    },
+    "H3-juego-fracciones": {
+      "corridas": 1,
+      "costoUsd": 0.02169365,
+      "segundosPromedio": 84.767
+    },
+    "H4-plano-inclinado": {
+      "corridas": 1,
+      "costoUsd": 0.016144995,
+      "segundosPromedio": 56.98799999999999
+    },
+    "H5-sorprendeme": {
+      "corridas": 1,
+      "costoUsd": 0.01410696,
+      "segundosPromedio": 52.018
+    }
+  }
+}

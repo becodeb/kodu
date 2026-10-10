@@ -1,0 +1,23 @@
+{
+  "etiqueta": "v5-haiku-ajuste-medium",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "medium",
+  "asesor": null,
+  "generadoEn": "2026-10-10T03:29:03.126Z",
+  "casos": 2,
+  "corridas": 2,
+  "costoTotalUsd": 0.032919365,
+  "segundosTotales": 136.70999999999998,
+  "porCaso": {
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.014437689999999998,
+      "segundosPromedio": 73.61699999999999
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.018481675,
+      "segundosPromedio": 63.093
+    }
+  }
+}

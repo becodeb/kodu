@@ -442,5 +442,47 @@
     "motor": "claude-haiku-5-5",
     "usd": 0.0142938,
     "timestamp": "2026-10-09T18:12:56.791Z"
+  },
+  {
+    "etiqueta": "v5-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.019467715,
+    "timestamp": "2026-10-10T03:13:39.194Z"
+  },
+  {
+    "etiqueta": "v5-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01081379,
+    "timestamp": "2026-10-10T03:15:55.136Z"
+  },
+  {
+    "etiqueta": "v5-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.02169365,
+    "timestamp": "2026-10-10T03:19:03.050Z"
+  },
+  {
+    "etiqueta": "v5-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.016144995,
+    "timestamp": "2026-10-10T03:21:50.333Z"
+  },
+  {
+    "etiqueta": "v5-haiku-low",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.01410696,
+    "timestamp": "2026-10-10T03:24:05.270Z"
+  },
+  {
+    "etiqueta": "v5-haiku-ajuste-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.014437689999999998,
+    "timestamp": "2026-10-10T03:26:59.310Z"
+  },
+  {
+    "etiqueta": "v5-haiku-ajuste-medium",
+    "motor": "claude-haiku-5-5",
+    "usd": 0.018481675,
+    "timestamp": "2026-10-10T03:29:03.057Z"
   }
 ]
