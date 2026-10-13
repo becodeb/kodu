@@ -1,0 +1,124 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H3-juego-fracciones",
+  "repeticion": 1,
+  "materia": "Matemática, 5.º grado",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v6-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "11c21dda-2e8c-410b-9437-4d0a0a6265a2",
+  "asesor": null,
+  "projectId": "bc6687b0-76f1-454a-8e3d-07fd674a5006",
+  "inicioISO": "2026-10-13T15:43:34.590Z",
+  "finISO": "2026-10-13T15:46:20.629Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Armame un juego de fracciones para 5° grado con niveles: en cada nivel aparece una pizza o una torta y tienen que elegir la fracción que representa la parte pintada. Que tenga puntaje y que se ponga más difícil.",
+      "segundos": 38.365,
+      "htmlChars": 81500,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 9081,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 7809,
+        "completionTokens": 5705,
+        "llamadas": 2
+      },
+      "costUsd": 0.003955825,
+      "revisor": {
+        "segundos": 27.666,
+        "problemas": 1,
+        "usoVision": true,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 9477,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 3634,
+          "completionTokens": 2079,
+          "llamadas": 1
+        },
+        "costUsd": 0.00207805
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Agregá un nivel final con fracciones mayores que uno (por ejemplo 5/4), con dos pizzas.",
+      "segundos": 30.085,
+      "htmlChars": 82500,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 30491,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 16731,
+        "completionTokens": 1711,
+        "llamadas": 2
+      },
+      "costUsd": 0.004322875,
+      "revisor": {
+        "segundos": 16.091,
+        "problemas": 4,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 26172,
+          "cachedInputTokens": 11896,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3796,
+          "llamadas": 2
+        },
+        "costUsd": 0.00344456
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Que guarde el mejor puntaje y festeje cuando alguien lo supera.",
+      "segundos": 21.396,
+      "htmlChars": 83776,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 31177,
+        "cachedInputTokens": 16524,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1298,
+        "llamadas": 2
+      },
+      "costUsd": 0.00227954,
+      "revisor": {
+        "segundos": 20.117,
+        "problemas": 3,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 26824,
+          "cachedInputTokens": 11896,
+          "cacheWriteTokens": 0,
+          "completionTokens": 4235,
+          "llamadas": 2
+        },
+        "costUsd": 0.00372926
+      }
+    }
+  ],
+  "costoTotalUsd": 0.01981011
+}

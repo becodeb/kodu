@@ -1,0 +1,125 @@
+{
+  "modo": "motor-claude",
+  "casoId": "D3-media-mediana-moda",
+  "repeticion": 2,
+  "materia": "Matemática, 1.º año secundaria",
+  "logica": true,
+  "duro": false,
+  "etiqueta": "v6-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "11c21dda-2e8c-410b-9437-4d0a0a6265a2",
+  "asesor": null,
+  "projectId": "42bb18c9-bd2f-44cc-b335-d8c969b2c909",
+  "inicioISO": "2026-10-13T16:11:34.545Z",
+  "finISO": "2026-10-13T16:14:43.529Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.",
+      "segundos": 62.054,
+      "htmlChars": 82158,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 39238,
+        "cachedInputTokens": 16071,
+        "cacheWriteTokens": 8469,
+        "completionTokens": 6142,
+        "llamadas": 4
+      },
+      "costUsd": 0.0057601349999999996,
+      "revisor": {
+        "segundos": 16.083,
+        "problemas": 4,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 26427,
+          "cachedInputTokens": 11896,
+          "cacheWriteTokens": 0,
+          "completionTokens": 4093,
+          "llamadas": 2
+        },
+        "costUsd": 0.00361856
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 47.008,
+      "htmlChars": 82632,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 44886,
+        "cachedInputTokens": 24333,
+        "cacheWriteTokens": 0,
+        "completionTokens": 6556,
+        "llamadas": 3
+      },
+      "costUsd": 0.00557663,
+      "revisor": {
+        "segundos": 16.121,
+        "problemas": 4,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 27246,
+          "cachedInputTokens": 11896,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3813,
+          "llamadas": 2
+        },
+        "costUsd": 0.00356046
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 14.955,
+      "htmlChars": 84959,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 15806,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1205,
+        "llamadas": 1
+      },
+      "costUsd": 0.00143952,
+      "revisor": {
+        "segundos": 20.106,
+        "problemas": 5,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 30766,
+          "cachedInputTokens": 11896,
+          "cacheWriteTokens": 0,
+          "completionTokens": 4740,
+          "llamadas": 2
+        },
+        "costUsd": 0.00437596
+      }
+    }
+  ],
+  "costoTotalUsd": 0.024331264999999998
+}

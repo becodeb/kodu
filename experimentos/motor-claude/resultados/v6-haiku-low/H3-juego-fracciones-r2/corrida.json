@@ -1,0 +1,115 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H3-juego-fracciones",
+  "repeticion": 2,
+  "materia": "Matemática, 5.º grado",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v6-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "11c21dda-2e8c-410b-9437-4d0a0a6265a2",
+  "asesor": null,
+  "projectId": "db63c347-781a-4d6b-81c2-372f523859a1",
+  "inicioISO": "2026-10-13T15:46:20.681Z",
+  "finISO": "2026-10-13T15:51:58.858Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Armame un juego de fracciones para 5° grado con niveles: en cada nivel aparece una pizza o una torta y tienen que elegir la fracción que representa la parte pintada. Que tenga puntaje y que se ponga más difícil.",
+      "segundos": 72.82,
+      "htmlChars": 79564,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 9053,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 5003,
+        "llamadas": 2
+      },
+      "costUsd": 0.00270399,
+      "revisor": {
+        "segundos": 20.16,
+        "problemas": 3,
+        "usoVision": false,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 13202,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 5580,
+          "completionTokens": 7876,
+          "llamadas": 2
+        },
+        "costUsd": 0.0053977
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Agregá un nivel final con fracciones mayores que uno (por ejemplo 5/4), con dos pizzas.",
+      "segundos": 58.144,
+      "htmlChars": 80519,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14304,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1584,
+        "llamadas": 1
+      },
+      "costUsd": 0.00147882,
+      "revisor": {
+        "segundos": 7.118,
+        "problemas": 3,
+        "usoVision": false,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 22344,
+          "cachedInputTokens": 11052,
+          "cacheWriteTokens": 0,
+          "completionTokens": 6091,
+          "llamadas": 2
+        },
+        "costUsd": 0.00428522
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Que guarde el mejor puntaje y festeje cuando alguien lo supera.",
+      "segundos": 57.571,
+      "htmlChars": 81496,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14826,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1132,
+        "llamadas": 1
+      },
+      "costUsd": 0.00130502,
+      "revisor": {
+        "segundos": 28.224,
+        "problemas": 3,
+        "usoVision": false,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 7799,
+          "cachedInputTokens": 2790,
+          "cacheWriteTokens": 0,
+          "completionTokens": 6459,
+          "llamadas": 1
+        },
+        "costUsd": 0.0037583
+      }
+    }
+  ],
+  "costoTotalUsd": 0.01892905
+}

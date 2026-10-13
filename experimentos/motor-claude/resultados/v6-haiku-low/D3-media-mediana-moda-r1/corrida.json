@@ -1,0 +1,118 @@
+{
+  "modo": "motor-claude",
+  "casoId": "D3-media-mediana-moda",
+  "repeticion": 1,
+  "materia": "Matemática, 1.º año secundaria",
+  "logica": true,
+  "duro": false,
+  "etiqueta": "v6-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "11c21dda-2e8c-410b-9437-4d0a0a6265a2",
+  "asesor": null,
+  "projectId": "42a11011-a092-403e-8dfd-1471c0babc18",
+  "inicioISO": "2026-10-13T16:08:45.701Z",
+  "finISO": "2026-10-13T16:11:34.499Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Para 1er año, estadística: media, mediana y moda. Arrancá con un conjunto de ejemplo de 11 alturas de alumnos en centímetros (entre 140 y 170). Mostrá los datos como puntos sobre una recta numérica que se pueden arrastrar con el mouse o el dedo, y al lado una tabla con los valores. Marcá la media, la mediana y la moda con líneas verticales de distinto color y sus valores. Todo se tiene que recalcular en vivo al arrastrar un punto. Botones para agregar y quitar un dato. Un modo desafío con tres consignas: 1) mové un solo dato para que la media suba pero la mediana no cambie, 2) lográ que haya dos modas, 3) lográ que la media sea exactamente 155. Que el recurso chequee solo si se cumplió cada consigna.",
+      "segundos": 37.683,
+      "htmlChars": 79952,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 9493,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 4969,
+        "llamadas": 2
+      },
+      "costUsd": 0.00273099,
+      "revisor": {
+        "segundos": 23.628,
+        "problemas": 5,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 24248,
+          "cachedInputTokens": 11896,
+          "cacheWriteTokens": 0,
+          "completionTokens": 6216,
+          "llamadas": 2
+        },
+        "costUsd": 0.00446216
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 17.633,
+      "htmlChars": 80512,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14660,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1987,
+        "llamadas": 1
+      },
+      "costUsd": 0.00171592,
+      "revisor": {
+        "segundos": 33.16,
+        "problemas": 2,
+        "usoVision": false,
+        "corrigioHtml": false,
+        "tokens": {
+          "promptTokens": 8122,
+          "cachedInputTokens": 2790,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3029,
+          "llamadas": 1
+        },
+        "costUsd": 0.0020756
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 15.221,
+      "htmlChars": 80539,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14756,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1784,
+        "llamadas": 1
+      },
+      "costUsd": 0.00162402,
+      "revisor": {
+        "segundos": 29.174,
+        "problemas": 5,
+        "usoVision": false,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 22870,
+          "cachedInputTokens": 11052,
+          "cacheWriteTokens": 0,
+          "completionTokens": 6580,
+          "llamadas": 2
+        },
+        "costUsd": 0.00458232
+      }
+    }
+  ],
+  "costoTotalUsd": 0.01719101
+}
