@@ -1,0 +1,23 @@
+{
+  "etiqueta": "final-base",
+  "motor": "modo:base",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-13T20:22:39.337Z",
+  "casos": 2,
+  "corridas": 2,
+  "costoTotalUsd": 0.033921015,
+  "segundosTotales": 285.75899999999996,
+  "porCaso": {
+    "D1-fracciones-equivalentes": {
+      "corridas": 1,
+      "costoUsd": 0.024846899999999998,
+      "segundosPromedio": 217.58999999999997
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.009074115,
+      "segundosPromedio": 68.169
+    }
+  }
+}

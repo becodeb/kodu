@@ -592,5 +592,77 @@
     "motor": "modo:crea-sonnet",
     "usd": 0.120704565,
     "timestamp": "2026-10-13T17:23:47.476Z"
+  },
+  {
+    "etiqueta": "v7-crea-sonnet",
+    "motor": "modo:crea-sonnet",
+    "usd": 0.21944979499999998,
+    "timestamp": "2026-10-13T17:31:56.073Z"
+  },
+  {
+    "etiqueta": "v7-crea-sonnet",
+    "motor": "modo:crea-sonnet",
+    "usd": 0.14488758,
+    "timestamp": "2026-10-13T17:35:05.226Z"
+  },
+  {
+    "etiqueta": "v7-crea-sonnet",
+    "motor": "modo:crea-sonnet",
+    "usd": 0.08827980000000002,
+    "timestamp": "2026-10-13T17:37:29.250Z"
+  },
+  {
+    "etiqueta": "v7-crea-sonnet",
+    "motor": "modo:crea-sonnet",
+    "usd": 0.231242845,
+    "timestamp": "2026-10-13T17:41:56.827Z"
+  },
+  {
+    "etiqueta": "v7-crea-sonnet",
+    "motor": "modo:crea-sonnet",
+    "usd": 0.19788911,
+    "timestamp": "2026-10-13T17:46:07.441Z"
+  },
+  {
+    "etiqueta": "v7-crea-opus",
+    "motor": "modo:crea-opus",
+    "usd": 0.8188819749999999,
+    "timestamp": "2026-10-13T17:53:19.188Z"
+  },
+  {
+    "etiqueta": "v7-crea-opus",
+    "motor": "modo:crea-opus",
+    "usd": 0.61315394,
+    "timestamp": "2026-10-13T17:58:51.184Z"
+  },
+  {
+    "etiqueta": "v7-crea-opus",
+    "motor": "modo:crea-opus",
+    "usd": 0.52955344,
+    "timestamp": "2026-10-13T18:03:34.342Z"
+  },
+  {
+    "etiqueta": "v7-crea-opus",
+    "motor": "modo:crea-opus",
+    "usd": 0.63051984,
+    "timestamp": "2026-10-13T18:09:29.005Z"
+  },
+  {
+    "etiqueta": "v7-crea-opus",
+    "motor": "modo:crea-opus",
+    "usd": 0.6291020299999999,
+    "timestamp": "2026-10-13T18:15:43.749Z"
+  },
+  {
+    "etiqueta": "final-base",
+    "motor": "modo:base",
+    "usd": 0.009074115,
+    "timestamp": "2026-10-13T20:16:48.870Z"
+  },
+  {
+    "etiqueta": "final-base",
+    "motor": "modo:base",
+    "usd": 0.024846899999999998,
+    "timestamp": "2026-10-13T20:22:39.244Z"
   }
 ]

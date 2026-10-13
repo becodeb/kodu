@@ -1,0 +1,108 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H5-sorprendeme",
+  "repeticion": 1,
+  "materia": "Ciencias Sociales, 5.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v3-haiku-low",
+  "motor": "claude-haiku-5-5",
+  "esfuerzo": "low",
+  "modelId": "483adc00-b6a7-4271-ba6c-9f7218aa2e23",
+  "asesor": null,
+  "projectId": "cd542ff4-99e4-4aeb-85a1-1fe76c9f9e7d",
+  "inicioISO": "2026-10-08T22:44:28.854Z",
+  "finISO": "2026-10-08T22:47:46.344Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Tengo que dar la Revolución de Mayo en 5° grado y quiero algo distinto que los enganche, no un texto. Sorprendeme.",
+      "segundos": 55.726,
+      "htmlChars": 84651,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 38522,
+        "cachedInputTokens": 22347,
+        "cacheWriteTokens": 0,
+        "completionTokens": 7399,
+        "llamadas": 4
+      },
+      "costUsd": 0.00554047,
+      "revisor": {
+        "segundos": 31.16,
+        "problemas": 6,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 26933,
+          "cachedInputTokens": 10623,
+          "cacheWriteTokens": 0,
+          "completionTokens": 8341,
+          "llamadas": 2
+        },
+        "costUsd": 0.00590773
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Me encanta. ¿Podés hacerlo más corto? Tengo 15 minutos de clase.",
+      "segundos": 15.703,
+      "htmlChars": 85935,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 32016,
+        "cachedInputTokens": 15283,
+        "cacheWriteTokens": 0,
+        "completionTokens": 247,
+        "llamadas": 2
+      },
+      "costUsd": 0.00194963,
+      "revisor": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final una consigna para que trabajen en parejas.",
+      "segundos": 21.952,
+      "htmlChars": 86134,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 31768,
+        "cachedInputTokens": 15076,
+        "cacheWriteTokens": 0,
+        "completionTokens": 544,
+        "llamadas": 2
+      },
+      "costUsd": 0.00209196,
+      "revisor": {
+        "segundos": 20.611,
+        "problemas": 6,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 28001,
+          "cachedInputTokens": 10623,
+          "cacheWriteTokens": 0,
+          "completionTokens": 5101,
+          "llamadas": 2
+        },
+        "costUsd": 0.00439453
+      }
+    }
+  ],
+  "costoTotalUsd": 0.01988432
+}

@@ -1,0 +1,77 @@
+{
+  "modo": "motor-claude",
+  "casoId": "D1-fracciones-equivalentes",
+  "repeticion": 1,
+  "materia": "Matemática, 4.º grado",
+  "logica": true,
+  "duro": false,
+  "etiqueta": "final-base",
+  "motor": "",
+  "esfuerzo": "none",
+  "modelId": null,
+  "generationModeCli": "base",
+  "asesor": null,
+  "projectId": "05163b19-21f1-4885-b760-77082408b23e",
+  "inicioISO": "2026-10-13T20:16:48.871Z",
+  "finISO": "2026-10-13T20:22:39.207Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Para 4to grado, estamos trabajando fracciones equivalentes. Quiero dos barras de chocolate una arriba de la otra. En cada barra el alumno elige en cuántas partes dividirla (de 2 a 12) y toca las partes para pintarlas. Al costado de cada barra se ve la fracción que quedó (por ejemplo 3/4). Cuando las dos barras representan la misma cantidad aparece un mensaje de que son equivalentes y las barras se marcan en verde. Abajo, tres desafíos en orden: 1) encontrá una fracción equivalente a 1/2 con denominador 6, 2) encontrá una equivalente a 3/4 con denominador 8, 3) encontrá una equivalente a 2/3 que no tenga denominador 3. Letras grandes, colores suaves, y que funcione bien en tablet con el dedo.",
+      "segundos": 93.651,
+      "htmlChars": 80996,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 37601,
+        "cachedInputTokens": 23427,
+        "cacheWriteTokens": 0,
+        "completionTokens": 15982,
+        "llamadas": 4
+      },
+      "costUsd": 0.00964267,
+      "revisor": null
+    },
+    {
+      "numero": 2,
+      "mensaje": "Hacelo más grande para proyectarlo en el pizarrón.",
+      "segundos": 66.102,
+      "htmlChars": 81098,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 43208,
+        "cachedInputTokens": 23880,
+        "cacheWriteTokens": 0,
+        "completionTokens": 12232,
+        "llamadas": 3
+      },
+      "costUsd": 0.0082876,
+      "revisor": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final 3 ejercicios más difíciles con su corrección.",
+      "segundos": 57.837,
+      "htmlChars": 83836,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 46276,
+        "cachedInputTokens": 24333,
+        "cacheWriteTokens": 0,
+        "completionTokens": 8958,
+        "llamadas": 3
+      },
+      "costUsd": 0.00691663,
+      "revisor": null
+    }
+  ],
+  "costoTotalUsd": 0.024846899999999998
+}

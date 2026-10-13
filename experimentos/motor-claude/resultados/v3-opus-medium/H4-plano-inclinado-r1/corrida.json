@@ -1,0 +1,124 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H4-plano-inclinado",
+  "repeticion": 1,
+  "materia": "Física, 3.º año secundario",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v3-opus-medium",
+  "motor": "claude-opus-5-5",
+  "esfuerzo": "medium",
+  "modelId": "736bb278-2185-4869-8b08-faad5bdb652b",
+  "asesor": null,
+  "projectId": "bf8f4a42-df99-4249-803f-105f6d5a21be",
+  "inicioISO": "2026-10-08T23:50:37.438Z",
+  "finISO": "2026-10-08T23:56:50.905Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Simulación de un plano inclinado para 3° año de secundaria: que puedan cambiar el ángulo, la masa y el rozamiento, y vean las fuerzas con flechas y un gráfico de la velocidad en el tiempo.",
+      "segundos": 200.683,
+      "htmlChars": 91427,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8397,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 7271,
+        "completionTokens": 20419,
+        "llamadas": 2
+      },
+      "costUsd": 0.449239,
+      "revisor": {
+        "segundos": 30.156,
+        "problemas": 3,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 32966,
+          "cachedInputTokens": 10623,
+          "cacheWriteTokens": 0,
+          "completionTokens": 4400,
+          "llamadas": 2
+        },
+        "costUsd": 0.08008835
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Las flechas no se distinguen entre sí: ponele un color a cada fuerza y una leyenda.",
+      "segundos": 33.892,
+      "htmlChars": 92100,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 19507,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 3123,
+        "llamadas": 1
+      },
+      "costUsd": 0.1118436,
+      "revisor": {
+        "segundos": 31.16,
+        "problemas": 3,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 33803,
+          "cachedInputTokens": 10623,
+          "cacheWriteTokens": 0,
+          "completionTokens": 5091,
+          "llamadas": 2
+        },
+        "costUsd": 0.09049375
+      }
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá un desafío: que encuentren el ángulo máximo para que el bloque no se deslice con el rozamiento que elijan.",
+      "segundos": 35.373,
+      "htmlChars": 94241,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 19944,
+        "cachedInputTokens": 7538,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2864,
+        "llamadas": 1
+      },
+      "costUsd": 0.1084116,
+      "revisor": {
+        "segundos": 29.154,
+        "problemas": 2,
+        "usoVision": true,
+        "corrigioHtml": true,
+        "tokens": {
+          "promptTokens": 35920,
+          "cachedInputTokens": 10623,
+          "cacheWriteTokens": 0,
+          "completionTokens": 3937,
+          "llamadas": 2
+        },
+        "costUsd": 0.08412245
+      }
+    }
+  ],
+  "costoTotalUsd": 0.92419875
+}

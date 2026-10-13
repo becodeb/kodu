@@ -1,0 +1,38 @@
+{
+  "etiqueta": "v7-crea-opus",
+  "motor": "modo:crea-opus",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-13T18:15:43.880Z",
+  "casos": 5,
+  "corridas": 5,
+  "costoTotalUsd": 3.221211225,
+  "segundosTotales": 1388.5610000000001,
+  "porCaso": {
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.8188819749999999,
+      "segundosPromedio": 317.86699999999996
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.61315394,
+      "segundosPromedio": 287.726
+    },
+    "H3-juego-fracciones": {
+      "corridas": 1,
+      "costoUsd": 0.52955344,
+      "segundosPromedio": 228.538
+    },
+    "H4-plano-inclinado": {
+      "corridas": 1,
+      "costoUsd": 0.63051984,
+      "segundosPromedio": 254.59699999999998
+    },
+    "H5-sorprendeme": {
+      "corridas": 1,
+      "costoUsd": 0.6291020299999999,
+      "segundosPromedio": 299.833
+    }
+  }
+}

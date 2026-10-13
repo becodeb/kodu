@@ -1,0 +1,38 @@
+{
+  "etiqueta": "v3-sonnet-medium",
+  "motor": "claude-sonnet-5-5",
+  "esfuerzo": "medium",
+  "asesor": null,
+  "generadoEn": "2026-10-08T23:28:49.885Z",
+  "casos": 5,
+  "corridas": 5,
+  "costoTotalUsd": 1.5929467000000002,
+  "segundosTotales": 824.6199999999999,
+  "porCaso": {
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.35711345,
+      "segundosPromedio": 149.46699999999998
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.25532764999999996,
+      "segundosPromedio": 126.47699999999999
+    },
+    "H3-juego-fracciones": {
+      "corridas": 1,
+      "costoUsd": 0.36815665000000003,
+      "segundosPromedio": 207.774
+    },
+    "H4-plano-inclinado": {
+      "corridas": 1,
+      "costoUsd": 0.24590135,
+      "segundosPromedio": 126.612
+    },
+    "H5-sorprendeme": {
+      "corridas": 1,
+      "costoUsd": 0.3664476,
+      "segundosPromedio": 214.29
+    }
+  }
+}
