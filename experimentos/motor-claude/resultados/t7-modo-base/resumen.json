@@ -1,0 +1,18 @@
+{
+  "etiqueta": "t7-modo-base",
+  "motor": "modo:base",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-13T17:19:41.269Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.026636675000000002,
+  "segundosTotales": 207.825,
+  "porCaso": {
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.026636675000000002,
+      "segundosPromedio": 207.825
+    }
+  }
+}

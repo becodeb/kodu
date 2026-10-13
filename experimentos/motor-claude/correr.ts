@@ -95,6 +95,46 @@ const ESTIMADO_USD_POR_CASO: Record<string, number> = {
   'claude-opus-5-5': 1.6,
 };
 
+/**
+ * T7 (motor-claude): estimado por corrida de caso bajo `--modo` — a
+ * diferencia de `ESTIMADO_USD_POR_CASO` (toda la corrida en el MISMO
+ * motor), un modo mezcla roles distintos (ej. "crea-sonnet": sólo el turno
+ * de creación va por Sonnet, los dos ajustes van por Haiku), así que usar
+ * `ESTIMADO_USD_POR_CASO[roles.creation]` a secas sobrestima por mucho
+ * (asumiría los 3 turnos en Sonnet/Opus). Números de
+ * `odd/tasks/motor-claude.md` §T7 (medidos en rondas reales), redondeados
+ * para arriba — sigue siendo sólo para el guardia de presupuesto ANTES de
+ * correr, nunca el costo real (ese siempre sale de `TokenUsage.costUsd`).
+ */
+const ESTIMADO_USD_POR_CASO_MODO: Record<string, number> = {
+  base: 0.05,
+  'revisor-sonnet': 0.06,
+  'crea-sonnet': 0.25,
+  'crea-opus': 0.7,
+  'todo-sonnet': 0.3,
+  'todo-opus': 0.8,
+};
+
+/**
+ * T7 (motor-claude, odd/tasks/motor-claude.md): espejo LOCAL de
+ * `src/lib/ai/modos-generacion.ts#MODES` en el worktree `claude`
+ * (branch `feat/motor-claude`) — no se puede importar directo porque
+ * `exp/motor-claude` es una rama separada que nunca se mergea con la de
+ * feature (regla del plan: "Experiment code and results live on
+ * exp/motor-claude, not on the feature branch"). Sólo los roles que este
+ * runner necesita para APROVISIONAR motores (creación/ajuste — el rol de
+ * revisor es informativo del lado de la app, nunca se reencamina solo).
+ * Mantener en sync a mano si `modos-generacion.ts` cambia.
+ */
+const ROLES_POR_MODO: Record<string, { creation: string; adjustment: string }> = {
+  base: { creation: 'claude-haiku-5-5', adjustment: 'claude-haiku-5-5' },
+  'revisor-sonnet': { creation: 'claude-haiku-5-5', adjustment: 'claude-haiku-5-5' },
+  'crea-sonnet': { creation: 'claude-sonnet-5-5', adjustment: 'claude-haiku-5-5' },
+  'crea-opus': { creation: 'claude-opus-5-5', adjustment: 'claude-haiku-5-5' },
+  'todo-sonnet': { creation: 'claude-sonnet-5-5', adjustment: 'claude-sonnet-5-5' },
+  'todo-opus': { creation: 'claude-opus-5-5', adjustment: 'claude-opus-5-5' },
+};
+
 /** Tope duro ABSOLUTO: la suma de TODO el ledger (todas las etiquetas, todos
  *  los motores, desde siempre) nunca puede superar esto. Pedido explícito del
  *  plan (odd/tasks/motor-claude.md § Constraints). */
@@ -142,6 +182,12 @@ interface OpcionesCli {
   limpiar: boolean;
   tope: number | null;
   simular: boolean;
+  /** T7 (motor-claude, feat/motor-claude): clave de un modo de generación
+   *  (ver ROLES_POR_MODO más abajo) — alternativa a `--motor`/`--esfuerzo`:
+   *  en vez de fijar un motor puntual en el proyecto, deja que
+   *  `AppSettings.generationMode` reencamine cada turno según el rol
+   *  (creación/ajuste). Mutuamente excluyente con `--motor`. */
+  modo: string | null;
 }
 
 function parseArgs(argv: string[]): OpcionesCli {
@@ -155,6 +201,7 @@ function parseArgs(argv: string[]): OpcionesCli {
   let limpiar = false;
   let tope: number | null = null;
   let simular = false;
+  let modo: string | null = null;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -175,13 +222,18 @@ function parseArgs(argv: string[]): OpcionesCli {
     else if (arg === '--limpiar') limpiar = true;
     else if (arg === '--tope') tope = Number(argv[++i] ?? '');
     else if (arg === '--simular') simular = true;
+    else if (arg === '--modo') modo = argv[++i] ?? null;
     else throw new Error(`Argumento desconocido: "${arg}" (ver --help)`);
   }
 
   if (!Number.isFinite(repeticiones) || repeticiones < 1) throw new Error('--repeticiones tiene que ser un entero ≥ 1');
   if (tope !== null && (!Number.isFinite(tope) || tope <= 0)) throw new Error('--tope tiene que ser un número positivo');
+  if (modo !== null && motor !== null) throw new Error('--modo y --motor son mutuamente excluyentes (ver --help)');
+  if (modo !== null && !(modo in ROLES_POR_MODO)) {
+    throw new Error(`--modo desconocido "${modo}" — válidos: ${Object.keys(ROLES_POR_MODO).join(', ')}`);
+  }
 
-  return { ayuda, etiqueta, motor, esfuerzo, casos, repeticiones, asesor, limpiar, tope, simular };
+  return { ayuda, etiqueta, motor, esfuerzo, casos, repeticiones, asesor, limpiar, tope, simular, modo };
 }
 
 const TEXTO_AYUDA = `motor-claude/correr.ts — corre el set de pedidos docentes contra el editor
@@ -192,11 +244,21 @@ Uso:
     --etiqueta <nombre> --motor <providerModel> [--esfuerzo <none|low|medium|high>] \\
     --casos <all|duros|id1,id2,...> --repeticiones <N> [--asesor <providerModel>] [--limpiar] [--tope <usd>]
 
+  npx tsx experimentos/motor-claude/correr.ts \\
+    --etiqueta <nombre> --modo <clave> \\
+    --casos <all|duros|id1,id2,...> --repeticiones <N> [--tope <usd>]
+    (T7: en vez de fijar un motor puntual, deja que AppSettings.generationMode
+    reencamine cada turno según el rol — crea los motores que ese modo
+    necesita, enlazados a preset, y restaura el modo anterior al terminar.
+    Mutuamente excluyente con --motor.)
+
   npx tsx experimentos/motor-claude/correr.ts --simular --motor <providerModel> \\
     [--casos <all|duros|id1,id2,...>] [--repeticiones <N>] [--tope <usd>]
-    (camino de sólo lectura: ni red ni base de datos, imprime el plan y el estimado)
+    (camino de sólo lectura: ni red ni base de datos, imprime el plan y el estimado;
+    --modo no tiene equivalente acá todavía)
 
 Motores válidos: ${Object.keys(PRECIOS_POR_MOTOR).join(', ')}
+Modos válidos (--modo): ${Object.keys(ROLES_POR_MODO).join(', ')}
 
 Variables de entorno:
   KODU_BASE_URL             base de la app bajo prueba (ver e2e/harness.ts).
@@ -388,6 +450,75 @@ async function asegurarMotorClaude(
   return creado.motor.id as string;
 }
 
+/**
+ * T7 (motor-claude): una cuenta Anthropic COMPARTIDA por todos los presets
+ * de una etiqueta bajo `--modo` (a diferencia de `asegurarProveedorAnthropic`,
+ * que arma una cuenta por (motor,esfuerzo) — acá un solo modo puede necesitar
+ * más de un `providerModel` a la vez, ej. "crea-sonnet" necesita Sonnet Y
+ * Haiku, y los dos viven bajo la MISMA clave de prueba).
+ */
+async function asegurarProveedorAnthropicModo(cookieAdmin: string, apiKey: string, etiqueta: string): Promise<string> {
+  const label = `Motor Claude · ${etiqueta} · modo`;
+  const { proveedores } = await getJson(`${BASE_URL}/api/admin/providers`, cookieAdmin);
+  const existente = (proveedores as { id: string; label: string }[]).find((p) => p.label === label);
+
+  const datos = { kind: 'anthropic', label, baseUrl: 'https://api.anthropic.com', apiFormat: 'anthropic', apiKey, enabled: true };
+
+  if (existente) {
+    await patchJson(`${BASE_URL}/api/admin/providers/${existente.id}`, cookieAdmin, datos);
+    return existente.id;
+  }
+  const creado = await postJson(`${BASE_URL}/api/admin/providers`, cookieAdmin, datos);
+  return creado.proveedor.id as string;
+}
+
+/**
+ * T7 (motor-claude): un motor enlazado a `presetKey` (no precios a mano,
+ * como `asegurarMotorClaude`) — el servidor (`camposDePreset`,
+ * `lib/admin/modelos.ts` en `feat/motor-claude`) pisa
+ * providerModel/precios/razonamiento/tokens máx. de salida con lo que tenga
+ * cargado `presets.ts` apenas ve un `presetKey` conocido, así que lo que se
+ * manda acá abajo es sólo el valor INICIAL (se ignora si el preset existe).
+ * `selectableByTeacher: false`: estos motores son del experimento, nunca
+ * deberían aparecer en el selector de un docente real. Reusa un motor
+ * existente con el MISMO `presetKey` bajo esta cuenta — correr `--modo`
+ * varias veces con la misma etiqueta no duplica nada.
+ */
+async function asegurarMotorPorPreset(
+  cookieAdmin: string,
+  providerId: string,
+  etiqueta: string,
+  presetKey: string,
+): Promise<string> {
+  const displayName = `Motor Claude · ${etiqueta} · preset-${presetKey}`;
+  const { motores } = await getJson(`${BASE_URL}/api/admin/models`, cookieAdmin);
+  const existente = (motores as { id: string; providerId: string; presetKey: string | null }[]).find(
+    (m) => m.providerId === providerId && m.presetKey === presetKey,
+  );
+
+  const datos = {
+    providerId,
+    providerModel: presetKey, // placeholder: el servidor lo pisa con el del preset.
+    displayName,
+    description: `motor-claude — modo de generación. No usar con docentes reales.`,
+    presetKey,
+    supportsVision: true,
+    selectableByTeacher: false,
+    isVerifier: false,
+    enabled: true,
+    fallbackModelId: null,
+    userTokenLimit: 0,
+    isDefault: false,
+  };
+
+  if (existente) {
+    await patchJson(`${BASE_URL}/api/admin/models/${existente.id}`, cookieAdmin, datos);
+    return existente.id;
+  }
+  const creado = await postJson(`${BASE_URL}/api/admin/models`, cookieAdmin, datos);
+  return creado.motor.id as string;
+}
+
 async function limpiarMotorClaude(cookieAdmin: string, etiqueta: string): Promise<void> {
   const prefijo = prefijoProveedorMotorClaude(etiqueta);
   const { proveedores } = await getJson(`${BASE_URL}/api/admin/providers`, cookieAdmin);
@@ -557,9 +688,16 @@ interface ResumenCaso {
   logica: boolean;
   duro: boolean;
   etiqueta: string;
+  /** Vacío bajo `--modo` (ver `generationModeCli`). */
   motor: string;
   esfuerzo: Esfuerzo;
-  modelId: string;
+  /** `null` bajo `--modo`: el proyecto no tuvo un motor fijo, el modo
+   *  reencaminó cada turno — el motor REAL de cada turno vive en
+   *  `TokenUsage`/`AiTrace` (`projectId`), no acá. */
+  modelId: string | null;
+  /** T7 (motor-claude): la clave de `--modo`, cuando se usó esa vía en vez
+   *  de `--motor`/`--esfuerzo`. */
+  generationModeCli: string | null;
   /** TODO(motor-claude T6): sólo guardado para más adelante — el asesor
    *  (Haiku revisado por Opus) todavía no existe del lado de la app. */
   asesor: string | null;
@@ -701,7 +839,10 @@ async function correrUnCaso(
   browser: import('playwright').Browser,
   caso: Caso,
   repeticion: number,
-  modelId: string,
+  /** T7 (motor-claude): `null` bajo `--modo` — el proyecto queda SIN motor
+   *  fijo a propósito, para que `AppSettings.generationMode` reencamine
+   *  cada turno según el rol (ver `motorDeGeneracion` en `feat/motor-claude`). */
+  modelId: string | null,
   carpetaCaso: string,
   opts: OpcionesCli,
 ): Promise<ResumenCaso> {
@@ -750,16 +891,22 @@ async function correrUnCaso(
     await iniciarSesionNavegador(page, { email: DOCENTE_EMAIL, password: DOCENTE_PASSWORD });
 
     const creado = await page.request.post(`${BASE_URL}/api/projects`, {
-      data: { title: `motor-claude — ${caso.id} — r${repeticion} — ${opts.motor}/${opts.esfuerzo}` },
+      data: {
+        title: `motor-claude — ${caso.id} — r${repeticion} — ${opts.modo ? `modo:${opts.modo}` : `${opts.motor}/${opts.esfuerzo}`}`,
+      },
     });
     if (!creado.ok()) {
       throw new Error(`no se pudo crear el proyecto: ${creado.status()} ${await creado.text()}`);
     }
     const { project } = (await creado.json()) as { project: { id: string } };
 
-    const patch = await page.request.patch(`${BASE_URL}/api/projects/${project.id}`, { data: { aiModelId: modelId } });
-    if (!patch.ok()) {
-      throw new Error(`no se pudo fijar el motor: ${patch.status()} ${await patch.text()}`);
+    // T7: bajo `--modo`, `modelId` es `null` a propósito — no se fija nada,
+    // el modo de generación activo decide el motor turno a turno.
+    if (modelId !== null) {
+      const patch = await page.request.patch(`${BASE_URL}/api/projects/${project.id}`, { data: { aiModelId: modelId } });
+      if (!patch.ok()) {
+        throw new Error(`no se pudo fijar el motor: ${patch.status()} ${await patch.text()}`);
+      }
     }
 
     await page.goto(`${BASE_URL}/app/project/${project.id}`, { waitUntil: 'load', timeout: 120_000 });
@@ -857,9 +1004,10 @@ async function correrUnCaso(
       logica: caso.logica,
       duro: caso.duro,
       etiqueta: opts.etiqueta!,
-      motor: opts.motor!,
+      motor: opts.motor ?? '',
       esfuerzo: opts.esfuerzo,
       modelId,
+      generationModeCli: opts.modo,
       asesor: opts.asesor,
       projectId: project.id,
       inicioISO,
@@ -930,7 +1078,7 @@ async function escribirResumenEtiqueta(carpetaEtiqueta: string, opts: OpcionesCl
 
   const resumen: ResumenEtiqueta = {
     etiqueta: opts.etiqueta!,
-    motor: opts.motor!,
+    motor: opts.motor ?? `modo:${opts.modo}`,
     esfuerzo: opts.esfuerzo,
     asesor: opts.asesor,
     generadoEn: new Date().toISOString(),
@@ -1005,10 +1153,36 @@ async function correr(opts: OpcionesCli, todosLosCasos: Caso[]): Promise<void> {
   const cookieAdmin = await iniciarSesion(BASE_URL, adminEmail(), adminPassword());
   console.log(`✔ sesión admin iniciada`);
 
-  const providerId = await asegurarProveedorAnthropic(cookieAdmin, apiKey, opts.etiqueta!, opts.motor!, opts.esfuerzo);
-  const modelId = await asegurarMotorClaude(cookieAdmin, providerId, opts.etiqueta!, opts.motor!, opts.esfuerzo);
-  await escribirPrecioCacheWriteSiExiste(modelId, PRECIOS_POR_MOTOR[opts.motor!]!.cacheWrite);
-  console.log(`✔ motor "${etiquetaProveedorMotorClaude(opts.etiqueta!, opts.motor!, opts.esfuerzo)}" listo (modelo ${modelId})`);
+  // T7 (motor-claude): `--modo` reemplaza el aprovisionamiento de UN motor
+  // puntual por el de los motores (enlazados a preset) que ese modo
+  // necesita para los roles de creación/ajuste, y deja el proyecto SIN
+  // motor fijo — ver `correrUnCaso`/`motorDeGeneracion` (feat/motor-claude).
+  let modelId: string | null;
+  let estimadoPorCaso: number;
+  let modoAnterior: string | null = null;
+
+  if (opts.modo) {
+    const roles = ROLES_POR_MODO[opts.modo]!;
+    const providerId = await asegurarProveedorAnthropicModo(cookieAdmin, apiKey, opts.etiqueta!);
+    const presetKeys = [...new Set([roles.creation, roles.adjustment])];
+    for (const presetKey of presetKeys) {
+      const id = await asegurarMotorPorPreset(cookieAdmin, providerId, opts.etiqueta!, presetKey);
+      console.log(`✔ motor del preset "${presetKey}" listo (modelo ${id})`);
+    }
+    modelId = null;
+    estimadoPorCaso = ESTIMADO_USD_POR_CASO_MODO[opts.modo] ?? 1.6;
+
+    const { resumen: resumenAntes } = await getJson(`${BASE_URL}/api/admin/generacion`, cookieAdmin);
+    modoAnterior = (resumenAntes as { generationMode: string }).generationMode;
+    await patchJson(`${BASE_URL}/api/admin/settings`, cookieAdmin, { generationMode: opts.modo });
+    console.log(`✔ AppSettings.generationMode = "${opts.modo}" (antes: "${modoAnterior}")`);
+  } else {
+    const providerId = await asegurarProveedorAnthropic(cookieAdmin, apiKey, opts.etiqueta!, opts.motor!, opts.esfuerzo);
+    modelId = await asegurarMotorClaude(cookieAdmin, providerId, opts.etiqueta!, opts.motor!, opts.esfuerzo);
+    await escribirPrecioCacheWriteSiExiste(modelId, PRECIOS_POR_MOTOR[opts.motor!]!.cacheWrite);
+    console.log(`✔ motor "${etiquetaProveedorMotorClaude(opts.etiqueta!, opts.motor!, opts.esfuerzo)}" listo (modelo ${modelId})`);
+    estimadoPorCaso = ESTIMADO_USD_POR_CASO[opts.motor!] ?? 1.6;
+  }
 
   await asegurarDocente(prisma);
   await avisarSiSettingsAfectanElExperimento();
@@ -1032,7 +1206,7 @@ async function correr(opts: OpcionesCli, todosLosCasos: Caso[]): Promise<void> {
 
         const ledgerActual = await leerLedger();
         const gastadoGlobal = totalLedger(ledgerActual);
-        const estimadoCaso = ESTIMADO_USD_POR_CASO[opts.motor!] ?? 1.6;
+        const estimadoCaso = estimadoPorCaso;
 
         if (gastadoGlobal + estimadoCaso > TOPE_DURO_GLOBAL_USD) {
           console.log(
@@ -1061,7 +1235,7 @@ async function correr(opts: OpcionesCli, todosLosCasos: Caso[]): Promise<void> {
             gastoEstaCorridaUsd += resumen.costoTotalUsd;
             await agregarAlLedger({
               etiqueta: opts.etiqueta!,
-              motor: opts.motor!,
+              motor: opts.motor ?? `modo:${opts.modo}`,
               usd: resumen.costoTotalUsd,
               timestamp: new Date().toISOString(),
             });
@@ -1081,6 +1255,13 @@ async function correr(opts: OpcionesCli, todosLosCasos: Caso[]): Promise<void> {
     }
   } finally {
     await browser.close();
+    // T7: restaura el modo que estaba ANTES de esta corrida — nunca deja la
+    // instancia de desarrollo en un modo premium por accidente. Pase lo que
+    // pase arriba (incluido un corte de presupuesto o un error de caso).
+    if (opts.modo && modoAnterior !== null && modoAnterior !== opts.modo) {
+      await patchJson(`${BASE_URL}/api/admin/settings`, cookieAdmin, { generationMode: modoAnterior });
+      console.log(`✔ AppSettings.generationMode restaurado a "${modoAnterior}"`);
+    }
   }
 
   await escribirResumenEtiqueta(carpetaEtiqueta, opts);
@@ -1114,9 +1295,11 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (!opts.motor) throw new Error('Falta --motor <providerModel> (ver --help)');
-  if (!(opts.motor in PRECIOS_POR_MOTOR)) {
-    throw new Error(`Motor desconocido "${opts.motor}" — válidos: ${Object.keys(PRECIOS_POR_MOTOR).join(', ')}`);
+  if (!opts.modo) {
+    if (!opts.motor) throw new Error('Falta --motor <providerModel> (o --modo <clave>, ver --help)');
+    if (!(opts.motor in PRECIOS_POR_MOTOR)) {
+      throw new Error(`Motor desconocido "${opts.motor}" — válidos: ${Object.keys(PRECIOS_POR_MOTOR).join(', ')}`);
+    }
   }
 
   await correr(opts, todosLosCasos);

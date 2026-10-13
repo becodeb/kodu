@@ -580,5 +580,17 @@
     "motor": "claude-haiku-5-5",
     "usd": 0.022762769999999998,
     "timestamp": "2026-10-13T16:19:51.076Z"
+  },
+  {
+    "etiqueta": "t7-modo-base",
+    "motor": "modo:base",
+    "usd": 0.026636675000000002,
+    "timestamp": "2026-10-13T17:19:41.192Z"
+  },
+  {
+    "etiqueta": "t7-modo-crea-sonnet",
+    "motor": "modo:crea-sonnet",
+    "usd": 0.120704565,
+    "timestamp": "2026-10-13T17:23:47.476Z"
   }
 ]

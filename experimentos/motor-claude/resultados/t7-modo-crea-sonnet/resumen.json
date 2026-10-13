@@ -1,0 +1,18 @@
+{
+  "etiqueta": "t7-modo-crea-sonnet",
+  "motor": "modo:crea-sonnet",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-13T17:23:47.591Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.120704565,
+  "segundosTotales": 108.19999999999999,
+  "porCaso": {
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.120704565,
+      "segundosPromedio": 108.19999999999999
+    }
+  }
+}
