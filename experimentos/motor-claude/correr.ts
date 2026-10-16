@@ -111,8 +111,22 @@ const ESTIMADO_USD_POR_CASO_MODO: Record<string, number> = {
   'revisor-sonnet': 0.06,
   'crea-sonnet': 0.25,
   'crea-opus': 0.7,
-  'todo-sonnet': 0.3,
+  'todo-sonnet': 0.35,
   'todo-opus': 0.8,
+  /** T15 (pulido): el turno de creación va por Haiku (igual que "base") MÁS
+   *  una pasada extra a Sonnet 5.5 effort "low" (el pulido) — número de
+   *  `odd/tasks/motor-claude.md` §T15 ("haiku-pulido ≈ 0.08 per case"). */
+  'haiku-pulido': 0.08,
+  /**
+   * T14 ("automático"): no hay un único rol fijo — cada turno puede caer en
+   * haiku, sonnet u opus según `decidirTierAutomatico` (pacing del ciclo de
+   * crédito) — este número es sólo una cota PARA EL GUARDIA de presupuesto,
+   * no una medición: a mitad de ciclo con crédito de sobra, el tier casi
+   * siempre resuelve a haiku (ver `modos-generacion.ts`), así que se usa un
+   * punto medio entre "base" y "crea-sonnet" en vez del peor caso (opus),
+   * que ahogaría de más al guardia en la corrida común.
+   */
+  automatico: 0.15,
 };
 
 /**
@@ -133,6 +147,20 @@ const ROLES_POR_MODO: Record<string, { creation: string; adjustment: string }> =
   'crea-opus': { creation: 'claude-opus-5-5', adjustment: 'claude-haiku-5-5' },
   'todo-sonnet': { creation: 'claude-sonnet-5-5', adjustment: 'claude-sonnet-5-5' },
   'todo-opus': { creation: 'claude-opus-5-5', adjustment: 'claude-opus-5-5' },
+  /** T15: mismos roles que "base" — la pasada extra de pulido (Sonnet 5.5)
+   *  no es un ROL de creación/ajuste, así que no entra acá; se provisiona
+   *  aparte, ver el `if (opts.modo === 'haiku-pulido')` en `correr()`. */
+  'haiku-pulido': { creation: 'claude-haiku-5-5', adjustment: 'claude-haiku-5-5' },
+  /**
+   * T14 ("automático"): entrada SÓLO para que las validaciones de arriba
+   * (`modo in ROLES_POR_MODO`, el listado de `--help`) reconozcan la clave
+   * — nunca se lee de acá para provisionar ni para rutear: el modo
+   * `automatico` no fija un rol fijo de creación/ajuste, los tres motores
+   * (haiku/sonnet/opus) se provisionan explícitamente en `correr()` para
+   * que `decidirTierAutomatico` tenga TODOS los tiers disponibles, pase lo
+   * que pase con el pacing real del ciclo.
+   */
+  automatico: { creation: 'claude-haiku-5-5', adjustment: 'claude-haiku-5-5' },
 };
 
 /** Tope duro ABSOLUTO: la suma de TODO el ledger (todas las etiquetas, todos
@@ -664,6 +692,27 @@ interface ResumenRevisor {
   costUsd: number | null;
 }
 
+/**
+ * T15 (motor-claude, "haiku-pulido"): resumen de la pasada de pulido visual
+ * que sigue a la generación inicial — ver `esperarPulido`. `null` cuando no
+ * corresponde (no es un turno de creación, el modo no es "haiku-pulido", o
+ * nunca apareció la traza dentro de la espera).
+ */
+interface ResumenPulido {
+  segundos: number;
+  /** `true` sólo si Sonnet propuso una edición Y validó contra el documento
+   *  real (`AiTrace.editOutcome === 'FRAGMENTS'`, ver `pulido.ts`) — no
+   *  dice si el cliente la mantuvo o la revirtió después, ver `revertido`. */
+  aplicadoPorElServidor: boolean;
+  /** `true` cuando el servidor sí aplicó algo pero el self-test posterior
+   *  (del lado del cliente) falló y `POST /api/chat/pulir-revertir` lo
+   *  deshizo — detectado comparando `Project.currentHtml` al final de la
+   *  espera contra el HTML previo al pulido. */
+  revertido: boolean;
+  tokens: { promptTokens: number; cachedInputTokens: number; cacheWriteTokens: number; completionTokens: number; llamadas: number };
+  costUsd: number | null;
+}
+
 interface ResumenTurno {
   numero: 1 | 2 | 3;
   mensaje: string;
@@ -678,6 +727,9 @@ interface ResumenTurno {
   /** T5: aparte de `costUsd`/`tokens` de arriba (que son SÓLO de la
    *  generación/autocorrección de este turno) — ver `ResumenRevisor`. */
   revisor: ResumenRevisor | null;
+  /** T15: sólo se intenta en el turno 1 (creación) bajo `--modo
+   *  haiku-pulido` — `null` en cualquier otro caso. */
+  pulido: ResumenPulido | null;
 }
 
 interface ResumenCaso {
@@ -835,6 +887,91 @@ async function esperarRevisor(
   }
 }
 
+/**
+ * T15 (motor-claude, "haiku-pulido"): generoso a propósito, igual criterio
+ * que `ESPERA_CORRECCION_MS` dentro de `esperarRevisor` — el self-test que
+ * corre UNA vez en el cliente después de aplicar el pulido
+ * (`ejecutarAutopruebaEnIframe`, default 50s) puede tardar casi tanto como
+ * la propia llamada a Sonnet, y el eventual revert viaja DESPUÉS de eso.
+ */
+const ESPERA_PULIDO_MS = 90_000;
+
+/**
+ * T15: mismo patrón que `esperarRevisor`, para `turnKind: 'POLISH'`. A
+ * diferencia del revisor, el pulido nunca dispara una `CORRECTION` propia
+ * — lo que puede pasar DESPUÉS de la traza es un `revertirPulido` (nunca
+ * graba su propio `AiTrace`, sólo pisa `Project.currentHtml`), así que
+ * "aplicado pero revertido" se detecta comparando el HTML final contra
+ * `htmlAntesDelPulido` (el que tenía el proyecto ANTES de esta pasada):
+ * si el servidor aplicó algo (`editOutcome === 'FRAGMENTS'`) y el HTML
+ * final volvió a ser BYTE A BYTE el de antes, el cliente lo deshizo.
+ */
+async function esperarPulido(
+  projectId: string,
+  trazasVistasPulido: number,
+  filasVistas: number,
+  htmlAntesDelPulido: string,
+): Promise<{ resumen: ResumenPulido | null; trazasVistasPulido: number; filasVistas: number }> {
+  const arranque = Date.now();
+
+  for (;;) {
+    const trazas = await prisma.aiTrace.findMany({
+      where: { projectId, turnKind: 'POLISH' },
+      orderBy: { createdAt: 'asc' },
+      select: { editOutcome: true, createdAt: true },
+    });
+
+    if (trazas.length > trazasVistasPulido) {
+      const traza = trazas[trazas.length - 1]!;
+      const aplicadoPorElServidor = traza.editOutcome === 'FRAGMENTS';
+
+      // Mismo respiro que `esperarRevisor` para una corrección en vuelo —
+      // acá es para el eventual `pulir-revertir` del cliente, que viaja
+      // DESPUÉS del self-test posterior (hasta 50s, ver `ESPERA_PULIDO_MS`).
+      if (aplicadoPorElServidor) {
+        const arranqueRevert = Date.now();
+        for (;;) {
+          const fila = await prisma.project.findUniqueOrThrow({ where: { id: projectId }, select: { currentHtml: true } });
+          if (fila.currentHtml !== htmlAntesDelPulido) break; // sigue pulido: no hubo revert (todavía, o nunca).
+          if (Date.now() - arranqueRevert > ESPERA_PULIDO_MS - (Date.now() - arranque)) break;
+          await new Promise((resolve) => setTimeout(resolve, INTERVALO_POLL_REVISOR_MS));
+        }
+      }
+
+      const filaFinal = await prisma.project.findUniqueOrThrow({ where: { id: projectId }, select: { currentHtml: true } });
+      const revertido = aplicadoPorElServidor && filaFinal.currentHtml === htmlAntesDelPulido;
+
+      const filasUso = await prisma.tokenUsage.findMany({ where: { projectId }, orderBy: { createdAt: 'asc' } });
+      const filasPulido = filasUso.slice(filasVistas);
+
+      const promptTokens = filasPulido.reduce((total, f) => total + f.promptTokens, 0);
+      const cachedInputTokens = filasPulido.reduce((total, f) => total + f.cachedInputTokens, 0);
+      const completionTokens = filasPulido.reduce((total, f) => total + f.completionTokens, 0);
+      const algunaSinCosto = filasPulido.some((f) => f.costUsd === null);
+      const costUsd =
+        filasPulido.length === 0 || algunaSinCosto ? null : filasPulido.reduce((total, f) => total + Number(f.costUsd), 0);
+      const cacheWriteTokens = await sumaCacheWriteTokensPorIds(filasPulido.map((f) => f.id));
+
+      return {
+        resumen: {
+          segundos: (Date.now() - arranque) / 1000,
+          aplicadoPorElServidor,
+          revertido,
+          tokens: { promptTokens, cachedInputTokens, cacheWriteTokens, completionTokens, llamadas: filasPulido.length },
+          costUsd,
+        },
+        trazasVistasPulido: trazas.length,
+        filasVistas: filasUso.length,
+      };
+    }
+
+    if (Date.now() - arranque > ESPERA_PULIDO_MS) {
+      return { resumen: null, trazasVistasPulido, filasVistas };
+    }
+    await new Promise((resolve) => setTimeout(resolve, INTERVALO_POLL_REVISOR_MS));
+  }
+}
+
 async function correrUnCaso(
   browser: import('playwright').Browser,
   caso: Caso,
@@ -913,6 +1050,7 @@ async function correrUnCaso(
 
     let filasVistas = 0;
     let trazasVistas = 0;
+    let trazasVistasPulido = 0;
     const turnos: ResumenTurno[] = [];
 
     for (let i = 0; i < caso.turnos.length; i++) {
@@ -960,6 +1098,23 @@ async function correrUnCaso(
         ? { ...espera.resumen, usoVision: respuestaVerificador?.usoVision ?? null }
         : null;
 
+      // T15 ("haiku-pulido"): sólo en el turno de CREACIÓN (1), y sólo bajo
+      // ese modo — mismo criterio que el cliente (`esRecursoInicialAlEmpezar`
+      // en `iniciarVerificacion`/`ejecutarPulido`, Workspace.tsx). Se espera
+      // DESPUÉS del revisor: si el revisor aplicó un arreglo silencioso, el
+      // HTML que el pulido vio es el que dejó ESE arreglo, nunca el de antes.
+      let pulido: ResumenPulido | null = null;
+      if (turnoActual === 1 && opts.modo === 'haiku-pulido') {
+        const filaPrePulido = await prisma.project.findUniqueOrThrow({
+          where: { id: project.id },
+          select: { currentHtml: true },
+        });
+        const esperaPulido = await esperarPulido(project.id, trazasVistasPulido, filasVistas, filaPrePulido.currentHtml);
+        trazasVistasPulido = esperaPulido.trazasVistasPulido;
+        filasVistas = esperaPulido.filasVistas;
+        pulido = esperaPulido.resumen;
+      }
+
       turnos.push({
         numero: turnoActual as 1 | 2 | 3,
         mensaje,
@@ -972,6 +1127,7 @@ async function correrUnCaso(
         tokens: { promptTokens, cachedInputTokens, cacheWriteTokens, completionTokens, llamadas: filasTurno.length },
         costUsd,
         revisor,
+        pulido,
       });
 
       console.log(
@@ -986,15 +1142,26 @@ async function correrUnCaso(
             `${revisor.costUsd !== null ? `USD ${revisor.costUsd.toFixed(4)}` : 'sin precio'}`,
         );
       }
+      if (pulido) {
+        const estado = !pulido.aplicadoPorElServidor ? 'no aplicó nada' : pulido.revertido ? 'revertido' : 'aplicado';
+        console.log(
+          `    ↳ pulido: ${pulido.segundos.toFixed(1)}s, ${estado}, ` +
+            `${pulido.costUsd !== null ? `USD ${pulido.costUsd.toFixed(4)}` : 'sin precio'}`,
+        );
+      }
     }
 
     // T5: `costoTotalUsd` (lo que entra al ledger y al guardia de
     // presupuesto) incluye el revisor visual cuando corrió — el ledger
     // tiene que reflejar el gasto REAL de la cuenta, generación + revisor.
-    const algunTurnoSinCosto = turnos.some((t) => t.costUsd === null || (t.revisor && t.revisor.costUsd === null));
+    // T15: el pulido (cuando corrió) suma igual que el revisor — mismo
+    // criterio, el ledger refleja el gasto REAL de la cuenta.
+    const algunTurnoSinCosto = turnos.some(
+      (t) => t.costUsd === null || (t.revisor && t.revisor.costUsd === null) || (t.pulido && t.pulido.costUsd === null),
+    );
     const costoTotalUsd = algunTurnoSinCosto
       ? null
-      : turnos.reduce((total, t) => total + (t.costUsd ?? 0) + (t.revisor?.costUsd ?? 0), 0);
+      : turnos.reduce((total, t) => total + (t.costUsd ?? 0) + (t.revisor?.costUsd ?? 0) + (t.pulido?.costUsd ?? 0), 0);
 
     return {
       modo: 'motor-claude',
@@ -1164,7 +1331,17 @@ async function correr(opts: OpcionesCli, todosLosCasos: Caso[]): Promise<void> {
   if (opts.modo) {
     const roles = ROLES_POR_MODO[opts.modo]!;
     const providerId = await asegurarProveedorAnthropicModo(cookieAdmin, apiKey, opts.etiqueta!);
-    const presetKeys = [...new Set([roles.creation, roles.adjustment])];
+    // T14/T15: dos modos necesitan MÁS presets de los que describen sus
+    // roles de creación/ajuste — "automatico" porque no tiene un rol fijo
+    // (cualquiera de los tres tiers puede resolver en cualquier turno) y
+    // "haiku-pulido" porque la pasada de pulido (`pulido.ts`) siempre pide
+    // Sonnet 5.5 por preset, al margen de qué rol esté activo.
+    const presetKeys =
+      opts.modo === 'automatico'
+        ? ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5']
+        : opts.modo === 'haiku-pulido'
+          ? [...new Set([roles.creation, roles.adjustment, 'claude-sonnet-5-5'])]
+          : [...new Set([roles.creation, roles.adjustment])];
     for (const presetKey of presetKeys) {
       const id = await asegurarMotorPorPreset(cookieAdmin, providerId, opts.etiqueta!, presetKey);
       console.log(`✔ motor del preset "${presetKey}" listo (modelo ${id})`);
