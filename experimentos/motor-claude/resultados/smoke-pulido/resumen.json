@@ -1,0 +1,18 @@
+{
+  "etiqueta": "smoke-pulido",
+  "motor": "modo:haiku-pulido",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-16T23:36:36.345Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.09164995499999999,
+  "segundosTotales": 126.696,
+  "porCaso": {
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.09164995499999999,
+      "segundosPromedio": 126.696
+    }
+  }
+}

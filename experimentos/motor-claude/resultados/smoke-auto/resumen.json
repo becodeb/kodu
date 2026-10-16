@@ -1,0 +1,18 @@
+{
+  "etiqueta": "smoke-auto",
+  "motor": "modo:automatico",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-16T23:42:22.377Z",
+  "casos": 1,
+  "corridas": 1,
+  "costoTotalUsd": 0.22155189999999997,
+  "segundosTotales": 149.129,
+  "porCaso": {
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.22155189999999997,
+      "segundosPromedio": 149.129
+    }
+  }
+}

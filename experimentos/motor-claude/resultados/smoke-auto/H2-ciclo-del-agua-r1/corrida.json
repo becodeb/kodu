@@ -1,0 +1,80 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H2-ciclo-del-agua",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 4.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "smoke-auto",
+  "motor": "",
+  "esfuerzo": "none",
+  "modelId": null,
+  "generationModeCli": "automatico",
+  "asesor": null,
+  "projectId": "c1383d10-4418-473a-8a8b-db6629f801ed",
+  "inicioISO": "2026-10-16T23:37:31.251Z",
+  "finISO": "2026-10-16T23:42:21.875Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Necesito una animación del ciclo del agua para 4° grado: evaporación, condensación, precipitación y escurrimiento, con un texto corto que explique cada etapa mientras pasa.",
+      "segundos": 69.178,
+      "htmlChars": 80235,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 8893,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 7809,
+        "completionTokens": 7221,
+        "llamadas": 2
+      },
+      "costUsd": 0.0939005,
+      "revisor": null,
+      "pulido": null
+    },
+    {
+      "numero": 2,
+      "mensaje": "Que se pueda pausar y avanzar etapa por etapa con botones, así lo voy explicando.",
+      "segundos": 29.518,
+      "htmlChars": 80961,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14346,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 8262,
+        "completionTokens": 2253,
+        "llamadas": 1
+      },
+      "costUsd": 0.055353,
+      "revisor": null,
+      "pulido": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Al final agregá 3 preguntas de opción múltiple para repasar.",
+      "segundos": 50.433,
+      "htmlChars": 84877,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 31757,
+        "cachedInputTokens": 16524,
+        "cacheWriteTokens": 0,
+        "completionTokens": 4018,
+        "llamadas": 2
+      },
+      "costUsd": 0.0722984,
+      "revisor": null,
+      "pulido": null
+    }
+  ],
+  "costoTotalUsd": 0.22155189999999997
+}

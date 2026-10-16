@@ -664,5 +664,17 @@
     "motor": "modo:base",
     "usd": 0.024846899999999998,
     "timestamp": "2026-10-13T20:22:39.244Z"
+  },
+  {
+    "etiqueta": "smoke-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.09164995499999999,
+    "timestamp": "2026-10-16T23:36:35.973Z"
+  },
+  {
+    "etiqueta": "smoke-auto",
+    "motor": "modo:automatico",
+    "usd": 0.22155189999999997,
+    "timestamp": "2026-10-16T23:42:21.942Z"
   }
 ]
