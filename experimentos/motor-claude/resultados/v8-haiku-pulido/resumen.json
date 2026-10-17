@@ -1,0 +1,38 @@
+{
+  "etiqueta": "v8-haiku-pulido",
+  "motor": "modo:haiku-pulido",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-17T00:07:04.235Z",
+  "casos": 5,
+  "corridas": 5,
+  "costoTotalUsd": 0.47725772,
+  "segundosTotales": 401.904,
+  "porCaso": {
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.09849195499999999,
+      "segundosPromedio": 83.209
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.09630109,
+      "segundosPromedio": 71.249
+    },
+    "H3-juego-fracciones": {
+      "corridas": 1,
+      "costoUsd": 0.09091743,
+      "segundosPromedio": 55.595
+    },
+    "H4-plano-inclinado": {
+      "corridas": 1,
+      "costoUsd": 0.091825785,
+      "segundosPromedio": 99.215
+    },
+    "H5-sorprendeme": {
+      "corridas": 1,
+      "costoUsd": 0.09972146,
+      "segundosPromedio": 92.636
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "etiqueta": "v8-todo-sonnet",
+  "motor": "modo:todo-sonnet",
+  "esfuerzo": "none",
+  "asesor": null,
+  "generadoEn": "2026-10-17T00:29:15.451Z",
+  "casos": 5,
+  "corridas": 5,
+  "costoTotalUsd": 0.9302812,
+  "segundosTotales": 642.9979999999999,
+  "porCaso": {
+    "H1-sistema-solar-3d": {
+      "corridas": 1,
+      "costoUsd": 0.20830569999999998,
+      "segundosPromedio": 139.649
+    },
+    "H2-ciclo-del-agua": {
+      "corridas": 1,
+      "costoUsd": 0.1688633,
+      "segundosPromedio": 120.572
+    },
+    "H3-juego-fracciones": {
+      "corridas": 1,
+      "costoUsd": 0.2000356,
+      "segundosPromedio": 143.746
+    },
+    "H4-plano-inclinado": {
+      "corridas": 1,
+      "costoUsd": 0.1785833,
+      "segundosPromedio": 131.341
+    },
+    "H5-sorprendeme": {
+      "corridas": 1,
+      "costoUsd": 0.17449330000000002,
+      "segundosPromedio": 107.68999999999998
+    }
+  }
+}

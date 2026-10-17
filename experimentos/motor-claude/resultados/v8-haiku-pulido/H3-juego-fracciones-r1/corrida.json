@@ -1,0 +1,95 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H3-juego-fracciones",
+  "repeticion": 1,
+  "materia": "Matemática, 5.º grado",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v8-haiku-pulido",
+  "motor": "",
+  "esfuerzo": "none",
+  "modelId": null,
+  "generationModeCli": "haiku-pulido",
+  "asesor": null,
+  "projectId": "eb0b8e82-b593-4a8e-8fd7-84fb3d659eca",
+  "inicioISO": "2026-10-16T23:54:01.518Z",
+  "finISO": "2026-10-16T23:57:56.264Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Armame un juego de fracciones para 5° grado con niveles: en cada nivel aparece una pizza o una torta y tienen que elegir la fracción que representa la parte pintada. Que tenga puntaje y que se ponga más difícil.",
+      "segundos": 33.161,
+      "htmlChars": 84729,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Andika:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 9033,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 7102,
+        "llamadas": 2
+      },
+      "costUsd": 0.00375149,
+      "revisor": null,
+      "pulido": {
+        "segundos": 45.288,
+        "aplicadoPorElServidor": true,
+        "revertido": true,
+        "tokens": {
+          "promptTokens": 39859,
+          "cachedInputTokens": 1205,
+          "cacheWriteTokens": 0,
+          "completionTokens": 613,
+          "llamadas": 1
+        },
+        "costUsd": 0.0835585
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Agregá un nivel final con fracciones mayores que uno (por ejemplo 5/4), con dos pizzas.",
+      "segundos": 12.936,
+      "htmlChars": 87244,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 16798,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2448,
+        "llamadas": 1
+      },
+      "costUsd": 0.00216022,
+      "revisor": null,
+      "pulido": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Que guarde el mejor puntaje y festeje cuando alguien lo supera.",
+      "segundos": 9.498,
+      "htmlChars": 88046,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 17558,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 870,
+        "llamadas": 1
+      },
+      "costUsd": 0.00144722,
+      "revisor": null,
+      "pulido": null
+    }
+  ],
+  "costoTotalUsd": 0.09091743
+}

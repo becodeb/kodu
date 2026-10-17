@@ -676,5 +676,95 @@
     "motor": "modo:automatico",
     "usd": 0.22155189999999997,
     "timestamp": "2026-10-16T23:42:21.942Z"
+  },
+  {
+    "etiqueta": "v8-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.09849195499999999,
+    "timestamp": "2026-10-16T23:49:50.149Z"
+  },
+  {
+    "etiqueta": "v8-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.09630109,
+    "timestamp": "2026-10-16T23:54:01.513Z"
+  },
+  {
+    "etiqueta": "v8-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.09091743,
+    "timestamp": "2026-10-16T23:57:56.329Z"
+  },
+  {
+    "etiqueta": "v8-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.091825785,
+    "timestamp": "2026-10-17T00:02:33.352Z"
+  },
+  {
+    "etiqueta": "v8-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.09972146,
+    "timestamp": "2026-10-17T00:07:03.770Z"
+  },
+  {
+    "etiqueta": "v8-todo-sonnet",
+    "motor": "modo:todo-sonnet",
+    "usd": 0.20830569999999998,
+    "timestamp": "2026-10-17T00:11:43.162Z"
+  },
+  {
+    "etiqueta": "v8-todo-sonnet",
+    "motor": "modo:todo-sonnet",
+    "usd": 0.1688633,
+    "timestamp": "2026-10-17T00:15:59.900Z"
+  },
+  {
+    "etiqueta": "v8-todo-sonnet",
+    "motor": "modo:todo-sonnet",
+    "usd": 0.2000356,
+    "timestamp": "2026-10-17T00:20:42.139Z"
+  },
+  {
+    "etiqueta": "v8-todo-sonnet",
+    "motor": "modo:todo-sonnet",
+    "usd": 0.1785833,
+    "timestamp": "2026-10-17T00:25:09.535Z"
+  },
+  {
+    "etiqueta": "v8-todo-sonnet",
+    "motor": "modo:todo-sonnet",
+    "usd": 0.17449330000000002,
+    "timestamp": "2026-10-17T00:29:15.096Z"
+  },
+  {
+    "etiqueta": "v9-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.08845135500000001,
+    "timestamp": "2026-10-17T00:44:55.037Z"
+  },
+  {
+    "etiqueta": "v9-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.08834996,
+    "timestamp": "2026-10-17T00:50:22.105Z"
+  },
+  {
+    "etiqueta": "v9-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.08321093,
+    "timestamp": "2026-10-17T00:55:41.455Z"
+  },
+  {
+    "etiqueta": "v9-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.08751202999999999,
+    "timestamp": "2026-10-17T00:59:37.536Z"
+  },
+  {
+    "etiqueta": "v9-haiku-pulido",
+    "motor": "modo:haiku-pulido",
+    "usd": 0.08646183499999999,
+    "timestamp": "2026-10-17T01:03:04.534Z"
   }
 ]

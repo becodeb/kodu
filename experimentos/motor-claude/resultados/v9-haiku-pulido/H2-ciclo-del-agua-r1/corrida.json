@@ -1,0 +1,95 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H2-ciclo-del-agua",
+  "repeticion": 1,
+  "materia": "Ciencias Naturales, 4.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v9-haiku-pulido",
+  "motor": "",
+  "esfuerzo": "none",
+  "modelId": null,
+  "generationModeCli": "haiku-pulido",
+  "asesor": null,
+  "projectId": "3d0e5a14-76a1-4241-bea7-29c1977cd0b3",
+  "inicioISO": "2026-10-17T00:44:55.046Z",
+  "finISO": "2026-10-17T00:50:22.075Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Necesito una animación del ciclo del agua para 4° grado: evaporación, condensación, precipitación y escurrimiento, con un texto corto que explique cada etapa mientras pasa.",
+      "segundos": 65.603,
+      "htmlChars": 78387,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 22041,
+        "cachedInputTokens": 15618,
+        "cacheWriteTokens": 0,
+        "completionTokens": 8149,
+        "llamadas": 3
+      },
+      "costUsd": 0.004872980000000001,
+      "revisor": null,
+      "pulido": {
+        "segundos": 45.294,
+        "aplicadoPorElServidor": true,
+        "revertido": true,
+        "tokens": {
+          "promptTokens": 36804,
+          "cachedInputTokens": 1205,
+          "cacheWriteTokens": 0,
+          "completionTokens": 742,
+          "llamadas": 1
+        },
+        "costUsd": 0.0787385
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Que se pueda pausar y avanzar etapa por etapa con botones, así lo voy explicando.",
+      "segundos": 39.367,
+      "htmlChars": 79743,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 27614,
+        "cachedInputTokens": 16524,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1638,
+        "llamadas": 2
+      },
+      "costUsd": 0.00209324,
+      "revisor": null,
+      "pulido": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Al final agregá 3 preguntas de opción múltiple para repasar.",
+      "segundos": 41.679,
+      "htmlChars": 82766,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 31219,
+        "cachedInputTokens": 16524,
+        "cacheWriteTokens": 0,
+        "completionTokens": 2021,
+        "llamadas": 2
+      },
+      "costUsd": 0.00264524,
+      "revisor": null,
+      "pulido": null
+    }
+  ],
+  "costoTotalUsd": 0.08834996
+}

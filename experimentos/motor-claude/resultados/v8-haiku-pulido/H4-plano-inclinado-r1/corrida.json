@@ -1,0 +1,116 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H4-plano-inclinado",
+  "repeticion": 1,
+  "materia": "Física, 3.º año secundario",
+  "logica": true,
+  "duro": true,
+  "etiqueta": "v8-haiku-pulido",
+  "motor": "",
+  "esfuerzo": "none",
+  "modelId": null,
+  "generationModeCli": "haiku-pulido",
+  "asesor": null,
+  "projectId": "5fdcd513-9cd8-42f2-9800-bb0004f00a06",
+  "inicioISO": "2026-10-16T23:57:56.334Z",
+  "finISO": "2026-10-17T00:02:33.321Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Simulación de un plano inclinado para 3° año de secundaria: que puedan cambiar el ángulo, la masa y el rozamiento, y vean las fuerzas con flechas y un gráfico de la velocidad en el tiempo.",
+      "segundos": 46.926,
+      "htmlChars": 81177,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 24049,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 8469,
+        "completionTokens": 6076,
+        "llamadas": 3
+      },
+      "costUsd": 0.004951815,
+      "revisor": null,
+      "pulido": {
+        "segundos": 45.313,
+        "aplicadoPorElServidor": true,
+        "revertido": true,
+        "tokens": {
+          "promptTokens": 38318,
+          "cachedInputTokens": 1205,
+          "cacheWriteTokens": 0,
+          "completionTokens": 747,
+          "llamadas": 1
+        },
+        "costUsd": 0.0818165
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Las flechas no se distinguen entre sí: ponele un color a cada fuerza y una leyenda.",
+      "segundos": 22.642,
+      "htmlChars": 82362,
+      "consoleErrors": [],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 1,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 31055,
+        "cachedInputTokens": 16731,
+        "cacheWriteTokens": 0,
+        "completionTokens": 674,
+        "llamadas": 2
+      },
+      "costUsd": 0.00193671,
+      "revisor": null,
+      "pulido": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá un desafío: que encuentren el ángulo máximo para que el bloque no se deslice con el rozamiento que elijan.",
+      "segundos": 29.647,
+      "htmlChars": 82362,
+      "consoleErrors": [
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')",
+        "Cannot set properties of null (setting 'textContent')"
+      ],
+      "autocorreccionCorrida": true,
+      "rondasCorreccion": 2,
+      "avisoFinal": true,
+      "tokens": {
+        "promptTokens": 47780,
+        "cachedInputTokens": 24786,
+        "cacheWriteTokens": 0,
+        "completionTokens": 1147,
+        "llamadas": 3
+      },
+      "costUsd": 0.00312076,
+      "revisor": null,
+      "pulido": null
+    }
+  ],
+  "costoTotalUsd": 0.091825785
+}

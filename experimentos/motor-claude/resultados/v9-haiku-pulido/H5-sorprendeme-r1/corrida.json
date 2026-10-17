@@ -1,0 +1,95 @@
+{
+  "modo": "motor-claude",
+  "casoId": "H5-sorprendeme",
+  "repeticion": 1,
+  "materia": "Ciencias Sociales, 5.º grado",
+  "logica": false,
+  "duro": true,
+  "etiqueta": "v9-haiku-pulido",
+  "motor": "",
+  "esfuerzo": "none",
+  "modelId": null,
+  "generationModeCli": "haiku-pulido",
+  "asesor": null,
+  "projectId": "316ad43a-2901-43ea-b2d3-c803310b1d0b",
+  "inicioISO": "2026-10-17T00:59:37.539Z",
+  "finISO": "2026-10-17T01:03:04.497Z",
+  "turnos": [
+    {
+      "numero": 1,
+      "mensaje": "Tengo que dar la Revolución de Mayo en 5° grado y quiero algo distinto que los enganche, no un texto. Sorprendeme.",
+      "segundos": 34.774,
+      "htmlChars": 83583,
+      "consoleErrors": [
+        "Error inlining remote css file SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15293\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:15246\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:1505\n    at Object.next (https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist",
+        "Error while reading CSS rules from https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700&display=swap SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16175\n    at Array.forEach (<anonymous>)\n    at https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js:1:16128"
+      ],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 9006,
+        "cachedInputTokens": 7809,
+        "cacheWriteTokens": 0,
+        "completionTokens": 6574,
+        "llamadas": 2
+      },
+      "costUsd": 0.00348479,
+      "revisor": null,
+      "pulido": {
+        "segundos": 0.013,
+        "aplicadoPorElServidor": false,
+        "revertido": false,
+        "tokens": {
+          "promptTokens": 39485,
+          "cachedInputTokens": 1205,
+          "cacheWriteTokens": 0,
+          "completionTokens": 105,
+          "llamadas": 1
+        },
+        "costUsd": 0.0777305
+      }
+    },
+    {
+      "numero": 2,
+      "mensaje": "Me encanta. ¿Podés hacerlo más corto? Tengo 15 minutos de clase.",
+      "segundos": 25.189,
+      "htmlChars": 80825,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 16236,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 8469,
+        "completionTokens": 5048,
+        "llamadas": 1
+      },
+      "costUsd": 0.004359325,
+      "revisor": null,
+      "pulido": null
+    },
+    {
+      "numero": 3,
+      "mensaje": "Agregá al final una consigna para que trabajen en parejas.",
+      "segundos": 10.604,
+      "htmlChars": 81140,
+      "consoleErrors": [],
+      "autocorreccionCorrida": false,
+      "rondasCorreccion": 0,
+      "avisoFinal": false,
+      "tokens": {
+        "promptTokens": 14643,
+        "cachedInputTokens": 8262,
+        "cacheWriteTokens": 0,
+        "completionTokens": 333,
+        "llamadas": 1
+      },
+      "costUsd": 0.00088722,
+      "revisor": null,
+      "pulido": null
+    }
+  ],
+  "costoTotalUsd": 0.08646183499999999
+}
