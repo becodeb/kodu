@@ -928,18 +928,43 @@ async function esperarPulido(
       // Mismo respiro que `esperarRevisor` para una corrección en vuelo —
       // acá es para el eventual `pulir-revertir` del cliente, que viaja
       // DESPUÉS del self-test posterior (hasta 50s, ver `ESPERA_PULIDO_MS`).
+      // v9-haiku-pulido (motor-claude T14/T15, revert investigation): un
+      // chequeo en vivo con un watcher independiente (polling cada 150ms,
+      // proceso Node separado) probó que `Project.currentHtml` se quedaba
+      // en el valor PULIDO durante los ~85s enteros entre la escritura del
+      // servidor y el turno 2, mientras ESTE bucle (una sola lectura antes
+      // de concluir) seguía reportando `revertido:true` — un falso
+      // positivo, no un revert real del cliente. No se aisló la causa
+      // exacta con logging en vivo (se agregó demasiado tarde para la
+      // corrida que lo probó), pero la ventana más probable es el orden en
+      // `pulir.ts`: `recordAiTrace` corría ANTES de la escritura
+      // condicional de `currentHtml`, así que esta función podía ver la
+      // traza (y entrar a este bloque) antes de que el HTML pulido
+      // estuviera realmente escrito. Esa ventana ya se cerró del lado del
+      // servidor (la escritura ahora corre ANTES de `recordAiTrace`), pero
+      // esta función queda además con una confirmación por duplicado antes
+      // de declarar "revertido": una sola lectura coincidiendo con el HTML
+      // de antes nunca alcanza — tiene que seguir igual en una SEGUNDA
+      // lectura, separada por un respiro, antes de aceptarlo.
+      let vecesSeguidasIgualAlAntes = 0;
       if (aplicadoPorElServidor) {
         const arranqueRevert = Date.now();
         for (;;) {
           const fila = await prisma.project.findUniqueOrThrow({ where: { id: projectId }, select: { currentHtml: true } });
-          if (fila.currentHtml !== htmlAntesDelPulido) break; // sigue pulido: no hubo revert (todavía, o nunca).
+          if (fila.currentHtml !== htmlAntesDelPulido) {
+            vecesSeguidasIgualAlAntes = 0;
+            break; // sigue pulido: no hubo revert (todavía, o nunca).
+          }
+          vecesSeguidasIgualAlAntes++;
+          if (vecesSeguidasIgualAlAntes >= 2) break; // confirmado dos veces seguidas: sí es un revert real.
           if (Date.now() - arranqueRevert > ESPERA_PULIDO_MS - (Date.now() - arranque)) break;
           await new Promise((resolve) => setTimeout(resolve, INTERVALO_POLL_REVISOR_MS));
         }
       }
 
       const filaFinal = await prisma.project.findUniqueOrThrow({ where: { id: projectId }, select: { currentHtml: true } });
-      const revertido = aplicadoPorElServidor && filaFinal.currentHtml === htmlAntesDelPulido;
+      const revertido =
+        aplicadoPorElServidor && vecesSeguidasIgualAlAntes >= 2 && filaFinal.currentHtml === htmlAntesDelPulido;
 
       const filasUso = await prisma.tokenUsage.findMany({ where: { projectId }, orderBy: { createdAt: 'asc' } });
       const filasPulido = filasUso.slice(filasVistas);
@@ -992,6 +1017,15 @@ async function correrUnCaso(
   let turnoActual = 0;
   const erroresPorTurno: string[][] = [[], [], []];
   page.on('console', (msg) => {
+    // TEMP DEBUG (motor-claude T14/T15, revert investigation): relay the
+    // client-side [PULIDO_DEBUG] console.debug lines to this process's
+    // stdout so the baseline/despues self-test comparison is visible without
+    // digging through corrida.json — remove once the issue is confirmed fixed.
+    if (msg.text().includes('[PULIDO_DEBUG]')) {
+      Promise.all(msg.args().map((a) => a.jsonValue().catch(() => undefined)))
+        .then((valores) => console.log('[browser]', ...valores))
+        .catch(() => console.log('[browser]', msg.text()));
+    }
     if (msg.type() !== 'error' || turnoActual < 1) return;
     erroresPorTurno[turnoActual - 1]!.push(msg.text().slice(0, 500));
   });
@@ -1109,10 +1143,35 @@ async function correrUnCaso(
           where: { id: project.id },
           select: { currentHtml: true },
         });
+        // Honest before/after for the polish itself (as opposed to
+        // turno-1-1280.png, which is pre-REVISOR, not pre-polish): the
+        // revisor's silent fix — if it ran — already landed in
+        // `filaPrePulido.currentHtml`, so THIS is the exact HTML the polish
+        // pass is about to see. Only the 1280px width matters for a human
+        // before/after read.
+        const rutaPrePulido = path.join(carpetaCaso, 'turno-1-prepulido.html');
+        await writeFile(rutaPrePulido, filaPrePulido.currentHtml, 'utf8');
+        await capturarScreenshots(browser, rutaPrePulido, path.join(carpetaCaso, 'turno-1-prepulido'));
+
         const esperaPulido = await esperarPulido(project.id, trazasVistasPulido, filasVistas, filaPrePulido.currentHtml);
         trazasVistasPulido = esperaPulido.trazasVistasPulido;
         filasVistas = esperaPulido.filasVistas;
         pulido = esperaPulido.resumen;
+
+        // Honest after, taken HERE — before turn 2 can overwrite
+        // `currentHtml` — not reconstructed from `turno-2.html` (which
+        // already carries turn 2's own edit on top). Only when the server
+        // applied it AND the client kept it: a reverted or non-applied
+        // pulido left nothing new to show.
+        if (pulido?.aplicadoPorElServidor && !pulido.revertido) {
+          const filaPostPulido = await prisma.project.findUniqueOrThrow({
+            where: { id: project.id },
+            select: { currentHtml: true },
+          });
+          const rutaPostPulido = path.join(carpetaCaso, 'turno-1-pulido.html');
+          await writeFile(rutaPostPulido, filaPostPulido.currentHtml, 'utf8');
+          await capturarScreenshots(browser, rutaPostPulido, path.join(carpetaCaso, 'turno-1-pulido'));
+        }
       }
 
       turnos.push({
