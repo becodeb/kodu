@@ -53,6 +53,29 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'contador-copias',
+    fecha: '2026-12-15',
+    titulo: 'Cuántos docentes copiaron tu recurso',
+    resumen: 'La galería y Mis recursos muestran cuántas veces otros docentes copiaron cada recurso.',
+    pr: 48,
+    novedades: [
+      {
+        id: 'copias-en-galeria',
+        titulo: 'Las copias, a la vista',
+        descripcion:
+          'Cada vez que otro docente copia un recurso de la galería, Kodu lo cuenta. El número aparece en la tarjeta de la galería, al lado de los me gusta, y en Mis recursos del autor: es la mejor señal de que lo que armaste les sirvió a otros.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/copias',
+          ancho: 1160,
+          alto: 405,
+          alt: 'Tarjetas de la galería: ahora, junto a los me gusta, un ícono de copia con el número de veces que se copió cada recurso (27, 3 y 1).',
+        },
+        detalles: ['Las copias que hacés de tus propios recursos no cuentan.'],
+      },
+    ],
+  },
+  {
     id: 'ordenar-mis-recursos',
     fecha: '2026-12-15',
     titulo: 'Ordenar Mis recursos',

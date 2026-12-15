@@ -186,10 +186,16 @@ export async function duplicateProject(
   // original. Lo ajeno y privado sigue sin poder copiarse.
   const source = await prisma.project.findFirst({
     where: { id: sourceId, OR: [{ isInGallery: true }, { userId: targetUserId }] },
-    select: { title: true, description: true, subject: true, level: true, currentHtml: true, screenshotUrl: true },
+    select: { userId: true, title: true, description: true, subject: true, level: true, currentHtml: true, screenshotUrl: true },
   });
 
   if (!source) return null;
+
+  // Que otro docente lo copie es la mejor señal de que sirvió: se le muestra
+  // al autor en "Mis recursos" y en la galería. Lo propio no cuenta.
+  if (source.userId !== targetUserId) {
+    await prisma.$executeRaw`UPDATE "Project" SET "copias" = "copias" + 1 WHERE "id" = ${sourceId}`;
+  }
 
   // La copia arranca privada, pero con la portada del original: es una foto
   // del mismo HTML, y sin ella "Mis recursos" mostraba una tapa provisoria

@@ -42,3 +42,8 @@ export async function contarVisita(projectId: string): Promise<void> {
 export function textoVisitas(n: number): string {
   return `${n.toLocaleString('es-AR')} ${n === 1 ? 'visita' : 'visitas'}`;
 }
+
+/** "1 copia", "12 copias": veces que otros docentes copiaron el recurso. */
+export function textoCopias(n: number): string {
+  return `${n.toLocaleString('es-AR')} ${n === 1 ? 'copia' : 'copias'}`;
+}

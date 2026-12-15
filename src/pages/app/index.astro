@@ -9,7 +9,7 @@ import VistaPrevia from '../../components/VistaPrevia.astro';
 import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
 import { prisma } from '../../lib/db.ts';
 import { haceTiempo } from '../../lib/format/fecha.ts';
-import { textoVisitas } from '../../lib/visitas.ts';
+import { textoCopias, textoVisitas } from '../../lib/visitas.ts';
 import { textoBuscable } from '../../lib/format/busqueda.ts';
 import { resolverAccesoIa } from '../../lib/orgs/acceso.ts';
 import { leerFichaGuardada, nombreDeLaIdea } from '../../lib/taller/ficha.ts';
@@ -68,6 +68,7 @@ const projects = bloqueada
         updatedAt: true,
         lastAdminActionAt: true,
         visitas: true,
+        copias: true,
       },
     });
 
@@ -176,6 +177,15 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
                 <circle cx="12" cy="12" r="3" />
               </svg>
               {textoVisitas(destacado.visitas)} al link
+            </span>
+          )}
+          {destacado.copias > 0 && (
+            <span class="inline-flex items-center gap-1.5 text-sm text-ink-500" title="Veces que otros docentes lo copiaron desde la galería" data-copias>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15V5a2 2 0 0 1 2-2h8" />
+              </svg>
+              Otros docentes lo copiaron {destacado.copias === 1 ? '1 vez' : `${destacado.copias.toLocaleString('es-AR')} veces`}
             </span>
           )}
           {editadoPorAdministracion(destacado.lastAdminActionAt) && (
@@ -358,6 +368,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
                 />
                 {project.isInGallery ? 'En la galería' : 'Privado'} · {haceTiempo(project.updatedAt)}
                 {project.visitas > 0 && <> · {textoVisitas(project.visitas)}</>}
+                {project.copias > 0 && <> · {textoCopias(project.copias)}</>}
               </span>
               <a
                 href={`/p/${project.slug}`}

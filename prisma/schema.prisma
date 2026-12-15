@@ -1184,6 +1184,10 @@ model Project {
   /// crudo para no tocar `updatedAt` (que marca la última EDICIÓN: orden de
   /// "Mis recursos" y portada vieja). No guarda nada de quien mira.
   visitas                Int               @default(0)
+  /// Cuántas veces otro docente copió este recurso desde la galería (las
+  /// copias que el dueño hace de lo suyo no cuentan). Igual que `visitas`, se
+  /// suma con SQL crudo para no tocar `updatedAt`.
+  copias                 Int               @default(0)
   /// dato historico, no leer: reemplazado por aiModelId (ver AiModel).
   selectedModel          ModelChoice       @default(MINIMAX)
   aiModelId              String?
