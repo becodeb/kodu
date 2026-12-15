@@ -54,6 +54,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'admin-cerrar-sesiones',
+    fecha: '2026-12-15',
+    titulo: 'La administración puede cerrar las sesiones de un docente',
+    resumen: 'Desde la ficha de un docente, "Cerrar todas sus sesiones" lo obliga a ingresar de nuevo en todos lados.',
+    pr: 66,
+    novedades: [
+      {
+        id: 'ficha-sesiones',
+        titulo: '"Cerrar todas sus sesiones" en la ficha del docente',
+        descripcion:
+          'Si un docente avisa que alguien más entró a su cuenta, la administración de Kodu puede cerrarle todas las sesiones desde la pestaña Cuenta de su ficha. Junto con el enlace para elegir otra contraseña, recupera la cuenta sin depender del correo.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-15/admin-sesiones',
+          ...CAPTURA,
+          alt: 'Ficha de un docente en el panel, pestaña Cuenta: debajo de "Contraseña" aparece la tarjeta nueva "Sesiones" con el botón "Cerrar todas sus sesiones".',
+        },
+      },
+    ],
+  },
+  {
     id: 'titulo-pestana-taller',
     fecha: '2026-12-15',
     titulo: 'El Taller de ideas también avisa en la pestaña',

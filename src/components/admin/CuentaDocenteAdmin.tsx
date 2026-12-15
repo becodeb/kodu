@@ -21,7 +21,7 @@ export default function CuentaDocenteAdmin({ usuarioId, nombre, roleInicial, aiA
   const [role, setRole] = useState(roleInicial);
   const [override, setOverride] = useState(aiAccessOverrideInicial);
   const [accesoIa, setAccesoIa] = useState(accesoIaInicial);
-  const [pendiente, setPendiente] = useState<'rol' | 'acceso' | 'enlace' | null>(null);
+  const [pendiente, setPendiente] = useState<'rol' | 'acceso' | 'enlace' | 'sesiones' | null>(null);
   const [enlace, setEnlace] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
@@ -86,6 +86,19 @@ export default function CuentaDocenteAdmin({ usuarioId, nombre, roleInicial, aiA
     }
     setCopiado(false);
     setEnlace(result.data.enlace);
+  }
+
+  async function cerrarSesiones() {
+    if (!window.confirm(`¿Cerrar todas las sesiones de ${nombre}? En cada dispositivo le va a pedir que ingrese de nuevo.`)) return;
+    setMensaje(null);
+    setPendiente('sesiones');
+    const result = await apiRequest(`/api/admin/users/${usuarioId}/sesiones`, 'POST');
+    setPendiente(null);
+    setMensaje(
+      result.ok
+        ? { tipo: 'ok', texto: `Listo: ${nombre} va a tener que ingresar de nuevo en todos sus dispositivos.` }
+        : { tipo: 'error', texto: result.error },
+    );
   }
 
   async function copiarEnlace() {
@@ -212,6 +225,23 @@ export default function CuentaDocenteAdmin({ usuarioId, nombre, roleInicial, aiA
             {pendiente === 'enlace' ? 'Generando…' : 'Generar enlace para elegir contraseña'}
           </button>
         )}
+      </section>
+
+      <section className="kodu-card p-5" data-sesiones-admin>
+        <h2 className="text-sm font-semibold text-ink-900">Sesiones</h2>
+        <p className="mt-1 text-sm text-ink-500">
+          Si {nombre} avisa que alguien más entró a su cuenta, cerrá todas sus sesiones: en cada dispositivo le va a
+          pedir que ingrese de nuevo. Si la contraseña se filtró, generale además un enlace para elegir otra.
+        </p>
+        <button
+          type="button"
+          disabled={pendiente === 'sesiones'}
+          onClick={() => void cerrarSesiones()}
+          data-cerrar-sesiones-admin
+          className="kodu-btn-ghost mt-3 disabled:opacity-50"
+        >
+          {pendiente === 'sesiones' ? 'Cerrando…' : 'Cerrar todas sus sesiones'}
+        </button>
       </section>
     </div>
   );

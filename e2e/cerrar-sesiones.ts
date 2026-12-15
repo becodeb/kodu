@@ -18,6 +18,9 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *  3. Restablecer la contraseña con el enlace cierra TODAS las sesiones.
  *  4. La cuenta de demo no puede cerrar sesiones (403).
  *  5. En /app/cuenta el botón avisa que se cerraron y la página sigue andando.
+ *  6. El superadmin cierra todas las sesiones de un docente desde su ficha
+ *     (POST /api/admin/users/:id/sesiones); un docente no puede, y el admin
+ *     no se cierra las propias desde ahí.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/cerrar-sesiones.ts
  */
@@ -29,8 +32,8 @@ const CLAVE = 'Clave.Inicial.2026';
 type Usuario = { id: string; email: string; name: string };
 const esperarUnSegundo = () => new Promise((r) => setTimeout(r, 1_100));
 
-async function cookieDe(user: Usuario, isDemo = false): Promise<string> {
-  const token = await createSessionToken({ ...user, role: 'DOCENTE', aiAccessOverride: null, isDemo, organizationId: null });
+async function cookieDe(user: Usuario, isDemo = false, role: 'DOCENTE' | 'ADMIN' = 'DOCENTE'): Promise<string> {
+  const token = await createSessionToken({ ...user, role, aiAccessOverride: null, isDemo, organizationId: null });
   return `${SESSION_COOKIE}=${token}`;
 }
 
@@ -116,6 +119,18 @@ async function main(): Promise<void> {
       await navegador.close();
     }
     console.log('✔ 5. el botón de Mi cuenta avisa y deja adentro');
+
+    // 6.
+    const admin = await prisma.user.findFirstOrThrow({ where: { role: 'ADMIN', isDemo: false }, select: { id: true, email: true, name: true } });
+    const comoAdmin = await cookieDe(admin, false, 'ADMIN');
+    const delDocente = await cookieDe(docente);
+    assert.equal((await post(`/api/admin/users/${docente.id}/sesiones`, delDocente)).status, 403);
+    await esperarUnSegundo();
+    assert.equal((await post(`/api/admin/users/${docente.id}/sesiones`, comoAdmin)).status, 200);
+    assert.equal(await entra(delDocente), false, 'el docente queda afuera');
+    assert.equal((await post(`/api/admin/users/${admin.id}/sesiones`, comoAdmin)).status, 422);
+    assert.ok(await entra(comoAdmin), 'el admin sigue adentro');
+    console.log('✔ 6. el admin cierra las sesiones de un docente desde su ficha');
 
     console.log('\n✔ e2e/cerrar-sesiones.ts: todos los escenarios pasaron');
   } finally {
