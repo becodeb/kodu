@@ -95,6 +95,20 @@ await prueba('filaCsv: une celdas con coma, cada una ya escapada', () => {
   assert.equal(filaCsv(['a', 'b,c', 'd']), 'a,"b,c",d');
 });
 
+await prueba('csvEscape: un texto que Excel leería como fórmula queda como texto', () => {
+  assert.equal(csvEscape('=HYPERLINK("https://x.y";"Ver")'), `"'=HYPERLINK(""https://x.y"";""Ver"")"`);
+  assert.equal(csvEscape('+54 11 1234'), "'+54 11 1234");
+  assert.equal(csvEscape('@SUMA(A1)'), "'@SUMA(A1)");
+  assert.equal(csvEscape('-cmd'), "'-cmd");
+  assert.equal(csvEscape('\tfoo'), "'\tfoo");
+});
+
+await prueba('csvEscape: los números (también negativos como texto) no se tocan', () => {
+  assert.equal(csvEscape(-3), '-3');
+  assert.equal(csvEscape('-0.5'), '-0.5');
+  assert.equal(csvEscape('12'), '12');
+});
+
 if (fallas > 0) {
   console.error(`\n${fallas} prueba(s) fallaron.`);
   process.exit(1);

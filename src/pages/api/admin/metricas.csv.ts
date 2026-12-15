@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { requireAdmin } from '../../../lib/auth/guards.ts';
 import { fail } from '../../../lib/http.ts';
+import { filaCsv } from '../../../lib/admin/csv.ts';
 import { metricasDelMes, type FilaMetricasOrganizacion } from '../../../lib/admin/metricas.ts';
 import { mesActualBA, ultimosMeses } from '../../../lib/metricas/consumo.ts';
 
@@ -19,16 +20,6 @@ import { mesActualBA, ultimosMeses } from '../../../lib/metricas/consumo.ts';
  * veces por las dudas, mismo espíritu que `gestion.ts` vuelve a confirmar
  * "es superadmin" aunque el middleware ya filtró.
  */
-
-function celdaCsv(valor: string | number): string {
-  const texto = String(valor);
-  if (/[",\n]/.test(texto)) return `"${texto.replace(/"/g, '""')}"`;
-  return texto;
-}
-
-function filaCsv(valores: Array<string | number>): string {
-  return valores.map(celdaCsv).join(',');
-}
 
 const ENCABEZADO = [
   'Organización',

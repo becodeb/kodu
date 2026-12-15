@@ -54,6 +54,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'csv-seguro',
+    fecha: '2026-12-15',
+    titulo: 'Las planillas del panel no ejecutan fórmulas ajenas',
+    resumen: 'Los CSV que baja la administración ya no dejan que un texto escrito por un docente se convierta en fórmula de Excel.',
+    pr: 71,
+    novedades: [
+      {
+        id: 'formulas-neutralizadas',
+        titulo: 'Texto que parece fórmula, queda como texto',
+        descripcion:
+          'Las trazas, el uso y las métricas se bajan en CSV. Si un texto escrito por un docente (por ejemplo, un pedido a la IA) empezaba con "=", Excel o Google Sheets lo tomaban como fórmula al abrir el archivo, y podía armar un link engañoso. Ahora esos textos se marcan para que la planilla los muestre tal cual.',
+        categoria: 'cuenta',
+        detalles: ['Los números, incluidos los negativos, siguen siendo números para poder sumarlos.'],
+      },
+    ],
+  },
+  {
     id: 'ctrl-s',
     fecha: '2026-12-15',
     titulo: 'Ctrl+S guarda tu recurso',
