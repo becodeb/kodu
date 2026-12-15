@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'compartir-whatsapp',
+    fecha: '2026-12-15',
+    titulo: 'Compartir el recurso en un toque',
+    resumen: 'Mandá el link por WhatsApp desde el QR, y en el celular usá el menú de compartir del teléfono.',
+    pr: 49,
+    novedades: [
+      {
+        id: 'enviar-por-whatsapp',
+        titulo: 'Enviar por WhatsApp y compartir desde el celular',
+        descripcion:
+          'La ventana del QR suma "Enviar por WhatsApp", que abre el mensaje con el nombre del recurso y el link listo para el grupo del curso o de las familias. Y en el celular, "Copiar URL" pasa a ser "Compartir": abre el menú del teléfono para mandarlo por WhatsApp, Classroom o mail sin copiar y pegar.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/compartir',
+          ancho: 520,
+          alto: 580,
+          alt: 'Ventana del QR: antes tenía "Copiar link" y "Cerrar"; ahora suma "Enviar por WhatsApp".',
+        },
+      },
+    ],
+  },
+  {
     id: 'contador-copias',
     fecha: '2026-12-15',
     titulo: 'Cuántos docentes copiaron tu recurso',

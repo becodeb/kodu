@@ -237,6 +237,13 @@ function PreviewPanel(props: PreviewPanelProps) {
   const [captureError, setCaptureError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [qrAbierto, setQrAbierto] = useState(false);
+  // En el celular, "Copiar URL" abre el menú de compartir del teléfono
+  // (WhatsApp, Classroom, mail…): ahí copiar y después ir a pegar son dos
+  // pasos de más. Se decide después de montar para no desfasar la hidratación.
+  const [puedeCompartir, setPuedeCompartir] = useState(false);
+  useEffect(() => {
+    setPuedeCompartir(typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches);
+  }, []);
   // Descarga y QR van por ruta relativa: así salen del mismo origen que el
   // editor aunque PUBLIC_SITE_URL apunte a otro dominio.
   const rutaPublica = useMemo(() => new URL(props.publicUrl).pathname, [props.publicUrl]);
@@ -606,6 +613,16 @@ function PreviewPanel(props: PreviewPanelProps) {
   }
 
   async function copyUrl() {
+    if (puedeCompartir) {
+      try {
+        await navigator.share({ title: props.title, url: props.publicUrl });
+        return;
+      } catch (error) {
+        // Cerrar el menú sin elegir nada no es un error; cualquier otra falla
+        // cae a copiar, que siempre sirve.
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(props.publicUrl);
       setCopied(true);
@@ -723,8 +740,8 @@ function PreviewPanel(props: PreviewPanelProps) {
         </div>
 
         <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:gap-1.5">
-          <button type="button" onClick={copyUrl} className="kodu-btn-ghost px-2 py-1.5 text-xs sm:px-2.5">
-            {copied ? '¡Copiada!' : 'Copiar URL'}
+          <button type="button" onClick={copyUrl} className="kodu-btn-ghost px-2 py-1.5 text-xs sm:px-2.5" data-compartir-link>
+            {copied ? '¡Copiada!' : puedeCompartir ? 'Compartir' : 'Copiar URL'}
           </button>
           <a
             href={props.publicUrl}

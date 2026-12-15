@@ -11,7 +11,9 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *
  *  1. /p/:slug/qr.svg devuelve un SVG para un recurso que existe y 404 si no.
  *  2. En el editor, el botón "QR" abre un diálogo con la imagen cargada y
- *     Escape lo cierra.
+ *     Escape lo cierra. El diálogo ofrece mandar el link por WhatsApp.
+ *  3. En un celular (puntero táctil con navigator.share), "Copiar URL" pasa a
+ *     ser "Compartir" y abre el menú de compartir con el link.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/qr-recurso.ts
  */
@@ -48,9 +50,35 @@ async function main(): Promise<void> {
       return Boolean(img?.complete && img.naturalWidth > 0);
     });
     assert.equal(await dialogo.evaluate((d) => (d as HTMLDialogElement).open), true);
+    const whatsapp = await dialogo.locator('[data-enviar-whatsapp]').getAttribute('href');
+    assert.ok(whatsapp?.startsWith('https://wa.me/?text='), `link de WhatsApp: ${whatsapp}`);
+    assert.match(decodeURIComponent(whatsapp!.split('text=')[1]), new RegExp(`Mapa con QR: .*/p/${recurso.slug}$`));
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector<HTMLDialogElement>('[data-dialogo-qr]')?.open);
     console.log('✔ 2. el botón QR abre el diálogo con la imagen y Escape lo cierra');
+
+    // 3.
+    const celular = await navegador.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await celular.addCookies([{ name: SESSION_COOKIE, value: token, url: BASE_URL }]);
+    // Como texto: tsx le agrega helpers (`__name`) a las funciones, y en la
+    // página esos helpers no existen. El Chromium de escritorio no trae
+    // navigator.share, así que se simula.
+    await celular.addInitScript({
+      content: `window.__compartido = []; Object.defineProperty(navigator, 'share', { value: async (datos) => { window.__compartido.push(datos); } });`,
+    });
+    const enCelular = await celular.newPage();
+    await enCelular.goto(`${BASE_URL}/app/project/${recurso.id}`);
+    const compartir = enCelular.locator('[data-compartir-link]');
+    // En el celular el chat y el recurso son pestañas.
+    await enCelular.getByRole('tab', { name: 'Recurso' }).click();
+    await enCelular.waitForFunction(() => document.querySelector('[data-compartir-link]')?.textContent === 'Compartir', null, { timeout: 20_000 });
+    await compartir.click();
+    const compartido = await enCelular.evaluate(() => (window as unknown as { __compartido: { title: string; url: string }[] }).__compartido);
+    assert.equal(compartido.length, 1);
+    assert.equal(compartido[0].title, 'Mapa con QR');
+    assert.match(compartido[0].url, new RegExp(`/p/${recurso.slug}$`));
+    await celular.close();
+    console.log('✔ 3. en el celular, "Compartir" abre el menú de compartir con el link');
 
     console.log('\n✔ e2e/qr-recurso.ts: todos los escenarios pasaron');
   } finally {

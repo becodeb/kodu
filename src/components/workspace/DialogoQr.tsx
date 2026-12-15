@@ -65,10 +65,20 @@ export default function DialogoQr({ abierto, onCerrar, publicUrl, titulo }: Dial
           />
         )}
         <p className="font-mono text-sm break-all text-ink-700">{publicUrl.replace(/^https?:\/\//, '')}</p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           <button type="button" onClick={() => void copiar()} className="kodu-btn-ghost px-4 py-2 text-sm">
             {copiado ? '¡Copiado!' : 'Copiar link'}
           </button>
+          {/* Para el grupo de WhatsApp del curso o de las familias. */}
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(`${titulo}: ${publicUrl}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kodu-btn-ghost px-4 py-2 text-sm"
+            data-enviar-whatsapp
+          >
+            Enviar por WhatsApp
+          </a>
           <button type="button" onClick={onCerrar} className="kodu-btn-primary px-4 py-2 text-sm">
             Cerrar
           </button>
