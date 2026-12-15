@@ -11,6 +11,8 @@ import { BASE_URL } from './harness.ts';
  *  1. Un recurso privado compartido por link responde con X-Robots-Tag: noindex.
  *  2. Uno publicado en la galería no lo lleva.
  *  3. La descarga siempre lleva noindex, y robots.txt la excluye.
+ *  4. El sitemap lista precios y los ejemplos de Kodu, todas sus direcciones
+ *     responden 200, y no empuja recursos de docentes.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/indexacion-recursos.ts
  */
@@ -38,6 +40,16 @@ async function main(): Promise<void> {
     assert.equal(descarga.headers.get('x-robots-tag'), 'noindex');
     assert.match(await (await fetch(`${BASE_URL}/robots.txt`)).text(), /^Disallow: \/p\/\*\/descargar$/m);
     console.log('✔ 3. la descarga no se indexa y robots.txt la excluye');
+
+    // 4.
+    const sitemap = await (await fetch(`${BASE_URL}/sitemap.xml`)).text();
+    const rutas = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    for (const esperada of ['/', '/gallery', '/precios', '/p/kodu-ejemplo-celula', '/demos/explorador-funciones.html']) {
+      assert.ok(rutas.includes(esperada), `el sitemap debería tener ${esperada}: ${rutas.join(', ')}`);
+    }
+    assert.deepEqual(rutas.filter((r) => r.startsWith('/p/') && r !== '/p/kodu-ejemplo-celula'), []);
+    for (const ruta of rutas) assert.equal((await fetch(`${BASE_URL}${ruta}`)).status, 200, `${ruta} del sitemap`);
+    console.log('✔ 4. el sitemap lista precios y ejemplos, y todo responde 200');
 
     console.log('\n✔ e2e/indexacion-recursos.ts: todos los escenarios pasaron');
   } finally {
