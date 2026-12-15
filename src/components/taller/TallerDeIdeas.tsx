@@ -633,7 +633,9 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
 
             {ocupado && !textoEnVivo && (
               <div className="flex items-center gap-2 pl-10 text-sm text-ink-500" role="status">
-                <ThinkingOrb state="composing" size={20} theme="auto" aria-label="" />
+                <span aria-hidden="true" className="contents">
+                  <ThinkingOrb state="composing" size={20} theme="auto" aria-label="" />
+                </span>
                 {esperandoTurnoAnterior ? 'Kodu está terminando de contestar tu mensaje anterior…' : 'Kodu está pensando…'}
               </div>
             )}

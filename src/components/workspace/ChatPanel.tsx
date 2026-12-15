@@ -316,7 +316,9 @@ export default function ChatPanel(props: ChatPanelProps) {
              dan tres pedidos escritos como conviene escribirlos: toca uno, lo
              ve completo en el campo de abajo y lo edita. */
           <div className="space-y-4 px-1 py-6 text-center">
-            <div className="flex justify-center">
+            {/* Decorativo: la librería dibuja un canvas con role="img", y con
+                la etiqueta vacía los lectores lo anunciaban como imagen sin nombre. */}
+            <div className="flex justify-center" aria-hidden="true">
               <ThinkingOrb state="breathing" size={64} theme="auto" aria-label="" />
             </div>
 
