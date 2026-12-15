@@ -53,6 +53,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'sitemap-precios-ejemplos',
+    fecha: '2026-12-15',
+    titulo: 'Kodu, más fácil de encontrar en Google',
+    resumen: 'El mapa del sitio para buscadores ahora incluye los precios, el alta de instituciones y los ejemplos de Kodu.',
+    pr: 50,
+    novedades: [
+      {
+        id: 'mapa-del-sitio',
+        titulo: 'Más páginas en el mapa del sitio',
+        descripcion:
+          'Google usa el mapa del sitio para saber qué páginas existen. Faltaban algunas de las más importantes: Precios, el alta para instituciones, el registro y los tres ejemplos interactivos que armó el equipo de Kodu.',
+        categoria: 'rendimiento',
+        detalles: ['Los recursos de los docentes siguen sin anunciarse en el mapa: la galería los muestra, pero Kodu no empuja el nombre de nadie a los buscadores.'],
+      },
+    ],
+  },
+  {
     id: 'compartir-whatsapp',
     fecha: '2026-12-15',
     titulo: 'Compartir el recurso en un toque',

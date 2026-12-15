@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { prisma } from '../lib/db.ts';
 import { getEnv } from '../lib/env.ts';
+import { ejemplos } from '../lib/ejemplos.ts';
 
 /**
  * GET /sitemap.xml — el mapa del sitio para los buscadores.
@@ -15,6 +16,9 @@ import { getEnv } from '../lib/env.ts';
  * es no empujar activamente el nombre de un docente y su material a las
  * búsquedas, que es distinto de que sean visibles para quien entra a la
  * galería.
+ *
+ * Los ejemplos de Kodu sí entran: los armó el equipo, no son de ningún
+ * docente, y son la mejor muestra de lo que se puede hacer.
  */
 
 interface Entrada {
@@ -56,7 +60,11 @@ export const GET: APIRoute = async () => {
       changefreq: 'daily',
       priority: '0.8',
     },
+    { ruta: '/precios', changefreq: 'monthly', priority: '0.7' },
+    { ruta: '/instituciones/alta', changefreq: 'monthly', priority: '0.6' },
+    ...ejemplos.map((ejemplo): Entrada => ({ ruta: ejemplo.url, changefreq: 'monthly', priority: '0.6' })),
     { ruta: '/changelog', changefreq: 'weekly', priority: '0.5' },
+    { ruta: '/register', changefreq: 'monthly', priority: '0.4' },
     { ruta: '/login', changefreq: 'monthly', priority: '0.3' },
   ];
 
