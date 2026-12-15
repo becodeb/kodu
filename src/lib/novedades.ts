@@ -52,6 +52,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'barra-mi-cuenta',
+    fecha: '2026-12-15',
+    titulo: 'La barra ya no marca "Recursos" en Mi cuenta',
+    resumen: 'Un detalle: en Mi cuenta, la barra de arriba marcaba "Recursos" como si estuvieras ahí.',
+    pr: 22,
+    novedades: [
+      {
+        id: 'barra-sin-marca-en-cuenta',
+        titulo: 'Sólo se marca la sección en la que estás',
+        descripcion:
+          'Al entrar a Mi cuenta, la barra de arriba seguía resaltando "Recursos". Ahora no marca ninguna sección, igual que en Reglas de la IA.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/barra-mi-cuenta',
+          ancho: 375,
+          alto: 800,
+          alt: 'Mi cuenta en un celular, en modo oscuro: antes "Recursos" aparecía resaltado en la barra; ahora no se resalta ninguna sección.',
+        },
+      },
+    ],
+  },
+  {
     id: 'mi-cuenta',
     fecha: '2026-12-15',
     titulo: 'Mi cuenta: tu nombre y tu contraseña',
