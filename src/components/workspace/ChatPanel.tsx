@@ -4,7 +4,7 @@ import AiStatus from './AiStatus.tsx';
 import StreamedText from './StreamedText.tsx';
 import StarterDialog from './StarterDialog.tsx';
 import ModoRapido from './ModoRapido.tsx';
-import { STARTERS, type Starter } from './starters.ts';
+import { AJUSTES_SUGERIDOS, STARTERS, type Starter } from './starters.ts';
 import { mensajeParaDeshacer } from '../../lib/client/undo.ts';
 import { mensajeParaVersiones } from '../../lib/client/versiones.ts';
 import { FeedbackTurno, PreguntaFeedback, type FaceRating, type RespuestaPregunta } from './FeedbackTurno.tsx';
@@ -320,26 +320,63 @@ export default function ChatPanel(props: ChatPanelProps) {
               <ThinkingOrb state="breathing" size={64} theme="auto" aria-label="" />
             </div>
 
-            <div>
-              <p className="font-display text-base text-ink-900">¿Qué vas a dar hoy?</p>
-              <p className="mx-auto mt-1 max-w-xs text-sm text-ink-500">
-                Contame el tema y el grado. Cuanto más concreto, mejor sale.
-              </p>
-            </div>
+            {props.esRecursoInicial ? (
+              <>
+                <div>
+                  <p className="font-display text-base text-ink-900">¿Qué vas a dar hoy?</p>
+                  <p className="mx-auto mt-1 max-w-xs text-sm text-ink-500">
+                    Contame el tema y el grado. Cuanto más concreto, mejor sale.
+                  </p>
+                </div>
 
-            <ul className="space-y-1.5 text-left">
-              {STARTERS.map((starter) => (
-                <li key={starter.label}>
-                  <button
-                    type="button"
-                    onClick={() => setStarterAbierto(starter)}
-                    className="w-full rounded-xl border border-linea bg-superficie px-3 py-2.5 text-sm text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-                  >
-                    {starter.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                <ul className="space-y-1.5 text-left">
+                  {STARTERS.map((starter) => (
+                    <li key={starter.label}>
+                      <button
+                        type="button"
+                        onClick={() => setStarterAbierto(starter)}
+                        className="w-full rounded-xl border border-linea bg-superficie px-3 py-2.5 text-sm text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                      >
+                        {starter.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              /* El recurso ya existe (un duplicado, o "+ Nuevo chat"): lo que
+                 sirve es pedirle un cambio, no arrancar otro de cero. */
+              <>
+                <div>
+                  <p className="font-display text-base text-ink-900">¿Qué le cambiamos?</p>
+                  <p className="mx-auto mt-1 max-w-xs text-sm text-ink-500">
+                    Pedile a Kodu un ajuste sobre este recurso: el nivel, las consignas, los colores o una actividad nueva.
+                  </p>
+                </div>
+
+                <ul className="space-y-1.5 text-left">
+                  {AJUSTES_SUGERIDOS.map((ajuste) => (
+                    <li key={ajuste.id}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDraft(ajuste.borrador);
+                          requestAnimationFrame(() => {
+                            const cuadro = textareaRef.current;
+                            if (!cuadro) return;
+                            cuadro.focus();
+                            cuadro.setSelectionRange(cuadro.value.length, cuadro.value.length);
+                          });
+                        }}
+                        className="w-full rounded-xl border border-linea bg-superficie px-3 py-2.5 text-sm text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                      >
+                        {ajuste.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         )}
 

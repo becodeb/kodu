@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'chat-recurso-existente',
+    fecha: '2026-12-15',
+    titulo: 'Al duplicar un recurso, Kodu te sugiere cambios',
+    resumen: 'La conversación vacía de un recurso que ya existe propone ajustes, no empezar otro de cero.',
+    pr: 16,
+    novedades: [
+      {
+        id: 'chat-ajustes-sugeridos',
+        titulo: '"¿Qué le cambiamos?" en lugar de "¿Qué vas a dar hoy?"',
+        descripcion:
+          'Cuando duplicabas un recurso de la galería (o abrías un chat nuevo), el chat te ofrecía armar un quiz, un simulador o tarjetas, como si no hubiera nada, y eso pisaba lo que ya tenías. Ahora, si el recurso ya tiene contenido, Kodu propone cambios sobre él: adaptarlo a otro grado, sumar una actividad de cierre o hacerlo más legible en el proyector. Al tocar una sugerencia, el pedido se escribe en el cuadro para que lo completes o lo mandes.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/chat-recurso-existente',
+          ...CAPTURA,
+          alt: 'El editor de una copia de "La célula animal": antes el chat decía "¿Qué vas a dar hoy?" con ideas para crear otro recurso; ahora dice "¿Qué le cambiamos?" con tres ajustes, y uno ya está escrito en el cuadro de texto.',
+        },
+      },
+    ],
+  },
+  {
     id: 'uso-admin-prolijo',
     fecha: '2026-12-15',
     titulo: 'Botones de verdad en Uso y Métricas',
