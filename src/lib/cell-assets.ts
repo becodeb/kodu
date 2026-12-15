@@ -2,8 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const files: Record<string, { name: string; type: string }> = {
+  // v1 queda para las copias de la célula que los docentes ya guardaron: su
+  // HTML apunta a estos nombres y se sirven con caché inmutable.
   'modelo-v1.glb': { name: 'demos/assets/cell-3d/modelo-v1.glb', type: 'model/gltf-binary' },
   'visor-v1.js': { name: 'demos/assets/cell-3d/visor-v1.js', type: 'text/javascript; charset=utf-8' },
+  // v2: el mismo modelo comprimido con meshopt y un visor que lo decodifica.
+  'modelo-v2.glb': { name: 'demos/assets/cell-3d/modelo-v2.glb', type: 'model/gltf-binary' },
+  'visor-v2.js': { name: 'demos/assets/cell-3d/visor-v2.js', type: 'text/javascript; charset=utf-8' },
   'ilustracion-v1.webp': { name: 'demos/assets/celula.webp', type: 'image/webp' },
 };
 

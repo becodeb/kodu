@@ -53,6 +53,26 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'celula-mas-liviana',
+    fecha: '2026-12-15',
+    titulo: 'La célula 3D carga con menos datos',
+    resumen: 'El modelo 3D del ejemplo de la célula pesa 0,9 MB en vez de 3,4 MB, y se ve igual.',
+    pr: 46,
+    novedades: [
+      {
+        id: 'modelo-comprimido',
+        titulo: 'Menos megas para abrir la portada y la célula',
+        descripcion:
+          'La portada de Kodu y el ejemplo de la célula animal bajaban un modelo 3D de 3,4 MB. Ahora viaja comprimido: abrir la página baja unos 2,4 MB menos, algo que se nota con datos móviles o con el wifi de la escuela. El modelo, las etiquetas y los controles quedan exactamente iguales.',
+        categoria: 'rendimiento',
+        detalles: [
+          'En nuestra prueba, la página de la célula pasó de 3,9 MB a 1,5 MB.',
+          'Las copias que ya habías hecho de la célula siguen funcionando como antes.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'aviso-materia-nivel',
     fecha: '2026-12-15',
     titulo: 'Que tu recurso publicado aparezca en los filtros',

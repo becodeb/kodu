@@ -95,17 +95,20 @@ try {
     await writeFile('output/cell-3d/editor-capture.webp',Buffer.from(capture.dataUrl!.split(',')[1],'base64'));
     console.log('3D: captura del editor verificada');
   }
-  const asset=await page.request.get(base+'/recursos/celula/modelo-v1.glb');
+  const asset=await page.request.get(base+'/recursos/celula/modelo-v2.glb');
   assert.equal(asset.headers()['access-control-allow-origin'],'*');
   assert.equal((await page.request.get(base+'/recursos/celula/package.json')).status(),404);
+  // Las copias viejas de la célula siguen apuntando a v1: tiene que seguir sirviéndose.
+  for(const viejo of ['modelo-v1.glb','visor-v1.js'])assert.equal((await page.request.get(base+'/recursos/celula/'+viejo)).status(),200);
+  assert((await asset.body()).length<1_500_000,'modelo-v2 debe venir comprimido con meshopt');
   // Asset failure retains an illustrated activity with fully working controls.
-  await page.route('**/recursos/celula/modelo-v1.glb',route=>route.abort());
+  await page.route('**/recursos/celula/modelo-v2.glb',route=>route.abort());
   await page.goto(base+'/p/kodu-ejemplo-celula');
   await page.locator('[data-state="fallback"]').waitFor();
   assert(await page.locator('.model>img').isVisible());
   await page.locator('[data-id="mitocondria"]').click();
   assert.equal(await page.locator('#organelle-name').innerText(),'Mitocondria');
-  await page.unroute('**/recursos/celula/modelo-v1.glb');
+  await page.unroute('**/recursos/celula/modelo-v2.glb');
   await page.addInitScript(()=>{
     const original=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:any,...args:any[]){

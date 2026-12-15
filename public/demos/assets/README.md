@@ -1,7 +1,8 @@
 # Recursos visuales de la landing
 
+- `cell-3d/modelo-v2.glb`: el modelo que usa el ejemplo, comprimido con meshopt (`npx @gltf-transform/cli meshopt modelo-v1.glb modelo-v2.glb`): 0,9 MB en vez de 3,4 MB. `visor-v2.js` lo decodifica. `modelo-v1.glb` y `visor-v1.js` quedan congelados para las copias que ya apuntan a ellos: no borrarlos ni recompilarlos.
 - `cell-3d/modelo-v1.glb`: modelo tridimensional propio, generado en Blender, con geometría independiente para las seis estructuras. Paleta lavanda, mitocondrias naranjas y Golgi azul. Incluye corte del núcleo y membranas con volumen.
-- `cell-3d/visor-v1.js`: Three.js y visor compilados localmente. Cámara orbital, zoom, selección por geometría, etiquetas proyectadas, sombras y oclusión ambiental. No descarga código desde CDN.
+- `cell-3d/visor-v2.js` (antes `visor-v1.js`): Three.js y visor compilados localmente. Cámara orbital, zoom, selección por geometría, etiquetas proyectadas, sombras y oclusión ambiental. No descarga código desde CDN.
 - `celula.webp`: ilustración original de ImageGen (1100 × 1100), conservada como alternativa si falla el modelo o el dispositivo no admite WebGL 2.
 - `*-preview.webp`: capturas de los recursos funcionando en un navegador, no imágenes de interfaces ficticias.
 - La actividad vive en `public/demos/celula-3d.html`: seis estructuras, comparación y cuatro preguntas con pistas y devolución. No requiere llamadas de IA.
@@ -14,7 +15,7 @@ El recurso editorial está en `/p/kodu-ejemplo-celula`, la landing y la galería
 
 Fuente reproducible: `scripts/cell-3d/generate.py`, Blender 4.5 LTS, semilla fija. Ejecutar `blender --background --python scripts/cell-3d/generate.py` genera el GLB y el archivo editable `output/cell-3d/celula.blend`. El GLB exporta identificadores de organelos y puntos de anclaje como extras. Son formas didácticas, no una reconstrucción microscópica a escala.
 
-El visor se edita en `scripts/cell-3d/viewer.js`. `npm run build:cell-viewer` lo compila; `npm run build` también ejecuta ese paso. Blender sólo es necesario al modificar el modelo, no para construir ni servir Kodu. Modelo: aproximadamente 3,4 MB; 20 mallas agrupadas por estructura/material.
+El visor se edita en `scripts/cell-3d/viewer.js`. `npm run build:cell-viewer` lo compila; `npm run build` también ejecuta ese paso. Blender sólo es necesario al modificar el modelo, no para construir ni servir Kodu. Modelo: aproximadamente 3,4 MB sin comprimir (0,9 MB en v2 con meshopt); después de regenerarlo, volver a comprimirlo en un nombre nuevo (v3); 20 mallas agrupadas por estructura/material.
 
 Los assets se sirven mediante `/recursos/celula/`, con una lista cerrada de archivos y CORS público sin credenciales para el iframe aislado del editor. La CSP permite esa ruta para descargar el modelo; sigue bloqueando conexiones hacia la API de Kodu. Versionar nombres y referencias al cambiar assets ya publicados, porque se sirven con caché inmutable.
 
