@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'elegir-organizacion',
+    fecha: '2026-12-15',
+    titulo: 'Elegir organización, más claro',
+    resumen: 'Para quien administra Kodu: la lista de organizaciones ahora se ve clickeable.',
+    pr: 12,
+    novedades: [
+      {
+        id: 'lista-organizaciones',
+        titulo: 'Cada organización es una fila con su tipo y una flecha',
+        descripcion:
+          'En "Mi organización", el administrador general veía una lista de nombres sueltos que no parecían botones, y un enlace "Elegir otra organización" que no tenía sentido antes de elegir una. Ahora cada organización es una fila entera clickeable que dice si es un colegio o una red (con cuántas sedes), y el enlace sólo aparece después de elegir.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/elegir-organizacion',
+          ...CAPTURA,
+          alt: 'La página Mi organización: antes, una lista de nombres sueltos; ahora, filas con el nombre, el tipo "Colegio" y una flecha.',
+        },
+      },
+    ],
+  },
+  {
     id: 'precios-celular',
     fecha: '2026-12-15',
     titulo: 'Precios más prolijos en el celular',

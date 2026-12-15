@@ -143,7 +143,7 @@ function urlConSede(sede: string | null, mesParam?: string): string {
 <BaseLayout title="Mi organización">
   <div class="space-y-6">
     <EncabezadoPagina eyebrow="Administración" title="Mi organización" tamano="normal">
-      {alcance.esSuperadmin && (
+      {alcance.esSuperadmin && detalle !== null && (
         <a href="/org" class="mt-2 inline-block text-sm text-ink-500 hover:text-brand-600">
           ← Elegir otra organización
         </a>
@@ -163,32 +163,50 @@ function urlConSede(sede: string | null, mesParam?: string): string {
 
     {
       detalle === null ? (
-        <div class="kodu-card p-4">
-          <p class="text-sm text-ink-500">Elegí una organización para administrar.</p>
+        <div class="kodu-card overflow-hidden">
+          <p class="border-b border-linea px-4 py-3 text-sm text-ink-500">Elegí una organización para administrar.</p>
+          {/* Dic 2026: antes era una lista de nombres sueltos que no parecían
+              clickeables. Ahora cada organización es una fila entera, con su
+              tipo y una flecha; las sedes de una red van debajo, con sangría. */}
           {arbolSuperadmin && (
-            <div class="mt-3 space-y-4">
+            <ul class="divide-y divide-linea">
               {arbolSuperadmin.redes.map((red) => (
-                <div>
-                  <a href={urlConSede(red.id)} class="font-medium text-ink-900 hover:text-brand-600">
-                    {red.name}
+                <li>
+                  <a href={urlConSede(red.id)} class="group flex items-center gap-3 px-4 py-3 hover:bg-sutil">
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate font-medium text-ink-900 group-hover:text-brand-600">{red.name}</span>
+                      <span class="block text-xs text-ink-500">
+                        Red de colegios · {red.sedes.length} {red.sedes.length === 1 ? 'sede' : 'sedes'}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" class="text-ink-500 group-hover:text-brand-600">→</span>
                   </a>
-                  <ul class="mt-1 ml-4 space-y-1">
-                    {red.sedes.map((sede) => (
-                      <li>
-                        <a href={urlConSede(sede.id)} class="text-sm text-ink-700 hover:text-brand-600">
-                          ↳ {sede.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  {red.sedes.length > 0 && (
+                    <ul class="border-t border-linea bg-sutil/40">
+                      {red.sedes.map((sede) => (
+                        <li>
+                          <a href={urlConSede(sede.id)} class="group flex items-center gap-3 py-2 pl-10 pr-4 hover:bg-sutil">
+                            <span class="min-w-0 flex-1 truncate text-sm text-ink-700 group-hover:text-brand-600">{sede.name}</span>
+                            <span aria-hidden="true" class="text-ink-500 group-hover:text-brand-600">→</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
               ))}
               {arbolSuperadmin.standalone.map((campus) => (
-                <a href={urlConSede(campus.id)} class="block text-sm text-ink-900 hover:text-brand-600">
-                  {campus.name}
-                </a>
+                <li>
+                  <a href={urlConSede(campus.id)} class="group flex items-center gap-3 px-4 py-3 hover:bg-sutil">
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate font-medium text-ink-900 group-hover:text-brand-600">{campus.name}</span>
+                      <span class="block text-xs text-ink-500">Colegio</span>
+                    </span>
+                    <span aria-hidden="true" class="text-ink-500 group-hover:text-brand-600">→</span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       ) : (
