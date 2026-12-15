@@ -81,13 +81,23 @@ const enMisRecursos =
  * lo manda de vuelta a `/app` si ya no le sirve. Nunca al revés: no puede
  * FALTAR el link para alguien que sigue siendo un admin vigente.
  */
-const filasAdminDeOrganizacion =
+/*
+ * Rendimiento de la barra: estas consultas corren en CADA página. Antes iban
+ * una detrás de otra (filas de admin → saldo → acceso a la IA → plan); ahora
+ * van en dos tandas en paralelo: primero lo que no depende de nada, después
+ * lo que necesita saber el acceso. No se cachean entre pedidos a propósito:
+ * el saldo de créditos cambia con cada turno de la IA, y una barra que
+ * muestra el saldo de hace un minuto confunde más de lo que ahorra.
+ */
+const [filasAdminDeOrganizacion, accesoIa] = await Promise.all([
   user && user.role !== 'ADMIN'
-    ? await prisma.organizationAdmin.findMany({
+    ? prisma.organizationAdmin.findMany({
         where: { userId: user.id },
         select: { canManageBilling: true, organization: { select: { parentId: true } } },
       })
-    : [];
+    : Promise.resolve([]),
+  user ? resolverAccesoIa(user) : Promise.resolve(null),
+]);
 const esPotencialAdminDeOrganizacion = filasAdminDeOrganizacion.length > 0;
 // Mismo criterio de "no puede faltar" para el atajo de facturación: sólo quien
 // tiene el permiso en alguna fila entra a /org/plan (la página decide igual).
@@ -97,44 +107,41 @@ const esPotencialTitularDeFacturacion = filasAdminDeOrganizacion.some(
 const pageTitle = title === 'Kodu' ? title : `${title} · Kodu`;
 
 /**
- * odd/tasks/planes-y-cobros.md (T2): saldo de créditos en el encabezado,
- * sólo para una cuenta PERSONAL (sin organización) que no sea el superadmin
- * (el superadmin siempre tiene acceso, sin créditos de por medio — tabla de
- * verdad de `resolverAccesoIa`). `ensureGrants` es idempotente: llamarlo acá
- * de nuevo (puede que ya haya corrido en esta misma request, por ejemplo
- * dentro de `resolverAccesoIa` en `/app`) no duplica nada.
- */
-const saldoCreditos =
-  user && user.role !== 'ADMIN' && user.organizationId === null
-    ? await (async () => {
-        await ensureGrants(user.id, new Date());
-        return balance(user.id);
-      })()
-    : null;
-
-/**
  * "Crear recurso" es la acción principal de la barra, así que sólo aparece si
  * de verdad se puede crear: una cuenta personal sin créditos o una institución
  * en sólo-lectura no lo ven (en /app se les explica por qué). Misma regla que
  * `POST /api/projects`, para que el botón nunca prometa algo que el servidor
  * después rechaza.
  */
-const accesoIa = user ? await resolverAccesoIa(user) : null;
 const puedeCrear = accesoIa?.allowed ?? false;
 
 /**
+ * odd/tasks/planes-y-cobros.md (T2): saldo de créditos en el encabezado,
+ * sólo para una cuenta PERSONAL (sin organización) que no sea el superadmin
+ * (el superadmin siempre tiene acceso, sin créditos de por medio — tabla de
+ * verdad de `resolverAccesoIa`). `ensureGrants` es idempotente: llamarlo acá
+ * de nuevo (puede que ya haya corrido en esta misma request, por ejemplo
+ * dentro de `resolverAccesoIa` en `/app`) no duplica nada.
+ *
  * Un docente cuya institución le cubre el uso (licencia vigente) no tiene
  * créditos propios: en vez del saldo, la barra le muestra que está en el plan
  * de su institución, sin límite. Sólo con la licencia habilitando la IA (las
  * razones `license_*` con `allowed`): una licencia vencida no promete nada.
  */
-const planInstitucional =
+const [saldoCreditos, planInstitucional] = await Promise.all([
+  user && user.role !== 'ADMIN' && user.organizationId === null
+    ? (async () => {
+        await ensureGrants(user.id, new Date());
+        return balance(user.id);
+      })()
+    : Promise.resolve(null),
   user && user.organizationId && accesoIa?.allowed && accesoIa.reason.startsWith('license_')
-    ? await prisma.organization.findUnique({
+    ? prisma.organization.findUnique({
         where: { id: user.organizationId },
         select: { name: true, parent: { select: { name: true } } },
       })
-    : null;
+    : Promise.resolve(null),
+]);
 // El plan es de la raíz (la red, si la sede cuelga de una): ese es el nombre
 // que figura en lo que se contrató.
 const nombrePlanInstitucional = planInstitucional ? (planInstitucional.parent?.name ?? planInstitucional.name) : null;
