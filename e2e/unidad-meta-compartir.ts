@@ -31,6 +31,15 @@ console.log('✔ sin <head> va después de <html>, y si no hay ninguno, al princ
 assert.match(agregarMetaParaCompartir('<head></head>', { ...datos, descripcion: '  ' }), /og:description" content="Un recurso interactivo hecho con Kodu\."/);
 console.log('✔ sin descripción usa una genérica');
 
+// Para los buscadores: descripción y canónica, salvo que el recurso traiga las suyas.
+assert.match(conHead, /<meta name="description" content="Compará porciones\.">/);
+assert.match(conHead, /<link rel="canonical" href="https:\/\/kodu\.ejemplo\/p\/fracciones-abc">/);
+const conLasSuyas = agregarMetaParaCompartir('<head><meta name="description" content="La mía"><link rel="canonical" href="https://otro/x"></head>', datos);
+assert.equal(conLasSuyas.match(/name="description"/g)?.length, 1);
+assert.equal(conLasSuyas.match(/rel="canonical"/g)?.length, 1);
+assert.doesNotMatch(agregarMetaParaCompartir('<head></head>', { ...datos, descripcion: null }), /name="description"/);
+console.log('✔ suma descripción y canónica para buscadores sin pisar las del recurso');
+
 // Si el recurso ya trae og:title, no se toca.
 const propio = '<head><meta property="og:title" content="Mío"></head>';
 assert.equal(agregarMetaParaCompartir(propio, datos), propio);

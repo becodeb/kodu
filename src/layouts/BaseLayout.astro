@@ -119,7 +119,8 @@ const esPotencialAdminDeOrganizacion = filasAdminDeOrganizacion.length > 0;
 const esPotencialTitularDeFacturacion = filasAdminDeOrganizacion.some(
   (fila) => fila.canManageBilling && fila.organization.parentId === null,
 );
-const pageTitle = title === 'Kodu' ? title : `${title} · Kodu`;
+// Un título que ya arranca con la marca (la portada) no se repite: "Kodu · … · Kodu".
+const pageTitle = title.startsWith('Kodu') ? title : `${title} · Kodu`;
 
 /**
  * "Crear recurso" es la acción principal de la barra, así que sólo aparece si
