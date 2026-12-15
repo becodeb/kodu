@@ -1,5 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
-import { clearSessionCookie, readSessionFromCookies, type SessionUser } from './lib/auth/session.ts';
+import { clearSessionCookie, readSessionFromCookies, sesionRevocada, type SessionUser } from './lib/auth/session.ts';
 import { fail } from './lib/http.ts';
 import { crossOriginForbiddenResponse, isForbiddenCrossOrigin } from './lib/csrf.ts';
 import { requireAdmin, requireFreshAdmin } from './lib/auth/guards.ts';
@@ -83,11 +83,18 @@ async function resolverIdentidadFresca(
         aiAccessOverride: true,
         isDemo: true,
         organizationId: true,
+        sessionsValidFrom: true,
       },
     });
 
     if (!fila) {
       // La cuenta fue borrada: la cookie ya no representa a nadie.
+      return { user: null, fresh: false };
+    }
+
+    // Cambió la contraseña o cerró las otras sesiones después de emitirse
+    // este JWT: la cookie quedó vieja (ver `User.sessionsValidFrom`).
+    if (sesionRevocada(sesion.issuedAt, fila.sessionsValidFrom)) {
       return { user: null, fresh: false };
     }
 
@@ -103,6 +110,7 @@ async function resolverIdentidadFresca(
         // se relee acá en cada request a una ruta gateada — nunca se firma en
         // el JWT (ver session.ts).
         organizationId: fila.organizationId,
+        issuedAt: sesion.issuedAt,
       },
       fresh: true,
     };

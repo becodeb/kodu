@@ -727,6 +727,10 @@ model User {
   email                            String                     @unique
   /// Opcional: quien entra con Google no tiene contrasena en Kodu.
   passwordHash                     String?
+  /// Las sesiones (JWT) emitidas antes de este momento ya no valen en las
+  /// rutas gateadas. Se mueve al cambiar o restablecer la contraseña y con
+  /// "Cerrar sesión en los otros dispositivos" (`/app/cuenta`). `null` = todas valen.
+  sessionsValidFrom                DateTime?
   /// `sub` de Google. Identifica la cuenta aunque cambie el correo visible.
   googleId                         String?                    @unique
   name                             String
