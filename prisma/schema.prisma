@@ -1149,6 +1149,10 @@ model Project {
   id                     String            @id @default(uuid())
   title                  String            @default("Nuevo Recurso")
   description            String?
+  /// Materia y nivel (ver `src/lib/clasificacion.ts`): filtran la galería.
+  /// Opcionales; un recurso sin clasificar aparece sólo en "Todas".
+  subject                String?
+  level                  String?
   slug                   String            @unique
   currentHtml            String            @default("<!DOCTYPE html><html><head><meta charset='UTF-8'><script src='https://cdn.tailwindcss.com'></script></head><body class='p-6 text-center text-gray-700 font-sans'><p>Tu recurso aparecerá acá...</p></body></html>")
   screenshotUrl          String?

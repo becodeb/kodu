@@ -2,8 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ChatPanel from './ChatPanel.tsx';
 import PreviewPanel from './PreviewPanel.tsx';
 import FichaDialog from './FichaDialog.tsx';
+import { accionesDeFeedback } from './feedbackTurno.ts';
+import { useGuardadoProyecto } from './useGuardadoProyecto.ts';
 import DivisorChat from './DivisorChat.tsx';
-import { ANCHO_CHAT_INICIAL, ANCHO_RECURSO_MIN, guardarAnchoChat, leerAnchoChat } from '../../lib/client/ancho-chat.ts';
+import { ANCHO_RECURSO_MIN } from '../../lib/client/ancho-chat.ts';
+import { usePreferenciasEditor } from './usePreferenciasEditor.ts';
 import { apiRequest, streamAutocorreccion, streamChat, uploadFiles } from '../../lib/client/api.ts';
 import { htmlParcialDeArgumentos } from '../../lib/client/html-parcial.ts';
 import { ejecutarAutopruebaEnIframe, type ResultadoAutopruebaCliente } from '../../lib/client/autoprueba.ts';
@@ -140,13 +143,13 @@ export default function Workspace(props: WorkspaceProps) {
   const [html, setHtml] = useState(props.project.currentHtml);
   const [title, setTitle] = useState(props.project.title);
   const [description, setDescription] = useState(props.project.description ?? '');
+  const [subject, setSubject] = useState(props.project.subject ?? '');
+  const [level, setLevel] = useState(props.project.level ?? '');
   const [isInGallery, setIsInGallery] = useState(props.project.isInGallery);
-  // Ancho del chat en pantallas grandes (DivisorChat). Arranca en el de
-  // siempre y recién al montar lee la preferencia guardada: el HTML del
-  // servidor no conoce el localStorage del docente.
-  const [anchoChat, setAnchoChat] = useState(ANCHO_CHAT_INICIAL);
+  // Ancho del chat y modo rápido: preferencias de este navegador
+  // (`usePreferenciasEditor.ts`).
+  const { anchoChat, cambiarAnchoChat, rapido, cambiarRapido } = usePreferenciasEditor();
   const [grillaPaneles, setGrillaPaneles] = useState<HTMLDivElement | null>(null);
-  useEffect(() => setAnchoChat(leerAnchoChat()), []);
 
   const [screenshotUrl, setScreenshotUrl] = useState(props.project.screenshotUrl);
   // El recurso cambió después de la última portada (design §6). Semilla del
@@ -154,16 +157,6 @@ export default function Workspace(props: WorkspaceProps) {
   // una edición manual, o una nueva captura.
   const [portadaVieja, setPortadaVieja] = useState(props.project.portadaVieja);
   const [model, setModel] = useState<string>(props.project.aiModelId);
-  // Modo rápido (Haiku): preferencia del docente, guardada en este navegador.
-  // Se lee después de montar para no desalinear el render del servidor.
-  const [rapido, setRapido] = useState(false);
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem('kodu:modo-rapido') === '1') setRapido(true);
-    } catch {
-      // Sin almacenamiento: arranca en modo normal.
-    }
-  }, []);
 
   /**
    * T2 ("versiones como opt-in por proyecto"): apagado por default, y ahora
@@ -212,8 +205,6 @@ export default function Workspace(props: WorkspaceProps) {
    */
   const [partialHtml, setPartialHtml] = useState<string | null>(null);
 
-  const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
 
   /**
    * T12 (round 3, "Autoprueba + autocorrección"): la autoprueba siguió
@@ -356,8 +347,6 @@ export default function Workspace(props: WorkspaceProps) {
   /** Un solo intento por candidato — recargar la página es lo que reintenta. */
   const intentoPostChecksRef = useRef<string | null>(null);
 
-  const saveTimer = useRef<number | null>(null);
-  const pendingSave = useRef<Record<string, unknown> | null>(null);
   const publicUrl = `${props.siteUrl.replace(/\/+$/, '')}/p/${props.project.slug}`;
 
   /**
@@ -405,10 +394,11 @@ export default function Workspace(props: WorkspaceProps) {
     props.messages.length === 0 && props.project.title === 'Nuevo Recurso',
   );
 
-  const flashNotice = useCallback((text: string) => {
-    setNotice(text);
-    window.setTimeout(() => setNotice(null), 2_500);
-  }, []);
+  // Guardado con debounce, avisos "Guardado" y el flush al salir: ver
+  // `useGuardadoProyecto.ts`. Un error del PATCH cae en el mismo `error` que
+  // el resto del editor.
+  const { saving, setSaving, notice, flashNotice, patchProject, scheduleSave, flushSave } =
+    useGuardadoProyecto(projectId, setError);
 
   /**
    * El aviso de repunteo de motor (o cualquier otro aviso de "una sola vez al
@@ -422,92 +412,6 @@ export default function Workspace(props: WorkspaceProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const patchProject = useCallback(
-    async (data: Record<string, unknown>, quiet = false) => {
-      if (!quiet) setSaving(true);
-      const result = await apiRequest(`/api/projects/${projectId}`, 'PATCH', data);
-      if (!quiet) setSaving(false);
-
-      if (!result.ok) {
-        setError(result.error);
-        return false;
-      }
-      return true;
-    },
-    [projectId],
-  );
-
-  /**
-   * Agrupa las ediciones seguidas (tipear en el código o el título) en un PATCH.
-   *
-   * Los cambios se ACUMULAN en `pendingSave`: si no, editar el título y la
-   * descripción con menos de 700 ms de diferencia haría que el segundo pisara al
-   * primero y se perdiera un campo.
-   */
-  const scheduleSave = useCallback(
-    (data: Record<string, unknown>) => {
-      pendingSave.current = { ...(pendingSave.current ?? {}), ...data };
-
-      if (saveTimer.current) window.clearTimeout(saveTimer.current);
-      saveTimer.current = window.setTimeout(() => {
-        const payload = pendingSave.current;
-        pendingSave.current = null;
-        saveTimer.current = null;
-        if (!payload) return;
-
-        void patchProject(payload).then((okResult) => {
-          if (okResult) flashNotice('Guardado');
-        });
-      }, 700);
-    },
-    [patchProject, flashNotice],
-  );
-
-  /**
-   * Fuerza el guardado pendiente antes de hablar con la IA: el prompt se arma en
-   * el servidor con `project.currentHtml`, así que una edición manual sin
-   * sincronizar haría que la IA trabaje sobre código viejo.
-   */
-  const flushSave = useCallback(async () => {
-    if (saveTimer.current) {
-      window.clearTimeout(saveTimer.current);
-      saveTimer.current = null;
-    }
-
-    const payload = pendingSave.current;
-    pendingSave.current = null;
-    if (payload) await patchProject(payload, true);
-  }, [patchProject]);
-
-  useEffect(() => {
-    return () => {
-      if (saveTimer.current) window.clearTimeout(saveTimer.current);
-    };
-  }, []);
-
-  /**
-   * Si el docente cierra la pestaña o navega dentro de la ventana del debounce,
-   * el cambio se perdía. `keepalive` deja que el request sobreviva a la
-   * navegación (tope de 64 KB de body, alcanza de sobra para título y
-   * descripción; el código, si es grande, ya se guardó en el ciclo normal).
-   */
-  useEffect(() => {
-    function flushOnExit() {
-      const payload = pendingSave.current;
-      if (!payload) return;
-
-      pendingSave.current = null;
-      void fetch(`/api/projects/${projectId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      }).catch(() => {});
-    }
-
-    window.addEventListener('pagehide', flushOnExit);
-    return () => window.removeEventListener('pagehide', flushOnExit);
-  }, [projectId]);
 
   /**
    * Retoma un turno que quedó corriendo en el servidor.
@@ -1563,34 +1467,8 @@ export default function Workspace(props: WorkspaceProps) {
    * el chat por una red lenta). Un segundo tap sobre la misma carita la
    * borra (mismo criterio que decide el servidor en `feedback.ts`).
    */
-  function handleFaceRating(messageId: string, rating: 'GOOD' | 'NEUTRAL' | 'BAD') {
-    setMessages((current) =>
-      current.map((existente) =>
-        existente.id === messageId
-          ? { ...existente, faceRating: existente.faceRating === rating ? null : rating }
-          : existente,
-      ),
-    );
-    void apiRequest(`/api/projects/${projectId}/feedback`, 'POST', { messageId, faceRating: rating });
-  }
-
-  function handleFaceComment(messageId: string, comment: string) {
-    void apiRequest(`/api/projects/${projectId}/feedback`, 'POST', { messageId, comment });
-  }
-
-  /** La pregunta inline se contesta o se descarta — en los dos casos
-   *  desaparece de la vista de una, sin esperar al servidor. */
-  function handlePreguntaFeedback(messageId: string, respuesta: 'SI' | 'MAS_O_MENOS' | 'NO') {
-    setMessages((current) =>
-      current.map((existente) => (existente.id === messageId ? { ...existente, feedbackPrompt: null } : existente)),
-    );
-    void apiRequest(`/api/projects/${projectId}/feedback`, 'POST', { messageId, questionAnswer: respuesta });
-  }
-
-  function handleNoPreguntarMasFeedback() {
-    setMessages((current) => current.map((existente) => ({ ...existente, feedbackPrompt: null })));
-    void apiRequest(`/api/projects/${projectId}/feedback`, 'POST', { disablePrompts: true });
-  }
+  // Carita, comentario y pregunta inline de cada turno: `feedbackTurno.ts`.
+  const feedback = accionesDeFeedback(projectId, setMessages);
 
   async function handleNewThread() {
     const result = await apiRequest<{ thread: WorkspaceThread }>(
@@ -1766,9 +1644,13 @@ export default function Workspace(props: WorkspaceProps) {
           setFichaAbierta(false);
           setTitle(datos.title);
           setDescription(datos.description);
+          setSubject(datos.subject);
+          setLevel(datos.level);
           void patchProject({
             title: datos.title,
             description: datos.description || null,
+            subject: datos.subject || null,
+            level: datos.level || null,
           }).then((okResult) => {
             if (okResult) flashNotice('Ficha guardada');
           });
@@ -1779,10 +1661,7 @@ export default function Workspace(props: WorkspaceProps) {
       <DivisorChat
         ancho={anchoChat}
         contenedor={grillaPaneles}
-        onCambio={(ancho) => {
-          setAnchoChat(ancho);
-          guardarAnchoChat(ancho);
-        }}
+        onCambio={cambiarAnchoChat}
       />
       <ChatPanel
         messages={messages}
@@ -1810,14 +1689,7 @@ export default function Workspace(props: WorkspaceProps) {
         }}
         model={model}
         rapido={rapido}
-        onRapidoChange={(valor) => {
-          setRapido(valor);
-          try {
-            window.localStorage.setItem('kodu:modo-rapido', valor ? '1' : '0');
-          } catch {
-            // Sin almacenamiento (navegación privada): vale sólo para esta sesión.
-          }
-        }}
+        onRapidoChange={cambiarRapido}
         motoresDisponibles={props.motoresDisponibles}
         onModelChange={(value) => {
           setModel(value);
@@ -1846,10 +1718,10 @@ export default function Workspace(props: WorkspaceProps) {
         onVersionesChange={handleVersionesChange}
         versionesEnCurso={versionesEnCurso}
         onElegirVersion={(messageId, index) => void handleElegirVersion(messageId, index)}
-        onFaceRating={handleFaceRating}
-        onFaceComment={handleFaceComment}
-        onPreguntaFeedback={handlePreguntaFeedback}
-        onNoPreguntarMasFeedback={handleNoPreguntarMasFeedback}
+        onFaceRating={feedback.onFaceRating}
+        onFaceComment={feedback.onFaceComment}
+        onPreguntaFeedback={feedback.onPreguntaFeedback}
+        onNoPreguntarMasFeedback={feedback.onNoPreguntarMas}
       />
       </div>
 
@@ -1875,6 +1747,8 @@ export default function Workspace(props: WorkspaceProps) {
         publicUrl={publicUrl}
         title={title}
         description={description}
+        subject={subject}
+        level={level}
         onMetaChange={(meta) => {
           if (meta.title !== undefined) {
             setTitle(meta.title);
@@ -1885,6 +1759,14 @@ export default function Workspace(props: WorkspaceProps) {
           if (meta.description !== undefined) {
             setDescription(meta.description);
             scheduleSave({ description: meta.description });
+          }
+          if (meta.subject !== undefined) {
+            setSubject(meta.subject);
+            scheduleSave({ subject: meta.subject || null });
+          }
+          if (meta.level !== undefined) {
+            setLevel(meta.level);
+            scheduleSave({ level: meta.level || null });
           }
         }}
         isInGallery={isInGallery}

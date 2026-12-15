@@ -29,6 +29,18 @@ interface Props {
    * volver (ej. la invitación, que necesita `?next=` para sumar a la sede).
    */
   sinAccesoEnBarra?: boolean;
+  /**
+   * Portada pública: la barra suma los atajos a sus secciones ("Cómo
+   * funciona", "Instituciones"). Es la MISMA barra que en el resto del sitio
+   * (antes la portada tenía la suya, con otros enlaces y otros botones), así
+   * que pasar de la portada a la galería ya no cambia el menú de lugar.
+   */
+  portada?: boolean;
+  /**
+   * La página sólo tiene diseño claro (la portada): no se le aplica el modo
+   * oscuro aunque el docente lo tenga prendido, y el interruptor se esconde.
+   */
+  soloClaro?: boolean;
 }
 
 const {
@@ -39,6 +51,8 @@ const {
   bleed = false,
   compactMobile = false,
   sinAccesoEnBarra = false,
+  portada = false,
+  soloClaro = false,
 } = Astro.props;
 
 const user = Astro.locals.user;
@@ -67,13 +81,23 @@ const enMisRecursos =
  * lo manda de vuelta a `/app` si ya no le sirve. Nunca al revés: no puede
  * FALTAR el link para alguien que sigue siendo un admin vigente.
  */
-const filasAdminDeOrganizacion =
+/*
+ * Rendimiento de la barra: estas consultas corren en CADA página. Antes iban
+ * una detrás de otra (filas de admin → saldo → acceso a la IA → plan); ahora
+ * van en dos tandas en paralelo: primero lo que no depende de nada, después
+ * lo que necesita saber el acceso. No se cachean entre pedidos a propósito:
+ * el saldo de créditos cambia con cada turno de la IA, y una barra que
+ * muestra el saldo de hace un minuto confunde más de lo que ahorra.
+ */
+const [filasAdminDeOrganizacion, accesoIa] = await Promise.all([
   user && user.role !== 'ADMIN'
-    ? await prisma.organizationAdmin.findMany({
+    ? prisma.organizationAdmin.findMany({
         where: { userId: user.id },
         select: { canManageBilling: true, organization: { select: { parentId: true } } },
       })
-    : [];
+    : Promise.resolve([]),
+  user ? resolverAccesoIa(user) : Promise.resolve(null),
+]);
 const esPotencialAdminDeOrganizacion = filasAdminDeOrganizacion.length > 0;
 // Mismo criterio de "no puede faltar" para el atajo de facturación: sólo quien
 // tiene el permiso en alguna fila entra a /org/plan (la página decide igual).
@@ -83,44 +107,41 @@ const esPotencialTitularDeFacturacion = filasAdminDeOrganizacion.some(
 const pageTitle = title === 'Kodu' ? title : `${title} · Kodu`;
 
 /**
- * odd/tasks/planes-y-cobros.md (T2): saldo de créditos en el encabezado,
- * sólo para una cuenta PERSONAL (sin organización) que no sea el superadmin
- * (el superadmin siempre tiene acceso, sin créditos de por medio — tabla de
- * verdad de `resolverAccesoIa`). `ensureGrants` es idempotente: llamarlo acá
- * de nuevo (puede que ya haya corrido en esta misma request, por ejemplo
- * dentro de `resolverAccesoIa` en `/app`) no duplica nada.
- */
-const saldoCreditos =
-  user && user.role !== 'ADMIN' && user.organizationId === null
-    ? await (async () => {
-        await ensureGrants(user.id, new Date());
-        return balance(user.id);
-      })()
-    : null;
-
-/**
  * "Crear recurso" es la acción principal de la barra, así que sólo aparece si
  * de verdad se puede crear: una cuenta personal sin créditos o una institución
  * en sólo-lectura no lo ven (en /app se les explica por qué). Misma regla que
  * `POST /api/projects`, para que el botón nunca prometa algo que el servidor
  * después rechaza.
  */
-const accesoIa = user ? await resolverAccesoIa(user) : null;
 const puedeCrear = accesoIa?.allowed ?? false;
 
 /**
+ * odd/tasks/planes-y-cobros.md (T2): saldo de créditos en el encabezado,
+ * sólo para una cuenta PERSONAL (sin organización) que no sea el superadmin
+ * (el superadmin siempre tiene acceso, sin créditos de por medio — tabla de
+ * verdad de `resolverAccesoIa`). `ensureGrants` es idempotente: llamarlo acá
+ * de nuevo (puede que ya haya corrido en esta misma request, por ejemplo
+ * dentro de `resolverAccesoIa` en `/app`) no duplica nada.
+ *
  * Un docente cuya institución le cubre el uso (licencia vigente) no tiene
  * créditos propios: en vez del saldo, la barra le muestra que está en el plan
  * de su institución, sin límite. Sólo con la licencia habilitando la IA (las
  * razones `license_*` con `allowed`): una licencia vencida no promete nada.
  */
-const planInstitucional =
+const [saldoCreditos, planInstitucional] = await Promise.all([
+  user && user.role !== 'ADMIN' && user.organizationId === null
+    ? (async () => {
+        await ensureGrants(user.id, new Date());
+        return balance(user.id);
+      })()
+    : Promise.resolve(null),
   user && user.organizationId && accesoIa?.allowed && accesoIa.reason.startsWith('license_')
-    ? await prisma.organization.findUnique({
+    ? prisma.organization.findUnique({
         where: { id: user.organizationId },
         select: { name: true, parent: { select: { name: true } } },
       })
-    : null;
+    : Promise.resolve(null),
+]);
 // El plan es de la raíz (la red, si la sede cuelga de una): ese es el nombre
 // que figura en lo que se contrató.
 const nombrePlanInstitucional = planInstitucional ? (planInstitucional.parent?.name ?? planInstitucional.name) : null;
@@ -144,7 +165,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-solo-claro={soloClaro ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -170,6 +191,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
       // pintar, el docente veria un fogonazo blanco en cada navegacion.
       (function () {
         try {
+          if (document.documentElement.hasAttribute('data-solo-claro')) return;
           var saved = localStorage.getItem('kodu-tema');
           var dark = saved ? saved === 'dark'
             : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -199,12 +221,22 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
               class="flex shrink-0 items-center"
               aria-label={user ? 'Kodu, ir al Taller de ideas' : 'Kodu, ir al inicio'}
             >
+              {/* Dos versiones del logo: la azul sobre fondo claro y la "tiza"
+                  sobre fondo oscuro (la azul casi no se veía sobre el carbón).
+                  El CSS de global.css muestra una u otra según data-theme. */}
               <img
                 src="/brand/kodu-logo.webp"
                 alt="Kodu"
                 width="420"
                 height="158"
-                class="h-8 w-auto max-sm:hidden"
+                class="kodu-logo-claro h-8 w-auto max-sm:hidden"
+              />
+              <img
+                src="/brand/kodu-logo-tiza.webp"
+                alt="Kodu"
+                width="420"
+                height="158"
+                class="kodu-logo-oscuro h-8 w-auto max-sm:hidden"
               />
               {/* En el celular, sólo el ícono: el logo entero no deja lugar a
                   los tres destinos y al botón de crear. */}
@@ -215,6 +247,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                 entrar en una línea — `min-w-0` + `overflow-x-auto` contienen el
                 scroll DENTRO de la cápsula en vez de ensanchar la página. */}
             <div class="kodu-nav-grupo min-w-0 overflow-x-auto [scrollbar-width:none]">
+              {portada && !user && (
+                <a href="#como-funciona" class="kodu-nav-link max-md:hidden">
+                  Cómo funciona
+                </a>
+              )}
               <a
                 href="/gallery"
                 class="kodu-nav-link"
@@ -241,6 +278,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
               >
                 Precios
               </a>
+              {portada && !user && (
+                <a href="#instituciones" class="kodu-nav-link max-lg:hidden">
+                  Instituciones
+                </a>
+              )}
             </div>
 
             <div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
@@ -340,6 +382,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                     <button
                       type="button"
                       data-toggle-tema
+                      hidden={soloClaro}
                       class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-ink-700 hover:bg-sutil"
                     >
                       Modo oscuro
@@ -372,8 +415,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                   <a href="/login" class="px-1 text-sm font-semibold whitespace-nowrap text-ink-700 hover:text-brand-600">
                     Ingresar
                   </a>
-                  <a href="/register" class="kodu-btn-primary py-2 whitespace-nowrap">
-                    Crear cuenta
+                  {/* En el celular no entran los destinos, "Ingresar" y este
+                      botón: queda "Ingresar" (el login enlaza al registro) y
+                      cada página ya tiene su propia invitación a empezar. */}
+                  <a href="/register" class="kodu-btn-primary py-2 whitespace-nowrap max-sm:hidden">
+                    {portada ? 'Empezar gratis' : 'Crear cuenta'}
                   </a>
                 </>
               )}
@@ -399,12 +445,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
         // docentes, y este mismo script tiene que cerrar cualquiera de ellos.
         var menus = document.querySelectorAll('[data-menu]');
         var boton = document.querySelector('[data-toggle-tema]');
-        if (!boton) return;
-
-        var riel = boton.querySelector('[data-riel]');
-        var perilla = boton.querySelector('[data-perilla]');
+        var riel = boton && boton.querySelector('[data-riel]');
+        var perilla = boton && boton.querySelector('[data-perilla]');
 
         function pintar() {
+          if (!boton) return;
           var oscuro = root.getAttribute('data-theme') === 'dark';
           riel.classList.toggle('bg-brand-600', oscuro);
           riel.classList.toggle('bg-linea', !oscuro);
@@ -412,7 +457,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
           boton.setAttribute('aria-pressed', String(oscuro));
         }
 
-        boton.addEventListener('click', function () {
+        if (boton) boton.addEventListener('click', function () {
           var oscuro = root.getAttribute('data-theme') === 'dark';
           if (oscuro) root.removeAttribute('data-theme');
           else root.setAttribute('data-theme', 'dark');

@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { MATERIAS, NIVELES } from '../../lib/clasificacion.ts';
 import { CAPTURE_REQUEST, CAPTURE_RESULT, buildPreviewDocument, type OpcionesCaptura } from '../../lib/preview.ts';
 import { aplicarKitConRedDeSeguridad, temaDe } from '../../lib/ai/kit.ts';
 import { contarChecklistOk, type ItemChecklistConEstado } from '../../lib/client/checklist.ts';
@@ -24,7 +25,9 @@ interface PreviewPanelProps {
   publicUrl: string;
   title: string;
   description: string;
-  onMetaChange: (meta: { title?: string; description?: string }) => void;
+  subject: string;
+  level: string;
+  onMetaChange: (meta: { title?: string; description?: string; subject?: string; level?: string }) => void;
   isInGallery: boolean;
   /** Sólo despublica. Publicar entra por la secuencia de captura de abajo. */
   onDespublicar: () => void;
@@ -601,7 +604,7 @@ function PreviewPanel(props: PreviewPanelProps) {
       <header className="flex flex-wrap items-center gap-2 border-b border-linea bg-superficie px-3 py-2">
         <div className="flex rounded-lg bg-sutil p-0.5" role="tablist">
           {TABS.map(([value, label]) => (
-            <button
+            <button type="button"
               key={value}
               role="tab"
               aria-selected={tab === value}
@@ -950,6 +953,36 @@ function PreviewPanel(props: PreviewPanelProps) {
             onChange={(event) => props.onMetaChange({ description: event.target.value })}
             className="w-full flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm text-ink-700 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none"
           />
+
+          {/* Materia y nivel: lo que usan los filtros de la galería. */}
+          <div className="flex shrink-0 gap-2">
+            <select
+              value={props.subject}
+              aria-label="Materia del recurso"
+              onChange={(event) => props.onMetaChange({ subject: event.target.value })}
+              className="rounded-lg border border-linea bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none"
+            >
+              <option value="">Materia</option>
+              {MATERIAS.map((materia) => (
+                <option key={materia} value={materia}>
+                  {materia}
+                </option>
+              ))}
+            </select>
+            <select
+              value={props.level}
+              aria-label="Nivel del recurso"
+              onChange={(event) => props.onMetaChange({ level: event.target.value })}
+              className="rounded-lg border border-linea bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none"
+            >
+              <option value="">Nivel</option>
+              {NIVELES.map((nivel) => (
+                <option key={nivel} value={nivel}>
+                  {nivel}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <span className="shrink-0 text-xs text-ink-500">
             {props.saving ? 'Guardando…' : props.notice}

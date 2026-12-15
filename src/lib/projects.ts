@@ -128,6 +128,8 @@ export async function createProject(options: {
   userId: string;
   title: string;
   description?: string | null;
+  subject?: string | null;
+  level?: string | null;
   html?: string;
   /** El actor que crea el recurso es la cuenta de demo (design.md §8):
    *  habilita el purgado masivo desde /admin/demo sin tocar nada de
@@ -139,6 +141,8 @@ export async function createProject(options: {
       data: {
         title: options.title,
         description: options.description ?? null,
+        subject: options.subject ?? null,
+        level: options.level ?? null,
         slug,
         currentHtml: options.html ?? DEFAULT_HTML,
         userId: options.userId,
@@ -165,13 +169,15 @@ export async function duplicateProject(
       userId: targetUserId,
       title: ejemplos[0].titulo + ' (copia)',
       description: ejemplos[0].descripcion,
+      subject: ejemplos[0].materia,
+      level: ejemplos[0].nivel,
       html: await leerCelulaEjemplo(),
       createdByDemo,
     });
   }
   const source = await prisma.project.findFirst({
     where: { id: sourceId, isInGallery: true },
-    select: { title: true, description: true, currentHtml: true },
+    select: { title: true, description: true, subject: true, level: true, currentHtml: true },
   });
 
   if (!source) return null;
@@ -181,6 +187,8 @@ export async function duplicateProject(
     userId: targetUserId,
     title: `${source.title} (copia)`,
     description: source.description,
+    subject: source.subject,
+    level: source.level,
     html: source.currentHtml,
     createdByDemo,
   });

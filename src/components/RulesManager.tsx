@@ -15,21 +15,79 @@ interface RulesManagerProps {
 }
 
 /**
+ * Ideas para arrancar cuando el docente todavía no tiene reglas: un toque
+ * llena el formulario y el docente lo ajusta antes de guardar.
+ */
+const SUGERENCIAS: { title: string; content: string }[] = [
+  {
+    title: 'Paleta accesible para primaria',
+    content: 'Usar siempre colores de alto contraste y tipografía grande, pensando en primer ciclo.',
+  },
+  {
+    title: 'Consignas en tono lúdico',
+    content: 'Redactar las consignas en un tono cercano y lúdico, hablándole al estudiante de vos.',
+  },
+  {
+    title: 'Devolución en cada respuesta',
+    content: 'Cada actividad tiene que dar una devolución breve que explique por qué la respuesta es correcta o no.',
+  },
+];
+
+function IconoLapiz() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  );
+}
+
+function IconoTacho() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+    </svg>
+  );
+}
+
+/**
  * Panel de reglas y contexto (README §3).
  *
  * El docente crea, edita y prende/apaga sus directivas; el ADMIN además maneja
  * las reglas institucionales que se le inyectan a todos.
+ *
+ * Cada regla es una tarjeta que se LEE (no un textarea siempre abierto que
+ * cortaba el texto): el interruptor la prende o apaga, y "Editar" abre el
+ * formulario en el lugar, con Guardar y Cancelar explícitos.
  */
 export default function RulesManager({ initialRules, isAdmin }: RulesManagerProps) {
   const [rules, setRules] = useState(initialRules);
+  const [formAbierto, setFormAbierto] = useState(false);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [asGlobal, setAsGlobal] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [editando, setEditando] = useState<string | null>(null);
+  const [borrador, setBorrador] = useState({ title: '', content: '' });
 
   const mine = rules.filter((rule) => !rule.isGlobal);
   const global = rules.filter((rule) => rule.isGlobal);
+
+  function abrirForm(sugerencia?: { title: string; content: string }) {
+    setTitle(sugerencia?.title ?? '');
+    setContent(sugerencia?.content ?? '');
+    setFormAbierto(true);
+    // El foco va al primer campo una vez que el formulario está en pantalla.
+    requestAnimationFrame(() => document.getElementById('rule-title')?.focus());
+  }
+
+  function cerrarForm() {
+    setFormAbierto(false);
+    setTitle('');
+    setContent('');
+    setAsGlobal(false);
+    setError(null);
+  }
 
   async function create(event: FormEvent) {
     event.preventDefault();
@@ -49,9 +107,7 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
     }
 
     setRules((current) => [...current, result.data.rule]);
-    setTitle('');
-    setContent('');
-    setAsGlobal(false);
+    cerrarForm();
   }
 
   async function toggle(rule: Rule) {
@@ -78,146 +134,281 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
     else setError(result.error);
   }
 
-  async function saveContent(rule: Rule, nextContent: string) {
-    if (nextContent === rule.content) return;
+  function empezarEdicion(rule: Rule) {
+    setEditando(rule.id);
+    setBorrador({ title: rule.title, content: rule.content });
+    setError(null);
+  }
 
-    setRules((current) =>
-      current.map((item) => (item.id === rule.id ? { ...item, content: nextContent } : item)),
-    );
+  async function guardarEdicion(event: FormEvent, rule: Rule) {
+    event.preventDefault();
+    const cambios: Partial<Pick<Rule, 'title' | 'content'>> = {};
+    if (borrador.title.trim() !== rule.title) cambios.title = borrador.title.trim();
+    if (borrador.content.trim() !== rule.content) cambios.content = borrador.content.trim();
+    if (Object.keys(cambios).length === 0) {
+      setEditando(null);
+      return;
+    }
 
-    const result = await apiRequest(`/api/rules/${rule.id}`, 'PATCH', { content: nextContent });
-    if (!result.ok) setError(result.error);
+    setPending(true);
+    const result = await apiRequest<{ rule: Rule }>(`/api/rules/${rule.id}`, 'PATCH', cambios);
+    setPending(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setRules((current) => current.map((item) => (item.id === rule.id ? result.data.rule : item)));
+    setEditando(null);
   }
 
   function renderRule(rule: Rule, editable: boolean) {
+    const enEdicion = editando === rule.id;
+    const idTitulo = `regla-${rule.id}`;
+
     return (
-      <li key={rule.id} className="kodu-card p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="font-medium text-ink-900">{rule.title}</h3>
-            <p className="text-xs text-ink-500">
-              {rule.isGlobal ? 'Institucional · se aplica a todos' : 'Personal'}
-            </p>
-          </div>
-
-          <label className="flex shrink-0 cursor-pointer items-center gap-2 text-xs text-ink-700">
-            <input
-              type="checkbox"
-              checked={rule.isActive}
-              disabled={!editable}
-              onChange={() => void toggle(rule)}
-              className="h-4 w-4 accent-brand-600"
-            />
-            {rule.isActive ? 'Activa' : 'Apagada'}
-          </label>
-        </div>
-
-        {editable ? (
-          <textarea
-            defaultValue={rule.content}
-            rows={3}
-            onBlur={(event) => void saveContent(rule, event.target.value.trim())}
-            className="kodu-input mt-2 resize-y text-sm"
-          />
+      <li
+        key={rule.id}
+        className={`kodu-card flex flex-col rounded-[14px] p-5 transition-opacity ${
+          rule.isActive || enEdicion ? '' : 'opacity-70'
+        }`}
+      >
+        {enEdicion ? (
+          <form onSubmit={(event) => void guardarEdicion(event, rule)} className="space-y-3">
+            <div>
+              <label className="kodu-label" htmlFor={`${idTitulo}-titulo`}>
+                Título
+              </label>
+              <input
+                id={`${idTitulo}-titulo`}
+                value={borrador.title}
+                onChange={(event) => setBorrador((actual) => ({ ...actual, title: event.target.value }))}
+                required
+                minLength={2}
+                maxLength={120}
+                className="kodu-input"
+              />
+            </div>
+            <div>
+              <label className="kodu-label" htmlFor={`${idTitulo}-contenido`}>
+                Directiva para la IA
+              </label>
+              <textarea
+                id={`${idTitulo}-contenido`}
+                value={borrador.content}
+                onChange={(event) => setBorrador((actual) => ({ ...actual, content: event.target.value }))}
+                required
+                minLength={5}
+                rows={5}
+                className="kodu-input resize-y leading-relaxed"
+              />
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setEditando(null)} className="kodu-btn-ghost">
+                Cancelar
+              </button>
+              <button type="submit" disabled={pending} className="kodu-btn-primary">
+                {pending ? 'Guardando…' : 'Guardar'}
+              </button>
+            </div>
+          </form>
         ) : (
-          <p className="mt-2 text-sm whitespace-pre-wrap text-ink-700">{rule.content}</p>
-        )}
+          <>
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <h3 id={idTitulo} className="text-base leading-snug font-bold text-ink-900">
+                  {rule.title}
+                </h3>
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-semibold ${
+                      rule.isGlobal ? 'bg-brand-50 text-brand-700' : 'bg-sutil text-ink-700'
+                    }`}
+                  >
+                    {rule.isGlobal ? 'Institucional' : 'Personal'}
+                  </span>
+                  <span className="text-ink-500">{rule.isActive ? 'Activa' : 'Apagada'}</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={rule.isActive}
+                aria-labelledby={idTitulo}
+                disabled={!editable}
+                title={rule.isActive ? 'Apagar la regla' : 'Prender la regla'}
+                onClick={() => void toggle(rule)}
+                className="kodu-switch mt-0.5"
+              />
+            </div>
 
-        {editable && (
-          <button
-            type="button"
-            onClick={() => void remove(rule)}
-            className="mt-2 text-xs text-ink-500 underline hover:text-red-600"
-          >
-            Borrar
-          </button>
+            <p className="mt-3 text-sm leading-relaxed whitespace-pre-wrap text-ink-700">{rule.content}</p>
+
+            {editable && (
+              <div className="mt-auto flex justify-end gap-1 pt-3">
+                <button
+                  type="button"
+                  onClick={() => empezarEdicion(rule)}
+                  className="kodu-btn-icono"
+                  aria-label={`Editar la regla ${rule.title}`}
+                  title="Editar"
+                >
+                  <IconoLapiz />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void remove(rule)}
+                  className="kodu-btn-icono hover:bg-red-50 hover:text-red-700"
+                  aria-label={`Borrar la regla ${rule.title}`}
+                  title="Borrar"
+                >
+                  <IconoTacho />
+                </button>
+              </div>
+            )}
+          </>
         )}
       </li>
     );
   }
 
   return (
-    <div className="space-y-8">
-      <form onSubmit={create} className="kodu-card space-y-3 p-4">
-        <h2 className="font-semibold text-ink-900">Nueva regla</h2>
+    <div className="space-y-10">
+      {error && !formAbierto && (
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </p>
+      )}
 
-        <div>
-          <label className="kodu-label" htmlFor="rule-title">
-            Título
-          </label>
-          <input
-            id="rule-title"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            required
-            minLength={2}
-            maxLength={120}
-            placeholder="Ej.: Paleta accesible para primaria"
-            className="kodu-input"
-          />
+      <section aria-labelledby="mis-reglas">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <h2 id="mis-reglas" className="text-xl font-bold text-ink-900">
+            Mis reglas <span className="font-medium text-ink-500">· {mine.length}</span>
+          </h2>
+          {!formAbierto && mine.length > 0 && (
+            <button type="button" onClick={() => abrirForm()} className="kodu-btn-primary ml-auto">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Nueva regla
+            </button>
+          )}
         </div>
 
-        <div>
-          <label className="kodu-label" htmlFor="rule-content">
-            Directiva para la IA
-          </label>
-          <textarea
-            id="rule-content"
-            value={content}
-            onChange={(event) => setContent(event.target.value)}
-            required
-            minLength={5}
-            rows={3}
-            placeholder="Ej.: Usar siempre colores de alto contraste y tipografía grande, pensando en primer ciclo."
-            className="kodu-input resize-y"
-          />
-        </div>
+        {formAbierto && (
+          <form onSubmit={create} className="kodu-card kodu-elev mb-5 space-y-4 rounded-[14px] p-5 sm:p-6">
+            <h3 className="font-display text-lg text-ink-900">Nueva regla</h3>
 
-        {isAdmin && (
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-700">
-            <input
-              type="checkbox"
-              checked={asGlobal}
-              onChange={(event) => setAsGlobal(event.target.checked)}
-              className="h-4 w-4 accent-brand-600"
-            />
-            Crear como regla institucional (se aplica a todos los docentes)
-          </label>
+            <div>
+              <label className="kodu-label" htmlFor="rule-title">
+                Título
+              </label>
+              <input
+                id="rule-title"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+                required
+                minLength={2}
+                maxLength={120}
+                placeholder="Ej.: Paleta accesible para primaria"
+                className="kodu-input"
+              />
+            </div>
+
+            <div>
+              <label className="kodu-label" htmlFor="rule-content">
+                Directiva para la IA
+              </label>
+              <textarea
+                id="rule-content"
+                value={content}
+                onChange={(event) => setContent(event.target.value)}
+                required
+                minLength={5}
+                rows={4}
+                placeholder="Ej.: Usar siempre colores de alto contraste y tipografía grande, pensando en primer ciclo."
+                className="kodu-input resize-y leading-relaxed"
+              />
+            </div>
+
+            {isAdmin && (
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-700">
+                <input
+                  type="checkbox"
+                  checked={asGlobal}
+                  onChange={(event) => setAsGlobal(event.target.checked)}
+                  className="h-4 w-4 accent-brand-600"
+                />
+                Crear como regla institucional (se aplica a todos los docentes)
+              </label>
+            )}
+
+            {error && (
+              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={cerrarForm} className="kodu-btn-ghost">
+                Cancelar
+              </button>
+              <button type="submit" disabled={pending} className="kodu-btn-primary">
+                {pending ? 'Guardando…' : 'Agregar regla'}
+              </button>
+            </div>
+          </form>
         )}
 
-        {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-            {error}
-          </p>
-        )}
-
-        <button type="submit" disabled={pending} className="kodu-btn-primary">
-          {pending ? 'Guardando…' : 'Agregar regla'}
-        </button>
-      </form>
-
-      <section>
-        <h2 className="mb-3 font-semibold text-ink-900">Mis reglas ({mine.length})</h2>
-        {mine.length === 0 ? (
-          <p className="text-sm text-ink-500">
-            Todavía no tenés reglas propias. Las que agregues se suman al contexto de todas tus
-            conversaciones.
-          </p>
+        {mine.length === 0 && !formAbierto ? (
+          <div className="kodu-card flex flex-wrap items-center gap-6 rounded-[14px] p-6 sm:p-8">
+            <span
+              className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600"
+              aria-hidden="true"
+            >
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 6h10M4 12h7M4 18h10" />
+                <path d="M18 9c.6 2 1.3 2.7 3.3 3.3-2 .6-2.7 1.3-3.3 3.3-.6-2-1.3-2.7-3.3-3.3 2-.6 2.7-1.3 3.3-3.3z" fill="currentColor" />
+              </svg>
+            </span>
+            <div className="min-w-0 flex-[1_1_20rem]">
+              <h3 className="font-display text-xl text-ink-900">Enseñale a Kodu cómo trabajás</h3>
+              <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-ink-500">
+                Tus reglas se suman a cada pedido, en todos tus recursos. Escribí la tuya o arrancá con una idea:
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {SUGERENCIAS.map((sugerencia) => (
+                  <button
+                    key={sugerencia.title}
+                    type="button"
+                    onClick={() => abrirForm(sugerencia)}
+                    className="rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-400"
+                  >
+                    + {sugerencia.title}
+                  </button>
+                ))}
+                <button type="button" onClick={() => abrirForm()} className="kodu-btn-primary rounded-full py-1.5">
+                  Escribir la mía
+                </button>
+              </div>
+            </div>
+          </div>
         ) : (
-          <ul className="grid gap-3 md:grid-cols-2">{mine.map((rule) => renderRule(rule, true))}</ul>
+          mine.length > 0 && (
+            <ul className="grid gap-4 md:grid-cols-2">{mine.map((rule) => renderRule(rule, true))}</ul>
+          )
         )}
       </section>
 
-      <section>
-        <h2 className="mb-3 font-semibold text-ink-900">Reglas institucionales ({global.length})</h2>
-        <p className="mb-3 text-sm text-ink-500">
+      <section aria-labelledby="reglas-institucionales">
+        <h2 id="reglas-institucionales" className="text-xl font-bold text-ink-900">
+          Reglas institucionales <span className="font-medium text-ink-500">· {global.length}</span>
+        </h2>
+        <p className="mt-1 mb-4 max-w-2xl text-sm text-ink-500">
           {isAdmin
             ? 'Las editás vos como administrador; se inyectan en todas las conversaciones de la red.'
             : 'Las define el equipo administrador y se aplican siempre. Las ves para saber con qué criterios trabaja la IA.'}
         </p>
-        <ul className="grid gap-3 md:grid-cols-2">
-          {global.map((rule) => renderRule(rule, isAdmin))}
-        </ul>
+        <ul className="grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, isAdmin))}</ul>
       </section>
     </div>
   );

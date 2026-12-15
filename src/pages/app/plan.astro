@@ -1,4 +1,5 @@
 ---
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlanIndividualAcciones from '../../components/billing/PlanIndividualAcciones.tsx';
 import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
@@ -122,10 +123,7 @@ const ESTADO_PAGO: Record<string, string> = {
 
 <BaseLayout title="Mi plan">
   <div class="mx-auto max-w-2xl space-y-6">
-    <div>
-      <h1 class="font-display text-2xl font-bold text-ink-900">Mi plan</h1>
-      <p class="mt-1 text-sm text-ink-500">Tu plan, tus créditos y tus pagos.</p>
-    </div>
+    <EncabezadoPagina eyebrow="Tu cuenta" title="Mi plan" tamano="normal" description="Tu plan, tus créditos y tus pagos." />
 
     {
       !esCuentaPersonal ? (

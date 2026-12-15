@@ -1,4 +1,5 @@
 ---
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RulesManager from '../../components/RulesManager.tsx';
 import CuentaPersonal from '../../components/CuentaPersonal.astro';
@@ -32,14 +33,12 @@ const rules = bloqueada
     <CuentaPersonal acceso={accesoIa} />
   ) : (
     <>
-      <header class="mb-6 max-w-2xl">
-        <h1 class="text-2xl font-bold text-ink-900">Reglas y contexto</h1>
-        <p class="mt-1 text-sm text-ink-500">
-          Estas directivas se le inyectan a la IA en cada mensaje, antes de tu pedido. Sirven para
-          fijar criterios que no querés repetir cada vez: nivel, tono, accesibilidad, formato de las
-          consignas.
-        </p>
-      </header>
+      <EncabezadoPagina
+        eyebrow="Tu IA"
+        title="Reglas y contexto"
+        tamano="normal"
+        description="Criterios que Kodu tiene en cuenta en cada pedido, para que no los tengas que repetir: nivel, tono, accesibilidad, formato de las consignas."
+      />
 
       <RulesManager client:load initialRules={rules} isAdmin={user.role === 'ADMIN'} />
     </>

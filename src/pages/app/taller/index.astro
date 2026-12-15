@@ -1,4 +1,5 @@
 ---
+import EncabezadoPagina from '../../../components/EncabezadoPagina.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PuertasTaller from '../../../components/taller/PuertasTaller.tsx';
 import ProjectCardActions from '../../../components/ProjectCardActions.tsx';
@@ -54,13 +55,14 @@ const ideas = sesiones.map((sesion) => {
 ---
 
 <BaseLayout title={NOMBRE_TALLER} description="Pensá con Kodu la herramienta para tu clase antes de crearla.">
-  <div class="text-center">
-    <p class="text-sm font-bold tracking-wide text-brand-600 uppercase">{NOMBRE_TALLER}</p>
-    <h1 class="font-display mt-2 text-3xl leading-tight text-ink-900 sm:text-[2.75rem]">Pensemos tu recurso</h1>
-    <p class="mt-2.5 text-base text-ink-500 sm:text-[17px]">Elegí cómo arrancar. Kodu arma el pedido con vos.</p>
-  </div>
+  <EncabezadoPagina
+    centrado
+    eyebrow={NOMBRE_TALLER}
+    title="Pensemos tu recurso"
+    description="Elegí cómo arrancar. Kodu arma el pedido con vos."
+  />
 
-  <section class="mt-8" aria-label="Empezar una idea nueva">
+  <section class=" aria-label="Empezar una idea nueva">
     <PuertasTaller client:load mostrarAtajo />
   </section>
 

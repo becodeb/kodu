@@ -1,4 +1,7 @@
 ---
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import EstadoVacio from '../components/EstadoVacio.astro';
+import { MATERIAS, NIVELES } from '../lib/clasificacion.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DuplicateButton from '../components/DuplicateButton.tsx';
 import BotonLike from '../components/BotonLike.tsx';
@@ -20,6 +23,8 @@ const projects = await prisma.project.findMany({
     id: true,
     title: true,
     description: true,
+    subject: true,
+    level: true,
     slug: true,
     screenshotUrl: true,
     updatedAt: true,
@@ -45,18 +50,29 @@ const likeados = user
 
 const textoDeBusqueda = (...partes: (string | null | undefined)[]) => partes.filter(Boolean).join(' ').toLowerCase();
 const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?';
+
+// Filtros: sólo las materias y niveles que de verdad tienen algún recurso, en
+// el orden de la lista oficial. Un chip que no filtra nada es ruido.
+const presentes = [
+  ...ejemplos.map((ejemplo) => ({ materia: ejemplo.materia as string, nivel: ejemplo.nivel as string })),
+  ...projects.map((project) => ({ materia: project.subject, nivel: project.level })),
+];
+const materiasConRecursos = MATERIAS.filter((materia) => presentes.some((item) => item.materia === materia));
+const nivelesConRecursos = NIVELES.filter((nivel) => presentes.some((item) => item.nivel === nivel));
+const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
+  [materia, nivel].filter(Boolean).join(' · ');
 ---
 
 <BaseLayout
   title="Galería"
   description="Recursos didácticos interactivos compartidos por docentes de la red."
 >
-  <header class="flex flex-wrap items-end gap-4">
-    <div class="max-w-2xl">
-      <h1 class="font-display text-3xl leading-tight text-ink-900 sm:text-4xl">Galería</h1>
-      <p class="mt-2 text-base text-ink-500">Tocá un recurso para probarlo a pantalla completa.</p>
-    </div>
-    <label class="flex h-11 min-w-0 flex-[1_1_16rem] items-center gap-2 rounded-xl border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500 sm:ml-auto sm:max-w-sm">
+  <EncabezadoPagina
+    eyebrow="Galería"
+    title="Recursos para inspirarte"
+    description="Tocá un recurso para probarlo a pantalla completa, o duplicalo para adaptarlo a tu clase."
+  >
+    <label slot="acciones" class="flex h-11 w-full min-w-0 items-center gap-2 rounded-xl border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.5-3.5" />
@@ -69,12 +85,33 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
         data-buscar
       />
     </label>
-  </header>
+  </EncabezadoPagina>
+
+  {(materiasConRecursos.length > 1 || nivelesConRecursos.length > 1) && (
+    <div class="-mt-2 mb-8 flex flex-wrap items-center gap-x-5 gap-y-3" data-filtros>
+      {materiasConRecursos.length > 1 && (
+        <div role="group" aria-label="Filtrar por materia" class="flex flex-wrap gap-2">
+          <button type="button" class="kodu-chip" aria-pressed="true" data-materia-filtro="">Todas las materias</button>
+          {materiasConRecursos.map((materia) => (
+            <button type="button" class="kodu-chip" aria-pressed="false" data-materia-filtro={materia}>{materia}</button>
+          ))}
+        </div>
+      )}
+      {nivelesConRecursos.length > 1 && (
+        <div role="group" aria-label="Filtrar por nivel" class="flex gap-1 rounded-[10px] bg-sutil p-1 sm:ml-auto">
+          <button type="button" class="kodu-filtro" aria-pressed="true" data-nivel-filtro="">Todos</button>
+          {nivelesConRecursos.map((nivel) => (
+            <button type="button" class="kodu-filtro" aria-pressed="false" data-nivel-filtro={nivel}>{nivel}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
 
   {/* Los ejemplos de Kodu van en su propia vitrina, teñida y con la K del
       logo, para que nunca se confundan con lo que publicaron los docentes. */}
   <section
-    class="mt-10 rounded-3xl border border-brand-100 bg-brand-50/60 p-5 sm:p-7"
+    class="rounded-3xl border border-brand-100 bg-brand-50/60 p-5 sm:p-7"
     aria-labelledby="ejemplos-title"
     data-seccion
   >
@@ -100,6 +137,8 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
           class="kodu-card kodu-elev kodu-alza relative flex flex-col overflow-hidden rounded-[18px]"
           data-item
           data-texto={textoDeBusqueda(ejemplo.titulo, ejemplo.area, ejemplo.descripcion, 'kodu')}
+          data-materia={ejemplo.materia}
+          data-nivel={ejemplo.nivel}
         >
           {/* Toda la tarjeta abre el recurso (el `after:` estira el link sobre
               la tarjeta). "Duplicar" queda por encima, como única otra acción. */}
@@ -148,19 +187,24 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
 
     {
       projects.length === 0 ? (
-        <div class="kodu-card mt-6 rounded-2xl p-10 text-center">
-          <h3 class="text-lg font-semibold text-ink-900">Todavía no hay recursos de la comunidad</h3>
-          <p class="mx-auto mt-2 max-w-md text-sm text-ink-500">
-            Cuando publiques un recurso desde el editor va a aparecer acá para el resto de la red.
-          </p>
-        </div>
+        <EstadoVacio class="mt-6" compacto dibujo="comunidad" title="La comunidad recién empieza">
+          Cuando un docente comparte un recurso desde el editor, aparece acá para el resto de la red.
+          ¿Querés ser de los primeros?
+          {user && (
+            <a slot="acciones" href="/app" class="kodu-btn-ghost">
+              Compartir uno de mis recursos
+            </a>
+          )}
+        </EstadoVacio>
       ) : (
         <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <li
               class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-2xl"
               data-item
-              data-texto={textoDeBusqueda(project.title, project.description, project.user.name)}
+              data-texto={textoDeBusqueda(project.title, project.description, project.subject, project.level, project.user.name)}
+              data-materia={project.subject ?? ''}
+              data-nivel={project.level ?? ''}
             >
               <a
                 href={`/p/${project.slug}`}
@@ -169,7 +213,12 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
                 class="flex flex-1 flex-col after:absolute after:inset-0"
               >
                 <VistaPrevia src={project.screenshotUrl} alt={`Vista previa de ${project.title}`} chico vacio="Sin captura" />
-                <span class="block px-4 pt-3.5 font-bold text-ink-900">{project.title}</span>
+                {(project.subject || project.level) && (
+                  <span class="block px-4 pt-3.5 text-[13px] font-semibold text-brand-600">
+                    {etiquetaClasificacion(project.subject, project.level)}
+                  </span>
+                )}
+                <span class:list={['block px-4 font-bold text-ink-900', project.subject || project.level ? 'pt-1' : 'pt-3.5']}>{project.title}</span>
                 {project.description && (
                   <span class="mt-1 line-clamp-2 block px-4 text-sm text-ink-500">{project.description}</span>
                 )}
@@ -205,31 +254,55 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
   </section>
 
   <p class="mt-10 text-center text-sm text-ink-500" data-sin-resultados hidden>
-    Nada en la galería coincide con la búsqueda.
+    Nada en la galería coincide con la búsqueda o los filtros.
   </p>
 </BaseLayout>
 
 <script>
-  // Búsqueda en la galería, sin ir al servidor: los ejemplos y los 60
-  // recursos de la comunidad ya están en la página.
+  // Búsqueda y filtros de la galería, sin ir al servidor: los ejemplos y los
+  // 60 recursos de la comunidad ya están en la página. Texto, materia y nivel
+  // se combinan (los tres tienen que coincidir).
   const buscar = document.querySelector<HTMLInputElement>('[data-buscar]');
   const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
   const secciones = [...document.querySelectorAll<HTMLElement>('[data-seccion]')];
   const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]');
+  const botonesMateria = [...document.querySelectorAll<HTMLButtonElement>('[data-materia-filtro]')];
+  const botonesNivel = [...document.querySelectorAll<HTMLButtonElement>('[data-nivel-filtro]')];
+  let materia = '';
+  let nivel = '';
 
-  buscar?.addEventListener('input', () => {
-    const texto = buscar.value.trim().toLowerCase();
+  const aplicar = () => {
+    const texto = (buscar?.value ?? '').trim().toLowerCase();
+    const activo = texto !== '' || materia !== '' || nivel !== '';
     let visibles = 0;
 
     for (const item of items) {
-      item.hidden = texto !== '' && !(item.dataset.texto ?? '').includes(texto);
-      if (!item.hidden) visibles++;
+      const coincide =
+        (texto === '' || (item.dataset.texto ?? '').includes(texto)) &&
+        (materia === '' || item.dataset.materia === materia) &&
+        (nivel === '' || item.dataset.nivel === nivel);
+      item.hidden = !coincide;
+      if (coincide) visibles++;
     }
     // Una sección sin nada que mostrar se esconde entera, título incluido.
     for (const seccion of secciones) {
       const tieneItems = seccion.querySelector('[data-item]') !== null;
-      seccion.hidden = texto !== '' && tieneItems && seccion.querySelector('[data-item]:not([hidden])') === null;
+      seccion.hidden = activo && tieneItems && seccion.querySelector('[data-item]:not([hidden])') === null;
     }
     if (sinResultados) sinResultados.hidden = visibles > 0;
-  });
+  };
+
+  const conectar = (botones: HTMLButtonElement[], clave: 'materiaFiltro' | 'nivelFiltro', fijar: (valor: string) => void) => {
+    for (const boton of botones) {
+      boton.addEventListener('click', () => {
+        fijar(boton.dataset[clave] ?? '');
+        for (const otro of botones) otro.setAttribute('aria-pressed', String(otro === boton));
+        aplicar();
+      });
+    }
+  };
+
+  buscar?.addEventListener('input', aplicar);
+  conectar(botonesMateria, 'materiaFiltro', (valor) => (materia = valor));
+  conectar(botonesNivel, 'nivelFiltro', (valor) => (nivel = valor));
 </script>

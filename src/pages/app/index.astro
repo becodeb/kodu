@@ -1,4 +1,7 @@
 ---
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
+import EstadoVacio from '../../components/EstadoVacio.astro';
+import { ejemplos } from '../../lib/ejemplos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCardActions from '../../components/ProjectCardActions.tsx';
 import CuentaPersonal from '../../components/CuentaPersonal.astro';
@@ -123,19 +126,17 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
     />
   )}
 
-  <header>
-    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">Mis recursos</p>
-    <h1 class="font-display mt-1.5 text-3xl leading-tight text-ink-900 sm:text-4xl">Hola, {primerNombre}</h1>
-    <p class="mt-2 text-base text-ink-500">
-      {projects.length === 0
-        ? 'Acá van a quedar las herramientas que crees para tus clases.'
-        : ideas.length > 0
-          ? 'Seguí donde lo dejaste, o retomá una idea que quedó en camino.'
-          : 'Seguí donde lo dejaste. Tocá cualquier recurso para seguir editándolo.'}
-    </p>
-  </header>
+  <EncabezadoPagina
+    eyebrow="Mis recursos"
+    title={`Hola, ${primerNombre}`}
+    description={projects.length === 0
+      ? 'Acá van a quedar las herramientas que crees para tus clases.'
+      : ideas.length > 0
+        ? 'Seguí donde lo dejaste, o retomá una idea que quedó en camino.'
+        : 'Seguí donde lo dejaste. Tocá cualquier recurso para seguir editándolo.'}
+  />
 
-  <section class="mt-8 flex flex-wrap gap-5" aria-label="Seguí donde lo dejaste" data-destacado>
+  <section class="flex flex-wrap gap-5" aria-label="Seguí donde lo dejaste" data-destacado>
     {destacado ? (
       <a
         href={`/app/project/${destacado.id}`}
@@ -166,14 +167,37 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
         </span>
       </a>
     ) : (
-      /* Sin recursos: el único camino para crear es el botón de la barra, así
-         que acá sólo se lo señala, sin repetir otro botón que haga lo mismo. */
-      <div class="kodu-card flex min-w-0 flex-[999_1_34rem] flex-col justify-center rounded-2xl p-8 sm:p-10">
-        <h2 class="font-display text-2xl text-ink-900">Todavía no creaste recursos</h2>
-        <p class="mt-2 max-w-lg text-[15px] leading-relaxed text-ink-500">
-          Tocá <strong class="text-ink-900">Crear recurso</strong>, arriba a la derecha. Podés pensar la idea con
-          Kodu antes de crearla o contarle directo lo que necesitás, y la vas a ver armarse en vivo.
-        </p>
+      /* Sin recursos: la pantalla entera está vacía, así que acá sí va un
+         botón propio. Lleva al Taller (el camino recomendado); "Crear
+         recurso" de la barra sigue siendo el que ofrece los dos caminos.
+         Abajo, los ejemplos de Kodu para que se vea qué se puede armar. */
+      <div class="min-w-0 flex-[999_1_34rem]">
+        <EstadoVacio title="Tu primer recurso empieza acá">
+          Contale a Kodu qué querés que aprendan tus estudiantes y lo vas a ver armarse en vivo. Si
+          todavía no tenés la idea cerrada, la pensamos juntos.
+          <Fragment slot="acciones">
+            <a href="/app/taller" class="kodu-btn-primary px-5 py-2.5">
+              Pensar mi primer recurso
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="/gallery" class="text-sm font-semibold text-brand-700 hover:underline">Ver ejemplos en la galería</a>
+          </Fragment>
+        </EstadoVacio>
+
+        <h2 class="mt-10 text-xl font-bold text-ink-900">Para inspirarte</h2>
+        <ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {ejemplos.map((ejemplo) => (
+            <li class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-[14px]">
+              <a href={ejemplo.url} target="_blank" rel="noopener noreferrer" class="flex flex-1 flex-col after:absolute after:inset-0">
+                <VistaPrevia src={ejemplo.imagen} alt={ejemplo.alt} chico />
+                <span class="px-4 pt-3.5 text-[13px] font-semibold text-brand-600">{ejemplo.area}</span>
+                <span class="px-4 pt-1 pb-4 font-bold text-ink-900">{ejemplo.titulo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     )}
 

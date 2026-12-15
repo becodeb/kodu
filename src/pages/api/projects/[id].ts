@@ -4,10 +4,14 @@ import { prisma } from '../../../lib/db.ts';
 import { findProjectForActor, marcarSiActuaAdmin } from '../../../lib/projects.ts';
 import { fail, ok, readBody } from '../../../lib/http.ts';
 import { motoresParaDocente } from '../../../lib/ai/catalogo.ts';
+import { MATERIAS, NIVELES } from '../../../lib/clasificacion.ts';
 
 const updateSchema = z.object({
   title: z.string().trim().min(1).max(120).optional(),
   description: z.string().trim().max(400).nullable().optional(),
+  /** Clasificación para los filtros de la galería (`clasificacion.ts`). */
+  subject: z.enum(MATERIAS).nullable().optional(),
+  level: z.enum(NIVELES).nullable().optional(),
   currentHtml: z.string().min(20).max(400_000).optional(),
   /** El `id` de un `AiModel` que esta persona podría elegir en el selector. */
   aiModelId: z.string().min(1).optional(),
@@ -75,6 +79,8 @@ export const PATCH: APIRoute = async ({ params, request, locals }) => {
       id: true,
       title: true,
       description: true,
+      subject: true,
+      level: true,
       slug: true,
       isInGallery: true,
       aiModelId: true,
