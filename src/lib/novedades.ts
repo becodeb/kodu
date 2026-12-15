@@ -52,6 +52,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'taller-celular',
+    fecha: '2026-12-15',
+    titulo: 'El Taller de ideas, de un vistazo en el celular',
+    resumen: 'En el celular, las dos formas de arrancar el Taller entran juntas en la primera pantalla.',
+    pr: 35,
+    novedades: [
+      {
+        id: 'puertas-taller-celular',
+        titulo: 'Las dos puertas del Taller, a la vista',
+        descripcion:
+          'En el celular, el dibujo de "Tengo el tema" ocupaba tanto que "Ya tengo la idea" quedaba abajo de todo, y había que bajar para enterarse de que existía otra opción. Ahora los dibujos son más bajos y las dos opciones se ven apenas entrás.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/taller-celular',
+          ancho: 390,
+          alto: 844,
+          alt: 'El Taller de ideas en un celular: antes la segunda opción quedaba cortada abajo; ahora "Tengo el tema" y "Ya tengo la idea" se ven completas.',
+        },
+      },
+    ],
+  },
+  {
     id: 'novedades-por-dia',
     fecha: '2026-12-15',
     titulo: 'Novedades más fáciles de recorrer',
