@@ -12,6 +12,13 @@ import { ejemplos, CELULA_EJEMPLO_ID } from '../lib/ejemplos.ts';
 /** Galería comunitaria (SPEC §5.3): sólo los recursos con el switch activo. */
 const user = Astro.locals.user;
 
+/**
+ * Quien toca "Duplicar" sin sesión vuelve del login con `?copiar=<id>`: ese
+ * botón hidrata enseguida y termina la copia solo, así no tiene que buscar
+ * otra vez el recurso que había elegido.
+ */
+const copiarAlVolver = user ? Astro.url.searchParams.get('copiar') : null;
+
 const projects = await prisma.project.findMany({
   where: { isInGallery: true },
   // Más likes primero; a igual cantidad, el más recién tocado. El desempate
@@ -161,7 +168,11 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
             </span>
             {ejemplo.id === CELULA_EJEMPLO_ID && (
               <span class="relative z-10 ml-auto">
-                <DuplicateButton client:visible projectId={CELULA_EJEMPLO_ID} isLoggedIn={Boolean(user)} />
+                {copiarAlVolver === CELULA_EJEMPLO_ID ? (
+                  <DuplicateButton client:load projectId={CELULA_EJEMPLO_ID} isLoggedIn={Boolean(user)} copiarAlCargar />
+                ) : (
+                  <DuplicateButton client:visible projectId={CELULA_EJEMPLO_ID} isLoggedIn={Boolean(user)} />
+                )}
               </span>
             )}
           </div>
@@ -250,7 +261,11 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
                   />
                 </span>
                 <span class="relative z-10">
-                  <DuplicateButton client:visible projectId={project.id} isLoggedIn={Boolean(user)} />
+                  {copiarAlVolver === project.id ? (
+                    <DuplicateButton client:load projectId={project.id} isLoggedIn={Boolean(user)} copiarAlCargar />
+                  ) : (
+                    <DuplicateButton client:visible projectId={project.id} isLoggedIn={Boolean(user)} />
+                  )}
                 </span>
               </div>
             </li>

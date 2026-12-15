@@ -1,20 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../lib/client/api.ts';
 
 interface DuplicateButtonProps {
   projectId: string;
   /** Si nadie inició sesión, mandamos a login en vez de fallar con un 401. */
   isLoggedIn: boolean;
+  /** Vuelve del login con `?copiar=<este id>`: termina la copia sola. */
+  copiarAlCargar?: boolean;
 }
 
 /** "Duplicar en mi cuenta" de la galería (SPEC §5.3). */
-export default function DuplicateButton({ projectId, isLoggedIn }: DuplicateButtonProps) {
+export default function DuplicateButton({ projectId, isLoggedIn, copiarAlCargar = false }: DuplicateButtonProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function duplicate() {
     if (!isLoggedIn) {
-      window.location.href = `/login?next=${encodeURIComponent('/gallery')}`;
+      window.location.href = `/login?next=${encodeURIComponent(`/gallery?copiar=${projectId}`)}`;
       return;
     }
 
@@ -34,6 +36,19 @@ export default function DuplicateButton({ projectId, isLoggedIn }: DuplicateButt
 
     window.location.href = result.data.redirect;
   }
+
+  // Una sola vez, y sacando `?copiar` de la URL antes: si el docente vuelve
+  // atrás desde el editor no se hace una segunda copia.
+  const yaCopio = useRef(false);
+  useEffect(() => {
+    if (!copiarAlCargar || yaCopio.current) return;
+    yaCopio.current = true;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('copiar');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    void duplicate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [copiarAlCargar]);
 
   return (
     <>
