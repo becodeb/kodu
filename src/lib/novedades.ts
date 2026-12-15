@@ -53,6 +53,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'deshacer-borrado',
+    fecha: '2026-12-15',
+    titulo: '¿Borraste algo sin querer? Deshacelo',
+    resumen: 'Después de borrar un recurso o una idea, tenés unos segundos para deshacerlo.',
+    pr: 60,
+    novedades: [
+      {
+        id: 'aviso-deshacer',
+        titulo: '"Borraste … · Deshacer"',
+        descripcion:
+          'Al confirmar el borrado, la tarjeta desaparece y abajo queda un aviso con "Deshacer" durante seis segundos. Si lo tocás, el recurso vuelve tal como estaba; si no, se borra. Funciona en Mis recursos y en Mis ideas del Taller.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/deshacer-borrado',
+          ...CAPTURA,
+          alt: 'Mis recursos: antes el tacho pedía "¿Seguro?" y borraba sin vuelta atrás; ahora, al borrar, aparece abajo "Borraste La célula animal (copia)" con un botón "Deshacer".',
+        },
+        detalles: [
+          'Si cerrás la página o te vas a otra mientras está el aviso, el recurso se borra igual.',
+          'Si borrás otro enseguida, el anterior se confirma y el aviso pasa al nuevo.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'galeria-mas-copiados',
     fecha: '2026-12-15',
     titulo: 'La galería, por lo más copiado',

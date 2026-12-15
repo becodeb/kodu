@@ -80,7 +80,7 @@ const ideas = sesiones.map((sesion) => {
       ) : (
         <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {ideas.map((idea) => (
-            <li class="kodu-card flex flex-col p-4">
+            <li class="kodu-card flex flex-col p-4" data-recurso-id={idea.id}>
               <a href={`/app/taller/${idea.id}`} class="font-semibold text-ink-900 hover:text-brand-600">
                 {idea.nombre}
               </a>

@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { apiRequest } from '../lib/client/api.ts';
+
+/** Cuánto tiempo queda el "Deshacer" a mano antes de borrar de verdad. */
+const ESPERA_DESHACER_MS = 6_000;
+/** Aviso entre islas: arrancó otro borrado, así que el anterior se confirma ya. */
+const EVENTO_BORRADO_NUEVO = 'kodu:borrado-nuevo';
 
 interface ProjectCardActionsProps {
   projectId: string;
@@ -23,13 +29,52 @@ interface ProjectCardActionsProps {
  *
  * El primer clic arma, el segundo confirma. Así un roce no borra nada, y el que
  * quiere borrar lo hace con dos toques sin cambiar de contexto.
+ *
+ * Aun confirmado, el borrado espera unos segundos: la tarjeta desaparece y
+ * abajo queda "Borraste … · Deshacer". Recién al vencer ese plazo (o si el
+ * docente se va de la página) se manda el DELETE, así un borrado por error
+ * tiene vuelta atrás sin papelera ni cambios en la base.
  */
 export default function ProjectCardActions({ projectId, title, deletePath, copiable = false }: ProjectCardActionsProps) {
   const [armado, setArmado] = useState(false);
   const [copiando, setCopiando] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [enEspera, setEnEspera] = useState(false);
   const contenedor = useRef<HTMLDivElement>(null);
+  const temporizador = useRef<number | null>(null);
+  const confirmado = useRef(false);
+
+  const ruta = deletePath ?? `/api/projects/${projectId}`;
+
+  /** Todas las tarjetas de este recurso (Mis recursos repite la destacada en la grilla). */
+  function tarjetas(): HTMLElement[] {
+    return Array.from(document.querySelectorAll<HTMLElement>(`[data-recurso-id="${CSS.escape(projectId)}"]`));
+  }
+
+  function mostrarTarjetas(visibles: boolean) {
+    for (const tarjeta of tarjetas()) tarjeta.style.display = visibles ? '' : 'none';
+  }
+
+  // Si el docente se va de la página con el "Deshacer" a la vista, el borrado
+  // se manda igual: `keepalive` deja terminar el pedido aunque la página se cierre.
+  useEffect(() => {
+    if (!enEspera) return;
+    function alIrse() {
+      if (confirmado.current) return;
+      confirmado.current = true;
+      void fetch(ruta, { method: 'DELETE', keepalive: true });
+    }
+    function otroBorrado(event: Event) {
+      if ((event as CustomEvent<string>).detail !== projectId) void confirmarBorrado(false);
+    }
+    window.addEventListener('pagehide', alIrse);
+    window.addEventListener(EVENTO_BORRADO_NUEVO, otroBorrado);
+    return () => {
+      window.removeEventListener('pagehide', alIrse);
+      window.removeEventListener(EVENTO_BORRADO_NUEVO, otroBorrado);
+    };
+  }, [enEspera]);
 
   // Si el docente se va a otra parte, el botón se desarma solo: dejarlo cargado
   // es dejar una trampa.
@@ -59,17 +104,42 @@ export default function ProjectCardActions({ projectId, title, deletePath, copia
       return;
     }
 
+    setArmado(false);
+    setError(null);
+    confirmado.current = false;
+    // Un solo "Deshacer" a la vez: el borrado anterior que siga esperando se confirma ya.
+    window.dispatchEvent(new CustomEvent(EVENTO_BORRADO_NUEVO, { detail: projectId }));
+    mostrarTarjetas(false);
+    setEnEspera(true);
+    temporizador.current = window.setTimeout(() => void confirmarBorrado(true), ESPERA_DESHACER_MS);
+  }
+
+  function deshacer() {
+    if (temporizador.current !== null) window.clearTimeout(temporizador.current);
+    temporizador.current = null;
+    setEnEspera(false);
+    mostrarTarjetas(true);
+  }
+
+  /** Manda el DELETE. `recargar` es false cuando lo apura otro borrado, que recarga al final. */
+  async function confirmarBorrado(recargar: boolean) {
+    if (confirmado.current) return;
+    confirmado.current = true;
+    if (temporizador.current !== null) window.clearTimeout(temporizador.current);
+    temporizador.current = null;
     setPending(true);
-    const result = await apiRequest(deletePath ?? `/api/projects/${projectId}`, 'DELETE');
+
+    const result = await apiRequest(ruta, 'DELETE');
+    setEnEspera(false);
 
     if (!result.ok) {
       setError(result.error);
       setPending(false);
-      setArmado(false);
+      mostrarTarjetas(true);
       return;
     }
 
-    window.location.reload();
+    if (recargar) window.location.reload();
   }
 
   // La copia se abre directo en el editor: quien copia es porque quiere
@@ -90,6 +160,32 @@ export default function ProjectCardActions({ projectId, title, deletePath, copia
 
   return (
     <div ref={contenedor} className="flex items-center justify-end gap-2">
+      {/* Al <body>: la tarjeta que lo contiene queda oculta mientras dura el aviso. */}
+      {enEspera &&
+        createPortal(
+          <div
+            role="status"
+            data-aviso-borrado
+            className="fixed inset-x-0 bottom-5 z-50 flex justify-center px-4"
+          >
+            <div className="flex max-w-md items-center gap-3 rounded-xl bg-ink-900 py-2.5 pr-2.5 pl-4 text-sm text-white shadow-lg">
+              <span className="min-w-0 truncate">
+                Borraste <strong className="font-semibold">{title}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={deshacer}
+                disabled={pending}
+                data-deshacer-borrado
+                className="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 font-semibold transition-colors hover:bg-white/25 disabled:opacity-60"
+              >
+                Deshacer
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
+
       {error && (
         <span role="alert" className="text-xs text-red-600">
           {error}
