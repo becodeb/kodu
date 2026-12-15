@@ -8,9 +8,8 @@ import DivisorChat from './DivisorChat.tsx';
 import { ANCHO_RECURSO_MIN } from '../../lib/client/ancho-chat.ts';
 import { usePreferenciasEditor } from './usePreferenciasEditor.ts';
 import { useVerificador } from './useVerificador.ts';
-import { actualizarVersionEnCurso, cerrarTurnoEnMensajes } from './turnoChat.ts';
+import { aplicarEventoDelTurno, cerrarTurnoEnMensajes, nuevoEstadoDelTurno, type AccionesDelTurno } from './turnoChat.ts';
 import { apiRequest, streamChat, uploadFiles } from '../../lib/client/api.ts';
-import { htmlParcialDeArgumentos } from '../../lib/client/html-parcial.ts';
 import { fingerprintHtml } from '../../lib/ai/fingerprint.ts';
 import type { ResultadoPrueba } from '../../lib/ai/autoprueba.ts';
 import { esRecursoInicial } from '../../lib/ai/versiones.ts';
@@ -21,7 +20,6 @@ import type {
   AiPhase,
   CapacidadesEditor,
   ChequeosPosterioresPendientes,
-  MotorPublico,
   VersionEnCurso,
   WorkspaceAsset,
   WorkspaceMessage,
@@ -38,16 +36,6 @@ interface WorkspaceProps {
   siteUrl: string;
   /** Nombre del docente, para previsualizar la tarjeta de la galería. */
   authorName: string;
-  /** Motores habilitados y elegibles por un docente, ya en orden de catálogo. */
-  motoresDisponibles: MotorPublico[];
-  /**
-   * Aviso quieto para mostrar una sola vez al abrir la página (por ahora,
-   * sólo el repunteo de motor apagado — spec `ai-model-catalog`,
-   * "Fallback when a project's model is disabled"). `null` cuando no hay
-   * nada que avisar. Reusa el mismo `flashNotice` que "Guardado" o los
-   * avisos del chat: no es un modal ni una alarma.
-   */
-  initialNotice: string | null;
   /**
    * Lo que el admin permite en esta cuenta — nunca una bandera cruda de
    * `AppSettings` (ver `workspace-types.ts`). T9/T2 ("Varias versiones")
@@ -126,7 +114,9 @@ export default function Workspace(props: WorkspaceProps) {
   // SSR; de acá en más sólo la mueve el contenido: la IA devolviendo código,
   // una edición manual, o una nueva captura.
   const [portadaVieja, setPortadaVieja] = useState(props.project.portadaVieja);
-  const [model, setModel] = useState<string>(props.project.aiModelId);
+  // El servidor ya no usa el motor que manda el editor (lo decide el modo de
+  // generación); se sigue mandando el del proyecto por compatibilidad.
+  const model = props.project.aiModelId;
 
   /**
    * T2 ("versiones como opt-in por proyecto"): apagado por default, y ahora
@@ -303,19 +293,6 @@ export default function Workspace(props: WorkspaceProps) {
   // el resto del editor.
   const { saving, setSaving, notice, flashNotice, patchProject, scheduleSave, flushSave } =
     useGuardadoProyecto(projectId, setError);
-
-  /**
-   * El aviso de repunteo de motor (o cualquier otro aviso de "una sola vez al
-   * abrir") lo calcula el servidor en el frontmatter de la página, porque ahí
-   * es donde se sabe si `aiModelId` cambió. Acá sólo se dispara una vez al
-   * montar — no en cada cambio de `props`, porque la página no vuelve a
-   * evaluar el frontmatter sin una recarga completa.
-   */
-  useEffect(() => {
-    if (props.initialNotice) flashNotice(props.initialNotice);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
 
   /**
    * Retoma un turno que quedó corriendo en el servidor.
@@ -528,22 +505,10 @@ export default function Workspace(props: WorkspaceProps) {
     }
     setPendingAssets([]);
 
-    let assistantText = '';
-    // Buffer crudo de los `code_delta` del turno en curso (T3): se acumula
-    // acá y se decodifica en cada tanda, igual que `assistantText` de abajo
-    // con el texto — no hace falta guardarlo en un estado, sólo lo que ya se
-    // pudo decodificar de él (`partialHtml`).
-    let rawArgsBuffer = '';
-    // T4 ("Deshacer cambios de la IA"): el HTML con el que arranca ESTE
-    // turno, para saber en vivo (sin esperar a la próxima carga del hilo) si
-    // terminó cambiando el recurso — mismo criterio que usa el servidor para
-    // decidir si crea una instantánea. Sólo importa el ÚLTIMO "code" que
-    // llegue: por eso se reasigna entero en vez de acumularse con `||`.
-    const htmlAlInicioDelTurno = html;
-    let cambioElHtml = false;
-    // El HTML con el que terminó este turno (el de "código" más reciente).
-    // Se lee recién DESPUÉS del `for await`, nunca adentro.
-    let ultimoHtmlDelTurno: string | null = null;
+    // Lo que el turno va acumulando (texto, parcial, último HTML, versiones):
+    // ver `aplicarEventoDelTurno` en turnoChat.ts.
+    const turno = nuevoEstadoDelTurno(html);
+    const htmlAlInicioDelTurno = turno.htmlInicial;
 
     /**
      * T9/T2 ("Varias versiones al crear un recurso", opt-in por proyecto):
@@ -554,16 +519,32 @@ export default function Workspace(props: WorkspaceProps) {
      * mandar `variants: 3`, nunca fuerza nada.
      */
     const pedirVersiones = props.capacidades.puedePedirVersiones && versiones && esRecursoInicial(html);
-    // Progreso de las versiones de ESTE turno, si el servidor confirma que
-    // corresponde (primer evento "variant") — plano y no sólo estado de
-    // React por el mismo motivo que `cambioElHtml`/`ultimoHtmlDelTurno` de
-    // arriba: hace falta leerlo de forma síncrona después del `for await`,
-    // en el manejo de "done".
-    let versionesDelTurno: VersionEnCurso[] | null = null;
-    // T5: id del mensaje "assistant" que va a cerrar este turno, para poder
-    // marcar los chequeos posteriores sobre ÉL cuando el pipeline termine
-    // (se completa en el manejo de "done", más abajo).
-    let mensajeIdDelTurno: string | null = null;
+
+    const accionesDelTurno: AccionesDelTurno = {
+      texto: setStreamingText,
+      fase: setAiPhase,
+      aviso: flashNotice,
+      htmlParcial: setPartialHtml,
+      htmlFinal: (nuevoHtml) => {
+        setHtml(nuevoHtml);
+        // La versión de la IA pasa a ser la vigente: lo que el docente había
+        // escrito a mano ya quedó incorporado en este HTML.
+        codeEditedByTeacher.current = false;
+        // La IA cambió el recurso: si ya había portada, quedó vieja (design §6).
+        if (screenshotUrl) setPortadaVieja(true);
+      },
+      checklist: setChecklist,
+      versiones: setVersionesEnCurso,
+      error: (evento) => {
+        setError(evento.message);
+        setFailedMessage(message);
+        if (evento.registerUrl) setRegisterUrl(evento.registerUrl);
+      },
+      cerrar: (evento, cierre) => {
+        setMessages((current) => cerrarTurnoEnMensajes(current, localUserMessageId, evento, cierre));
+        if (evento.codeUpdated) flashNotice('Recurso actualizado');
+      },
+    };
 
     try {
       // T5: si el pipeline de chequeos reanudados (el efecto de arriba)
@@ -590,76 +571,7 @@ export default function Workspace(props: WorkspaceProps) {
         },
         abortador.current.signal,
       )) {
-        if (event.type === 'text') {
-          assistantText += event.delta;
-          setStreamingText(assistantText);
-          setAiPhase('writing');
-        } else if (event.type === 'notice') {
-          // No es un error: el turno sigue vivo, sólo está esperando.
-          flashNotice(event.message);
-        } else if (event.type === 'phase') {
-          // T7: por ahora sólo 'revisando'. La vista previa NO se toca acá
-          // (sigue mostrando el último "code" recibido): esta pasada nunca
-          // manda code_delta, sólo un "code" al final si corrige algo.
-          setAiPhase(event.phase);
-        } else if (event.type === 'code_start') {
-          // Llega apenas arranca el tool call. Sin esto el chat seguía diciendo
-          // "escribiéndote la respuesta" durante todo el rato en que en realidad
-          // ya estaba armando el código.
-          setAiPhase('coding');
-        } else if (event.type === 'code_delta') {
-          // T3: se va armando la vista previa mientras la IA todavía escribe.
-          rawArgsBuffer += event.delta;
-          setPartialHtml(htmlParcialDeArgumentos(rawArgsBuffer));
-        } else if (event.type === 'code_reset') {
-          // El parcial que se venía mostrando quedó obsoleto (reintento,
-          // cambio de motor, re-pedido forzado): se tira y se espera uno nuevo.
-          rawArgsBuffer = '';
-          setPartialHtml(null);
-        } else if (event.type === 'code') {
-          // El código nunca entra al chat: va derecho al visor.
-          setHtml(event.html);
-          // T4: se recalcula en cada "code" del turno (reintento, salto de
-          // motor); sólo el último importa, igual que `html` mismo.
-          cambioElHtml = event.html !== htmlAlInicioDelTurno;
-          // Mismo criterio: tener a mano el HTML final del turno sin
-          // depender del estado `html` (que además todavía no se pudo haber
-          // vuelto a renderizar en este punto del loop).
-          ultimoHtmlDelTurno = event.html;
-          setAiPhase('coding');
-          // La versión de la IA pasa a ser la vigente: lo que el docente había
-          // escrito a mano ya quedó incorporado en este HTML.
-          codeEditedByTeacher.current = false;
-          // La IA cambió el recurso: si ya había portada, quedó vieja (design §6).
-          if (screenshotUrl) setPortadaVieja(true);
-          // El HTML final reemplaza al parcial: PreviewPanel vuelve al iframe
-          // de siempre (con el puente de captura incluido).
-          rawArgsBuffer = '';
-          setPartialHtml(null);
-        } else if (event.type === 'checklist') {
-          // T16/T18: sólo llega en un turno que crea un recurso NUEVO, antes
-          // de cualquier "code" de este turno — nunca trae el HTML, sólo los
-          // ítems. Reemplaza entero al checklist anterior (un recurso
-          // recién creado no tenía ninguno todavía).
-          setChecklist(event.items);
-        } else if (event.type === 'variant') {
-          // T9 ("Varias versiones"): `ready: false` es el anuncio de que
-          // este índice va a existir (las tres llegan juntas, apenas el
-          // servidor confirma el turno de versiones); `ready: true` es que
-          // ya terminó. Nunca se infiere esto del lado del cliente, siempre
-          // confirmado por el servidor.
-          versionesDelTurno = actualizarVersionEnCurso(versionesDelTurno, event.index, event.ready);
-          setVersionesEnCurso(versionesDelTurno);
-        } else if (event.type === 'error') {
-          setError(event.message);
-          setFailedMessage(message);
-          if (event.registerUrl) setRegisterUrl(event.registerUrl);
-        } else if (event.type === 'done') {
-          mensajeIdDelTurno = event.messageId;
-          const cierre = { cambioElHtml, versionesDelTurno };
-          setMessages((current) => cerrarTurnoEnMensajes(current, localUserMessageId, event, cierre));
-          if (event.codeUpdated) flashNotice('Recurso actualizado');
-        }
+        aplicarEventoDelTurno(turno, event, accionesDelTurno);
       }
 
       // T12 (round 3, "Autoprueba + autocorrección"): el ÚLTIMO chequeo
@@ -668,8 +580,9 @@ export default function Workspace(props: WorkspaceProps) {
       // (T9): la autoprueba corre sobre UN HTML — con 3 versiones en
       // paralelo no hay "el" recurso vigente todavía hasta que el docente
       // elige una, y probarlas las 3 triplicaría costo y tiempo.
-      const htmlParaAutoprueba = ultimoHtmlDelTurno;
-      if (cambioElHtml && !pedirVersiones && htmlParaAutoprueba && mensajeIdDelTurno) {
+      const htmlParaAutoprueba = turno.ultimoHtml;
+      const mensajeIdDelTurno = turno.mensajeId;
+      if (turno.cambioElHtml && !pedirVersiones && htmlParaAutoprueba && mensajeIdDelTurno) {
         const htmlTrasAutoprueba = await ejecutarAutopruebaYCorreccion(htmlParaAutoprueba);
         // El turno que crea el recurso deja portada sola. Se ESPERA la
         // captura antes de arrancar el verificador: los dos usan el mismo
@@ -1047,17 +960,8 @@ export default function Workspace(props: WorkspaceProps) {
           if (failedMessage) void handleSend(failedMessage, true);
         }}
         registerUrl={registerUrl && !isStreaming ? registerUrl : null}
-        model={model}
         rapido={rapido}
         onRapidoChange={cambiarRapido}
-        motoresDisponibles={props.motoresDisponibles}
-        onModelChange={(value) => {
-          setModel(value);
-          // T7 (motor-claude): esto SÍ es el docente tocando el selector —
-          // marca `engineChosenByTeacher` para que el modo de generación
-          // activo deje de reencaminar este proyecto.
-          void patchProject({ aiModelId: value, engineChosenByTeacher: true }, true);
-        }}
         threads={threads}
         activeThreadId={activeThreadId}
         onThreadChange={(id) => void handleThreadChange(id)}

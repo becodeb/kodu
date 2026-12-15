@@ -165,6 +165,10 @@ await prisma.tokenUsage.deleteMany({ where: { userId: docenteId } });
 await prisma.creditLedgerEntry.deleteMany({ where: { userId: personalId } });
 
 const admin = await contexto(ADMIN_EMAIL, ADMIN_PASSWORD);
+// El motor mock pasa a ser el predeterminado sólo durante este script: al
+// final se devuelve el default que había, porque la base es compartida y otros
+// scripts (p. ej. e2e/m2-catalogo.ts) esperan el de la semilla.
+const defaultPrevio = await prisma.aiModel.findFirst({ where: { isDefault: true }, select: { id: true } });
 const motorId = await asegurarMotorMockPorDefecto(admin, mockUrl);
 const docente = await contexto(DOCENTE_EMAIL, PASSWORD);
 const otro = await contexto(OTRO_EMAIL, PASSWORD);
@@ -451,6 +455,11 @@ await prueba('"Mis ideas" lista la charla con su estado', async () => {
   assert.ok(html.includes('Balancín de palancas'));
   assert.ok(html.includes('Recurso creado'));
 });
+
+if (defaultPrevio && defaultPrevio.id !== motorId) {
+  const restaurado = await admin.patch(`/api/admin/models/${defaultPrevio.id}`, { data: { isDefault: true } });
+  if (restaurado.status() !== 200) console.error(`no se pudo devolver el motor predeterminado: ${await restaurado.text()}`);
+}
 
 await Promise.all([admin.dispose(), docente.dispose(), otro.dispose(), personal.dispose()]);
 await mock.detener();
