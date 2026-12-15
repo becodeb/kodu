@@ -62,7 +62,7 @@ const ruta = Astro.url.pathname;
 // "Mis recursos" marca su sección y el editor, pero no el plan, las reglas ni
 // el Taller de ideas: viven bajo /app pero son otros destinos.
 const enMisRecursos =
-  ruta.startsWith('/app') && !['/app/plan', '/app/rules', '/app/taller'].some((otra) => ruta.startsWith(otra));
+  ruta.startsWith('/app') && !['/app/plan', '/app/rules', '/app/taller', '/app/cuenta'].some((otra) => ruta.startsWith(otra));
 
 /**
  * odd/tasks/organizaciones.md (T8): "Mi organización" — sólo para un DOCENTE
