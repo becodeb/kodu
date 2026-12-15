@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { prisma } from '../../lib/db.ts';
 import { ALLOWED_CDNS } from '../../lib/cdn-allowlist.ts';
-import { CELULA_EJEMPLO_ID } from '../../lib/ejemplos.ts';
+import { CELULA_EJEMPLO_ID, ejemplos } from '../../lib/ejemplos.ts';
+import { agregarMetaParaCompartir } from '../../lib/meta-compartir.ts';
 import { leerCelulaEjemplo } from '../../lib/ejemplos-servidor.ts';
 import { getEnv } from '../../lib/env.ts';
 import { reescribirScriptsCdn } from '../../lib/cdn-proxy.ts';
@@ -66,17 +67,31 @@ export function asegurarViewport(html: string): string {
 
 export const GET: APIRoute = async ({ params, url, rewrite }) => {
   const project = params.slug === CELULA_EJEMPLO_ID
-    ? { currentHtml: await leerCelulaEjemplo() }
+    ? {
+        currentHtml: await leerCelulaEjemplo(),
+        title: ejemplos[0].titulo,
+        description: ejemplos[0].descripcion,
+        screenshotUrl: ejemplos[0].imagen,
+      }
     : await prisma.project.findUnique({
     where: { slug: params.slug! },
-    select: { currentHtml: true },
+    select: { currentHtml: true, title: true, description: true, screenshotUrl: true },
   });
 
   // Mismo 404 que el resto del sitio (barra, explicación y salidas), en vez
   // de una página suelta sin estilos.
   if (!project) return rewrite('/404');
 
-  const html = await precompilarTailwind(asegurarViewport(project.currentHtml));
+  // Las URLs absolutas salen de PUBLIC_SITE_URL (detrás del proxy, `url` cree
+  // que el sitio es http://localhost), mismo criterio que la og:image del sitio.
+  const sitio = getEnv().PUBLIC_SITE_URL;
+  const conMeta = agregarMetaParaCompartir(asegurarViewport(project.currentHtml), {
+    titulo: project.title,
+    descripcion: project.description,
+    imagen: new URL(project.screenshotUrl ?? '/brand/og.png', sitio).href,
+    url: new URL(`/p/${params.slug}`, sitio).href,
+  });
+  const html = await precompilarTailwind(conMeta);
 
   return new Response(reescribirScriptsCdn(html), {
     headers: {
