@@ -9,6 +9,7 @@ import {
   gastoDelCicloActual,
   MODES,
   MODO_AUTOMATICO_KEY,
+  MODO_PERSONALIZADO_KEY,
   tierAutomaticoActual,
   type TierAutomatico,
 } from '../ai/modos-generacion.ts';
@@ -225,6 +226,13 @@ export interface PuntoGastoDiario {
   gastoUsd: number;
 }
 
+/** La clave del modo es para el código y los exports; en pantalla va su nombre. */
+export function etiquetaDelModo(clave: string): string {
+  if (clave === MODO_AUTOMATICO_KEY) return 'Automático';
+  if (clave === MODO_PERSONALIZADO_KEY) return 'Personalizado';
+  return MODES[clave]?.label ?? clave;
+}
+
 export interface ResumenCreditoUso {
   inicioIso: string;
   finIso: string;
@@ -232,6 +240,8 @@ export interface ResumenCreditoUso {
   monthlyCreditUsd: number;
   premiumUntilUsd: number;
   modoEfectivo: string;
+  /** Nombre del modo para mostrar ("Automático", no la clave `automatico`). */
+  modoEfectivoEtiqueta: string;
   proyeccionCierreUsd: number;
   gastoPorDia: PuntoGastoDiario[];
   /** T14: sólo presente cuando `modoEfectivo === 'automatico'` — mismo
@@ -281,6 +291,7 @@ async function resumenCredito(ahora: Date): Promise<ResumenCreditoUso> {
     monthlyCreditUsd: settings.monthlyCreditUsd.toNumber(),
     premiumUntilUsd: settings.premiumUntilUsd.toNumber(),
     modoEfectivo: efectivo,
+    modoEfectivoEtiqueta: etiquetaDelModo(efectivo),
     proyeccionCierreUsd: proyeccionDeCierre(gastoCicloUsd, inicio, fin, ahora),
     gastoPorDia,
     automatico: decisionAutomatico ? { tier: decisionAutomatico.tier, razon: decisionAutomatico.razon } : null,
@@ -586,7 +597,7 @@ export async function resumenUso(rango: RangoUso): Promise<ResumenUso> {
   const grupos = agruparPorTurno(filas);
 
   const porModoMap = agregarPorClave(grupos, (f) => f.generationMode);
-  for (const [clave, fila] of porModoMap) fila.etiqueta = MODES[clave]?.label ?? clave;
+  for (const [clave, fila] of porModoMap) fila.etiqueta = etiquetaDelModo(clave);
 
   const porModeloMap = agregarPorClave(grupos, (f) => f.model);
   for (const [, fila] of porModeloMap) fila.etiqueta = fila.clave;

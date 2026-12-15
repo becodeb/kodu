@@ -52,6 +52,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'uso-admin-prolijo',
+    fecha: '2026-12-15',
+    titulo: 'Botones de verdad en Uso y Métricas',
+    resumen: 'Para quien administra Kodu: "Ver" y las descargas ya no parecen texto suelto.',
+    pr: 15,
+    novedades: [
+      {
+        id: 'uso-admin',
+        titulo: 'Descargas con forma de botón y modos con su nombre',
+        descripcion:
+          'En "Uso" y "Métricas" del panel, los botones "Ver", "Descargar JSON" y "Descargar CSV" usaban un estilo que no existía y se veían como texto plano. Ahora son botones como los del resto del panel. También el modo de generación aparece con su nombre ("Automático") en lugar de la clave interna sin tilde.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/uso-admin',
+          ...CAPTURA,
+          alt: 'La página Uso del panel: antes "Ver" y las descargas eran texto suelto y el modo decía "automatico"; ahora son botones con borde y el modo dice "Automático".',
+        },
+        detalles: ['Los importes de las tablas ya no se parten en dos renglones ("US$" arriba y "0,00" abajo).'],
+      },
+    ],
+  },
+  {
     id: 'pagina-no-encontrada',
     fecha: '2026-12-15',
     titulo: 'Una página propia cuando algo no existe',
