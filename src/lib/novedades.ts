@@ -52,6 +52,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'copia-propia',
+    fecha: '2026-12-15',
+    titulo: 'Copiá tus propios recursos',
+    resumen: 'Un recurso que armaste para un curso ahora se copia en un toque para adaptarlo a otro, sin tocar el original.',
+    pr: 28,
+    novedades: [
+      {
+        id: 'hacer-una-copia',
+        titulo: '"Hacer una copia" en Mis recursos',
+        descripcion:
+          'Hasta ahora sólo se podían copiar los recursos de la galería. Ahora cada recurso tuyo tiene un botón para hacer una copia: se abre directo en el editor, privada, con el mismo contenido y la misma portada. Sirve para armar la versión de 3.º B a partir de la de 3.º A, o para probar un cambio grande sin arriesgar lo que ya funciona.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/copia-propia',
+          ...CAPTURA,
+          alt: 'Mis recursos: antes la tarjeta del último recurso editado no tenía botones; ahora tiene abrir el link público, hacer una copia y borrar.',
+        },
+        detalles: [
+          'El recurso que aparece destacado arriba (el último que editaste) ahora también tiene el link público y el botón de borrar, que antes sólo estaban en la lista de abajo.',
+          'Copiar una copia no apila "(copia) (copia)" en el título.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'admin-accesible',
     fecha: '2026-12-15',
     titulo: 'El panel de administración, accesible también',

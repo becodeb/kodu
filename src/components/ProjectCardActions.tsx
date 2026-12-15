@@ -7,6 +7,8 @@ interface ProjectCardActionsProps {
   /** Qué se borra. Por defecto el recurso; el Taller de ideas lo reusa para
    *  borrar una charla de "Mis ideas" (`/api/taller/:id`). */
   deletePath?: string;
+  /** Muestra "Hacer una copia" junto al tacho (sólo en Mis recursos). */
+  copiable?: boolean;
 }
 
 /**
@@ -22,8 +24,9 @@ interface ProjectCardActionsProps {
  * El primer clic arma, el segundo confirma. Así un roce no borra nada, y el que
  * quiere borrar lo hace con dos toques sin cambiar de contexto.
  */
-export default function ProjectCardActions({ projectId, title, deletePath }: ProjectCardActionsProps) {
+export default function ProjectCardActions({ projectId, title, deletePath, copiable = false }: ProjectCardActionsProps) {
   const [armado, setArmado] = useState(false);
+  const [copiando, setCopiando] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const contenedor = useRef<HTMLDivElement>(null);
@@ -69,11 +72,50 @@ export default function ProjectCardActions({ projectId, title, deletePath }: Pro
     window.location.reload();
   }
 
+  // La copia se abre directo en el editor: quien copia es porque quiere
+  // cambiarle algo, y desde ahí vuelve a Mis recursos con un clic.
+  async function copiar() {
+    setCopiando(true);
+    setError(null);
+    const result = await apiRequest<{ redirect: string }>(`/api/projects/${projectId}/duplicate`, 'POST');
+    if (!result.ok) {
+      setError(result.error);
+      setCopiando(false);
+      return;
+    }
+    window.location.href = result.data.redirect;
+  }
+
   const etiqueta = pending ? 'Borrando' : armado ? '¿Seguro?' : 'Borrar';
 
   return (
     <div ref={contenedor} className="flex items-center justify-end gap-2">
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && (
+        <span role="alert" className="text-xs text-red-600">
+          {error}
+        </span>
+      )}
+
+      {copiable && (
+        <button
+          type="button"
+          onClick={copiar}
+          disabled={copiando || pending}
+          aria-label={copiando ? `Copiando ${title}` : `Hacer una copia de ${title}`}
+          title="Hacer una copia"
+          data-copiar-recurso
+          className="grid h-9 w-9 place-items-center rounded-lg text-ink-500 transition-colors hover:bg-sutil hover:text-ink-900 disabled:opacity-60 max-sm:h-10 max-sm:w-10"
+        >
+          {copiando ? (
+            <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+          ) : (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+            </svg>
+          )}
+        </button>
+      )}
 
       <button
         type="button"
