@@ -52,6 +52,29 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'editor-celular',
+    fecha: '2026-12-15',
+    titulo: 'La barra del recurso, ordenada en el celular',
+    resumen: 'El interruptor de publicar ahora dice qué hace, y los botones no se desarman.',
+    pr: 17,
+    novedades: [
+      {
+        id: 'barra-recurso-celular',
+        titulo: '"Publicar" con su nombre y botones en dos renglones prolijos',
+        descripcion:
+          'En el celular, el interruptor para publicar en la galería aparecía sin texto, así que no se entendía qué prendía. Y en pantallas angostas "Abrir" quedaba solo en un renglón. Ahora el interruptor dice "Publicar", "Copiar URL" y "Abrir" suben al lado de las pestañas, y portada y publicar quedan juntos abajo. En la computadora se ve igual que antes.',
+        categoria: 'accesibilidad',
+        comparacion: {
+          base: '/novedades/2026-12-15/editor-celular',
+          ancho: 390,
+          alto: 844,
+          alt: 'La pestaña Recurso del editor en un celular: antes el interruptor no tenía texto; ahora dice "Publicar" y los botones quedan ordenados en dos renglones.',
+        },
+        detalles: ['Los lectores de pantalla ahora anuncian el interruptor como "Publicar" también en el celular.'],
+      },
+    ],
+  },
+  {
     id: 'chat-recurso-existente',
     fecha: '2026-12-15',
     titulo: 'Al duplicar un recurso, Kodu te sugiere cambios',

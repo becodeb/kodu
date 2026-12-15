@@ -611,15 +611,15 @@ function PreviewPanel(props: PreviewPanelProps) {
 
   return (
     <section className="flex h-full min-h-0 w-full flex-col bg-sutil">
-      <header className="flex flex-wrap items-center gap-2 border-b border-linea bg-superficie px-3 py-2">
-        <div className="flex rounded-lg bg-sutil p-0.5" role="tablist">
+      <header className="flex flex-wrap items-center gap-1.5 border-b border-linea bg-superficie px-3 py-2 sm:gap-2">
+        <div className="order-1 flex rounded-lg bg-sutil p-0.5" role="tablist">
           {TABS.map(([value, label]) => (
             <button type="button"
               key={value}
               role="tab"
               aria-selected={tab === value}
               onClick={() => setTab(value)}
-              className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3 ${
                 tab === value ? 'bg-superficie text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'
               }`}
             >
@@ -631,8 +631,10 @@ function PreviewPanel(props: PreviewPanelProps) {
 
         {/* Portada y publicación viven acá arriba, al alcance de la mano y no
             escondidas en otra pestaña: son las dos cosas que uno toca justo
-            cuando termina de mirar el recurso. */}
-        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+            cuando termina de mirar el recurso. En el celular no entran las
+            cuatro en un renglón: "Copiar URL" y "Abrir" suben al lado de las
+            pestañas y portada + publicar quedan en el renglón de abajo. */}
+        <div className="order-3 flex w-full flex-wrap items-center gap-1.5 sm:order-2 sm:ml-auto sm:w-auto">
           <button
             type="button"
             onClick={() => pedirCaptura()}
@@ -703,17 +705,22 @@ function PreviewPanel(props: PreviewPanelProps) {
                 }`}
               />
             </span>
-            <span className="hidden sm:inline">{publicando ? 'Publicando…' : 'Publicar'}</span>
+            {/* Visible también en el celular: sin el texto, el interruptor
+                quedaba suelto (no se entendía qué prendía) y sin nombre para
+                lectores de pantalla. */}
+            <span>{publicando ? 'Publicando…' : 'Publicar'}</span>
           </label>
+        </div>
 
-          <button type="button" onClick={copyUrl} className="kodu-btn-ghost px-2.5 py-1.5 text-xs">
+        <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:gap-1.5">
+          <button type="button" onClick={copyUrl} className="kodu-btn-ghost px-2 py-1.5 text-xs sm:px-2.5">
             {copied ? '¡Copiada!' : 'Copiar URL'}
           </button>
           <a
             href={props.publicUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="kodu-btn-ghost px-2.5 py-1.5 text-xs"
+            className="kodu-btn-ghost px-2 py-1.5 text-xs sm:px-2.5"
           >
             Abrir
           </a>

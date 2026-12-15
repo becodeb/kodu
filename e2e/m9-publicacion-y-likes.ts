@@ -85,7 +85,9 @@ async function crearProyecto(page: Page, titulo?: string): Promise<{ id: string 
 
 /** Espera a que el switch de publicar esté habilitado (el iframe ya renderizó). */
 async function esperarSwitchListo(page: Page) {
-  const checkbox = page.locator('header .ml-auto').getByRole('checkbox');
+  // Por su nombre accesible ("Publicar" / "Publicando…"), no por la
+  // posición en la barra: la barra se reacomoda en el celular.
+  const checkbox = page.getByRole('checkbox', { name: /^Publica/ });
   await checkbox.waitFor();
   await esperarHasta(async () => !(await checkbox.isDisabled()));
   return checkbox;
