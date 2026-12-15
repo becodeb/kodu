@@ -40,6 +40,7 @@
     "nanoid": "^6.0.1",
     "postcss": "^8.5.6",
     "prisma": "^7.9.1",
+    "qrcode": "1.5.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.3",
@@ -52,6 +53,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
+    "@types/qrcode": "1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "esbuild": "0.28.2",

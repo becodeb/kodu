@@ -8,6 +8,8 @@ import { textoCantidadProblemas, type EstadoPanelVerificador } from '../../lib/c
 import { esRecursoInicial } from '../../lib/ai/versiones.ts';
 import type { AiPhase } from '../../lib/workspace-types.ts';
 
+import DialogoQr from './DialogoQr.tsx';
+
 const CodeEditor = lazy(() => import('./CodeEditor.tsx'));
 
 /** T3, "Progresivo": a lo sumo un re-render del parcial por segundo. */
@@ -234,6 +236,10 @@ function PreviewPanel(props: PreviewPanelProps) {
   const [publicando, setPublicando] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [qrAbierto, setQrAbierto] = useState(false);
+  // Descarga y QR van por ruta relativa: así salen del mismo origen que el
+  // editor aunque PUBLIC_SITE_URL apunte a otro dominio.
+  const rutaPublica = useMemo(() => new URL(props.publicUrl).pathname, [props.publicUrl]);
   // El iframe renderizó al menos una vez con el HTML actual. Sin esto la
   // captura puede salir de un documento en blanco.
   const [listo, setListo] = useState(false);
@@ -713,7 +719,7 @@ function PreviewPanel(props: PreviewPanelProps) {
 
           {/* En el celular va en este renglón: arriba, al lado de las
               pestañas, ya no entraba. */}
-          <BotonDescargar href={`${props.publicUrl}/descargar`} className="ml-auto px-2 sm:hidden" compacto />
+          <BotonDescargar href={`${rutaPublica}/descargar`} className="ml-auto px-2 sm:hidden" compacto />
         </div>
 
         <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:gap-1.5">
@@ -728,9 +734,28 @@ function PreviewPanel(props: PreviewPanelProps) {
           >
             Abrir
           </a>
-          <BotonDescargar href={`${props.publicUrl}/descargar`} className="max-sm:hidden" />
+          {/* Para proyectar en clase: en el celular no hace falta. */}
+          <button
+            type="button"
+            onClick={() => setQrAbierto(true)}
+            title="Mostrar un código QR para que los chicos entren con el celular"
+            aria-label="Mostrar código QR"
+            data-abrir-qr
+            className="kodu-btn-ghost flex items-center gap-1.5 px-2.5 py-1.5 text-xs max-sm:hidden"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3M21 14v.01M14 21h7M21 17v4" />
+            </svg>
+            QR
+          </button>
+          <BotonDescargar href={`${rutaPublica}/descargar`} className="max-sm:hidden" />
         </div>
       </header>
+
+      <DialogoQr abierto={qrAbierto} onCerrar={() => setQrAbierto(false)} publicUrl={props.publicUrl} titulo={props.title} />
 
       <div ref={contenedorVistaRef} className="relative min-h-0 flex-1">
         {/* El iframe queda SIEMPRE montado y a tamaño completo; las otras
