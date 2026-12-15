@@ -123,13 +123,17 @@ async function main(): Promise<void> {
     await banner.waitFor({ timeout: 20_000 });
     const mensajeError = (await banner.textContent()) ?? '';
     // Dic 2026: el docente no ve motores, así que el error tampoco los
-    // nombra ni muestra el detalle técnico (eso queda en el log).
-    assert.match(
-      mensajeError,
-      /La IA no respondió\. Probá de nuevo/,
-      `el error debería ser el mensaje para el docente, fue: "${mensajeError}"`,
+    // nombra ni muestra el detalle técnico (eso queda en el log). El mensaje
+    // queda como respuesta en el hilo y el recuadro rojo no lo repite: sólo
+    // dice que el pedido no se completó y ofrece reintentar.
+    assert.equal(mensajeError.trim(), 'El pedido no se completó.', `el recuadro no debería repetir el error, fue: "${mensajeError}"`);
+    const textoChat = (await page.locator('body').innerText()) ?? '';
+    assert.equal(
+      textoChat.split('La IA no respondió. Probá de nuevo').length - 1,
+      1,
+      'el mensaje para el docente debería verse una sola vez (en el hilo)',
     );
-    assert.doesNotMatch(mensajeError, /MiniMax|DeepSeek|clave|motor/i, 'el error no debería nombrar motores ni claves');
+    assert.doesNotMatch(textoChat, /MiniMax|DeepSeek|clave de/i, 'el chat no debería nombrar motores ni claves');
     console.log('✔ sin ninguna clave cargada, el turno falla de forma prolija, sin nombrar motores ni claves');
 
     const hilo = await prisma.chatThread.findFirstOrThrow({

@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'error-una-vez',
+    fecha: '2026-12-15',
+    titulo: 'Un pedido fallido se avisa una sola vez',
+    resumen: 'Menos ruido en el chat cuando la IA no puede contestar.',
+    pr: 9,
+    novedades: [
+      {
+        id: 'error-sin-repetir',
+        titulo: 'El recuadro rojo ya no repite el mensaje del chat',
+        descripcion:
+          'Cuando un pedido fallaba, el mismo texto aparecía dos veces: como respuesta en el chat y en el recuadro rojo de abajo. Ahora la explicación queda en el chat y el recuadro sólo dice que el pedido no se completó, con el botón para reintentar.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/error-una-vez',
+          ...CAPTURA,
+          alt: 'El chat después de un pedido fallido: antes el recuadro rojo repetía "La IA no respondió…"; ahora dice "El pedido no se completó." con el botón Reintentar.',
+        },
+      },
+    ],
+  },
+  {
     id: 'creditos-legibles',
     fecha: '2026-12-15',
     titulo: 'Créditos más fáciles de leer',

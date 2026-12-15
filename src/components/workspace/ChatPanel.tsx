@@ -165,6 +165,12 @@ export default function ChatPanel(props: ChatPanelProps) {
   // a diferencia de "Deshacer", acá SÍ importa mientras `isStreaming` es
   // `true` (el próximo turno ya la tapa: ver `mensajeParaVersiones`).
   const idParaVersiones = mensajeParaVersiones(props.messages);
+  // Un turno que falla deja su error también como respuesta en el hilo ("No
+  // pude completar el pedido. …"). Si esa respuesta es lo último que se ve,
+  // el recuadro rojo no lo repite: sólo ofrece reintentar.
+  const ultimoMensaje = props.messages.at(-1);
+  const errorYaEnElHilo =
+    !!props.error && ultimoMensaje?.role === 'assistant' && ultimoMensaje.content.includes(props.error);
 
   // Autoscroll mientras llega el stream.
   useEffect(() => {
@@ -451,7 +457,7 @@ export default function ChatPanel(props: ChatPanelProps) {
 
         {props.error && (
           <div role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
-            <p>{props.error}</p>
+            <p>{errorYaEnElHilo ? 'El pedido no se completó.' : props.error}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {props.canRetry && (
                 <button
