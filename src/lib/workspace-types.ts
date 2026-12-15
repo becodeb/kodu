@@ -67,6 +67,9 @@ export interface WorkspaceProject {
   id: string;
   title: string;
   description: string | null;
+  /** Materia y nivel (`clasificacion.ts`); filtran la galería. */
+  subject: string | null;
+  level: string | null;
   slug: string;
   currentHtml: string;
   /** El `id` del `AiModel` vigente para este proyecto (nunca el enum viejo). */

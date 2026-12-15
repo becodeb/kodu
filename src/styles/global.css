@@ -428,6 +428,15 @@
   @apply bg-superficie text-ink-900 shadow-sm;
 }
 
+/* Chips de filtro (materias de la galería). */
+@utility kodu-chip {
+  @apply rounded-full border border-linea bg-superficie px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-ink-700 transition-colors hover:border-ink-500;
+}
+
+.kodu-chip[aria-pressed='true'] {
+  @apply border-brand-600 bg-brand-600 text-white;
+}
+
 /* Tarjetas que son un único enlace: se levantan un poco al pasar por encima,
    así se entiende que toda la tarjeta se puede tocar. */
 @utility kodu-alza {

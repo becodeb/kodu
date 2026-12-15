@@ -140,6 +140,8 @@ export default function Workspace(props: WorkspaceProps) {
   const [html, setHtml] = useState(props.project.currentHtml);
   const [title, setTitle] = useState(props.project.title);
   const [description, setDescription] = useState(props.project.description ?? '');
+  const [subject, setSubject] = useState(props.project.subject ?? '');
+  const [level, setLevel] = useState(props.project.level ?? '');
   const [isInGallery, setIsInGallery] = useState(props.project.isInGallery);
   // Ancho del chat en pantallas grandes (DivisorChat). Arranca en el de
   // siempre y recién al montar lee la preferencia guardada: el HTML del
@@ -1766,9 +1768,13 @@ export default function Workspace(props: WorkspaceProps) {
           setFichaAbierta(false);
           setTitle(datos.title);
           setDescription(datos.description);
+          setSubject(datos.subject);
+          setLevel(datos.level);
           void patchProject({
             title: datos.title,
             description: datos.description || null,
+            subject: datos.subject || null,
+            level: datos.level || null,
           }).then((okResult) => {
             if (okResult) flashNotice('Ficha guardada');
           });
@@ -1875,6 +1881,8 @@ export default function Workspace(props: WorkspaceProps) {
         publicUrl={publicUrl}
         title={title}
         description={description}
+        subject={subject}
+        level={level}
         onMetaChange={(meta) => {
           if (meta.title !== undefined) {
             setTitle(meta.title);
@@ -1885,6 +1893,14 @@ export default function Workspace(props: WorkspaceProps) {
           if (meta.description !== undefined) {
             setDescription(meta.description);
             scheduleSave({ description: meta.description });
+          }
+          if (meta.subject !== undefined) {
+            setSubject(meta.subject);
+            scheduleSave({ subject: meta.subject || null });
+          }
+          if (meta.level !== undefined) {
+            setLevel(meta.level);
+            scheduleSave({ level: meta.level || null });
           }
         }}
         isInGallery={isInGallery}

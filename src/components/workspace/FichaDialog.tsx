@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Modal from './Modal.tsx';
+import { MATERIAS, NIVELES } from '../../lib/clasificacion.ts';
 
 /**
  * Ficha inicial del recurso, al abrir uno nuevo.
@@ -15,7 +16,7 @@ import Modal from './Modal.tsx';
 interface FichaDialogProps {
   abierto: boolean;
   tituloInicial: string;
-  onGuardar: (datos: { title: string; description: string }) => void;
+  onGuardar: (datos: { title: string; description: string; subject: string; level: string }) => void;
   onOmitir: () => void;
 }
 
@@ -24,6 +25,8 @@ export default function FichaDialog(props: FichaDialogProps) {
     props.tituloInicial === 'Nuevo Recurso' ? '' : props.tituloInicial,
   );
   const [description, setDescription] = useState('');
+  const [subject, setSubject] = useState('');
+  const [level, setLevel] = useState('');
 
   const listo = title.trim().length > 0;
 
@@ -31,7 +34,7 @@ export default function FichaDialog(props: FichaDialogProps) {
     <Modal
       abierto={props.abierto}
       titulo="¿Qué vas a armar?"
-      descripcion="Dos datos para no perderlo después. Los podés cambiar cuando quieras desde el visor."
+      descripcion="Unos datos para no perderlo después y para que otros lo encuentren en la galería. Los podés cambiar cuando quieras desde el visor."
       onCerrar={props.onOmitir}
       pie={
         <>
@@ -41,7 +44,7 @@ export default function FichaDialog(props: FichaDialogProps) {
           <button
             type="button"
             disabled={!listo}
-            onClick={() => props.onGuardar({ title: title.trim(), description: description.trim() })}
+            onClick={() => props.onGuardar({ title: title.trim(), description: description.trim(), subject, level })}
             className="kodu-btn-primary text-sm"
           >
             Guardar y empezar
@@ -76,6 +79,45 @@ export default function FichaDialog(props: FichaDialogProps) {
           placeholder="Qué enseña y para qué grado, en una o dos frases."
           onChange={(event) => setDescription(event.target.value)}
         />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label className="kodu-label" htmlFor="ficha-nueva-materia">
+            Materia
+          </label>
+          <select
+            id="ficha-nueva-materia"
+            className="kodu-input"
+            value={subject}
+            onChange={(event) => setSubject(event.target.value)}
+          >
+            <option value="">Elegí una (opcional)</option>
+            {MATERIAS.map((materia) => (
+              <option key={materia} value={materia}>
+                {materia}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="kodu-label" htmlFor="ficha-nueva-nivel">
+            Nivel
+          </label>
+          <select
+            id="ficha-nueva-nivel"
+            className="kodu-input"
+            value={level}
+            onChange={(event) => setLevel(event.target.value)}
+          >
+            <option value="">Elegí uno (opcional)</option>
+            {NIVELES.map((nivel) => (
+              <option key={nivel} value={nivel}>
+                {nivel}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <p className="text-xs text-ink-500">
