@@ -131,6 +131,8 @@ export async function createProject(options: {
   subject?: string | null;
   level?: string | null;
   html?: string;
+  /** Portada de arranque (un duplicado hereda la del original). */
+  screenshotUrl?: string | null;
   /** El actor que crea el recurso es la cuenta de demo (design.md §8):
    *  habilita el purgado masivo desde /admin/demo sin tocar nada de
    *  docentes reales. */
@@ -147,6 +149,9 @@ export async function createProject(options: {
         currentHtml: options.html ?? DEFAULT_HTML,
         userId: options.userId,
         createdByDemo: options.createdByDemo ?? false,
+        // `screenshotAt` = ahora: la portada corresponde a este HTML recién
+        // copiado, así que nace fresca (no "desactualizada").
+        ...(options.screenshotUrl ? { screenshotUrl: options.screenshotUrl, screenshotAt: new Date() } : {}),
         threads: { create: { title: 'Conversación' } },
       },
       include: { threads: true },
@@ -172,17 +177,21 @@ export async function duplicateProject(
       subject: ejemplos[0].materia,
       level: ejemplos[0].nivel,
       html: await leerCelulaEjemplo(),
+      screenshotUrl: ejemplos[0].imagen,
       createdByDemo,
     });
   }
   const source = await prisma.project.findFirst({
     where: { id: sourceId, isInGallery: true },
-    select: { title: true, description: true, subject: true, level: true, currentHtml: true },
+    select: { title: true, description: true, subject: true, level: true, currentHtml: true, screenshotUrl: true },
   });
 
   if (!source) return null;
 
-  // La copia arranca privada y sin captura: es un recurso nuevo del docente.
+  // La copia arranca privada, pero con la portada del original: es una foto
+  // del mismo HTML, y sin ella "Mis recursos" mostraba una tapa provisoria
+  // para algo que ya se ve terminado. Comparten el archivo sin riesgo: las
+  // portadas nunca se borran del disco, "Quitar" sólo suelta la referencia.
   return createProject({
     userId: targetUserId,
     title: `${source.title} (copia)`,
@@ -190,6 +199,7 @@ export async function duplicateProject(
     subject: source.subject,
     level: source.level,
     html: source.currentHtml,
+    screenshotUrl: source.screenshotUrl,
     createdByDemo,
   });
 }

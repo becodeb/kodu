@@ -150,7 +150,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
           >
             <VistaPrevia src={ejemplo.imagen} alt={ejemplo.alt} carga="eager" />
             <span class="px-4.5 pt-4 text-[13px] font-semibold text-brand-600">{ejemplo.area}</span>
-            <span class="px-4.5 pt-1 text-lg leading-snug font-bold text-ink-900">{ejemplo.titulo}</span>
+            <h3 class="px-4.5 pt-1 text-lg leading-snug font-bold text-ink-900">{ejemplo.titulo}</h3>
           </a>
           <div class="mt-auto flex items-center gap-2 px-4.5 pt-3.5 pb-4">
             {/* La marca de Kodu va siempre sobre blanco: la K azul se pierde
@@ -225,7 +225,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
                     {etiquetaClasificacion(project.subject, project.level)}
                   </span>
                 )}
-                <span class:list={['block px-4 font-bold text-ink-900', project.subject || project.level ? 'pt-1' : 'pt-3.5']}>{project.title}</span>
+                <h3 class:list={['block px-4 font-bold text-ink-900', project.subject || project.level ? 'pt-1' : 'pt-3.5']}>{project.title}</h3>
                 {project.description && (
                   <span class="mt-1 line-clamp-2 block px-4 text-sm text-ink-500">{project.description}</span>
                 )}

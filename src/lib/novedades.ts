@@ -52,6 +52,30 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'copia-con-portada',
+    fecha: '2026-12-15',
+    titulo: 'Lo que duplicás llega con su portada',
+    resumen: 'La copia de un recurso de la galería ya no aparece con una tapa provisoria en Mis recursos.',
+    pr: 18,
+    novedades: [
+      {
+        id: 'portada-de-la-copia',
+        titulo: 'La copia hereda la portada del original',
+        descripcion:
+          'Al duplicar un recurso de la galería, la copia llegaba a Mis recursos sin foto, con la tapa provisoria de "Sin portada todavía", aunque el recurso ya estuviera terminado. Ahora trae la misma portada que el original. Si después lo cambiás, el editor te avisa que conviene actualizarla, como con cualquier otro recurso.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/copia-con-portada',
+          ...CAPTURA,
+          alt: 'Mis recursos con una copia de "La célula animal": antes se veía una tapa verde provisoria con el título; ahora se ve la foto del recurso.',
+        },
+        detalles: [
+          'Los títulos de las tarjetas de la galería ahora son encabezados, así que con un lector de pantalla se puede saltar de un recurso al siguiente.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'editor-celular',
     fecha: '2026-12-15',
     titulo: 'La barra del recurso, ordenada en el celular',
