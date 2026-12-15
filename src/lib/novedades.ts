@@ -52,6 +52,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'recuperar-contrasena',
+    fecha: '2026-12-15',
+    titulo: 'Recuperar la contraseña',
+    resumen: 'Si te olvidás la contraseña, ya no quedás afuera: pedís un enlace y elegís una nueva.',
+    pr: 20,
+    novedades: [
+      {
+        id: 'olvide-contrasena',
+        titulo: '"¿Te olvidaste la contraseña?" en la pantalla de ingreso',
+        descripcion:
+          'Hasta ahora, quien se olvidaba la contraseña (y no entraba con Google) no tenía cómo volver a su cuenta. Ahora, desde Ingresar, escribís tu email y te llega un enlace para elegir una contraseña nueva. El enlace dura una hora y sirve una sola vez.',
+        categoria: 'accesibilidad',
+        comparacion: {
+          base: '/novedades/2026-12-15/recuperar-contrasena',
+          ...CAPTURA,
+          alt: 'La pantalla Ingresar: antes no había forma de recuperar la contraseña; ahora, al lado de "Contraseña", aparece el enlace "¿Te olvidaste la contraseña?".',
+        },
+        detalles: [
+          'Mientras Kodu no tenga el envío de correos configurado, la pantalla lo avisa y la administración puede generar el enlace desde la ficha del docente (pestaña Cuenta) para pasárselo a mano.',
+          'Por seguridad, la pantalla responde lo mismo exista o no una cuenta con ese email, y no manda más de un correo por minuto.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'borrar-regla',
     fecha: '2026-12-15',
     titulo: 'Borrar una regla, sin cartel del navegador',

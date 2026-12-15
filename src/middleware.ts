@@ -45,7 +45,7 @@ const PROTECTED_API_PREFIXES = [
 ];
 const ADMIN_PAGE_PREFIXES = ['/admin'];
 const ADMIN_API_PREFIXES = ['/api/admin'];
-const GUEST_ONLY_PATHS = ['/login', '/register'];
+const GUEST_ONLY_PATHS = ['/login', '/register', '/recuperar'];
 
 function matches(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

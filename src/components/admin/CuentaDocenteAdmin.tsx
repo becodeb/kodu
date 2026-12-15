@@ -21,7 +21,9 @@ export default function CuentaDocenteAdmin({ usuarioId, nombre, roleInicial, aiA
   const [role, setRole] = useState(roleInicial);
   const [override, setOverride] = useState(aiAccessOverrideInicial);
   const [accesoIa, setAccesoIa] = useState(accesoIaInicial);
-  const [pendiente, setPendiente] = useState<'rol' | 'acceso' | null>(null);
+  const [pendiente, setPendiente] = useState<'rol' | 'acceso' | 'enlace' | null>(null);
+  const [enlace, setEnlace] = useState<string | null>(null);
+  const [copiado, setCopiado] = useState(false);
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
 
   async function cambiarRol() {
@@ -71,6 +73,29 @@ export default function CuentaDocenteAdmin({ usuarioId, nombre, roleInicial, aiA
     setOverride(result.data.usuario.aiAccessOverride);
     setAccesoIa(result.data.usuario.accesoIa);
     setMensaje({ tipo: 'ok', texto: `Acceso a la IA: ${result.data.usuario.accesoIa}.` });
+  }
+
+  async function generarEnlace() {
+    setMensaje(null);
+    setPendiente('enlace');
+    const result = await apiRequest<{ enlace: string }>(`/api/admin/users/${usuarioId}/enlace-recuperacion`, 'POST');
+    setPendiente(null);
+    if (!result.ok) {
+      setMensaje({ tipo: 'error', texto: result.error });
+      return;
+    }
+    setCopiado(false);
+    setEnlace(result.data.enlace);
+  }
+
+  async function copiarEnlace() {
+    if (!enlace) return;
+    try {
+      await navigator.clipboard.writeText(enlace);
+      setCopiado(true);
+    } catch {
+      setCopiado(false);
+    }
   }
 
   return (
@@ -150,6 +175,43 @@ export default function CuentaDocenteAdmin({ usuarioId, nombre, roleInicial, aiA
             </span>
           </label>
         </div>
+      </section>
+
+      <section className="kodu-card p-5">
+        <h2 className="text-sm font-semibold text-ink-900">Contraseña</h2>
+        <p className="mt-1 text-sm text-ink-500">
+          Si {nombre} se olvidó la contraseña y no le llega el correo, generale un enlace para que elija una nueva y
+          pasáselo por un canal de confianza. Vence en una hora y sirve una sola vez.
+        </p>
+        {enlace ? (
+          <div className="mt-3 space-y-2">
+            <label className="kodu-label text-xs" htmlFor="enlace-recuperacion">
+              Enlace para elegir contraseña
+            </label>
+            <div className="flex flex-wrap gap-2">
+              <input
+                id="enlace-recuperacion"
+                readOnly
+                value={enlace}
+                onFocus={(event) => event.currentTarget.select()}
+                className="kodu-input min-w-0 flex-[1_1_16rem] font-mono text-xs"
+              />
+              <button type="button" onClick={() => void copiarEnlace()} className="kodu-btn-ghost shrink-0">
+                {copiado ? '¡Copiado!' : 'Copiar'}
+              </button>
+            </div>
+            <p className="text-xs text-ink-500">Se muestra sólo ahora. Si generás otro, este deja de funcionar.</p>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={pendiente === 'enlace'}
+            onClick={() => void generarEnlace()}
+            className="kodu-btn-ghost mt-3 disabled:opacity-50"
+          >
+            {pendiente === 'enlace' ? 'Generando…' : 'Generar enlace para elegir contraseña'}
+          </button>
+        )}
       </section>
     </div>
   );

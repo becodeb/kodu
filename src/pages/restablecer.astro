@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RecuperarContrasena from '../components/RecuperarContrasena.tsx';
+import { estadoTokenRecuperacion } from '../lib/auth/recuperacion.ts';
+
+// El token llega en la dirección (es el enlace del correo). Se chequea antes
+// de mostrar el formulario: con un enlace vencido no tiene sentido hacerle
+// escribir dos veces la contraseña para recién ahí avisarle.
+const token = Astro.url.searchParams.get('token') ?? '';
+const estado = token ? await estadoTokenRecuperacion(token) : 'invalido';
+
+const AVISOS = {
+  invalido: 'Este enlace no es válido. Puede que esté incompleto: probá copiarlo entero desde el correo.',
+  vencido: 'Este enlace venció (duran una hora).',
+  usado: 'Este enlace ya se usó.',
+} as const;
+---
+
+<BaseLayout title="Elegir una contraseña nueva">
+  <div class="mx-auto max-w-md py-8">
+    <div class="kodu-card p-6 sm:p-8">
+      <img src="/brand/kodu-marca.png" alt="" width="180" height="252" class="mb-5 h-10 w-auto" />
+      <h1 class="font-display text-2xl font-bold text-ink-900">Elegí una contraseña nueva</h1>
+
+      {
+        estado === 'valido' ? (
+          <>
+            <p class="mt-1 mb-6 text-sm text-ink-500">Usala la próxima vez que ingreses a Kodu.</p>
+            <RecuperarContrasena client:load modo="elegir" token={token} />
+          </>
+        ) : (
+          <>
+            <p role="alert" class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              {AVISOS[estado]}
+            </p>
+            <a href="/recuperar" class="kodu-btn-primary mt-6 w-full">
+              Pedir un enlace nuevo
+            </a>
+          </>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
