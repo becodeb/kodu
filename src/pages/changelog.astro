@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import ComparadorAntesDespues from '../components/ComparadorAntesDespues.astro';
+import { CATEGORIAS, entregas, fechaLarga, type Categoria } from '../lib/novedades.ts';
+
+/**
+ * Novedades de Kodu (pública): cada entrega con sus cambios y, cuando el
+ * cambio se ve, una captura de antes y después para comparar. El contenido
+ * sale de `src/lib/novedades.ts`.
+ */
+
+const categoriasUsadas = Object.keys(CATEGORIAS).filter((c) =>
+  entregas.some((e) => e.novedades.some((n) => n.categoria === c)),
+) as Categoria[];
+
+const totalComparaciones = entregas.reduce((t, e) => t + e.novedades.filter((n) => n.comparacion).length, 0);
+---
+
+<BaseLayout
+  title="Novedades"
+  description="Qué cambió en Kodu, con capturas de antes y después para ver cada mejora de un vistazo."
+>
+  <EncabezadoPagina
+    eyebrow="Novedades"
+    title="Qué cambió en Kodu"
+    description={`Cada mejora, con capturas de antes y después. Arrastrá la línea sobre las ${totalComparaciones} capturas para comparar.`}
+  />
+
+  <div class="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tema" data-filtros>
+    <button type="button" class="kodu-chip" data-filtro="" aria-pressed="true">Todo</button>
+    {
+      categoriasUsadas.map((c) => (
+        <button type="button" class="kodu-chip" data-filtro={c} aria-pressed="false">
+          {CATEGORIAS[c]}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="space-y-16">
+    {
+      entregas.map((entrega) => (
+        <section aria-labelledby={`entrega-${entrega.id}`} data-entrega class="grid gap-6 lg:grid-cols-[12rem_1fr] lg:gap-10">
+          <div class="lg:sticky lg:top-24 lg:self-start">
+            <p class="text-sm font-semibold text-ink-900">
+              <time datetime={entrega.fecha}>{fechaLarga(entrega.fecha)}</time>
+            </p>
+            {entrega.pr && (
+              <a
+                href={`https://github.com/becodeb/kodu/pull/${entrega.pr}`}
+                target="_blank"
+                rel="noopener"
+                class="mt-1 inline-block text-sm text-ink-500 hover:text-brand-600"
+              >
+                Entrega #{entrega.pr}
+              </a>
+            )}
+          </div>
+
+          <div class="min-w-0">
+            <h2 id={`entrega-${entrega.id}`} class="font-display text-2xl leading-tight text-ink-900 sm:text-[1.75rem]">
+              {entrega.titulo}
+            </h2>
+            <p class="mt-2 max-w-3xl text-base leading-relaxed text-ink-500">{entrega.resumen}</p>
+
+            <div class="mt-8 space-y-6">
+              {entrega.novedades.map((n) => (
+                <article
+                  id={n.id}
+                  data-novedad
+                  data-categoria={n.categoria}
+                  class="kodu-card scroll-mt-24 p-5 sm:p-6"
+                >
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                      {CATEGORIAS[n.categoria]}
+                    </span>
+                    {n.comparacion && <span class="text-xs text-ink-500">Con antes y después</span>}
+                  </div>
+                  <h3 class="mt-3 text-lg font-bold text-ink-900">
+                    <a href={`#${n.id}`} class="hover:text-brand-600">{n.titulo}</a>
+                  </h3>
+                  <p class="mt-1.5 max-w-3xl leading-relaxed text-ink-700">{n.descripcion}</p>
+                  {n.detalles && (
+                    <ul class="mt-3 max-w-3xl list-disc space-y-1 pl-5 text-sm text-ink-500">
+                      {n.detalles.map((d) => (
+                        <li>{d}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {n.comparacion && (
+                    <div class="mt-5">
+                      <ComparadorAntesDespues comparacion={n.comparacion} titulo={n.titulo} />
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="mt-16 hidden text-center text-ink-500" data-sin-resultados>No hay novedades de este tema todavía.</p>
+</BaseLayout>
+
+<style>
+  .kodu-chip {
+    border-radius: 9999px;
+    border: 1px solid var(--color-linea);
+    background: var(--color-superficie);
+    padding: 0.375rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-700);
+  }
+  .kodu-chip:hover {
+    color: var(--color-brand-600);
+  }
+  .kodu-chip[aria-pressed='true'] {
+    border-color: var(--color-brand-600);
+    background: var(--color-brand-600);
+    color: #fff;
+  }
+  :global([data-comparador] [aria-pressed='true']) {
+    background: var(--color-superficie);
+    color: var(--color-ink-900);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  :global([data-comparador] div:has(> [data-deslizador]:focus-visible)) {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  // Comparadores: la posición de la línea es la variable --pos del marco.
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-comparador]')) {
+    const marco = fig.querySelector<HTMLElement>('[style*="--pos"]')!;
+    const deslizador = fig.querySelector<HTMLInputElement>('[data-deslizador]')!;
+    const botones = fig.querySelectorAll<HTMLButtonElement>('[data-ver]');
+    const rotuloAntes = fig.querySelector<HTMLElement>('[data-rotulo-antes]')!;
+    const rotuloDespues = fig.querySelector<HTMLElement>('[data-rotulo-despues]')!;
+
+    const mover = (valor: number) => {
+      marco.style.setProperty('--pos', `${valor}%`);
+      deslizador.value = String(valor);
+      deslizador.setAttribute('aria-valuetext', `${valor}% antes, ${100 - valor}% después`);
+      // Los rótulos se esconden cuando su captura casi no se ve.
+      rotuloAntes.style.opacity = valor < 12 ? '0' : '1';
+      rotuloDespues.style.opacity = valor > 88 ? '0' : '1';
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.ver) === valor)));
+    };
+
+    deslizador.addEventListener('input', () => mover(Number(deslizador.value)));
+    botones.forEach((b) => b.addEventListener('click', () => mover(Number(b.dataset.ver))));
+    mover(50);
+  }
+
+  // Filtro por tema.
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]')!;
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const filtro = chip.dataset.filtro;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      let visibles = 0;
+      for (const entrega of document.querySelectorAll<HTMLElement>('[data-entrega]')) {
+        let enEsta = 0;
+        for (const n of entrega.querySelectorAll<HTMLElement>('[data-novedad]')) {
+          const ver = !filtro || n.dataset.categoria === filtro;
+          n.classList.toggle('hidden', !ver);
+          if (ver) enEsta++;
+        }
+        entrega.classList.toggle('hidden', enEsta === 0);
+        visibles += enEsta;
+      }
+      sinResultados.classList.toggle('hidden', visibles > 0);
+    }),
+  );
+</script>
