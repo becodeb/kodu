@@ -127,6 +127,15 @@ export default function PlanIndividualAcciones({
           <button type="button" className="kodu-btn kodu-btn-primary" disabled={pending} onClick={() => void contratar()}>
             {pending ? 'Redirigiendo…' : 'Pasate a Individual'}
           </button>
+          {annualPriceArs !== null && annualPriceArs < monthlyPriceArs * 12 && (
+            // Sin esto, "Anual · $ 79.000" al lado de "Mensual · $ 7.900" no
+            // decía si convenía: había que hacer la cuenta.
+            <p className="basis-full text-xs text-ink-500" data-ahorro-anual>
+              {interval === 'ANNUAL'
+                ? `Equivale a ${formateador.format(Math.round(annualPriceArs / 12))} por mes: ahorrás ${formateador.format(monthlyPriceArs * 12 - annualPriceArs)} en el año.`
+                : `Con el plan anual ahorrás ${formateador.format(monthlyPriceArs * 12 - annualPriceArs)} en el año.`}
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'ahorro-plan-anual',
+    fecha: '2026-12-15',
+    titulo: 'Cuánto ahorrás con el plan anual',
+    resumen: 'En Mi plan, el plan anual dice cuánto equivale por mes y cuánto ahorrás en el año.',
+    pr: 52,
+    novedades: [
+      {
+        id: 'texto-ahorro',
+        titulo: 'Sin hacer la cuenta',
+        descripcion:
+          'Al lado de "Mensual" y "Anual" no se veía si el anual convenía: había que multiplicar. Ahora Mi plan lo dice, por ejemplo: "Equivale a $ 6.583 por mes: ahorrás $ 15.800 en el año".',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/ahorro-anual',
+          ancho: 700,
+          alto: 260,
+          alt: 'Tarjeta de Mi plan con "Anual" elegido: ahora, debajo, dice cuánto equivale por mes y cuánto se ahorra en el año.',
+        },
+      },
+    ],
+  },
+  {
     id: 'titulos-buscadores',
     fecha: '2026-12-15',
     titulo: 'Mejores títulos y descripciones para los buscadores',
