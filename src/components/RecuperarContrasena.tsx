@@ -66,9 +66,12 @@ export default function RecuperarContrasena(props: Props) {
   if (listo) {
     return (
       <div role="status" className="space-y-4 text-sm">
-        <p className="rounded-lg bg-brand-50 px-3 py-2 text-brand-700">Listo, ya tenés una contraseña nueva.</p>
-        <a href="/login" className="kodu-btn-primary w-full">
-          Ingresar
+        <p className="rounded-lg bg-brand-50 px-3 py-2 text-brand-700">
+          Listo, ya tenés una contraseña nueva y entraste a Kodu. Por las dudas, cerramos tu sesión en los otros
+          dispositivos.
+        </p>
+        <a href="/app" className="kodu-btn-primary w-full" data-ir-a-mis-recursos>
+          Ir a Mis recursos
         </a>
       </div>
     );

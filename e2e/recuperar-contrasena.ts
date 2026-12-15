@@ -118,9 +118,14 @@ async function main(): Promise<void> {
     assert.equal((await post('/api/auth/restablecer', { token, password: 'corta' })).status, 422);
     const cambio = await post('/api/auth/restablecer', { token, password: NUEVA });
     assert.equal(cambio.status, 200, `cambiar la contraseña debe dar 200 (dio ${cambio.status})`);
+    // Usar el enlace ya deja adentro: la cookie nueva entra a /app.
+    const cookieNueva = (cambio.headers.getSetCookie?.() ?? []).find((c) => c.startsWith('kodu_session='))?.split(';')[0];
+    assert.ok(cookieNueva, 'restablecer debería abrir la sesión');
+    const app = await fetch(`${BASE_URL}/app`, { headers: { Cookie: cookieNueva! }, redirect: 'manual' });
+    assert.equal(app.status, 200, 'con la sesión nueva entra a /app');
     assert.equal((await login(EMAIL_DOCENTE, NUEVA)).status, 200, 'entra con la nueva');
     assert.equal((await login(EMAIL_DOCENTE, VIEJA)).status, 401, 'ya no entra con la vieja');
-    console.log('✔ 4. con el enlace se elige la nueva y la vieja deja de servir');
+    console.log('✔ 4. con el enlace se elige la nueva, queda adentro y la vieja deja de servir');
 
     // 7. Usar el enlace prueba la casilla: la cuenta queda verificada.
     const fila = await prisma.user.findUniqueOrThrow({ where: { id: docente.id }, select: { emailVerifiedAt: true } });

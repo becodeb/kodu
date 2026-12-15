@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
+import { emitirTokenRecuperacion } from '../src/lib/auth/recuperacion.ts';
 import { MAX_FALLOS, minutosDeEspera, olvidarFallos, registrarFallo, VENTANA_MS } from '../src/lib/auth/intentos.ts';
 import { BASE_URL } from './harness.ts';
 
@@ -17,6 +18,7 @@ import { BASE_URL } from './harness.ts';
  *  3. Otro email no se ve afectado.
  *  4. Entrar bien antes del tope pone el contador en cero.
  *  5. Un email sin cuenta también se frena (el 429 no delata qué emails existen).
+ *  6. Restablecer la contraseña con el enlace libera el freno.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/freno-login.ts
  */
@@ -83,8 +85,21 @@ async function main(): Promise<void> {
     assert.equal((await login(fantasma, 'mala')).status, 429);
     console.log('✔ 5. un email sin cuenta también se frena');
 
+    // 6. (la víctima del 2 sigue frenada)
+    assert.equal((await login(victima.email, CLAVE)).status, 429);
+    const enlace = await emitirTokenRecuperacion(victima.id);
+    const reset = await fetch(`${BASE_URL}/api/auth/restablecer`, {
+      method: 'POST',
+      headers: { Origin: BASE_URL, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: enlace, password: 'Clave.Nueva.2026' }),
+    });
+    assert.equal(reset.status, 200);
+    assert.equal((await login(victima.email, 'Clave.Nueva.2026')).status, 200);
+    console.log('✔ 6. restablecer la contraseña libera el freno');
+
     console.log('\n✔ e2e/freno-login.ts: todos los escenarios pasaron');
   } finally {
+    await prisma.passwordResetToken.deleteMany({ where: { userId: victima.id } });
     await prisma.user.deleteMany({ where: { id: { in: [victima.id, vecina.id, constante.id] } } });
     await prisma.$disconnect();
   }
