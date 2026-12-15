@@ -25,35 +25,6 @@
   outline-offset: 5px;
 }
 
-.landing .landing-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding-block: 24px;
-}
-
-.landing .brand img {
-  width: 118px;
-  height: auto;
-}
-
-.landing-nav nav,.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.nav-actions {
-  gap: 24px;
-}
-
-.landing-nav a:not(.action):hover {
-  color: var(--blue);
-}
-
 .landing .action {
   display: inline-flex;
   align-items: center;
@@ -79,11 +50,6 @@
 .landing .yellow {
   background: #ffca5e;
   color: #211b71;
-}
-
-.landing-nav .action {
-  padding: 12px 20px;
-  gap: 16px;
 }
 
 .hero {
@@ -607,16 +573,6 @@
     width: calc(100% - 48px);
   }
 
-  .landing-nav nav {
-    gap: 18px;
-    font-size: 11px;
-  }
-
-  .nav-actions {
-    gap: 16px;
-    font-size: 12px;
-  }
-
   .product-body {
     grid-template-columns: 205px minmax(0,1fr);
   }
@@ -646,28 +602,6 @@
 
   .landing .wrap {
     width: calc(100% - 32px);
-  }
-
-  .landing .landing-nav {
-    padding-block: 18px;
-    gap: 14px;
-  }
-
-  .landing .brand img {
-    width: 93px;
-  }
-
-  .landing-nav nav {
-    display: none;
-  }
-
-  .nav-actions {
-    gap: 15px;
-  }
-
-  .landing-nav .action {
-    padding: 10px 14px;
-    font-size: 12px;
   }
 
   .hero {
@@ -874,4 +808,10 @@
     scroll-behavior: auto!important;
     transition: none!important;
   }
+}
+
+/* La barra del sitio queda fija arriba: sin este margen, "Cómo funciona"
+   e "Instituciones" saltaban a una sección con el título tapado. */
+.landing [id] {
+  scroll-margin-top: 88px;
 }

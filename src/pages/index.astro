@@ -5,13 +5,8 @@ import '../styles/landing.css';
 const user = Astro.locals.user;
 const empezar = user ? '/app/taller' : '/register';
 ---
-<BaseLayout title="Kodu" description="Tu forma de enseñar, con nuevas posibilidades. Aportá tu experiencia docente y creá recursos interactivos con Kodu, sin barreras tecnológicas." bare bleed>
+<BaseLayout title="Kodu" description="Tu forma de enseñar, con nuevas posibilidades. Aportá tu experiencia docente y creá recursos interactivos con Kodu, sin barreras tecnológicas." bleed portada soloClaro>
   <div class="landing">
-    <header class="landing-nav wrap">
-      <a class="brand" href="/" aria-label="Kodu, inicio"><img src="/brand/kodu-logo.webp" width="420" height="158" alt="Kodu" /></a>
-      <nav aria-label="Navegación principal"><a href="#como-funciona">Cómo funciona</a><a href="/gallery">Explorar recursos</a><a href="#instituciones">Para instituciones</a><a href="/precios">Precios</a></nav>
-      <div class="nav-actions"><a href={user ? '/app' : '/login'}>{user ? 'Mis recursos' : 'Ingresar'}</a><a class="action primary" href={empezar}>Empezar <span aria-hidden="true">↗</span></a></div>
-    </header>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-copy">
         <p class="eyebrow">TU MIRADA DOCENTE. NUEVAS POSIBILIDADES.</p>

@@ -29,6 +29,18 @@ interface Props {
    * volver (ej. la invitación, que necesita `?next=` para sumar a la sede).
    */
   sinAccesoEnBarra?: boolean;
+  /**
+   * Portada pública: la barra suma los atajos a sus secciones ("Cómo
+   * funciona", "Instituciones"). Es la MISMA barra que en el resto del sitio
+   * (antes la portada tenía la suya, con otros enlaces y otros botones), así
+   * que pasar de la portada a la galería ya no cambia el menú de lugar.
+   */
+  portada?: boolean;
+  /**
+   * La página sólo tiene diseño claro (la portada): no se le aplica el modo
+   * oscuro aunque el docente lo tenga prendido, y el interruptor se esconde.
+   */
+  soloClaro?: boolean;
 }
 
 const {
@@ -39,6 +51,8 @@ const {
   bleed = false,
   compactMobile = false,
   sinAccesoEnBarra = false,
+  portada = false,
+  soloClaro = false,
 } = Astro.props;
 
 const user = Astro.locals.user;
@@ -144,7 +158,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-solo-claro={soloClaro ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -170,6 +184,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
       // pintar, el docente veria un fogonazo blanco en cada navegacion.
       (function () {
         try {
+          if (document.documentElement.hasAttribute('data-solo-claro')) return;
           var saved = localStorage.getItem('kodu-tema');
           var dark = saved ? saved === 'dark'
             : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -225,6 +240,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                 entrar en una línea — `min-w-0` + `overflow-x-auto` contienen el
                 scroll DENTRO de la cápsula en vez de ensanchar la página. */}
             <div class="kodu-nav-grupo min-w-0 overflow-x-auto [scrollbar-width:none]">
+              {portada && !user && (
+                <a href="#como-funciona" class="kodu-nav-link max-md:hidden">
+                  Cómo funciona
+                </a>
+              )}
               <a
                 href="/gallery"
                 class="kodu-nav-link"
@@ -251,6 +271,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
               >
                 Precios
               </a>
+              {portada && !user && (
+                <a href="#instituciones" class="kodu-nav-link max-lg:hidden">
+                  Instituciones
+                </a>
+              )}
             </div>
 
             <div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
@@ -350,6 +375,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                     <button
                       type="button"
                       data-toggle-tema
+                      hidden={soloClaro}
                       class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-ink-700 hover:bg-sutil"
                     >
                       Modo oscuro
@@ -382,8 +408,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                   <a href="/login" class="px-1 text-sm font-semibold whitespace-nowrap text-ink-700 hover:text-brand-600">
                     Ingresar
                   </a>
-                  <a href="/register" class="kodu-btn-primary py-2 whitespace-nowrap">
-                    Crear cuenta
+                  {/* En el celular no entran los destinos, "Ingresar" y este
+                      botón: queda "Ingresar" (el login enlaza al registro) y
+                      cada página ya tiene su propia invitación a empezar. */}
+                  <a href="/register" class="kodu-btn-primary py-2 whitespace-nowrap max-sm:hidden">
+                    {portada ? 'Empezar gratis' : 'Crear cuenta'}
                   </a>
                 </>
               )}
@@ -409,12 +438,11 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
         // docentes, y este mismo script tiene que cerrar cualquiera de ellos.
         var menus = document.querySelectorAll('[data-menu]');
         var boton = document.querySelector('[data-toggle-tema]');
-        if (!boton) return;
-
-        var riel = boton.querySelector('[data-riel]');
-        var perilla = boton.querySelector('[data-perilla]');
+        var riel = boton && boton.querySelector('[data-riel]');
+        var perilla = boton && boton.querySelector('[data-perilla]');
 
         function pintar() {
+          if (!boton) return;
           var oscuro = root.getAttribute('data-theme') === 'dark';
           riel.classList.toggle('bg-brand-600', oscuro);
           riel.classList.toggle('bg-linea', !oscuro);
@@ -422,7 +450,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
           boton.setAttribute('aria-pressed', String(oscuro));
         }
 
-        boton.addEventListener('click', function () {
+        if (boton) boton.addEventListener('click', function () {
           var oscuro = root.getAttribute('data-theme') === 'dark';
           if (oscuro) root.removeAttribute('data-theme');
           else root.setAttribute('data-theme', 'dark');
