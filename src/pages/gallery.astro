@@ -46,6 +46,7 @@ const projects = await prisma.project.findMany({
     screenshotUrl: true,
     updatedAt: true,
     user: { select: { name: true } },
+    copias: true,
     _count: { select: { likes: true } },
   },
 });
@@ -273,6 +274,20 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
                   {inicial(project.user.name)}
                 </span>
                 <span class="min-w-0 truncate text-[13px] text-ink-500">{project.user.name}</span>
+                {project.copias > 0 && (
+                  <span
+                    class="flex shrink-0 items-center gap-1 text-[13px] text-ink-500"
+                    title={`Otros docentes lo copiaron ${project.copias === 1 ? '1 vez' : `${project.copias} veces`}`}
+                    data-copias
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M5 15V5a2 2 0 0 1 2-2h8" />
+                    </svg>
+                    <span class="sr-only">Copias:</span>
+                    {project.copias.toLocaleString('es-AR')}
+                  </span>
+                )}
                 <span class="relative z-10 ml-auto">
                   <BotonLike
                     client:visible
