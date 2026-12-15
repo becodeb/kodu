@@ -2,7 +2,7 @@ import { build } from 'esbuild';
 import { copyFile } from 'node:fs/promises';
 await build({
   entryPoints: ['scripts/cell-3d/viewer.js'],
-  outfile: 'public/demos/assets/cell-3d/visor-v1.js',
+  outfile: 'public/demos/assets/cell-3d/visor-v2.js',
   bundle: true,
   format: 'iife',
   platform: 'browser',

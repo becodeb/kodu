@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -95,7 +96,8 @@ async function start() {
 
   const response = await fetch(new URL(host.dataset.model, document.baseURI), { credentials: 'omit' });
   if (!response.ok) throw new Error('Modelo: HTTP ' + response.status);
-  const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), '');
+  // modelo-v2 viene comprimido con meshopt (EXT_meshopt_compression): 3,4 MB → 0,9 MB.
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(), '');
   if (disposed) return;
   model = gltf.scene; scene.add(model);
   const anchors = new Map();

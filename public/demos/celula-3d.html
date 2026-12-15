@@ -30,7 +30,7 @@
 <nav class="modes" aria-label="Modo de la actividad"><button type="button" data-mode="explore" aria-pressed="true">Explorar</button><button type="button" data-mode="compare" aria-pressed="false">Comparar</button><button type="button" data-mode="quiz" aria-pressed="false">Desafío</button></nav>
 <main class="layout">
   <section class="visual" aria-label="Modelo ilustrado de la célula">
-    <div class="model" data-cell-viewer data-model="/recursos/celula/modelo-v1.glb" data-state="loading"><img src="/recursos/celula/ilustracion-v1.webp" crossorigin="anonymous" width="1100" height="1100" alt="Corte ilustrado de una célula animal: núcleo violeta, mitocondria naranja, retículo rugoso, aparato de Golgi azul, lisosoma y membrana." fetchpriority="high">
+    <div class="model" data-cell-viewer data-model="/recursos/celula/modelo-v2.glb" data-state="loading"><img src="/recursos/celula/ilustracion-v1.webp" crossorigin="anonymous" width="1100" height="1100" alt="Corte ilustrado de una célula animal: núcleo violeta, mitocondria naranja, retículo rugoso, aparato de Golgi azul, lisosoma y membrana." fetchpriority="high">
       <button class="hotspot" data-id="membrana" style="--x:23%;--y:17%" aria-pressed="false">Membrana</button>
       <button class="hotspot" data-id="nucleo" style="--x:60%;--y:35%" aria-pressed="true">Núcleo</button>
       <button class="hotspot" data-id="reticulo" style="--x:77%;--y:47%" aria-pressed="false">Retículo rugoso</button>
@@ -139,6 +139,6 @@ $('next-question').addEventListener('click',()=>{
 });
 explore(0);
 </script>
-<script src="/recursos/celula/visor-v1.js" defer crossorigin="anonymous" onerror="document.querySelector('[data-cell-viewer]').dataset.state='fallback';document.getElementById('render-status').textContent='Vista ilustrada · podés seguir explorando';"></script>
+<script src="/recursos/celula/visor-v2.js" defer crossorigin="anonymous" onerror="document.querySelector('[data-cell-viewer]').dataset.state='fallback';document.getElementById('render-status').textContent='Vista ilustrada · podés seguir explorando';"></script>
 </body>
 </html>
