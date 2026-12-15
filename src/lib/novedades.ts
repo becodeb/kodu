@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'movimientos-con-recurso',
+    fecha: '2026-12-15',
+    titulo: 'En qué se fueron tus créditos',
+    resumen: 'En "Mi plan", cada gasto de créditos dice en qué recurso fue y para qué.',
+    pr: 39,
+    novedades: [
+      {
+        id: 'uso-con-recurso',
+        titulo: 'Movimientos con nombre y apellido',
+        descripcion:
+          'La lista de movimientos de "Mi plan" decía "Uso" en cada gasto, sin más. Ahora cada uno muestra el recurso (con un enlace para abrirlo) y qué se hizo: recurso nuevo, cambio pedido en el chat, otra versión, la lista de pruebas o el Taller de ideas. Así se entiende de un vistazo en qué conviene gastar los créditos.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/movimientos',
+          ...CAPTURA,
+          alt: 'Movimientos recientes en Mi plan: antes cada gasto decía "Uso"; ahora dice "La célula animal (copia) · Recurso nuevo", "Taller de ideas", etc.',
+        },
+        detalles: ['Los gastos viejos, de antes de que Kodu guardara ese dato, siguen diciendo "Uso".'],
+      },
+    ],
+  },
+  {
     id: 'reglas-plegadas',
     fecha: '2026-12-15',
     titulo: 'Reglas: primero las tuyas',
