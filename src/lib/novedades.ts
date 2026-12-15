@@ -52,6 +52,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'compartir-con-portada',
+    fecha: '2026-12-15',
+    titulo: 'Los enlaces que compartís muestran el recurso',
+    resumen: 'Al pegar el enlace de un recurso en WhatsApp o en el aula virtual, aparece su nombre, su descripción y su portada.',
+    pr: 24,
+    novedades: [
+      {
+        id: 'vista-previa-del-enlace',
+        titulo: 'Nombre, descripción y portada en la vista previa',
+        descripcion:
+          'Cuando compartías el enlace de un recurso ("Copiar URL"), la tarjeta que armaban WhatsApp, el correo o el aula virtual salía sin imagen y con un título cualquiera. Ahora muestra el nombre del recurso, su descripción y su portada, o la imagen de Kodu si todavía no tiene portada.',
+        categoria: 'galeria',
+        detalles: ['Si el recurso ya trae sus propias etiquetas para compartir, Kodu no las pisa.'],
+      },
+    ],
+  },
+  {
     id: 'galeria-sin-resultados',
     fecha: '2026-12-15',
     titulo: 'Cuando la galería no encuentra nada, te da una salida',
