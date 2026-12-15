@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { MATERIAS, NIVELES } from '../../lib/clasificacion.ts';
+import { reescribirScriptsCdn } from '../../lib/cdn-proxy.ts';
 import { CAPTURE_REQUEST, CAPTURE_RESULT, buildPreviewDocument, type OpcionesCaptura } from '../../lib/preview.ts';
 import { aplicarKitConRedDeSeguridad, temaDe } from '../../lib/ai/kit.ts';
 import { contarChecklistOk, type ItemChecklistConEstado } from '../../lib/client/checklist.ts';
@@ -285,7 +286,8 @@ function PreviewPanel(props: PreviewPanelProps) {
   // con lo que termina guardado.
   const kitParcial = useMemo(() => {
     if (props.partialHtml == null || !/<body[\s>]/i.test(props.partialHtml)) return null;
-    return aplicarKitConRedDeSeguridad(props.partialHtml, { temaPrevio });
+    // Espejo de CDN: mismo motivo que en `buildPreviewDocument`.
+    return reescribirScriptsCdn(aplicarKitConRedDeSeguridad(props.partialHtml, { temaPrevio }));
   }, [props.partialHtml, temaPrevio]);
 
   const hayParcial = props.partialHtml != null;

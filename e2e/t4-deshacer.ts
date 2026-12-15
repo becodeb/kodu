@@ -5,8 +5,8 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
 import { DEFAULT_HTML } from '../src/lib/projects.ts';
-import { abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
-import { iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
+import { abrirNavegador, BASE_URL, esperarHidratacion, iniciarSesion } from './harness.ts';
+import { esPedidoDeChecklist, iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
 import type { Page } from 'playwright';
 
 /**
@@ -184,15 +184,24 @@ async function main(): Promise<void> {
     const botonEnviar = page.getByRole('button', { name: 'Enviar' });
 
     async function enviarPorUi(mensaje: string): Promise<void> {
+      await esperarHidratacion(page);
       await campoMensaje.click();
       await campoMensaje.pressSequentially(mensaje, { delay: 10 });
       assert.equal(await campoMensaje.inputValue(), mensaje, 'no se pudo escribir el mensaje en el compositor');
       await botonEnviar.click();
       // El compositor vuelve a decir "Enviar" recién cuando `isStreaming`
       // pasa a `false` — ese es el fin del turno (mismo criterio que T3).
-      await botonEnviar.waitFor({ state: 'visible', timeout: 30_000 });
+      // 120 s y no 30: después del turno corre la autoprueba del recurso
+      // (`autoprueba.ts`, tope de 50 s desde T17) y, si encuentra algo, una
+      // corrección. "Enviar" recién vuelve cuando termina todo eso.
+      await botonEnviar.waitFor({ state: 'visible', timeout: 120_000 });
     }
 
+    // Checklist vacío para este recurso: con el checklist por defecto del mock
+    // (T16) la autoprueba no lo cumple, pide dos correcciones por turno y el
+    // mock las contesta con su HTML de ejemplo, que pisa el de cada turno.
+    // Esta prueba es sobre deshacer, no sobre la autoprueba (eso es t11/t12).
+    mock.programarRespuestaCondicional(esPedidoDeChecklist, { texto: '', llamarHerramienta: false, finishReason: 'stop' });
     mock.programarRespuesta({ texto: 'Listo.', html: htmlDeTurno(1), chunkDelayMs: 20, chunkBytes: 10_000 });
     await page.goto(`${BASE_URL}/app/project/${p1.id}`, { waitUntil: 'load' });
     await enviarPorUi('Turno uno: creá algo simple (PEDIDO-UNO)');

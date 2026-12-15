@@ -4,8 +4,8 @@ import { mkdir } from 'node:fs/promises';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
-import { abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
-import { iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
+import { abrirNavegador, BASE_URL, esperarHidratacion, iniciarSesion } from './harness.ts';
+import { esPedidoDeChecklist, iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
 
 /**
  * Chequeo de navegador de T3 (odd/tasks/modo-prime.md, "Vista previa que se
@@ -41,11 +41,15 @@ const prisma = new PrismaClient({ adapter });
 async function asegurarDocenteDePrueba(): Promise<void> {
   await prisma.user.upsert({
     where: { email: DOCENTE_EMAIL },
-    update: { role: 'DOCENTE' },
+    // Acceso habilitado a mano: una cuenta gratuita queda fijada a los
+    // presets de Sonnet/Haiku (lib/billing/cuenta-gratuita.ts) cuando están
+    // habilitados, y esta prueba necesita que el turno use el motor mock.
+    update: { role: 'DOCENTE', aiAccessOverride: true },
     create: {
       email: DOCENTE_EMAIL,
       name: 'Docente E2E T3',
       role: 'DOCENTE',
+      aiAccessOverride: true,
       passwordHash: await hashPassword(DOCENTE_PASSWORD),
     },
   });
@@ -117,7 +121,9 @@ async function main(): Promise<void> {
   console.log(`✔ mock-proveedor escuchando en ${mock.url}`);
 
   const browser = await abrirNavegador();
-  let modeloRotoId: string | null = null;
+  let modeloRespaldoId: string | null = null;
+  /** El `fallbackModelId` que tenía el motor mock antes del escenario 2. */
+  let respaldoPrevio: { motorId: string; valor: string | null } | null = null;
 
   try {
     const adminContext = await browser.newContext();
@@ -155,6 +161,7 @@ async function main(): Promise<void> {
     // `pressSequentially` simula tecla por tecla de verdad y sí lo dispara.
     const campoMensaje = page.locator('textarea[placeholder="Preguntale a Kodu…"]');
     const mensaje = 'Hacé un quiz de la tabla del 7';
+    await esperarHidratacion(page);
     await campoMensaje.click();
     await campoMensaje.pressSequentially(mensaje, { delay: 10 });
     assert.equal(await campoMensaje.inputValue(), mensaje, 'no se pudo escribir el mensaje en el compositor');
@@ -188,7 +195,10 @@ async function main(): Promise<void> {
 
     // Fin del turno: el compositor se vuelve a habilitar (vuelve a decir
     // "Enviar") recién cuando `isStreaming` pasa a `false`.
-    await page.getByRole('button', { name: 'Enviar' }).waitFor({ state: 'visible', timeout: 30_000 });
+    // 120 s y no 30: después del turno corre la autoprueba del recurso
+    // (`autoprueba.ts`, tope de 50 s desde T17) y, si encuentra algo, una
+    // corrección. "Enviar" recién vuelve cuando termina todo eso.
+    await page.getByRole('button', { name: 'Enviar' }).waitFor({ state: 'visible', timeout: 120_000 });
     console.log('✔ el turno terminó');
 
     // Vuelve al iframe de siempre (con el puente de captura), con el
@@ -208,31 +218,41 @@ async function main(): Promise<void> {
     await page.screenshot({ path: `${SCREENSHOT_DIR}/3-final.png` });
 
     // ───────────────────────────────────────────────────────────
-    // Escenario 2: `code_reset`. Se scriptea que el motor elegido falle con
+    // Escenario 2: `code_reset`. Se scriptea que el motor del turno falle con
     // un 500 (no 429: así falla de una, sin los reintentos por saturación)
-    // y que el respaldo (el mismo mock) complete el turno. Se traza la
-    // secuencia cruda del SSE desde la propia página (ya autenticada, con
-    // fetch()) en vez de por la UI: bajo el control de flujo actual de
-    // stream.ts ningún parcial visible llega a existir todavía cuando se
-    // cambia de motor (el tool call recién arranca con el que SÍ responde),
-    // así que lo verificable en este punto es que el servidor manda
-    // "code_reset" en el lugar correcto y que el turno igual termina bien
-    // — no una limpieza VISUAL de un parcial previo, que hoy no puede
+    // y que el respaldo (otra fila que apunta al mismo mock) complete el
+    // turno. Se traza la secuencia cruda del SSE desde la propia página (ya
+    // autenticada, con fetch()) en vez de por la UI: bajo el control de flujo
+    // actual de stream.ts ningún parcial visible llega a existir todavía
+    // cuando se cambia de motor (el tool call recién arranca con el que SÍ
+    // responde), así que lo verificable en este punto es que el servidor
+    // manda "code_reset" en el lugar correcto y que el turno igual termina
+    // bien — no una limpieza VISUAL de un parcial previo, que hoy no puede
     // llegar a existir ahí (ver el reporte final).
+    //
+    // El docente ya no elige motor (nov 2026: lo decide el modo de
+    // generación, y el `model` del pedido se ignora), así que el respaldo se
+    // engancha al motor mock que el modo ya usa, en vez de mandar un motor
+    // "roto" en el pedido. Se deshace en el `finally`.
     // ───────────────────────────────────────────────────────────
-    const altaRoto = await adminPage.request.post(`${BASE_URL}/api/admin/models`, {
+    const altaRespaldo = await adminPage.request.post(`${BASE_URL}/api/admin/models`, {
       data: {
         providerId,
-        providerModel: 'mock-t3-roto',
-        displayName: 'Mock roto (T3, temporal)',
+        providerModel: 'mock-t3-respaldo',
+        displayName: 'Mock respaldo (T3, temporal)',
         description: 'Fila temporal para probar el salto de motor de respaldo. Se borra al final de este script.',
         selectableByTeacher: false,
-        fallbackModelId: modelId,
       },
     });
-    assert.equal(altaRoto.status(), 200, `alta del motor roto: ${altaRoto.status()} ${await altaRoto.text()}`);
-    const { motor: motorRoto } = (await altaRoto.json()) as { motor: { id: string } };
-    modeloRotoId = motorRoto.id;
+    assert.equal(altaRespaldo.status(), 200, `alta del motor de respaldo: ${altaRespaldo.status()} ${await altaRespaldo.text()}`);
+    const { motor: motorRespaldo } = (await altaRespaldo.json()) as { motor: { id: string } };
+    modeloRespaldoId = motorRespaldo.id;
+    const filaMock = await prisma.aiModel.findUniqueOrThrow({ where: { id: modelId }, select: { fallbackModelId: true } });
+    respaldoPrevio = { motorId: modelId, valor: filaMock.fallbackModelId };
+    const enganche = await adminPage.request.patch(`${BASE_URL}/api/admin/models/${modelId}`, {
+      data: { fallbackModelId: motorRespaldo.id },
+    });
+    assert.equal(enganche.status(), 200, `respaldo del motor mock: ${enganche.status()} ${await enganche.text()}`);
 
     mock.programarRespuesta({ status: 500 });
     mock.programarRespuesta({
@@ -242,11 +262,11 @@ async function main(): Promise<void> {
     });
 
     const tipos = await page.evaluate(
-      async ({ projectId, threadId, modelId: motorId, mensaje }) => {
+      async ({ projectId, threadId, mensaje }) => {
         const resp = await fetch('/api/chat/stream', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ projectId, threadId, message: mensaje, model: motorId }),
+          body: JSON.stringify({ projectId, threadId, message: mensaje }),
         });
         const reader = resp.body!.getReader();
         const decoder = new TextDecoder();
@@ -276,7 +296,7 @@ async function main(): Promise<void> {
         }
         return tiposVistos;
       },
-      { projectId: project.id, threadId: project.threadId, modelId: motorRoto.id, mensaje: 'Hacé otro quiz' },
+      { projectId: project.id, threadId: project.threadId, mensaje: 'Hacé otro quiz' },
     );
 
     assert.ok(tipos.includes('code_reset'), `esperaba un "code_reset" en la secuencia: ${tipos.join(', ')}`);
@@ -289,7 +309,10 @@ async function main(): Promise<void> {
 
     console.log(`\n✔ mock: ${mock.llamadas.length} pedidos recibidos en total`);
   } finally {
-    if (modeloRotoId) await prisma.aiModel.delete({ where: { id: modeloRotoId } }).catch(() => {});
+    if (respaldoPrevio) {
+      await prisma.aiModel.update({ where: { id: respaldoPrevio.motorId }, data: { fallbackModelId: respaldoPrevio.valor } }).catch(() => {});
+    }
+    if (modeloRespaldoId) await prisma.aiModel.delete({ where: { id: modeloRespaldoId } }).catch(() => {});
     await browser.close();
     await mock.detener();
     await prisma.$disconnect();

@@ -821,3 +821,15 @@ if (esEntradaPrincipal) {
   console.log(`[mock-proveedor] AiProvider: baseUrl = ${mock.url} (sin /v1/chat/completions), cualquier apiKey.`);
   console.log('[mock-proveedor] Ctrl+C para cortar.');
 }
+
+/**
+ * El pedido de checklist (T16) que el servidor manda antes del primer turno
+ * de un recurso. Sirve para `programarRespuestaCondicional`: una prueba que
+ * no es sobre el checklist le puede contestar uno vacío, así la autoprueba
+ * no pide correcciones que el mock respondería con su HTML de ejemplo.
+ */
+export function esPedidoDeChecklist(body: Record<string, unknown>): boolean {
+  const mensajes = (body as { messages?: Array<{ role: string; content: unknown }> }).messages;
+  const sistema = mensajes?.[0];
+  return typeof sistema?.content === 'string' && sistema.content.includes(MARCADOR_SISTEMA_CHECKLIST);
+}
