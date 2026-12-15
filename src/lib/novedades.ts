@@ -15,6 +15,7 @@ export const CATEGORIAS = {
   accesibilidad: 'Accesibilidad',
   editor: 'Editor',
   rendimiento: 'Rendimiento',
+  instituciones: 'Instituciones',
 } as const;
 
 export type Categoria = keyof typeof CATEGORIAS;
@@ -51,6 +52,27 @@ export interface Entrega {
 const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
+  {
+    id: 'datos-fiscales',
+    fecha: '2026-12-15',
+    titulo: 'Corregir los datos de facturación sin volver a pagar',
+    resumen: 'Las instituciones con el plan activo ya pueden actualizar razón social, CUIT y condición frente al IVA.',
+    pr: 36,
+    novedades: [
+      {
+        id: 'guardar-datos-fiscales',
+        titulo: '"Guardar datos de facturación" en el plan de la institución',
+        descripcion:
+          'En "Plan y facturación", la razón social, el CUIT y la condición frente al IVA se veían editables, pero sólo se guardaban al contratar. Con el plan ya activo, lo que se escribía no iba a ningún lado y la próxima factura salía con los datos viejos. Ahora hay un botón para guardarlos: Kodu revisa que el CUIT sea válido, lo deja con guiones y lo usa desde la próxima factura.',
+        categoria: 'instituciones',
+        comparacion: {
+          base: '/novedades/2026-12-15/datos-fiscales',
+          ...CAPTURA,
+          alt: 'Plan de la institución: antes los datos de facturación no tenían botón para guardarse; ahora hay un botón "Guardar datos de facturación" y un aviso de que se guardaron.',
+        },
+      },
+    ],
+  },
   {
     id: 'taller-celular',
     fecha: '2026-12-15',
