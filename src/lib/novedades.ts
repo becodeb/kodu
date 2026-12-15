@@ -52,6 +52,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'tipografias-propias',
+    fecha: '2026-12-15',
+    titulo: 'Kodu carga sus letras por su cuenta',
+    resumen: 'Las tipografías de Kodu ya no se piden a Google: la página aparece antes y nadie más se entera de lo que mirás.',
+    pr: 25,
+    novedades: [
+      {
+        id: 'fuentes-locales',
+        titulo: 'Tipografías servidas por Kodu',
+        descripcion:
+          'Cada página de Kodu le pedía las letras a Google Fonts antes de mostrarse. Ahora las sirve Kodu mismo: hay un pedido menos a otro sitio antes de ver la página, funciona aunque la red de la escuela bloquee Google Fonts, y ese servicio ya no se entera de qué páginas abre cada docente. Se ven exactamente igual que antes.',
+        categoria: 'rendimiento',
+        detalles: ['Los recursos que crea la IA siguen usando sus propias tipografías, como hasta ahora.'],
+      },
+    ],
+  },
+  {
     id: 'compartir-con-portada',
     fecha: '2026-12-15',
     titulo: 'Los enlaces que compartís muestran el recurso',
