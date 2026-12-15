@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RecuperarContrasena from '../components/RecuperarContrasena.tsx';
+---
+
+<BaseLayout title="Recuperar la contraseña">
+  <div class="mx-auto max-w-md py-8">
+    <div class="kodu-card p-6 sm:p-8">
+      <img src="/brand/kodu-marca.png" alt="" width="180" height="252" class="mb-5 h-10 w-auto" />
+      <h1 class="font-display text-2xl font-bold text-ink-900">¿Te olvidaste la contraseña?</h1>
+      <p class="mt-1 mb-6 text-sm text-ink-500">
+        Escribí el email de tu cuenta y te mandamos un enlace para elegir una nueva.
+      </p>
+
+      <RecuperarContrasena client:load modo="pedir" />
+
+      <p class="mt-6 text-center text-sm text-ink-500">
+        ¿Te acordaste?{' '}
+        <a href="/login" class="font-medium text-brand-600 hover:underline">Volver a ingresar</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

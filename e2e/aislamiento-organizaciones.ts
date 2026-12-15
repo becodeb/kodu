@@ -198,6 +198,7 @@ const RUTAS_ESPERADAS = new Set<string>([
   'PATCH /api/admin/settings',
   'GET /api/admin/users/[id]/consumo',
   'PATCH /api/admin/users/[id]',
+  'POST /api/admin/users/[id]/enlace-recuperacion',
   'GET /api/admin/generacion',
   'GET /api/admin/trazas.csv',
   'GET /api/admin/trazas.json',

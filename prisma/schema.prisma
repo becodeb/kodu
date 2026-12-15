@@ -219,6 +219,22 @@ model EmailVerificationToken {
   @@index([userId])
 }
 
+/// Recuperar la contraseña: enlace de un solo uso que vence en 1 hora. Mismo
+/// criterio que `EmailVerificationToken` (sólo el hash, nunca el token en
+/// claro). Lo emite el pedido por correo (`/recuperar`) o un superadmin desde
+/// la ficha del docente cuando no hay correo configurado.
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
 // ─────────────────────────────────────────────────────────────
 // odd/tasks/planes-y-cobros.md (T1): planes, precios y cobros.
 // ─────────────────────────────────────────────────────────────
@@ -762,6 +778,7 @@ model User {
   organizationInvitesCreated       OrganizationInvite[]       @relation("OrganizationInviteCreatedBy")
   organizationExclusionsCreated    OrganizationExclusion[]    @relation("OrganizationExclusionCreatedBy")
   emailVerificationTokens          EmailVerificationToken[]
+  passwordResetTokens              PasswordResetToken[]
   /// odd/tasks/taller-de-ideas.md: las charlas del Taller de ideas ("Mis ideas").
   ideaSessions                     IdeaSession[]
   /// odd/tasks/planes-y-cobros.md (T1): plan Individual pago de esta cuenta

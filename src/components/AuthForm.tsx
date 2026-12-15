@@ -88,9 +88,20 @@ export default function AuthForm({ mode, nextUrl }: AuthFormProps) {
       </div>
 
       <div>
-        <label className="kodu-label" htmlFor="password">
-          Contraseña
-        </label>
+        {isRegister ? (
+          <label className="kodu-label" htmlFor="password">
+            Contraseña
+          </label>
+        ) : (
+          <div className="flex items-baseline justify-between gap-3">
+            <label className="kodu-label" htmlFor="password">
+              Contraseña
+            </label>
+            <a href="/recuperar" className="text-xs font-medium text-brand-600 hover:underline">
+              ¿Te olvidaste la contraseña?
+            </a>
+          </div>
+        )}
         <input
           id="password"
           name="password"
