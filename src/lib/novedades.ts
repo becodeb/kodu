@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'deslizador-oscuro',
+    fecha: '2026-12-15',
+    titulo: 'El calculador de precios, prolijo en modo oscuro',
+    resumen: 'El deslizador de alumnos ya no tiene una barra blanca que encandila.',
+    pr: 13,
+    novedades: [
+      {
+        id: 'deslizador-alumnos',
+        titulo: 'Deslizador propio, con los colores de Kodu',
+        descripcion:
+          'En modo oscuro, la barra para elegir la cantidad de alumnos en Precios se veía casi blanca. Ahora usa los colores de Kodu en los dos modos: la parte elegida en violeta y el resto en el tono de las líneas.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/deslizador-oscuro',
+          ...CAPTURA,
+          alt: 'La calculadora de Precios en modo oscuro: antes la barra del deslizador era blanca; ahora es violeta hasta el valor elegido y gris oscura después.',
+        },
+      },
+    ],
+  },
+  {
     id: 'elegir-organizacion',
     fecha: '2026-12-15',
     titulo: 'Elegir organización, más claro',

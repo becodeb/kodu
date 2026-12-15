@@ -545,3 +545,39 @@
 [data-theme='dark'] .kodu-eyebrow {
   color: var(--color-brand-700);
 }
+
+/* Dic 2026: deslizador propio. El nativo de Chromium, con accent-color,
+   dejaba la parte vacía casi blanca en modo oscuro. La parte llena la pinta
+   la variable --pct, que actualiza el script de la página. */
+.kodu-rango {
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-brand-600) var(--pct, 50%),
+    var(--color-linea) var(--pct, 50%)
+  );
+  cursor: pointer;
+}
+.kodu-rango::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-brand-600);
+  border: 3px solid var(--color-superficie);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+.kodu-rango::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-brand-600);
+  border: 3px solid var(--color-superficie);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+.kodu-rango:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 4px;
+}
