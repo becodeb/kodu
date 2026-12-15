@@ -12,7 +12,7 @@ import { leerAppSettings } from '../../../lib/settings.ts';
 import { resolverCapacidades } from '../../../lib/ai/capacidades.ts';
 import { checklistActual } from '../../../lib/ai/checklist-db.ts';
 import { pendienteChequeosPosteriores } from '../../../lib/ai/post-checks-db.ts';
-import { debeMostrarSelectorDeMotor, type CapacidadesEditor } from '../../../lib/workspace-types.ts';
+import { type CapacidadesEditor } from '../../../lib/workspace-types.ts';
 import { resolverAccesoIa, mensajeAccesoIa } from '../../../lib/orgs/acceso.ts';
 import { esCuentaGratuita } from '../../../lib/billing/cuenta-gratuita.ts';
 import { pedidoParaElEditor } from '../../../lib/taller/prompt.ts';
@@ -133,21 +133,10 @@ const motoresParaElSelector =
         ]
       : [];
 
-// El aviso se muestra UNA vez porque el `update` de arriba ya persistió el
-// nuevo `aiModelId`: la próxima carga de esta misma página, `motorOriginal`
-// va a ser igual a `motorVigente.id`, `motorCambio` va a dar `false` solo, y
-// esta cuenta también. No hace falta ninguna columna nueva ni timestamp de
-// "ya lo vio" (M2 lo había diferido a M3; M3 nunca lo retomó, se cierra acá).
-//
-// T6 (follow-up 2026-09-26): con un solo motor elegible el selector no se
-// muestra (`debeMostrarSelectorDeMotor`, workspace-types.ts) — el aviso se
-// refiere a un control que el docente no puede ver, así que tampoco se
-// muestra en ese caso. La persistencia de arriba no cambia: sigue siendo
-// silenciosa siempre.
-const avisoDeMotorRepunteado =
-  motorCambio && motorOriginal !== null && debeMostrarSelectorDeMotor(motoresParaElSelector)
-    ? 'Cambiamos el motor de este proyecto porque el anterior ya no está disponible.'
-    : null;
+// Dic 2026: el repunteo de arriba es siempre silencioso. Antes se avisaba
+// "Cambiamos el motor de este proyecto…", pero desde nov 2026 el docente no
+// ve ni elige motor (lo decide el modo de generación), así que el aviso
+// hablaba de algo que no existe para él.
 
 // T7 (follow-up 2026-09-26): el verificador es estrictamente opcional — si
 // no hay ningún motor marcado `isVerifier` (o no está usable), el cliente
@@ -307,7 +296,7 @@ const pedidoInicial =
     siteUrl={siteUrl}
     authorName={user.name}
     motoresDisponibles={motoresParaElSelector}
-    initialNotice={avisoDeMotorRepunteado}
+    initialNotice={null}
     capacidades={capacidadesEditor}
     initialChecklist={checklistDelRecurso}
     verificadorActivo={verificadorActivo}

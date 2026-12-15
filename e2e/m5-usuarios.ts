@@ -348,8 +348,10 @@ async function main(): Promise<void> {
       assert.match(filaMulti[1]!, /Docente/);
       // Desde T2 (odd/tasks/organizaciones.md) la columna 2 es la organización y
       // el acceso sale de ella. Estos docentes se crean sin organización, pero
-      // en una base migrada los que ya existían quedaron en Reditinere.
-      assert.match(filaMulti[3]!, filaMulti[2] === '—' ? /Cuenta personal/ : /Por organización/);
+      // en una base migrada los que ya existían quedaron en Reditinere. Sin
+      // organización, la columna dice "Cuenta personal" (antes era "—").
+      const sinOrganizacion = filaMulti[2] === '—' || filaMulti[2] === 'Cuenta personal';
+      assert.match(filaMulti[3]!, sinOrganizacion ? /Cuenta personal/ : /Por organización/);
       assert.equal(filaMulti[4], '1', 'un recurso creado');
       assert.equal(filaMulti[5], '25.500', 'tokens acumulados de los 3 turnos');
       assert.match(filaMulti[6]!, /^≈ US\$ 0,30$/, 'costo positivo real, con el prefijo de aproximación');

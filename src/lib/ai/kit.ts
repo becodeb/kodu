@@ -2466,6 +2466,13 @@ const SCRIPT_KODU = `(function () {
   var confettiPendientes = [];
   var confettiScriptSolicitado = false;
   var CONFETTI_CDN = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js';
+  // Primero el espejo propio de Kodu (src/lib/cdn-proxy.ts), que pasa en las
+  // redes escolares que filtran jsdelivr; si falla (un HTML descargado y
+  // abierto desde otro sitio, que no tiene /cdn), el CDN directo. Un archivo
+  // abierto desde el disco (file:) va directo al CDN.
+  var CONFETTI_FUENTES = /^https?:/.test(document.baseURI || '')
+    ? ['/cdn/cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js', CONFETTI_CDN]
+    : [CONFETTI_CDN];
   var CONFETTI_OPCIONES_BASE = { particleCount: 120, spread: 70, origin: { y: 0.6 }, disableForReducedMotion: true };
 
   function dispararConfetti(opciones) {
@@ -2489,9 +2496,13 @@ const SCRIPT_KODU = `(function () {
     confettiPendientes.push({ opciones: opciones, generacion: confettiGeneracion });
     if (confettiScriptSolicitado) return;
     confettiScriptSolicitado = true;
+    cargarConfetti(0);
+  }
+
+  function cargarConfetti(indice) {
     try {
       var script = document.createElement('script');
-      script.src = CONFETTI_CDN;
+      script.src = CONFETTI_FUENTES[indice];
       script.onload = function () {
         var pendientes = confettiPendientes;
         confettiPendientes = [];
@@ -2499,9 +2510,12 @@ const SCRIPT_KODU = `(function () {
           if (pendientes[i].generacion === confettiGeneracion) dispararConfetti(pendientes[i].opciones);
         }
       };
-      // Si el CDN falla, no queda nada esperando un dibujo que nunca va a
-      // llegar (festejar() no puede tirar ni dejar promesas colgadas).
-      script.onerror = function () { confettiPendientes = []; };
+      // Si fallan todas las fuentes, no queda nada esperando un dibujo que
+      // nunca va a llegar (festejar() no puede tirar ni dejar promesas colgadas).
+      script.onerror = function () {
+        if (indice + 1 < CONFETTI_FUENTES.length) cargarConfetti(indice + 1);
+        else confettiPendientes = [];
+      };
       document.head.appendChild(script);
     } catch (e) {}
   }

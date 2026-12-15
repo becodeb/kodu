@@ -86,17 +86,20 @@ const BRIDGE = `<script data-kodu-bridge>
 (function () {
   function post(message) { try { parent.postMessage(message, '*'); } catch (e) {} }
 
-  function withLibrary(done) {
+  // \`id\`: el del pedido de captura. Sin él, el editor descartaba el aviso
+  // de error (busca su propio id) y esperaba su timeout entero (8 s para el
+  // revisor) en vez de enterarse al instante de que no hay capturador.
+  function withLibrary(id, done) {
     if (window.htmlToImage) return done();
     var tag = document.createElement('script');
     tag.src = '${HTML_TO_IMAGE_CDN}';
     tag.crossOrigin = 'anonymous';
     tag.onload = function () {
       if (window.htmlToImage) done();
-      else post({ type: '${CAPTURE_RESULT}', error: 'No se pudo inicializar el capturador de pantalla.' });
+      else post({ type: '${CAPTURE_RESULT}', id: id, error: 'No se pudo inicializar el capturador de pantalla.' });
     };
     tag.onerror = function () {
-      post({ type: '${CAPTURE_RESULT}', error: 'No se pudo cargar el capturador de pantalla (¿hay conexión a internet?).' });
+      post({ type: '${CAPTURE_RESULT}', id: id, error: 'No se pudo cargar el capturador de pantalla (¿hay conexión a internet?).' });
     };
     document.head.appendChild(tag);
   }
@@ -107,7 +110,7 @@ const BRIDGE = `<script data-kodu-bridge>
     var id = event.data.id;
     var opciones = event.data.opciones || {};
 
-    withLibrary(function () {
+    withLibrary(id, function () {
       // Capturamos el alto de la ventana, no el del contenido: si el recurso es
       // corto, una imagen de 900x70 recortada en la tarjeta de la galería queda
       // con un zoom absurdo. Esto es "lo que se ve en pantalla".
