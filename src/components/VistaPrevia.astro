@@ -1,4 +1,6 @@
 ---
+import { tonoDePortada } from '../lib/portada-provisoria.ts';
+
 /**
  * La vista previa de un recurso en una tarjeta (galería, Mis recursos).
  *
@@ -17,9 +19,13 @@ interface Props {
   /** Texto cuando el recurso todavía no tiene captura. */
   vacio?: string;
   carga?: 'lazy' | 'eager';
+  /** Sin captura: se arma una tapa provisoria con el título y el tono de la materia. */
+  titulo?: string;
+  materia?: string | null;
 }
 
-const { src, alt, chico = false, vacio = 'Sin vista previa todavía', carga = 'lazy' } = Astro.props;
+const { src, alt, chico = false, vacio = 'Sin vista previa todavía', carga = 'lazy', titulo, materia } = Astro.props;
+const tono = titulo ? tonoDePortada(materia, titulo) : null;
 ---
 
 {/* `overflow-hidden` no es decorativo: sin él, una caja con aspect-ratio
@@ -38,6 +44,27 @@ const { src, alt, chico = false, vacio = 'Sin vista previa todavía', carga = 'l
     {
       src ? (
         <img src={src} alt={alt} loading={carga} class="min-h-0 w-full flex-1 object-contain" />
+      ) : tono ? (
+        <span
+          class="relative flex flex-1 flex-col justify-center overflow-hidden px-[8%]"
+          style={`background-color: ${tono.fondo}; color: ${tono.tinta};`}
+        >
+          {/* Puntitos de cuaderno, del mismo color que la tinta. */}
+          <span
+            aria-hidden="true"
+            class="absolute inset-0 opacity-[0.18]"
+            style="background-image: radial-gradient(currentColor 1px, transparent 1.2px); background-size: 14px 14px;"
+          />
+          {materia && (
+            <span class={`relative font-semibold uppercase tracking-wider ${chico ? 'text-[10px]' : 'text-xs'}`}>{materia}</span>
+          )}
+          <span
+            class={`relative mt-1 line-clamp-3 font-display leading-tight ${chico ? 'text-xl' : 'text-3xl'}`}
+          >
+            {titulo}
+          </span>
+          <span class={`absolute bottom-2 right-3 opacity-70 ${chico ? 'text-[10px]' : 'text-xs'}`}>{vacio}</span>
+        </span>
       ) : (
         <span class="grid flex-1 place-items-center bg-sutil text-xs text-ink-500">{vacio}</span>
       )
