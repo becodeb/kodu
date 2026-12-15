@@ -53,6 +53,29 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'registro-errores-en-campo',
+    fecha: '2026-12-15',
+    titulo: 'Crear cuenta e ingresar, sin adivinar qué falló',
+    resumen: 'Los errores del registro y del ingreso aparecen al lado del campo a corregir, y la contraseña se puede mostrar.',
+    pr: 56,
+    novedades: [
+      {
+        id: 'errores-por-campo',
+        titulo: 'Cada error, en su campo',
+        descripcion:
+          'Antes había un solo cartel al pie que mostraba un error por vez: corregías el email y recién ahí te enterabas de que la contraseña era corta. Ahora se marcan todos los campos con problemas a la vez, cada uno con su mensaje, y el cursor va al primero. Además, un botón "Mostrar" deja ver la contraseña mientras la escribís en el celular.',
+        categoria: 'accesibilidad',
+        comparacion: {
+          base: '/novedades/2026-12-15/registro-errores',
+          ancho: 480,
+          alto: 640,
+          alt: 'Formulario de registro con email y contraseña mal: antes, un cartel al pie decía solo "Ingresá un email válido"; ahora los dos campos aparecen en rojo con su mensaje y la contraseña tiene un botón "Mostrar".',
+        },
+        detalles: ['Los lectores de pantalla leen el error al enfocar el campo.'],
+      },
+    ],
+  },
+  {
     id: 'org-mas-circulan',
     fecha: '2026-12-15',
     titulo: 'Las instituciones ven qué recursos de sus docentes circulan',
