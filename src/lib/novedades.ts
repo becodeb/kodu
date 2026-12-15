@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'portada-contraste',
+    fecha: '2026-12-15',
+    titulo: 'La portada, legible para todos',
+    resumen: 'Los últimos textos con poco contraste de la portada ya se leen bien.',
+    pr: 26,
+    novedades: [
+      {
+        id: 'contraste-portada',
+        titulo: 'Números de los pasos y textos chicos con más contraste',
+        descripcion:
+          'Revisamos la accesibilidad de 26 pantallas de Kodu, en modo claro y oscuro, y sólo la portada tenía textos difíciles de leer: el "01" y el "03" de los pasos, en un dorado muy claro sobre blanco, y dos textos chicos del ejemplo de arriba. Ahora el dorado es más tostado y esos textos son más oscuros, sin perder el estilo.',
+        categoria: 'accesibilidad',
+        comparacion: {
+          base: '/novedades/2026-12-15/portada-contraste',
+          ...CAPTURA,
+          alt: 'Los tres pasos de la portada: antes el "01" y el "03" eran de un dorado muy claro; ahora son de un dorado más oscuro que se lee bien sobre blanco.',
+        },
+      },
+    ],
+  },
+  {
     id: 'tipografias-propias',
     fecha: '2026-12-15',
     titulo: 'Kodu carga sus letras por su cuenta',
