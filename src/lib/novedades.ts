@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'invitacion-no-disponible',
+    fecha: '2026-12-15',
+    titulo: 'Invitaciones vencidas, mejor explicadas',
+    resumen: 'Cuando un enlace de invitación ya no sirve, la página lo dice una sola vez y cuenta por qué puede pasar.',
+    pr: 43,
+    novedades: [
+      {
+        id: 'texto-invitacion',
+        titulo: 'Un cartel más claro para las invitaciones que ya no sirven',
+        descripcion:
+          'Antes el título y el texto repetían lo mismo. Ahora dice "Invitación no disponible", explica que una invitación puede vencer, llegar a su límite de usos o ser dada de baja, y si ya tenés la sesión abierta te lleva a Mis recursos en lugar de pedirte que inicies sesión.',
+        categoria: 'instituciones',
+        comparacion: {
+          base: '/novedades/2026-12-15/invitacion',
+          ancho: 800,
+          alto: 360,
+          alt: 'Página de invitación: antes decía "Este enlace no sirve" y repetía la frase; ahora dice "Invitación no disponible" con una explicación corta.',
+        },
+      },
+    ],
+  },
+  {
     id: 'visitas-link',
     fecha: '2026-12-15',
     titulo: 'Cuántas veces abrieron tu recurso',

@@ -54,15 +54,18 @@ const next = `/invitacion/${encodeURIComponent(token)}`;
     {
       !resolucion.valida ? (
         <>
-          <h1 class="font-display text-xl font-bold text-ink-900">Este enlace no sirve</h1>
+          <h1 class="font-display text-xl font-bold text-ink-900">Invitación no disponible</h1>
           <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
             Este enlace ya no sirve, pedile uno nuevo a tu colegio.
           </p>
+          <p class="mx-auto mt-2 max-w-md text-xs text-ink-500">
+            Una invitación puede vencer, llegar a su límite de usos o ser dada de baja por el colegio.
+          </p>
           <a
-            href="/login"
+            href={sessionUser ? '/app' : '/login'}
             class="mt-6 inline-block rounded-lg border border-linea px-4 py-2 text-sm font-medium text-ink-700 transition-colors hover:border-ink-500"
           >
-            Ir a iniciar sesión
+            {sessionUser ? 'Ir a Mis recursos' : 'Ir a iniciar sesión'}
           </a>
         </>
       ) : (
