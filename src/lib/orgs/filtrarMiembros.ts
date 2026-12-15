@@ -23,10 +23,9 @@ export const DIAS_SIN_ACTIVIDAD = 30;
 
 const DIA_MS = 24 * 60 * 60 * 1000;
 
-/** Minúsculas y sin acentos: "Lucía" se encuentra escribiendo "lucia" (y al revés). */
-export function normalizarBusqueda(texto: string): string {
-  return texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-}
+import { normalizarBusqueda } from '../format/busqueda.ts';
+
+export { normalizarBusqueda };
 
 export function sinActividadReciente(miembro: MiembroOrganizacion, ahora: number): boolean {
   if (miembro.ultimaActividad === null) return true;

@@ -10,6 +10,7 @@ import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
 import { prisma } from '../../lib/db.ts';
 import { haceTiempo } from '../../lib/format/fecha.ts';
 import { textoVisitas } from '../../lib/visitas.ts';
+import { textoBuscable } from '../../lib/format/busqueda.ts';
 import { resolverAccesoIa } from '../../lib/orgs/acceso.ts';
 import { leerFichaGuardada, nombreDeLaIdea } from '../../lib/taller/ficha.ts';
 import { billingNow } from '../../lib/env.ts';
@@ -311,7 +312,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
             class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-[14px]"
             data-recurso
             data-estado={project.isInGallery ? 'galeria' : 'privado'}
-            data-texto={`${project.title} ${project.description ?? ''}`.toLowerCase()}
+            data-texto={textoBuscable(project.title, project.description)}
             data-es-destacado={indice === 0 ? '' : undefined}
             hidden={indice === 0}
           >
@@ -377,6 +378,8 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
 </BaseLayout>
 
 <script>
+  import { normalizarBusqueda } from '../../lib/format/busqueda.ts';
+
   // Búsqueda y filtro de "Todos tus recursos", sin ir al servidor: la lista
   // entera ya está en la página. Mientras hay un filtro puesto, el destacado
   // de arriba se esconde y su tarjeta aparece en la grilla.
@@ -390,7 +393,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
     let filtro = 'todos';
 
     const aplicar = () => {
-      const texto = buscar.value.trim().toLowerCase();
+      const texto = normalizarBusqueda(buscar.value);
       const activo = texto !== '' || filtro !== 'todos';
       let visibles = 0;
 

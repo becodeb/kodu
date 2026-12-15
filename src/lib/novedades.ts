@@ -53,6 +53,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'busqueda-sin-tildes',
+    fecha: '2026-12-15',
+    titulo: 'Buscar sin preocuparse por las tildes',
+    resumen: 'Los buscadores de Kodu encuentran "célula" aunque escribas "celula".',
+    pr: 44,
+    novedades: [
+      {
+        id: 'buscadores-sin-acentos',
+        titulo: 'Las tildes ya no esconden resultados',
+        descripcion:
+          'Antes, buscar "celula" en la galería no encontraba "La célula animal" porque faltaba la tilde. Ahora la galería, Mis recursos y los buscadores del panel de administración comparan sin acentos ni mayúsculas.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/busqueda-tildes',
+          ...CAPTURA,
+          alt: 'Galería con la búsqueda "celula": antes decía que no había recursos; ahora aparece "La célula animal".',
+        },
+      },
+    ],
+  },
+  {
     id: 'invitacion-no-disponible',
     fecha: '2026-12-15',
     titulo: 'Invitaciones vencidas, mejor explicadas',
