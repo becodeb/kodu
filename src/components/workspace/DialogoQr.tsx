@@ -16,9 +16,17 @@ interface DialogoQrProps {
  * `<dialog>` nativo con `showModal()`: atrapa el foco, cierra con Escape y
  * deja el resto de la página inerte sin código propio.
  */
+/** El `<iframe>` para pegar en Moodle, Google Sites, un blog… (el link público no bloquea que lo enmarquen). */
+export function codigoParaInsertar(publicUrl: string, titulo: string): string {
+  const tituloSeguro = titulo.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return `<iframe src="${publicUrl}" title="${tituloSeguro}" width="100%" height="640" style="border:0;border-radius:12px" allow="fullscreen; clipboard-write" loading="lazy"></iframe>`;
+}
+
 export default function DialogoQr({ abierto, onCerrar, publicUrl, titulo }: DialogoQrProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [copiado, setCopiado] = useState(false);
+  const [codigoCopiado, setCodigoCopiado] = useState(false);
+  const codigo = codigoParaInsertar(publicUrl, titulo);
   // Ruta relativa: la imagen sale del mismo origen que el editor aunque
   // PUBLIC_SITE_URL apunte a otro dominio (en desarrollo, por ejemplo).
   const rutaQr = `${new URL(publicUrl).pathname}/qr.svg`;
@@ -34,6 +42,12 @@ export default function DialogoQr({ abierto, onCerrar, publicUrl, titulo }: Dial
     await navigator.clipboard.writeText(publicUrl);
     setCopiado(true);
     window.setTimeout(() => setCopiado(false), 2000);
+  }
+
+  async function copiarCodigo() {
+    await navigator.clipboard.writeText(codigo);
+    setCodigoCopiado(true);
+    window.setTimeout(() => setCodigoCopiado(false), 2000);
   }
 
   return (
@@ -83,6 +97,38 @@ export default function DialogoQr({ abierto, onCerrar, publicUrl, titulo }: Dial
             Cerrar
           </button>
         </div>
+        {/* Plegado: la mayoría usa el QR o el link; quien arma el aula virtual lo abre. */}
+        <details className="w-full text-left" data-insertar>
+          <summary className="cursor-pointer text-sm font-medium text-brand-600 hover:underline">
+            Insertar en tu aula virtual
+          </summary>
+          <div className="mt-2 space-y-2">
+            <p className="text-xs text-ink-500">
+              Pegá este código en Moodle, Google Sites o tu blog (en el modo HTML del editor) y el recurso se ve ahí
+              mismo, sin salir de la página.
+            </p>
+            <label htmlFor="codigo-insertar" className="sr-only">
+              Código para insertar
+            </label>
+            <textarea
+              id="codigo-insertar"
+              readOnly
+              rows={3}
+              value={codigo}
+              onFocus={(event) => event.currentTarget.select()}
+              className="kodu-input resize-none font-mono text-xs"
+              data-codigo-insertar
+            />
+            <button
+              type="button"
+              onClick={() => void copiarCodigo()}
+              className="kodu-btn-ghost px-4 py-2 text-sm"
+              data-copiar-codigo
+            >
+              {codigoCopiado ? '¡Copiado!' : 'Copiar código'}
+            </button>
+          </div>
+        </details>
       </div>
     </dialog>
   );
