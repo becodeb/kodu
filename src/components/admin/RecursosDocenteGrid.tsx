@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 const TAMANO_PAGINA = 24;
 import { formatearTokensCompacto } from '../../lib/format/tokens.ts';
 import { tonoPorId } from '../../lib/admin/avatar.ts';
+import { normalizarBusqueda } from '../../lib/format/busqueda.ts';
 
 export interface RecursoGridProps {
   id: string;
@@ -43,11 +44,11 @@ export default function RecursosDocenteGrid({ recursos }: Props) {
   useEffect(() => setMostrados(TAMANO_PAGINA), [filtro, busqueda, orden]);
 
   const visibles = useMemo(() => {
-    const texto = busqueda.trim().toLowerCase();
+    const texto = normalizarBusqueda(busqueda);
     let lista = recursos.filter((recurso) => {
       if (filtro === 'publicados' && !recurso.isInGallery) return false;
       if (filtro === 'privados' && recurso.isInGallery) return false;
-      if (texto && !recurso.title.toLowerCase().includes(texto)) return false;
+      if (texto && !normalizarBusqueda(recurso.title).includes(texto)) return false;
       return true;
     });
     lista = [...lista].sort((a, b) =>

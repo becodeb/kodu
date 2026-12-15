@@ -4,6 +4,7 @@ import type { FilaUsuarioAdmin } from '../../lib/admin/usuarios.ts';
 import { inicialesAvatar, tonoPorId } from '../../lib/admin/avatar.ts';
 import BuscadorAdmin from './BuscadorAdmin.tsx';
 import { useAtajoBuscador } from '../../lib/admin/useAtajoBuscador.ts';
+import { normalizarBusqueda } from '../../lib/format/busqueda.ts';
 
 interface Props {
   initialUsuarios: FilaUsuarioAdmin[];
@@ -222,7 +223,7 @@ export default function UsuariosTabla({ initialUsuarios }: Props) {
   }, [usuarios]);
 
   const filtrados = useMemo(() => {
-    const texto = terminoDebounced.trim().toLowerCase();
+    const texto = normalizarBusqueda(terminoDebounced);
     let visibles = usuarios.filter((usuario) => {
       if (estado.rol !== 'todos' && usuario.role !== estado.rol) return false;
       if (estado.acceso !== 'todos' && usuario.accesoIa !== estado.acceso) return false;
@@ -231,7 +232,7 @@ export default function UsuariosTabla({ initialUsuarios }: Props) {
       if (estado.actividad === '7' && !actividadDesde(usuario, 7)) return false;
       if (estado.actividad === '30' && !actividadDesde(usuario, 30)) return false;
       if (estado.actividad === 'nunca' && usuario.ultimaActividadIso !== null) return false;
-      if (texto && !usuario.name.toLowerCase().includes(texto) && !usuario.email.toLowerCase().includes(texto)) return false;
+      if (texto && !normalizarBusqueda(usuario.name).includes(texto) && !normalizarBusqueda(usuario.email).includes(texto)) return false;
       return true;
     });
 

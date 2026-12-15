@@ -8,6 +8,7 @@ import BotonLike from '../components/BotonLike.tsx';
 import VistaPrevia from '../components/VistaPrevia.astro';
 import { prisma } from '../lib/db.ts';
 import { ejemplos, CELULA_EJEMPLO_ID } from '../lib/ejemplos.ts';
+import { textoBuscable } from '../lib/format/busqueda.ts';
 
 /** Galería comunitaria (SPEC §5.3): sólo los recursos con el switch activo. */
 const user = Astro.locals.user;
@@ -64,7 +65,6 @@ const likeados = user
     )
   : new Set<string>();
 
-const textoDeBusqueda = (...partes: (string | null | undefined)[]) => partes.filter(Boolean).join(' ').toLowerCase();
 const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?';
 
 // Filtros: sólo las materias y niveles que de verdad tienen algún recurso, en
@@ -152,7 +152,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
         <li
           class="kodu-card kodu-elev kodu-alza relative flex flex-col overflow-hidden rounded-[18px]"
           data-item
-          data-texto={textoDeBusqueda(ejemplo.titulo, ejemplo.area, ejemplo.descripcion, 'kodu')}
+          data-texto={textoBuscable(ejemplo.titulo, ejemplo.area, ejemplo.descripcion, 'kodu')}
           data-materia={ejemplo.materia}
           data-nivel={ejemplo.nivel}
         >
@@ -236,7 +236,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
               data-indice={indice}
               data-fecha={project.updatedAt.getTime()}
               hidden={indice >= POR_TANDA}
-              data-texto={textoDeBusqueda(project.title, project.description, project.subject, project.level, project.user.name)}
+              data-texto={textoBuscable(project.title, project.description, project.subject, project.level, project.user.name)}
               data-materia={project.subject ?? ''}
               data-nivel={project.level ?? ''}
             >
@@ -327,6 +327,8 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
 </BaseLayout>
 
 <script>
+  import { normalizarBusqueda } from '../lib/format/busqueda.ts';
+
   // Búsqueda y filtros de la galería, sin ir al servidor: los ejemplos y los
   // recursos de la comunidad ya están en la página. Texto, materia y nivel
   // se combinan (los tres tienen que coincidir). De la comunidad se muestran
@@ -345,7 +347,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   let limite = porTanda;
 
   const aplicar = () => {
-    const texto = (buscar?.value ?? '').trim().toLowerCase();
+    const texto = normalizarBusqueda(buscar?.value ?? '');
     const activo = texto !== '' || materia !== '' || nivel !== '';
     let visibles = 0;
     let deLaComunidad = 0;

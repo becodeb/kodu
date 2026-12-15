@@ -4,6 +4,7 @@ import type { FilaProyectoAdmin } from '../../lib/admin/proyectos.ts';
 import { tonoPorId } from '../../lib/admin/avatar.ts';
 import BuscadorAdmin from './BuscadorAdmin.tsx';
 import { useAtajoBuscador } from '../../lib/admin/useAtajoBuscador.ts';
+import { normalizarBusqueda } from '../../lib/format/busqueda.ts';
 
 interface Props {
   initialProyectos: FilaProyectoAdmin[];
@@ -134,13 +135,13 @@ export default function ProyectosTabla({ initialProyectos }: Props) {
   }, [proyectos]);
 
   const visibles = useMemo(() => {
-    const texto = terminoDebounced.trim().toLowerCase();
+    const texto = normalizarBusqueda(terminoDebounced);
     let lista = proyectos.filter((p) => {
       if (estado.estado === 'publicados' && !p.isInGallery) return false;
       if (estado.estado === 'privados' && p.isInGallery) return false;
       if (estado.estado === 'demo' && !p.createdByDemo) return false;
       if (estado.duenoId && p.duenoId !== estado.duenoId) return false;
-      if (texto && !p.title.toLowerCase().includes(texto) && !p.duenoNombre.toLowerCase().includes(texto)) return false;
+      if (texto && !normalizarBusqueda(p.title).includes(texto) && !normalizarBusqueda(p.duenoNombre).includes(texto)) return false;
       return true;
     });
 
