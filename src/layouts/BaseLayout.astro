@@ -1,5 +1,19 @@
 ---
 import { formatearCreditos } from '../lib/format/creditos.ts';
+// Tipografías servidas por Kodu (Fontsource, OFL) en vez de Google Fonts: sin
+// una hoja de estilos de otro dominio que frene el primer pintado, y sin
+// avisarle a un tercero qué página abre cada docente. Sólo latin + latin-ext:
+// el navegador baja cada archivo recién si un carácter lo necesita.
+import '@fontsource/archivo/latin-400.css';
+import '@fontsource/archivo/latin-ext-400.css';
+import '@fontsource/archivo/latin-500.css';
+import '@fontsource/archivo/latin-ext-500.css';
+import '@fontsource/archivo/latin-600.css';
+import '@fontsource/archivo/latin-ext-600.css';
+import '@fontsource/archivo/latin-700.css';
+import '@fontsource/archivo/latin-ext-700.css';
+import '@fontsource/archivo-black/latin-400.css';
+import '@fontsource/archivo-black/latin-ext-400.css';
 import '../styles/global.css';
 import { getEnv } from '../lib/env.ts';
 import { prisma } from '../lib/db.ts';
@@ -180,12 +194,6 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap"
-    />
     <title>{pageTitle}</title>
     <script is:inline>
       // Va inline y en el <head> a proposito: si el tema se aplicara despues de
