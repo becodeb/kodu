@@ -13,6 +13,8 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *  2. "Ver más" suma otra tanda y pasa el foco a la primera tarjeta nueva.
  *  3. Buscar un recurso que estaba fuera de la primera tanda lo encuentra, y
  *     sin texto se vuelve a la primera tanda.
+ *  4. "Más nuevos" pone primero lo último publicado; "Más gustados" vuelve
+ *     al orden de siempre.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/galeria-ver-mas.ts
  */
@@ -71,6 +73,16 @@ async function main(): Promise<void> {
     await page.locator('[data-buscar]').fill('');
     assert.equal(await visibles(), 24);
     console.log('✔ 3. la búsqueda encuentra lo que no se veía; sin texto vuelve a la primera tanda');
+
+    // 4.
+    const primera = () => page.locator('[data-comunidad]:not([hidden]) h3').first().textContent();
+    const primeraPorGusto = await primera();
+    await page.getByRole('button', { name: 'Más nuevos' }).click();
+    assert.equal((await primera())?.trim(), `Tanda ${SUFIJO} ${CANTIDAD - 1}`);
+    assert.equal(await visibles(), 24);
+    await page.getByRole('button', { name: 'Más gustados' }).click();
+    assert.equal(await primera(), primeraPorGusto);
+    console.log('✔ 4. "Más nuevos" pone primero lo último; "Más gustados" vuelve al orden de siempre');
 
     console.log('\n✔ e2e/galeria-ver-mas.ts: todos los escenarios pasaron');
   } finally {

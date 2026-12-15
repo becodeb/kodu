@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'galeria-mas-nuevos',
+    fecha: '2026-12-15',
+    titulo: 'La galería, también por lo más nuevo',
+    resumen: 'Los recursos de la comunidad se pueden ordenar por "Más gustados" o por "Más nuevos".',
+    pr: 41,
+    novedades: [
+      {
+        id: 'orden-comunidad',
+        titulo: '"Más gustados" o "Más nuevos"',
+        descripcion:
+          'La comunidad se ordenaba siempre por "me gusta", y un recurso recién publicado arranca con cero: quedaba al fondo y casi nadie lo veía. Ahora, al lado de "De la comunidad", se puede pasar a "Más nuevos" para ver lo último que compartieron otros docentes.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/galeria-orden',
+          ...CAPTURA,
+          alt: 'La sección De la comunidad: antes no había forma de ordenar; ahora, a la derecha, hay dos botones: "Más gustados" y "Más nuevos".',
+        },
+        detalles: ['La búsqueda, los filtros y "Ver más" funcionan igual en los dos órdenes.'],
+      },
+    ],
+  },
+  {
     id: 'qr-para-clase',
     fecha: '2026-12-15',
     titulo: 'Un QR para que la clase entre de una',
