@@ -137,15 +137,17 @@ export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
             disabled={pendiente !== null}
             className="kodu-card kodu-elev kodu-alza group flex flex-col overflow-hidden rounded-3xl text-left disabled:opacity-70"
           >
-            {/* El dibujo mide 410px de ancho: centrado, y achicado donde la
-                tarjeta es más angosta (celular, y las dos columnas de una
-                tablet) para que nunca se corte por los costados. */}
-            <span aria-hidden="true" className="relative block h-[220px] overflow-hidden bg-brand-50">
-              <span className="absolute top-0 left-1/2 block h-full w-[410px] -translate-x-1/2 max-sm:scale-[0.8] md:max-lg:scale-[0.85]">
+            {/* El dibujo mide 410×220: centrado, y achicado donde la tarjeta es
+                más angosta (celular, y las dos columnas de una tablet) para que
+                nunca se corte por los costados. En el celular además la franja
+                es más baja, así las dos puertas entran en la primera pantalla
+                y se ve que hay para elegir. */}
+            <span aria-hidden="true" className="relative block h-[164px] overflow-hidden bg-brand-50 sm:h-[220px]">
+              <span className="absolute top-1/2 left-1/2 block h-[220px] w-[410px] -translate-x-1/2 -translate-y-1/2 max-sm:scale-[0.74] md:max-lg:scale-[0.85]">
                 {puerta.dibujo}
               </span>
             </span>
-            <span className="flex items-center gap-4 px-6 pt-6 pb-7 sm:px-7">
+            <span className="flex items-center gap-4 px-6 pt-5 pb-6 sm:px-7 sm:pt-6 sm:pb-7">
               <span className="flex flex-1 flex-col gap-1">
                 <span className="font-display text-2xl text-ink-900">{puerta.titulo}</span>
                 <span className="text-base text-ink-500">{puerta.frase}</span>
