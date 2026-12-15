@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import CampoContrasena from './CampoContrasena.tsx';
 
 type Campo = 'name' | 'email' | 'password';
 
@@ -39,7 +40,6 @@ export default function AuthForm({ mode, nextUrl }: AuthFormProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errores, setErrores] = useState<Partial<Record<Campo, string>>>({});
-  const [verContrasena, setVerContrasena] = useState(false);
 
   // Props de accesibilidad de cada campo: marcado como inválido y unido a su
   // mensaje, para que el lector de pantalla lo lea al enfocarlo.
@@ -150,32 +150,16 @@ export default function AuthForm({ mode, nextUrl }: AuthFormProps) {
             </a>
           </div>
         )}
-        <div className="relative">
-          <input
-            id="password"
-            name="password"
-            type={verContrasena ? 'text' : 'password'}
-            autoComplete={isRegister ? 'new-password' : 'current-password'}
-            required
-            minLength={isRegister ? 8 : undefined}
-            disabled={pending}
-            className="kodu-input pr-20"
-            placeholder={isRegister ? 'Mínimo 8 caracteres' : '••••••••'}
-            {...propsDeCampo('password')}
-          />
-          {/* En el celular, tipear a ciegas una contraseña nueva es la forma
-              más fácil de equivocarse. */}
-          <button
-            type="button"
-            onClick={() => setVerContrasena((visible) => !visible)}
-            aria-pressed={verContrasena}
-            aria-controls="password"
-            className="absolute inset-y-0 right-1.5 my-auto h-8 rounded-md px-2.5 text-xs font-semibold text-ink-500 hover:bg-sutil hover:text-ink-900"
-            data-ver-contrasena
-          >
-            {verContrasena ? 'Ocultar' : 'Mostrar'}
-          </button>
-        </div>
+        <CampoContrasena
+          id="password"
+          name="password"
+          autoComplete={isRegister ? 'new-password' : 'current-password'}
+          required
+          minLength={isRegister ? 8 : undefined}
+          disabled={pending}
+          placeholder={isRegister ? 'Mínimo 8 caracteres' : '••••••••'}
+          {...propsDeCampo('password')}
+        />
         {mensajeDeCampo('password')}
       </div>
 

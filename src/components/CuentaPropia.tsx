@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import CampoContrasena from './CampoContrasena.tsx';
 import { apiRequest } from '../lib/client/api.ts';
 
 interface Props {
@@ -142,7 +143,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
                 <label className="kodu-label" htmlFor="cuenta-actual">
                   Contraseña actual
                 </label>
-                <input id="cuenta-actual" name="actual" type="password" required autoComplete="current-password" className="kodu-input" />
+                <CampoContrasena id="cuenta-actual" name="actual" required autoComplete="current-password" />
                 <a href="/recuperar" className="mt-1 inline-block text-xs font-medium text-brand-600 hover:underline">
                   ¿No te la acordás?
                 </a>
@@ -152,22 +153,20 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
               <label className="kodu-label" htmlFor="cuenta-nueva">
                 Contraseña nueva
               </label>
-              <input
+              <CampoContrasena
                 id="cuenta-nueva"
                 name="nueva"
-                type="password"
                 required
                 minLength={8}
                 autoComplete="new-password"
                 placeholder="Mínimo 8 caracteres"
-                className="kodu-input"
               />
             </div>
             <div>
               <label className="kodu-label" htmlFor="cuenta-repetir">
                 Repetila
               </label>
-              <input id="cuenta-repetir" name="repetir" type="password" required minLength={8} autoComplete="new-password" className="kodu-input" />
+              <CampoContrasena id="cuenta-repetir" name="repetir" required minLength={8} autoComplete="new-password" />
             </div>
             <AvisoLinea aviso={avisoClave} />
             <button type="submit" disabled={guardandoClave} className="kodu-btn-primary">
