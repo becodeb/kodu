@@ -212,6 +212,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
         <div role="group" aria-label="Ordenar los recursos de la comunidad" class="flex shrink-0 gap-1 rounded-[10px] bg-sutil p-1">
           <button type="button" class="kodu-filtro" aria-pressed="true" data-orden="gustados">Más gustados</button>
           <button type="button" class="kodu-filtro" aria-pressed="false" data-orden="nuevos">Más nuevos</button>
+          <button type="button" class="kodu-filtro" aria-pressed="false" data-orden="copiados">Más copiados</button>
         </div>
       )}
     </div>
@@ -236,6 +237,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
               data-comunidad
               data-indice={indice}
               data-fecha={project.updatedAt.getTime()}
+              data-copias={project.copias}
               hidden={indice >= POR_TANDA}
               data-texto={textoBuscable(project.title, project.description, project.subject, project.level, project.user.name)}
               data-materia={project.subject ?? ''}
@@ -420,14 +422,20 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   const textoOrden = document.querySelector<HTMLElement>('[data-orden-texto]');
   for (const boton of botonesOrden) {
     boton.addEventListener('click', () => {
-      const nuevos = boton.dataset.orden === 'nuevos';
+      const orden = boton.dataset.orden;
       for (const otro of botonesOrden) otro.setAttribute('aria-pressed', String(otro === boton));
-      if (textoOrden) textoOrden.textContent = nuevos ? ' · primero, los más nuevos' : ' · primero, los que más gustaron';
+      if (textoOrden) {
+        textoOrden.textContent =
+          orden === 'nuevos' ? ' · primero, los más nuevos' : orden === 'copiados' ? ' · primero, los que más docentes copiaron' : ' · primero, los que más gustaron';
+      }
       const tarjetas = [...(grilla?.querySelectorAll<HTMLElement>('[data-comunidad]') ?? [])];
+      const indice = (t: HTMLElement) => Number(t.dataset.indice);
       tarjetas.sort((a, b) =>
-        nuevos
+        orden === 'nuevos'
           ? Number(b.dataset.fecha) - Number(a.dataset.fecha)
-          : Number(a.dataset.indice) - Number(b.dataset.indice),
+          : orden === 'copiados'
+            ? Number(b.dataset.copias) - Number(a.dataset.copias) || indice(a) - indice(b)
+            : indice(a) - indice(b),
       );
       grilla?.append(...tarjetas);
       items = [...document.querySelectorAll<HTMLElement>('[data-item]')];

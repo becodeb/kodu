@@ -53,6 +53,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'galeria-mas-copiados',
+    fecha: '2026-12-15',
+    titulo: 'La galería, por lo más copiado',
+    resumen: 'Los recursos de la comunidad también se pueden ordenar por "Más copiados".',
+    pr: 59,
+    novedades: [
+      {
+        id: 'orden-copiados',
+        titulo: 'Lo que otros docentes ya se llevaron a su aula',
+        descripcion:
+          'Junto a "Más gustados" y "Más nuevos", la galería suma "Más copiados": primero aparecen los recursos que más docentes copiaron para adaptar a su clase.',
+        categoria: 'galeria',
+      },
+    ],
+  },
+  {
     id: 'precios-para-docentes',
     fecha: '2026-12-15',
     titulo: '"Precios" te lleva a tu plan',

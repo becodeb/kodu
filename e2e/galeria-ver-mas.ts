@@ -37,6 +37,8 @@ async function main(): Promise<void> {
         title: i === 0 ? `Escondido ${SUFIJO}` : `Tanda ${SUFIJO} ${i}`,
         slug: `tanda-${SUFIJO}-${i}`,
         isInGallery: true,
+        // El escondido es el más copiado: "Más copiados" lo tiene que traer primero.
+        copias: i === 0 ? 999_999 : 0,
         updatedAt: new Date(base - (CANTIDAD - i) * 1000 * (i === 0 ? 1000 : 1)),
       },
     });
@@ -82,7 +84,11 @@ async function main(): Promise<void> {
     assert.equal(await visibles(), 24);
     await page.getByRole('button', { name: 'Más gustados' }).click();
     assert.equal(await primera(), primeraPorGusto);
-    console.log('✔ 4. "Más nuevos" pone primero lo último; "Más gustados" vuelve al orden de siempre');
+    await page.getByRole('button', { name: 'Más copiados' }).click();
+    assert.equal((await primera())?.trim(), `Escondido ${SUFIJO}`);
+    await page.getByRole('button', { name: 'Más gustados' }).click();
+    assert.equal(await primera(), primeraPorGusto);
+    console.log('✔ 4. "Más nuevos" y "Más copiados" reordenan; "Más gustados" vuelve al orden de siempre');
 
     console.log('\n✔ e2e/galeria-ver-mas.ts: todos los escenarios pasaron');
   } finally {
