@@ -179,7 +179,7 @@ export default function UsoPanel({ initial }: Props) {
             {usd(credito.monthlyCreditUsd)} de crédito ({usd(resumen.sobraCredito.creditoRestanteUsd)} restante hoy).{' '}
             {resumen.sobraCredito.sobra ? 'Sobra crédito a este ritmo.' : 'No sobra crédito a este ritmo — ojo con subir de modo.'}
           </p>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Costo mensual estimado por modo">
             <table className="w-full min-w-[480px] text-left text-sm">
               <thead>
                 <tr className="border-b border-linea text-xs text-ink-500">
@@ -218,7 +218,7 @@ function TablaPorClave({ titulo, filas }: { titulo: string; filas: FilaUsoPorCla
   return (
     <section className="space-y-3">
       <h3 className="text-sm font-semibold text-ink-900">{titulo}</h3>
-      <div className="kodu-card overflow-x-auto p-4">
+      <div className="kodu-card overflow-x-auto p-4" tabIndex={0} role="region" aria-label={`Tabla ${titulo.toLowerCase()}`}>
         {filas.length === 0 ? (
           <p className="text-sm text-ink-500">Sin turnos en este rango.</p>
         ) : (

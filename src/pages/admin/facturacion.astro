@@ -108,19 +108,19 @@ const colorBarra = porcentaje === null ? 'bg-sutil' : porcentaje >= 90 ? 'bg-red
     <section class="kodu-card p-4">
       <h2 class="mb-3 text-sm font-semibold text-ink-900">Filtros</h2>
       <form method="get" class="flex flex-wrap gap-3">
-        <select name="status" class="kodu-input w-auto" onchange="this.form?.requestSubmit()">
+        <select name="status" aria-label="Estado del pago" class="kodu-input w-auto" onchange="this.form?.requestSubmit()">
           <option value="">Todos los estados</option>
           {['PENDING', 'APPROVED', 'REJECTED', 'REFUNDED'].map((s) => (
             <option value={s} selected={statusPedido === s}>{ETIQUETA_ESTADO[s]}</option>
           ))}
         </select>
-        <select name="provider" class="kodu-input w-auto" onchange="this.form?.requestSubmit()">
+        <select name="provider" aria-label="Medio de pago" class="kodu-input w-auto" onchange="this.form?.requestSubmit()">
           <option value="">Todos los medios</option>
           {['SIMULADO', 'MERCADOPAGO', 'MANUAL'].map((p) => (
             <option value={p} selected={providerPedido === p}>{p}</option>
           ))}
         </select>
-        <input type="month" name="mes" class="kodu-input w-auto" value={mesPedido ?? ''} onchange="this.form?.requestSubmit()" />
+        <input type="month" name="mes" aria-label="Mes" class="kodu-input w-auto" value={mesPedido ?? ''} onchange="this.form?.requestSubmit()" />
       </form>
     </section>
 

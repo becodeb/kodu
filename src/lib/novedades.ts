@@ -52,6 +52,33 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'admin-accesible',
+    fecha: '2026-12-15',
+    titulo: 'El panel de administración, accesible también',
+    resumen: 'El panel de admin y el editor pasan la misma revisión de accesibilidad que el resto de Kodu.',
+    pr: 27,
+    novedades: [
+      {
+        id: 'avisos-ambar-oscuro',
+        titulo: 'Los avisos amarillos se leen en modo oscuro',
+        descripcion:
+          'En modo oscuro, los avisos de color ámbar (por ejemplo, el de la facturación automática en Facturación) tenían el texto naranja oscuro sobre fondo marrón, muy difícil de leer. Ahora el texto es de un ámbar claro que contrasta bien.',
+        categoria: 'accesibilidad',
+        comparacion: {
+          base: '/novedades/2026-12-15/accesibilidad-admin',
+          ...CAPTURA,
+          alt: 'Facturación en modo oscuro: antes el aviso de facturación automática tenía texto naranja oscuro sobre marrón; ahora el texto es ámbar claro y se lee bien.',
+        },
+        detalles: [
+          'Los filtros de Facturación (estado, medio de pago y mes) y el selector de modo en Generación ahora tienen nombre para lectores de pantalla.',
+          'Las tablas anchas de Uso se pueden recorrer con el teclado.',
+          'Los enlaces dentro de textos en Generación están subrayados, no sólo de otro color.',
+          'La animación del orbe en el chat y en el taller de ideas ya no aparece como una imagen sin descripción.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'portada-contraste',
     fecha: '2026-12-15',
     titulo: 'La portada, legible para todos',

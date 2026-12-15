@@ -196,6 +196,7 @@ export default function GeneracionPanel({ initial }: Props) {
         <div className="kodu-card space-y-3 p-4">
           <select
             id="modo-generacion"
+            aria-label="Modo de generación"
             value={resumen.generationMode}
             onChange={(event) => void elegirModo(event.target.value)}
             disabled={guardando}
@@ -212,7 +213,7 @@ export default function GeneracionPanel({ initial }: Props) {
           {esPersonalizado ? (
             <p className="text-sm text-ink-500">
               Elegís a mano qué motor crea y qué motor ajusta, de los habilitados en{' '}
-              <a href="/admin/motores" className="text-brand-600 hover:underline">
+              <a href="/admin/motores" className="text-brand-600 underline underline-offset-2">
                 /admin/motores
               </a>
               .
@@ -386,7 +387,7 @@ export default function GeneracionPanel({ initial }: Props) {
 
         <p className="text-xs text-ink-500">
           La cuenta demo sigue con su propio tope de tokens (configurable en{' '}
-          <a href="/admin/demo" className="text-brand-600 hover:underline">
+          <a href="/admin/demo" className="text-brand-600 underline underline-offset-2">
             /admin/demo
           </a>
           ), sin nada extra.
