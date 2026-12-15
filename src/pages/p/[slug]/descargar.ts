@@ -66,6 +66,7 @@ export const GET: APIRoute = async ({ params, rewrite }) => {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
       'Cache-Control': 'private, max-age=60',
+      'X-Robots-Tag': 'noindex',
     },
   });
 };

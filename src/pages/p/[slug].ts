@@ -72,10 +72,11 @@ export const GET: APIRoute = async ({ params, url, rewrite }) => {
         title: ejemplos[0].titulo,
         description: ejemplos[0].descripcion,
         screenshotUrl: ejemplos[0].imagen,
+        isInGallery: true,
       }
     : await prisma.project.findUnique({
     where: { slug: params.slug! },
-    select: { currentHtml: true, title: true, description: true, screenshotUrl: true },
+    select: { currentHtml: true, title: true, description: true, screenshotUrl: true, isInGallery: true },
   });
 
   // Mismo 404 que el resto del sitio (barra, explicación y salidas), en vez
@@ -100,6 +101,10 @@ export const GET: APIRoute = async ({ params, url, rewrite }) => {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
       'Cache-Control': 'public, max-age=60',
+      // Un recurso privado se comparte por link (con un curso, con una
+      // familia), pero eso no es publicarlo: que no aparezca en buscadores
+      // aunque alguien pegue el link en una página abierta.
+      ...(project.isInGallery ? {} : { 'X-Robots-Tag': 'noindex' }),
     },
   });
 };
