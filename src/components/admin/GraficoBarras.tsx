@@ -93,7 +93,9 @@ export default function GraficoBarras({ filas }: Props) {
         ))}
       </ul>
 
-      <table className="sr-only">
+      {/* La tabla va adentro de un div sr-only: a una <table> no le aplica el ancho de 1px y desbordaba la página en el celular. */}
+      <div className="sr-only">
+      <table>
         <caption>En qué motor se fue el consumo</caption>
         <thead>
           <tr>
@@ -112,6 +114,7 @@ export default function GraficoBarras({ filas }: Props) {
           ))}
         </tbody>
       </table>
+      </div>
     </figure>
   );
 }

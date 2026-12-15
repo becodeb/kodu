@@ -294,7 +294,9 @@ export default function ResumenHero({ kpis, porDia }: Props) {
           </div>
         )}
 
-        <table className="sr-only">
+        {/* La tabla va adentro de un div sr-only: a una <table> no le aplica el ancho de 1px y desbordaba la página en el celular. */}
+        <div className="sr-only">
+        <table>
           <caption>Serie diaria de los últimos {kpis.rango} días</caption>
           <thead>
             <tr>
@@ -315,6 +317,7 @@ export default function ResumenHero({ kpis, porDia }: Props) {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </section>
   );

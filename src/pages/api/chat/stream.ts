@@ -1,3 +1,4 @@
+import { MENSAJE_CORTE, MENSAJE_SIN_IA, mensajeDeFallaParaDocente } from '../../../lib/ai/mensajes-docente.ts';
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { prisma } from '../../../lib/db.ts';
@@ -336,22 +337,6 @@ async function buildUserContent(
     { type: 'text', text: preface },
     ...images.map((url) => ({ type: 'image_url' as const, image_url: { url } })),
   ];
-}
-
-/**
- * Busca, en la cadena de respaldo de `actual`, el primer motor con lugar para
- * `largoMensaje` — para sugerirlo en el 413 de "mensaje demasiado largo".
- *
- * Usa la cadena (no la lista completa del catálogo) a propósito: es la misma
- * lista de motores que ya sabemos que están habilitados y con clave, así que
- * la sugerencia nunca apunta a algo que después no puede contestar.
- */
-async function motorConCapacidad(
-  actual: ProviderConfig,
-  largoMensaje: number,
-): Promise<ProviderConfig | null> {
-  const cadena = await cadenaDeMotores(actual.id);
-  return cadena.find((motor) => motor.id !== actual.id && motor.maxInputChars >= largoMensaje) ?? null;
 }
 
 /**
@@ -748,7 +733,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       presupuestoPremiumAgotado(await gastoDelCicloActual(settings.billingCycleDay), settings.premiumUntilUsd.toNumber()),
   });
   if (!provider) {
-    return fail('No hay ningún motor de IA habilitado. Avisale a un administrador.', 503);
+    return fail(MENSAJE_SIN_IA, 503);
   }
 
   if (provider.id !== project.aiModelId) {
@@ -806,16 +791,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // el HTML del recurso y el historial. Se avisa acá, con el número y con la
   // salida concreta, en vez de dejar que la API lo rechace con su propio error.
   if (message.length > provider.maxInputChars) {
-    const otro = await motorConCapacidad(provider, message.length);
-
+    // Dic 2026: sin nombrar motores ni ofrecer "cambiá el modelo" — el
+    // docente ya no elige motor (ver lib/ai/mensajes-docente.ts).
     return fail(
-      `Tu mensaje tiene ${message.length.toLocaleString('es-AR')} caracteres y ${provider.label} ` +
-        `admite hasta ${provider.maxInputChars.toLocaleString('es-AR')}. ` +
-        (otro
-          ? `Con ${otro.label} entra: cambiá el modelo y volvé a mandarlo.`
-          : 'Mandalo en dos partes: primero el contexto, después el pedido.'),
+      `Tu mensaje tiene ${message.length.toLocaleString('es-AR')} caracteres y entran hasta ` +
+        `${provider.maxInputChars.toLocaleString('es-AR')} por pedido. ` +
+        'Mandalo en dos partes: primero el contexto, después el pedido.',
       413,
-      otro ? { fallbackModel: otro.id, fallbackLabel: otro.label } : {},
     );
   }
 
@@ -850,19 +832,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (provider.userTokenLimit > 0) {
     const usados = await consumedTokens(user.id, provider.id, provider.userTokenWindowHours);
     if (usados >= provider.userTokenLimit) {
-      const otro = await motorConCapacidad(provider, 0);
       return fail(
-        `Alcanzaste tu tope de ${provider.userTokenLimit.toLocaleString('es-AR')} tokens en ${provider.label}` +
+        'Alcanzaste tu tope de uso de la IA' +
           // Con ventana el tope se repone solo, así que decirlo cambia por
           // completo el mensaje: no es "andá a pedir permiso", es "esperá".
           (provider.userTokenWindowHours > 0
-            ? ` (se mide sobre las últimas ${provider.userTokenWindowHours} horas y se va reponiendo solo). `
-            : '. ') +
-          (otro
-            ? `Podés seguir ahora mismo cambiando el modelo a ${otro.label}.`
-            : provider.userTokenWindowHours > 0
-              ? 'Probá de nuevo más tarde, o pedile más cupo a la administración.'
-              : 'Pedile más cupo a la administración.'),
+            ? ` (se mide sobre las últimas ${provider.userTokenWindowHours} horas y se va reponiendo solo). ` +
+              'Probá de nuevo más tarde, o pedile más cupo a la administración.'
+            : '. Pedile más cupo a la administración.'),
         429,
       );
     }
@@ -1191,7 +1168,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
             reiniciarCodeDelta();
             send({
               type: 'notice',
-              message: `${usado.label} está saturado. Reintentando (${intento} de ${intentos})…`,
+              message: `Kodu está con mucha demanda. Reintentando (${intento} de ${intentos})…`,
             });
           },
         });
@@ -1223,7 +1200,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
               reiniciarCodeDelta();
               send({
                 type: 'notice',
-                message: `${motores[indice - 1]!.label} no respondió después de varios intentos. Sigo con ${motor.label}.`,
+                message: 'Está tardando más de lo normal. Sigo intentando…',
               });
             }
 
@@ -1293,7 +1270,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
         desregistrarTurno();
         clearTimeout(turnoTimeoutId);
         console.error(`[chat/stream] fallaron todos los motores a los ${transcurrido()}:`, (error as Error).message);
-        const detalle = (error as Error).message;
+        // El detalle técnico ya quedó en el log de arriba; el docente ve
+        // un mensaje sin motores ni errores crudos del proveedor.
+        const detalle = mensajeDeFallaParaDocente(error);
 
         // T4: el docente tocó "Detener" antes de que ni siquiera un motor
         // contestara — `/api/chat/cancel` ya dejó constancia en el hilo
@@ -1670,7 +1649,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         }
       } catch (error) {
         console.error('[chat/stream]', error);
-        send({ type: 'error', message: 'Se cortó la conexión con el motor de IA.' });
+        send({ type: 'error', message: MENSAJE_CORTE });
       } finally {
         desregistrarTurno();
         clearTimeout(turnoTimeoutId);

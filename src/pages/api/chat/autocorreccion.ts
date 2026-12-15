@@ -1,3 +1,4 @@
+import { MENSAJE_SIN_IA } from '../../../lib/ai/mensajes-docente.ts';
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { prisma } from '../../../lib/db.ts';
@@ -225,7 +226,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     presupuestoPremiumAgotado: async () =>
       presupuestoPremiumAgotado(await gastoDelCicloActual(settings.billingCycleDay), settings.premiumUntilUsd.toNumber()),
   });
-  if (!provider) return fail('No hay ningún motor de IA habilitado.', 503);
+  if (!provider) return fail(MENSAJE_SIN_IA, 503);
 
   if (user.isDemo) {
     const consumidos = await consumoDeLaDemo();
@@ -238,7 +239,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const usados = await consumedTokens(user.id, provider.id, provider.userTokenWindowHours);
     if (usados >= provider.userTokenLimit) {
       return fail(
-        `Alcanzaste tu tope de ${provider.userTokenLimit.toLocaleString('es-AR')} tokens en ${provider.label}.`,
+        'Alcanzaste tu tope de uso de la IA. Probá de nuevo más tarde, o pedile más cupo a la administración.',
         429,
       );
     }

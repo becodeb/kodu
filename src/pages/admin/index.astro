@@ -55,7 +55,7 @@ function hrefConRango(valor: number): string {
   {
     !sinActividadNunca && (
       <div class="mt-8 grid gap-6 lg:grid-cols-3">
-        <div class="kodu-card p-5 lg:col-span-1">
+        <div class="kodu-card min-w-0 p-5 lg:col-span-1">
           <h2 class="font-display text-base font-bold text-ink-900">Quién más consume</h2>
           <p class="mt-0.5 text-xs text-ink-500">Últimos {resumen.kpis.rango} días.</p>
           {resumen.topDocentes.length === 0 ? (
@@ -76,7 +76,7 @@ function hrefConRango(valor: number): string {
           )}
         </div>
 
-        <div class="kodu-card p-5 lg:col-span-1">
+        <div class="kodu-card min-w-0 p-5 lg:col-span-1">
           <h2 class="font-display text-base font-bold text-ink-900">En qué motor se fue</h2>
           <p class="mt-0.5 text-xs text-ink-500">Últimos {resumen.kpis.rango} días{resumen.porMotor.hayMas ? ' · los 6 con más tokens' : ''}.</p>
           {resumen.porMotor.top.length === 0 ? (
@@ -111,7 +111,7 @@ function hrefConRango(valor: number): string {
           )}
         </div>
 
-        <div class="kodu-card p-5 lg:col-span-1">
+        <div class="kodu-card min-w-0 p-5 lg:col-span-1">
           <h2 class="font-display text-base font-bold text-ink-900">Últimos recursos</h2>
           <p class="mt-0.5 text-xs text-ink-500">Los 6 más nuevos.</p>
           {resumen.recursosRecientes.length === 0 ? (

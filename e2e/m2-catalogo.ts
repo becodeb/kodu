@@ -122,12 +122,15 @@ async function main(): Promise<void> {
     const banner = page.locator('[role="alert"] p');
     await banner.waitFor({ timeout: 20_000 });
     const mensajeError = (await banner.textContent()) ?? '';
+    // Dic 2026: el docente no ve motores, así que el error tampoco los
+    // nombra ni muestra el detalle técnico (eso queda en el log).
     assert.match(
       mensajeError,
-      /no tiene configurada la clave|Ningún motor/i,
-      `el error debería explicar la falta de clave, fue: "${mensajeError}"`,
+      /La IA no respondió\. Probá de nuevo/,
+      `el error debería ser el mensaje para el docente, fue: "${mensajeError}"`,
     );
-    console.log('✔ sin ninguna clave cargada, el turno falla de forma prolija (no un cuelgue)');
+    assert.doesNotMatch(mensajeError, /MiniMax|DeepSeek|clave|motor/i, 'el error no debería nombrar motores ni claves');
+    console.log('✔ sin ninguna clave cargada, el turno falla de forma prolija, sin nombrar motores ni claves');
 
     const hilo = await prisma.chatThread.findFirstOrThrow({
       where: { projectId: project.id },
@@ -138,7 +141,8 @@ async function main(): Promise<void> {
       orderBy: { createdAt: 'desc' },
     });
     assert.ok(ultimoMensaje, 'el turno fallido igual tiene que quedar registrado en el hilo');
-    assert.match(ultimoMensaje!.content, /No pude completar el pedido/);
+    assert.match(ultimoMensaje!.content, /No pude completar el pedido\. La IA no respondió/);
+    assert.doesNotMatch(ultimoMensaje!.content, /MiniMax|DeepSeek|clave/i, 'el hilo tampoco debería nombrar motores');
     console.log('✔ el turno fallido queda persistido en el hilo (no se pierde silenciosamente)');
 
     const consumoRegistrado = await prisma.tokenUsage.count({ where: { userId: (await prisma.user.findUniqueOrThrow({ where: { email: DOCENTE_EMAIL }, select: { id: true } })).id } });

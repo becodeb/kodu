@@ -30,8 +30,6 @@ interface ChatPanelProps {
   canRetry: boolean;
   onRetry: () => void;
   /** Nombre del otro proveedor cuando el elegido falló y se puede redirigir. */
-  fallbackLabel: string | null;
-  onUseFallback: () => void;
   /** Llega cuando la demo agota su tope (M7): un link real a /register. */
   registerUrl: string | null;
   /** El `id` del `AiModel` vigente. */
@@ -466,15 +464,6 @@ export default function ChatPanel(props: ChatPanelProps) {
                   className="rounded-lg border border-red-200 bg-superficie px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
                 >
                   Reintentar
-                </button>
-              )}
-              {props.fallbackLabel && (
-                <button
-                  type="button"
-                  onClick={props.onUseFallback}
-                  className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700"
-                >
-                  Probar con {props.fallbackLabel}
                 </button>
               )}
               {props.registerUrl && (

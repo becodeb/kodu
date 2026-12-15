@@ -1,3 +1,4 @@
+import { MENSAJE_SIN_IA } from '../../../../lib/ai/mensajes-docente.ts';
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { prisma } from '../../../../lib/db.ts';
@@ -89,7 +90,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
   // "La misma IA": el motor predeterminado del catálogo, con su cadena de
   // respaldo. El Taller no tiene selector de motor.
   const motor = await motorPorDefecto();
-  if (!motor) return fail('No hay ningún motor de IA habilitado. Avisale a un administrador.', 503);
+  if (!motor) return fail(MENSAJE_SIN_IA, 503);
 
   const topes = await chequearTopes(user, motor);
   if (topes) return topes;
