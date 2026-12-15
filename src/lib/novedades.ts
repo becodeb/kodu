@@ -79,6 +79,13 @@ export const entregas: Entrega[] = [
           'Si la captura de la portada no se puede tomar, el aviso aparece enseguida en lugar de después de 8 segundos de espera.',
         categoria: 'editor',
       },
+      {
+        id: 'sin-aviso-motor',
+        titulo: 'Menos avisos que confunden en el editor',
+        descripcion:
+          'Ya no aparece el aviso "Cambiamos el motor de este proyecto…", que hablaba de algo que el docente no elige ni ve. Si Kodu necesita cambiar de motor, lo hace en silencio.',
+        categoria: 'editor',
+      },
     ],
   },
   {
