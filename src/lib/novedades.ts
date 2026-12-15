@@ -54,6 +54,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'freno-login',
+    fecha: '2026-12-15',
+    titulo: 'Nadie puede probar contraseñas sin parar',
+    resumen: 'Después de muchos intentos fallidos con el mismo email, el ingreso se frena unos minutos.',
+    pr: 63,
+    novedades: [
+      {
+        id: 'demasiados-intentos',
+        titulo: 'Un freno contra quien adivina contraseñas',
+        descripcion:
+          'Hasta ahora se podía probar contraseñas para una cuenta todas las veces que se quisiera. Ahora, después de 8 intentos fallidos con el mismo email en 15 minutos, Kodu deja de aceptar contraseñas para ese email por un rato y dice cuánto falta, con la salida de recuperar la contraseña a mano.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-15/freno-login',
+          ...CAPTURA,
+          alt: 'Ingresar: antes, tras muchos intentos seguía diciendo "Email o contraseña incorrectos"; ahora dice "Hubo demasiados intentos con este email. Probá de nuevo en 15 minutos o recuperá tu contraseña."',
+        },
+        detalles: ['Entrar bien pone la cuenta de intentos en cero.'],
+      },
+    ],
+  },
+  {
     id: 'cerrar-sesiones',
     fecha: '2026-12-15',
     titulo: 'Cerrá tu sesión en la compu de la escuela',
