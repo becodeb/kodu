@@ -1,4 +1,5 @@
 ---
+import { formatearCreditos } from '../lib/format/creditos.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { prisma } from '../lib/db.ts';
 import { creditosAproximados, COSTO_REFERENCIA_RECURSO_NUEVO_USD, COSTO_REFERENCIA_AJUSTE_USD } from '../lib/billing/creditos.ts';
@@ -271,8 +272,8 @@ const faqs = [
             <h3 class="font-display text-lg text-ink-900">Gratis</h3>
             <p class="mt-4 font-display text-3xl text-ink-900">$0</p>
             <ul class="mt-4 flex-1 space-y-1.5 text-sm text-ink-700">
-              <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {free.welcomeCredits} créditos de bienvenida</li>
-              <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {free.monthlyCredits} créditos por mes</li>
+              <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(free.welcomeCredits)} créditos de bienvenida</li>
+              <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(free.monthlyCredits)} créditos por mes</li>
             </ul>
             <a href="/register" class="kodu-btn kodu-btn-ghost mt-5 w-full">Empezá gratis</a>
           </div>
@@ -294,7 +295,7 @@ const faqs = [
             )}
             <ul class="mt-4 flex-1 space-y-1.5 text-sm text-ink-700">
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Todo lo de Gratis, más…</li>
-              <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {individual.monthlyCredits} créditos por mes</li>
+              <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(individual.monthlyCredits)} créditos por mes</li>
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Factura C</li>
             </ul>
             <a href="/app/plan" class="kodu-btn kodu-btn-primary mt-5 w-full">Pasate a Individual</a>
@@ -330,7 +331,7 @@ const faqs = [
                 <td class="py-2 pr-3 text-ink-900">Gratis</td>
                 <td class="py-2 px-3 text-ink-700">Docente individual</td>
                 <td class="py-2 px-3 text-right tabular-nums text-ink-700">1</td>
-                <td class="py-2 px-3 text-right tabular-nums text-ink-700">{free.monthlyCredits}</td>
+                <td class="py-2 px-3 text-right tabular-nums text-ink-700">{formatearCreditos(free.monthlyCredits)}</td>
                 <td class="py-2 pl-3 text-right text-ink-700">—</td>
               </tr>
             )}
@@ -339,7 +340,7 @@ const faqs = [
                 <td class="py-2 pr-3 text-ink-900">Individual</td>
                 <td class="py-2 px-3 text-ink-700">Docente individual</td>
                 <td class="py-2 px-3 text-right tabular-nums text-ink-700">1</td>
-                <td class="py-2 px-3 text-right tabular-nums text-ink-700">{individual.monthlyCredits}</td>
+                <td class="py-2 px-3 text-right tabular-nums text-ink-700">{formatearCreditos(individual.monthlyCredits)}</td>
                 <td class="py-2 pl-3 text-right text-ink-700">Factura C</td>
               </tr>
             )}
