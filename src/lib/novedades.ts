@@ -52,6 +52,26 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'copiar-sin-sesion',
+    fecha: '2026-12-15',
+    titulo: 'Duplicar desde la galería, aunque no hayas entrado',
+    resumen: 'Si tocás "Duplicar" sin haber iniciado sesión, Kodu te pide entrar y después termina la copia solo.',
+    pr: 29,
+    novedades: [
+      {
+        id: 'copia-despues-del-login',
+        titulo: 'La copia te espera del otro lado del login',
+        descripcion:
+          'Antes, un docente que veía un recurso en la galería y tocaba "Duplicar" sin haber entrado iba al login y después volvía a la galería, sin la copia y teniendo que buscar el recurso otra vez. Ahora, al entrar (con correo o con Google), la copia se hace sola y se abre en el editor.',
+        categoria: 'galeria',
+        detalles: [
+          'Si todavía no tenés cuenta, el link "Registrate" del login también recuerda qué recurso querías copiar.',
+          'Volver atrás desde el editor no hace una segunda copia.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'copia-propia',
     fecha: '2026-12-15',
     titulo: 'Copiá tus propios recursos',

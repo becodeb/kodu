@@ -63,7 +63,7 @@ const googleActivo = isGoogleEnabled();
 
       <p class="mt-6 text-center text-sm text-ink-500">
         ¿No tenés cuenta?{' '}
-        <a href="/register" class="font-medium text-brand-600 hover:underline">Registrate</a>
+        <a href={safeNext ? `/register?next=${encodeURIComponent(safeNext)}` : '/register'} class="font-medium text-brand-600 hover:underline">Registrate</a>
       </p>
 
       {/*
