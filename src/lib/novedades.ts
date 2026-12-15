@@ -54,6 +54,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'titulo-pestana',
+    fecha: '2026-12-15',
+    titulo: 'La pestaña te avisa cuando la IA termina',
+    resumen: 'Mientras esperás en otra pestaña, la del editor dice "Generando…" y después "✓ Listo".',
+    pr: 64,
+    novedades: [
+      {
+        id: 'pestana-generando',
+        titulo: '"Generando…" y "✓ Listo" en el título de la pestaña',
+        descripcion:
+          'Un pedido a la IA puede tardar un rato, y es normal irse a otra pestaña mientras tanto. Ahora la pestaña del editor dice "Generando…" mientras trabaja y "✓ Listo" (o "Hubo un problema") cuando termina, hasta que volvés a mirarla.',
+        categoria: 'editor',
+        detalles: ['La pestaña también se actualiza cuando le cambiás el título al recurso; antes quedaba el que tenía al abrirlo.'],
+      },
+    ],
+  },
+  {
     id: 'freno-login',
     fecha: '2026-12-15',
     titulo: 'Nadie puede probar contraseñas sin parar',
