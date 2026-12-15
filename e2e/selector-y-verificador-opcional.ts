@@ -24,8 +24,8 @@ import type { BrowserContext, Page, Request } from 'playwright';
  *      DOM, y un proyecto cuyo motor anterior se apagó (repunteo real, no
  *      "nunca tuvo motor") NO muestra el aviso de repunteo — el aviso se
  *      refiere a un control que el docente no puede ver.
- *  b — con DOS motores elegibles: el selector vuelve a mostrarse, exactamente
- *      como antes de T6.
+ *  b — con DOS motores elegibles: el selector tampoco aparece (desde nov
+ *      2026 el docente no elige motor), sólo el interruptor de "Modo rápido".
  *  c — sin ningún motor `isVerifier`: tras un turno de generación real (mock
  *      generador), CERO pedidos del navegador a `/api/chat/verificar`, cero
  *      pedidos a `/v1/responses`, ningún texto del panel del verificador, y
@@ -323,25 +323,23 @@ async function main(): Promise<void> {
     console.log('✔ escena A (2/2): repunteo real (motor apagado → default) SIN aviso, porque el selector está oculto');
 
     // ───────────────────────────────────────────────────────────
-    // Escena B — dos motores elegibles: el selector vuelve a mostrarse,
-    // exactamente como antes de T6.
+    // Escena B — dos motores elegibles: desde nov 2026 (236c337) el docente
+    // ya no elige motor, así que el selector tampoco aparece; en su lugar
+    // está el interruptor de "Modo rápido".
     // ───────────────────────────────────────────────────────────
     await fijarSelectableByTeacher(adminPage, modelGeneradorId, true);
 
     await docentePage.reload({ waitUntil: 'domcontentloaded' });
     await docentePage.getByPlaceholder('Preguntale a Kodu…').waitFor();
 
-    const disparadorSelector = docentePage.locator('#selector-motor');
-    await disparadorSelector.waitFor();
-    console.log('✔ escena B (1/2): con dos motores elegibles, #selector-motor vuelve a existir');
-
-    await disparadorSelector.click();
-    const listbox = docentePage.locator('ul[role="listbox"]');
-    await listbox.waitFor();
-    assert.equal(await docentePage.locator('li[role="option"]').count(), 2, 'con dos motores elegibles, el listbox tiene 2 opciones');
-    await docentePage.keyboard.press('Escape');
-    await listbox.waitFor({ state: 'hidden' });
-    console.log('✔ escena B (2/2): el listbox lista exactamente los 2 motores elegibles');
+    const modoRapido = docentePage.getByRole('switch', { name: /Modo rápido/ });
+    await modoRapido.waitFor();
+    assert.equal(
+      await docentePage.locator('#selector-motor').count(),
+      0,
+      'con dos motores elegibles el selector tampoco existe: el docente ya no elige motor',
+    );
+    console.log('✔ escena B: con dos motores elegibles no hay selector de motor, sólo el interruptor de "Modo rápido"');
 
     // ───────────────────────────────────────────────────────────
     // Escena C — sin ningún motor verificador: tras un turno de generación

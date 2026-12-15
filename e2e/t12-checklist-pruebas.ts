@@ -496,28 +496,30 @@ async function main(): Promise<void> {
     console.log('✔ escena C: recurso sin __koduPruebas → "0 de 3", los 3 ítems "sin prueba automática", sin aviso');
 
     // ───────────────────────────────────────────────────────────
-    // Escena D — sigue fallando después de las 2 rondas: exactamente 2
-    // correcciones, el ítem queda "falla" con su detalle, aviso discreto.
+    // Escena D — sigue fallando después de corregir: cuando lo ÚNICO que
+    // falla son las pruebas del propio checklist (sin errores de ejecución),
+    // Workspace corta en UNA ronda (`soloPruebasFallan` en
+    // useVerificador.ts: una segunda casi nunca ayuda). El ítem queda
+    // "falla" con su detalle y se ve el aviso discreto.
     // ───────────────────────────────────────────────────────────
     const proyectoD = await crearProyecto(docentePage, 'T12 — checklist sigue fallando', modelId);
     mock.llamadas.length = 0;
     mock.programarRespuestaCondicional(matchChecklist, { texto: textoChecklistPlano(ITEMS_T12), llamarHerramienta: false, finishReason: 'stop' });
     mock.programarRespuesta({ texto: '', html: htmlConPruebas('d1', { c2Bug: true }), chunkDelayMs: 5, chunkBytes: 20_000 });
     mock.programarRespuestaCondicional(matchCorreccion, { texto: '', html: htmlConPruebas('d2', { c2Bug: true }), chunkDelayMs: 5, chunkBytes: 20_000 });
-    mock.programarRespuestaCondicional(matchCorreccion, { texto: '', html: htmlConPruebas('d3', { c2Bug: true }), chunkDelayMs: 5, chunkBytes: 20_000 });
 
     await enviarTurnoPorUi(docentePage, proyectoD.id, 'Armame tres desafíos que van a seguir fallando (T12-ESCENA-D)');
 
-    assert.equal(mock.llamadas.length, 4, 'checklist + turno principal + EXACTAMENTE 2 rondas de corrección, nunca una 3ra');
-    await frenteFrame(docentePage).locator('[data-marca="d3"]').waitFor({ state: 'attached', timeout: 10_000 });
+    assert.equal(mock.llamadas.length, 3, 'checklist + turno principal + EXACTAMENTE 1 ronda de corrección, nunca una 2da');
+    await frenteFrame(docentePage).locator('[data-marca="d2"]').waitFor({ state: 'attached', timeout: 10_000 });
     await esperarResumenChecklist(docentePage, '2 de 3');
     await resumenChecklist(docentePage).click();
     await docentePage.locator('li', { hasText: DETALLE_FALLA_C2 }).waitFor({ timeout: 5_000 });
     assert.ok(
       (await docentePage.locator('text=Probamos el recurso y algo puede no funcionar bien.').count()) > 0,
-      'tiene que verse el aviso discreto después de agotar las 2 rondas',
+      'tiene que verse el aviso discreto después de agotar la ronda de corrección',
     );
-    console.log('✔ escena D: 2 correcciones exactas, "2 de 3" con el detalle de c2, aviso discreto visible');
+    console.log('✔ escena D: 1 corrección exacta, "2 de 3" con el detalle de c2, aviso discreto visible');
 
     // ───────────────────────────────────────────────────────────
     // Escena E (T22, round 5 de `arnes-robustez`) — el mock en modo "ansioso
