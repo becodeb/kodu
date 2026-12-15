@@ -52,6 +52,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'portadas-provisorias',
+    fecha: '2026-12-15',
+    titulo: 'Tapas para los recursos sin portada',
+    resumen: 'La galería y Mis recursos ya no se llenan de cajas grises.',
+    pr: 7,
+    novedades: [
+      {
+        id: 'tapa-provisoria',
+        titulo: 'Una tapa con el título y el color de la materia',
+        descripcion:
+          'Los recursos que todavía no tienen captura mostraban un recuadro gris que decía "Sin captura". Ahora muestran una tapa provisoria con el título del recurso, la materia y un color propio de cada materia, así se reconocen de un vistazo. Cuando el recurso tiene portada, se sigue viendo la captura de siempre.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/portadas-provisorias',
+          ...CAPTURA,
+          alt: 'La sección "De la comunidad" de la galería: antes, cuatro recuadros grises con el texto "Sin captura"; ahora, cuatro tapas de colores con la materia y el título de cada recurso.',
+        },
+        detalles: ['Si el recurso no tiene materia, el color sale del título y es siempre el mismo para ese recurso.'],
+      },
+    ],
+  },
+  {
     id: 'editor-por-dentro',
     fecha: '2026-12-15',
     titulo: 'El chat del editor, más ordenado por dentro',

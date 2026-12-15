@@ -212,7 +212,14 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
                 rel="noopener noreferrer"
                 class="flex flex-1 flex-col after:absolute after:inset-0"
               >
-                <VistaPrevia src={project.screenshotUrl} alt={`Vista previa de ${project.title}`} chico vacio="Sin captura" />
+                <VistaPrevia
+                  src={project.screenshotUrl}
+                  alt={`Vista previa de ${project.title}`}
+                  chico
+                  vacio="Sin captura"
+                  titulo={project.title}
+                  materia={project.subject}
+                />
                 {(project.subject || project.level) && (
                   <span class="block px-4 pt-3.5 text-[13px] font-semibold text-brand-600">
                     {etiquetaClasificacion(project.subject, project.level)}
