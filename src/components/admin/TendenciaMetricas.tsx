@@ -148,7 +148,9 @@ export default function TendenciaMetricas({ puntos }: Props) {
            `GraficoBarras`, de 2 columnas más angostas, no llegan a cruzar el
            umbral, por eso el bug no se veía ahí). */
       }
-      <table className="sr-only" style={{ tableLayout: 'fixed' }}>
+      {/* La tabla va adentro de un div sr-only: a una <table> no le aplica el ancho de 1px y desbordaba la página en el celular. */}
+      <div className="sr-only">
+      <table style={{ tableLayout: 'fixed' }}>
         <caption>Costo total y docentes activos, por mes</caption>
         <thead>
           <tr>
@@ -167,6 +169,7 @@ export default function TendenciaMetricas({ puntos }: Props) {
           ))}
         </tbody>
       </table>
+      </div>
     </figure>
   );
 }

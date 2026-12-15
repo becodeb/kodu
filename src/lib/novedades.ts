@@ -52,6 +52,39 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'errores-claros',
+    fecha: '2026-12-15',
+    titulo: 'Errores del chat que se entienden',
+    resumen: 'Cuando la IA no puede contestar, Kodu lo dice en criollo y sin nombres técnicos.',
+    pr: 5,
+    novedades: [
+      {
+        id: 'errores-chat',
+        titulo: 'Sin nombres de motores ni errores técnicos en el chat',
+        descripcion:
+          'Si la IA no respondía, el chat mostraba cosas como "El servidor no tiene configurada la clave de MiniMax M3" o el error crudo del proveedor. Ahora dice qué pasó y qué hacer: probar de nuevo en unos minutos o avisar a la administración. El detalle técnico queda en los registros del administrador.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/errores-chat',
+          ...CAPTURA,
+          alt: 'El chat del editor después de un pedido que falló: antes decía que el servidor no tenía la clave de MiniMax M3; ahora dice que la IA no respondió y que se pruebe de nuevo en unos minutos.',
+        },
+        detalles: [
+          'Los avisos mientras espera ("Kodu está con mucha demanda. Reintentando…") tampoco nombran motores.',
+          'Los mensajes de pedido demasiado largo y de tope de uso ya no piden "cambiar el modelo", algo que el docente no puede hacer.',
+          'Se sacó el botón "Probar con…" otro motor, que ya no hacía nada.',
+        ],
+      },
+      {
+        id: 'admin-celular',
+        titulo: 'El panel de administración ya no se corre de costado en el celular',
+        descripcion:
+          'Una tabla invisible, pensada para lectores de pantalla, hacía que el inicio del panel de administración se pudiera arrastrar de costado en pantallas chicas.',
+        categoria: 'accesibilidad',
+      },
+    ],
+  },
+  {
     id: 'publicar-y-confeti',
     fecha: '2026-12-15',
     titulo: 'Publicar sin trabas y confeti en cualquier red',

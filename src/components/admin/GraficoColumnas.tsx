@@ -79,7 +79,9 @@ export default function GraficoColumnas({ porDia, subtitulo }: Props) {
           </text>
         </svg>
         <figcaption className="mt-1 text-xs text-ink-500">{subtitulo}</figcaption>
-        <table className="sr-only">
+        {/* La tabla va adentro de un div sr-only: a una <table> no le aplica el ancho de 1px y desbordaba la página en el celular. */}
+        <div className="sr-only">
+        <table>
           <caption>Consumo de los últimos 30 días, por día</caption>
           <thead>
             <tr>
@@ -94,6 +96,7 @@ export default function GraficoColumnas({ porDia, subtitulo }: Props) {
             </tr>
           </tbody>
         </table>
+        </div>
       </figure>
     );
   }
@@ -150,7 +153,9 @@ export default function GraficoColumnas({ porDia, subtitulo }: Props) {
         </text>
       </svg>
       <figcaption className="mt-1 text-xs text-ink-500">{subtitulo}</figcaption>
-      <table className="sr-only">
+      {/* La tabla va adentro de un div sr-only: a una <table> no le aplica el ancho de 1px y desbordaba la página en el celular. */}
+      <div className="sr-only">
+      <table>
         <caption>Consumo de los últimos 30 días, por día</caption>
         <thead>
           <tr>
@@ -167,6 +172,7 @@ export default function GraficoColumnas({ porDia, subtitulo }: Props) {
           ))}
         </tbody>
       </table>
+      </div>
     </figure>
   );
 }

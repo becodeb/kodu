@@ -286,7 +286,6 @@ export default function Workspace(props: WorkspaceProps) {
   const [failedMessage, setFailedMessage] = useState<string | null>(null);
 
   /** Otro motor sugerido cuando el elegido falló. */
-  const [fallback, setFallback] = useState<{ model: string; label: string } | null>(null);
   /** Llega cuando la demo agota su tope (M7): un link real, no sólo texto. */
   const [registerUrl, setRegisterUrl] = useState<string | null>(null);
 
@@ -492,7 +491,6 @@ export default function Workspace(props: WorkspaceProps) {
   async function handleSend(message: string, isRetry = false, adjuntosForzados?: string[]) {
     setError(null);
     setFailedMessage(null);
-    setFallback(null);
     setRegisterUrl(null);
     // T12: un turno nuevo empieza de cero — el aviso de la autoprueba, si
     // había quedado uno del turno anterior, ya no aplica al recurso que
@@ -655,9 +653,6 @@ export default function Workspace(props: WorkspaceProps) {
         } else if (event.type === 'error') {
           setError(event.message);
           setFailedMessage(message);
-          if (event.fallbackModel && event.fallbackLabel) {
-            setFallback({ model: event.fallbackModel, label: event.fallbackLabel });
-          }
           if (event.registerUrl) setRegisterUrl(event.registerUrl);
         } else if (event.type === 'done') {
           mensajeIdDelTurno = event.messageId;
@@ -1051,18 +1046,7 @@ export default function Workspace(props: WorkspaceProps) {
         onRetry={() => {
           if (failedMessage) void handleSend(failedMessage, true);
         }}
-        fallbackLabel={fallback && !isStreaming ? fallback.label : null}
         registerUrl={registerUrl && !isStreaming ? registerUrl : null}
-        onUseFallback={() => {
-          if (!fallback || !failedMessage) return;
-          // Se cambia el modelo del proyecto Y se reintenta: si sólo se cambiara
-          // el selector, el docente tendría que volver a mandar el mensaje.
-          setModel(fallback.model);
-          void patchProject({ aiModelId: fallback.model }, true);
-          const pedido = failedMessage;
-          setFallback(null);
-          void handleSend(pedido, true);
-        }}
         model={model}
         rapido={rapido}
         onRapidoChange={cambiarRapido}
@@ -1071,8 +1055,7 @@ export default function Workspace(props: WorkspaceProps) {
           setModel(value);
           // T7 (motor-claude): esto SÍ es el docente tocando el selector —
           // marca `engineChosenByTeacher` para que el modo de generación
-          // activo deje de reencaminar este proyecto. El swap automático de
-          // respaldo (`onUseFallback`, arriba) deliberadamente NO manda esto.
+          // activo deje de reencaminar este proyecto.
           void patchProject({ aiModelId: value, engineChosenByTeacher: true }, true);
         }}
         threads={threads}

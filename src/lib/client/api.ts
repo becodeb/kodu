@@ -110,11 +110,9 @@ export type StreamEvent =
        *  este turno, cuando correspondía una. */
       feedbackPrompt?: 'FUNCIONA' | 'VISUAL';
     }
-  /** `fallbackModel` (el `id` de un `AiModel`) llega cuando el motor elegido
-   *  falló pero otro de la cadena tiene lugar para el pedido.
-   *  `registerUrl` llega cuando la cuenta de demo agotó su tope (M7): nunca
+  /** `registerUrl` llega cuando la cuenta de demo agotó su tope (M7): nunca
    *  un error mudo, siempre con una salida real. */
-  | { type: 'error'; message: string; fallbackModel?: string; fallbackLabel?: string; registerUrl?: string };
+  | { type: 'error'; message: string; registerUrl?: string };
 
 /**
  * Lee el body de una `Response` de streaming como una secuencia de eventos
@@ -192,8 +190,6 @@ export async function* streamChat(payload: {
     // un mensaje genérico que no ayudaba a nadie a entender qué pasó.
     const error = (await response.json().catch(() => null)) as {
       error?: string;
-      fallbackModel?: string;
-      fallbackLabel?: string;
       registerUrl?: string;
     } | null;
     const detalle =
@@ -206,8 +202,6 @@ export async function* streamChat(payload: {
     yield {
       type: 'error',
       message: detalle,
-      fallbackModel: error?.fallbackModel,
-      fallbackLabel: error?.fallbackLabel,
       registerUrl: error?.registerUrl,
     };
     return;
