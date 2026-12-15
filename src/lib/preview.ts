@@ -1,3 +1,4 @@
+import { reescribirScriptsCdn } from './cdn-proxy.ts';
 /**
  * Puente entre el iframe de vista previa y la app.
  *
@@ -31,7 +32,10 @@ export const CAPTURE_REQUEST = '__kodu_capture_request__';
 export const CAPTURE_RESULT = '__kodu_capture_result__';
 export const PREVIEW_READY = '__kodu_preview_ready__';
 
-const HTML_TO_IMAGE_CDN = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js';
+// Por el espejo propio (src/lib/cdn-proxy.ts), igual que los scripts del
+// recurso: esta captura sólo corre dentro de la vista previa del editor,
+// cuyo srcdoc resuelve las rutas contra el origen de Kodu.
+const HTML_TO_IMAGE_CDN = '/cdn/cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js';
 
 /** Ancho al que se normaliza la captura de portada antes de guardarla. */
 const SNAPSHOT_WIDTH = 900;
@@ -263,7 +267,13 @@ export interface OpcionesPreviewDocument {
 }
 
 export function buildPreviewDocument(html: string, opciones?: OpcionesPreviewDocument): string {
-  const conParche = opciones?.conRevisor ? conParcheWebgl(html) : html;
+  // Los scripts de CDN van por el espejo propio (`/cdn/<host>/…`), igual que
+  // en `/p/:slug`: en una red escolar que filtra cdn.tailwindcss.com la
+  // vista previa del editor quedaba sin estilos aunque la página pública se
+  // viera bien. El srcdoc hereda la URL base del editor, así que la ruta
+  // relativa llega a nuestro origen.
+  const espejado = reescribirScriptsCdn(html);
+  const conParche = opciones?.conRevisor ? conParcheWebgl(espejado) : espejado;
   if (conParche.includes('</body>')) {
     return conParche.replace('</body>', `${BRIDGE}</body>`);
   }

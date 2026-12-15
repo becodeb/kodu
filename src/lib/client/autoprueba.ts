@@ -1,3 +1,4 @@
+import { reescribirScriptsCdn } from '../cdn-proxy.ts';
 import type { DiferenciasAutoprueba, ErrorAutoprueba, ResultadoPrueba } from '../ai/autoprueba.ts';
 
 /**
@@ -97,7 +98,11 @@ export function ejecutarAutopruebaEnIframe(
     iframe.style.opacity = '0';
     iframe.style.pointerEvents = 'none';
     iframe.style.zIndex = '-1';
-    iframe.srcdoc = html;
+    // Mismo espejo de CDN que la vista previa (`buildPreviewDocument`): si no,
+    // en una red que filtra cdn.tailwindcss.com la autoprueba veía
+    // "tailwind is not defined", lo tomaba como un error del recurso y
+    // pedía correcciones a la IA que no podían arreglar nada.
+    iframe.srcdoc = reescribirScriptsCdn(html);
 
     let terminado = false;
     let timeoutId: number | null = null;
