@@ -54,6 +54,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'restablecer-entra',
+    fecha: '2026-12-15',
+    titulo: 'Elegís la contraseña nueva y ya estás adentro',
+    resumen: 'Después de restablecer la contraseña con el enlace, Kodu te deja adentro sin pedirte que ingreses de nuevo.',
+    pr: 72,
+    novedades: [
+      {
+        id: 'sin-volver-a-ingresar',
+        titulo: 'Un paso menos al recuperar la cuenta',
+        descripcion:
+          'Antes, después de elegir la contraseña nueva había que ir a Ingresar y escribir el email y la contraseña recién elegida. Ahora el enlace ya prueba que la cuenta es tuya: entrás directo y el botón te lleva a Mis recursos.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-15/restablecer-entra',
+          ...CAPTURA,
+          alt: 'Después de elegir la contraseña nueva: antes decía "Listo, ya tenés una contraseña nueva" con un botón "Ingresar"; ahora dice que ya entraste, que se cerraron las otras sesiones, y el botón es "Ir a Mis recursos".',
+        },
+        detalles: ['Si el ingreso estaba frenado por demasiados intentos, restablecer la contraseña lo libera.'],
+      },
+    ],
+  },
+  {
     id: 'csv-seguro',
     fecha: '2026-12-15',
     titulo: 'Las planillas del panel no ejecutan fórmulas ajenas',
