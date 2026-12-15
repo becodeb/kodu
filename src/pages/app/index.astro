@@ -289,6 +289,14 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
                 Privados · {projects.length - enLaGaleria}
               </button>
             </div>
+            <label class="flex h-10 items-center gap-2 text-sm text-ink-500">
+              <span class="sr-only sm:not-sr-only">Ordenar</span>
+              <select data-orden-recursos class="h-10 rounded-[10px] border border-linea bg-superficie px-2 text-sm text-ink-700 focus:border-brand-500 focus:outline-none" aria-label="Ordenar recursos">
+                <option value="recientes">Últimos editados</option>
+                <option value="visitas">Más visitados</option>
+                <option value="nombre">Nombre (A–Z)</option>
+              </select>
+            </label>
             <label class="flex h-10 min-w-0 flex-[1_1_14rem] items-center gap-2 rounded-[10px] border border-linea bg-superficie px-3 text-ink-500 focus-within:border-brand-500 sm:ml-auto sm:max-w-xs">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
@@ -313,6 +321,9 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
             data-recurso
             data-estado={project.isInGallery ? 'galeria' : 'privado'}
             data-texto={textoBuscable(project.title, project.description)}
+            data-indice={indice}
+            data-visitas={project.visitas}
+            data-titulo={project.title}
             data-es-destacado={indice === 0 ? '' : undefined}
             hidden={indice === 0}
           >
@@ -388,13 +399,28 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
   const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
   const destacado = document.querySelector<HTMLElement>('[data-destacado]');
   const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]');
+  const selectorOrden = document.querySelector<HTMLSelectElement>('[data-orden-recursos]');
 
   if (grilla && buscar) {
     let filtro = 'todos';
+    let orden = 'recientes';
+
+    // Reordena las tarjetas en el DOM (así el orden de tabulación sigue al
+    // visual). "Últimos editados" vuelve al orden en que llegaron.
+    const ordenar = () => {
+      const tarjetas = [...grilla.querySelectorAll<HTMLElement>('[data-recurso]')];
+      const indice = (t: HTMLElement) => Number(t.dataset.indice ?? 0);
+      tarjetas.sort((a, b) => {
+        if (orden === 'visitas') return Number(b.dataset.visitas ?? 0) - Number(a.dataset.visitas ?? 0) || indice(a) - indice(b);
+        if (orden === 'nombre') return (a.dataset.titulo ?? '').localeCompare(b.dataset.titulo ?? '', 'es', { sensitivity: 'base' });
+        return indice(a) - indice(b);
+      });
+      grilla.append(...tarjetas);
+    };
 
     const aplicar = () => {
       const texto = normalizarBusqueda(buscar.value);
-      const activo = texto !== '' || filtro !== 'todos';
+      const activo = texto !== '' || filtro !== 'todos' || orden !== 'recientes';
       let visibles = 0;
 
       for (const tarjeta of grilla.querySelectorAll<HTMLElement>('[data-recurso]')) {
@@ -411,6 +437,11 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
     };
 
     buscar.addEventListener('input', aplicar);
+    selectorOrden?.addEventListener('change', () => {
+      orden = selectorOrden.value;
+      ordenar();
+      aplicar();
+    });
     for (const boton of botones) {
       boton.addEventListener('click', () => {
         filtro = boton.dataset.filtro ?? 'todos';
