@@ -52,6 +52,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'galeria-ver-mas',
+    fecha: '2026-12-15',
+    titulo: 'La galería ya no tiene techo',
+    resumen: 'La galería muestra los recursos de a tandas con "Ver más", y la búsqueda encuentra todos, no sólo los primeros 60.',
+    pr: 32,
+    novedades: [
+      {
+        id: 'ver-mas-recursos',
+        titulo: '"Ver más recursos" en la galería',
+        descripcion:
+          'La galería mostraba sólo los 60 recursos más votados: el resto no aparecía ni buscándolo por nombre. Ahora entran todos, se ven de a 24 con un botón "Ver más recursos" que avisa cuántos quedan, y la búsqueda y los filtros revisan la galería entera.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/galeria-ver-mas',
+          ...CAPTURA,
+          alt: 'El final de la galería: antes la lista seguía de largo; ahora, después de 24 recursos, aparece el botón "Ver más recursos · quedan 8".',
+        },
+        detalles: [
+          'Las portadas de las tandas siguientes no se descargan hasta que las pedís.',
+          'Con teclado, "Ver más" lleva directo al primer recurso nuevo.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'icono-link-publico',
     fecha: '2026-12-15',
     titulo: 'El ícono de Kodu en los links compartidos',
