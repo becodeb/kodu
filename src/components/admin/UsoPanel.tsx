@@ -88,7 +88,7 @@ export default function UsoPanel({ initial }: Props) {
             </label>
             <input id="uso-hasta" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className="kodu-input" />
           </div>
-          <button type="button" className="kodu-btn-secondary text-sm" disabled={cargando} onClick={() => void aplicarRango()}>
+          <button type="button" className="kodu-btn-ghost text-sm" disabled={cargando} onClick={() => void aplicarRango()}>
             {cargando ? 'Cargando…' : 'Ver'}
           </button>
         </div>
@@ -101,10 +101,10 @@ export default function UsoPanel({ initial }: Props) {
       )}
 
       <div className="flex flex-wrap gap-3">
-        <a href={`/api/admin/uso.json?${queryString}`} className="kodu-btn-secondary text-sm">
+        <a href={`/api/admin/uso.json?${queryString}`} className="kodu-btn-ghost text-sm">
           Descargar JSON
         </a>
-        <a href={`/api/admin/uso.csv?${queryString}`} className="kodu-btn-secondary text-sm">
+        <a href={`/api/admin/uso.csv?${queryString}`} className="kodu-btn-ghost text-sm">
           Descargar CSV
         </a>
       </div>
@@ -115,7 +115,7 @@ export default function UsoPanel({ initial }: Props) {
         <div className={`kodu-card space-y-2 p-4 text-sm ${sobraCredito ? 'border-red-300 bg-red-50 text-red-800' : ''}`}>
           <p>
             Gastado este ciclo: <strong>{usd(credito.gastoCicloUsd)}</strong> de {usd(credito.monthlyCreditUsd)} · tope premium:{' '}
-            {usd(credito.premiumUntilUsd)} · modo efectivo: <strong>{credito.modoEfectivo}</strong> · proyección al cierre:{' '}
+            {usd(credito.premiumUntilUsd)} · modo efectivo: <strong>{credito.modoEfectivoEtiqueta}</strong> · proyección al cierre:{' '}
             {usd(credito.proyeccionCierreUsd)}
           </p>
           <p className="text-xs text-ink-500">
@@ -222,7 +222,7 @@ function TablaPorClave({ titulo, filas }: { titulo: string; filas: FilaUsoPorCla
         {filas.length === 0 ? (
           <p className="text-sm text-ink-500">Sin turnos en este rango.</p>
         ) : (
-          <table className="w-full min-w-[920px] text-left text-sm">
+          <table className="w-full min-w-[920px] text-left text-sm [&_td]:whitespace-nowrap">
             <thead>
               <tr className="border-b border-linea text-xs text-ink-500">
                 <th className="py-1.5 pr-3 font-medium">{titulo === 'Por modo' ? 'Modo' : 'Modelo'}</th>
