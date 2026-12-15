@@ -127,6 +127,8 @@
   @apply w-full rounded-lg border border-linea bg-superficie px-3 py-2 text-sm text-ink-900;
   @apply placeholder:text-ink-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
   @apply disabled:cursor-not-allowed disabled:bg-sutil;
+  /* Campo con error (aria-invalid): borde rojo, también al enfocarlo. */
+  @apply aria-invalid:border-red-500 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-100;
 }
 
 @utility kodu-label {
