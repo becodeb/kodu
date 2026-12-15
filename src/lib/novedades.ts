@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'panel-institucion',
+    fecha: '2026-12-15',
+    titulo: 'El panel de la institución, en palabras claras',
+    resumen: '"Mi organización" explica mejor cómo se suman los docentes, y desde el plan se vuelve con un clic.',
+    pr: 37,
+    novedades: [
+      {
+        id: 'emails-autorizados',
+        titulo: '"Emails autorizados" y "Cómo se suman los docentes"',
+        descripcion:
+          'En "Mi organización", la sección "Acceso" ahora se llama "Cómo se suman los docentes", y "Lista blanca" pasó a ser "Emails autorizados", con una explicación más directa. Son las mismas opciones de siempre (emails, enlaces de invitación y dominios), contadas como lo diría cualquiera en la escuela.',
+        categoria: 'instituciones',
+        comparacion: {
+          base: '/novedades/2026-12-15/panel-institucion',
+          ...CAPTURA,
+          alt: 'Mi organización: antes la sección decía "Acceso" y "Lista blanca"; ahora dice "Cómo se suman los docentes" y "Emails autorizados".',
+        },
+        detalles: ['"Plan y facturación" tiene arriba un enlace para volver a "Mi organización".'],
+      },
+    ],
+  },
+  {
     id: 'datos-fiscales',
     fecha: '2026-12-15',
     titulo: 'Corregir los datos de facturación sin volver a pagar',

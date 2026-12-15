@@ -464,8 +464,8 @@ export default function OrganizacionDetalle(props: Props) {
 
       {org.kind === 'CAMPUS' && (
         <section className="kodu-card p-4">
-          <h2 className="text-sm font-semibold text-ink-900">Lista blanca</h2>
-          <p className="mt-1 text-xs text-ink-500">Une a un email puntual aunque su dominio no esté autorizado.</p>
+          <h2 className="text-sm font-semibold text-ink-900">Emails autorizados</h2>
+          <p className="mt-1 text-xs text-ink-500">Sumá a un docente por su email, aunque su dominio no esté autorizado.</p>
 
           {org.listaBlanca.length > 0 && (
             <ul className="mt-3 divide-y divide-linea">

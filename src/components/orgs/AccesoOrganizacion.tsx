@@ -132,8 +132,8 @@ export default function AccesoOrganizacion(props: Props) {
       )}
 
       <section className="kodu-card p-4">
-        <h3 className="text-sm font-semibold text-ink-900">Lista blanca</h3>
-        <p className="mt-1 text-xs text-ink-500">Une a un email puntual aunque su dominio no esté autorizado.</p>
+        <h3 className="text-sm font-semibold text-ink-900">Emails autorizados</h3>
+        <p className="mt-1 text-xs text-ink-500">Sumá a un docente por su email, aunque su dominio no esté autorizado.</p>
 
         {listaBlanca.length > 0 && (
           <ul className="mt-3 divide-y divide-linea">
