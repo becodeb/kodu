@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../../lib/client/api.ts';
 
+/** El navegador corta los `fetch` con `keepalive` de más de 64 KB; dejamos margen. */
+const TOPE_KEEPALIVE_BYTES = 60 * 1024;
+
 /**
  * Guardado del proyecto en el editor, sacado de `Workspace.tsx` para que el
  * componente no cargue también con la mecánica del debounce.
@@ -91,26 +94,53 @@ export function useGuardadoProyecto(projectId: string, onError: (mensaje: string
   /**
    * Si el docente cierra la pestaña o navega dentro de la ventana del debounce,
    * el cambio se perdía. `keepalive` deja que el request sobreviva a la
-   * navegación (tope de 64 KB de body, alcanza de sobra para título y
-   * descripción; el código, si es grande, ya se guardó en el ciclo normal).
+   * navegación, pero el navegador le pone un tope de 64 KB al body, y la
+   * mayoría de los recursos lo pasa (la mediana ronda los 70 KB).
+   *
+   * Por eso hay dos caminos:
+   * - Lo pendiente entra en el tope: sale con `keepalive` en `pagehide`, sin
+   *   preguntar nada.
+   * - No entra: en `beforeunload` se arranca el guardado normal y se pide el
+   *   aviso del navegador ("¿Salir del sitio? Es posible que no se guarden los
+   *   cambios"). Si el docente se queda, el guardado termina; sólo aparece si
+   *   salió menos de un segundo después de tipear en el código.
    */
   useEffect(() => {
-    function flushOnExit() {
+    function cuerpoPendiente(): string | null {
       const payload = pendingSave.current;
-      if (!payload) return;
+      return payload ? JSON.stringify(payload) : null;
+    }
+
+    function avisarSiNoEntra(event: BeforeUnloadEvent) {
+      const cuerpo = cuerpoPendiente();
+      if (!cuerpo || new Blob([cuerpo]).size <= TOPE_KEEPALIVE_BYTES) return;
+
+      void flushSave();
+      event.preventDefault();
+      // Chrome viejo y Safari todavía piden `returnValue` para mostrar el aviso.
+      event.returnValue = '';
+    }
+
+    function flushOnExit() {
+      const cuerpo = cuerpoPendiente();
+      if (!cuerpo) return;
 
       pendingSave.current = null;
       void fetch(`/api/projects/${projectId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: cuerpo,
         keepalive: true,
       }).catch(() => {});
     }
 
+    window.addEventListener('beforeunload', avisarSiNoEntra);
     window.addEventListener('pagehide', flushOnExit);
-    return () => window.removeEventListener('pagehide', flushOnExit);
-  }, [projectId]);
+    return () => {
+      window.removeEventListener('beforeunload', avisarSiNoEntra);
+      window.removeEventListener('pagehide', flushOnExit);
+    };
+  }, [projectId, flushSave]);
 
   return { saving, setSaving, notice, flashNotice, patchProject, scheduleSave, flushSave };
 }
