@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Project" ADD COLUMN "visitas" INTEGER NOT NULL DEFAULT 0;

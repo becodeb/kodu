@@ -7,6 +7,7 @@ import { leerCelulaEjemplo } from '../../lib/ejemplos-servidor.ts';
 import { getEnv } from '../../lib/env.ts';
 import { reescribirScriptsCdn } from '../../lib/cdn-proxy.ts';
 import { precompilarTailwind } from '../../lib/tailwind-precompilado.ts';
+import { contarVisita, esVisitaContable } from '../../lib/visitas.ts';
 
 /**
  * GET /p/:slug — vista pública del recurso (SPEC §5.4).
@@ -65,7 +66,7 @@ export function asegurarViewport(html: string): string {
   return META_VIEWPORT + '\n' + html;
 }
 
-export const GET: APIRoute = async ({ params, url, rewrite }) => {
+export const GET: APIRoute = async ({ params, url, rewrite, request, locals }) => {
   const project = params.slug === CELULA_EJEMPLO_ID
     ? {
         currentHtml: await leerCelulaEjemplo(),
@@ -76,12 +77,17 @@ export const GET: APIRoute = async ({ params, url, rewrite }) => {
       }
     : await prisma.project.findUnique({
     where: { slug: params.slug! },
-    select: { currentHtml: true, title: true, description: true, screenshotUrl: true, isInGallery: true },
+    select: { id: true, userId: true, currentHtml: true, title: true, description: true, screenshotUrl: true, isInGallery: true },
   });
 
   // Mismo 404 que el resto del sitio (barra, explicación y salidas), en vez
   // de una página suelta sin estilos.
   if (!project) return rewrite('/404');
+
+  // Sin esperar: la página no se demora por el contador.
+  if ('userId' in project && esVisitaContable(request, project.userId, locals.user?.id)) {
+    void contarVisita(project.id);
+  }
 
   // Las URLs absolutas salen de PUBLIC_SITE_URL (detrás del proxy, `url` cree
   // que el sitio es http://localhost), mismo criterio que la og:image del sitio.
