@@ -199,12 +199,22 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
               class="flex shrink-0 items-center"
               aria-label={user ? 'Kodu, ir al Taller de ideas' : 'Kodu, ir al inicio'}
             >
+              {/* Dos versiones del logo: la azul sobre fondo claro y la "tiza"
+                  sobre fondo oscuro (la azul casi no se veía sobre el carbón).
+                  El CSS de global.css muestra una u otra según data-theme. */}
               <img
                 src="/brand/kodu-logo.webp"
                 alt="Kodu"
                 width="420"
                 height="158"
-                class="h-8 w-auto max-sm:hidden"
+                class="kodu-logo-claro h-8 w-auto max-sm:hidden"
+              />
+              <img
+                src="/brand/kodu-logo-tiza.webp"
+                alt="Kodu"
+                width="420"
+                height="158"
+                class="kodu-logo-oscuro h-8 w-auto max-sm:hidden"
               />
               {/* En el celular, sólo el ícono: el logo entero no deja lugar a
                   los tres destinos y al botón de crear. */}

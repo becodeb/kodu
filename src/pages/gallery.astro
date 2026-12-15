@@ -1,4 +1,6 @@
 ---
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import EstadoVacio from '../components/EstadoVacio.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DuplicateButton from '../components/DuplicateButton.tsx';
 import BotonLike from '../components/BotonLike.tsx';
@@ -51,12 +53,12 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
   title="Galería"
   description="Recursos didácticos interactivos compartidos por docentes de la red."
 >
-  <header class="flex flex-wrap items-end gap-4">
-    <div class="max-w-2xl">
-      <h1 class="font-display text-3xl leading-tight text-ink-900 sm:text-4xl">Galería</h1>
-      <p class="mt-2 text-base text-ink-500">Tocá un recurso para probarlo a pantalla completa.</p>
-    </div>
-    <label class="flex h-11 min-w-0 flex-[1_1_16rem] items-center gap-2 rounded-xl border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500 sm:ml-auto sm:max-w-sm">
+  <EncabezadoPagina
+    eyebrow="Galería"
+    title="Recursos para inspirarte"
+    description="Tocá un recurso para probarlo a pantalla completa, o duplicalo para adaptarlo a tu clase."
+  >
+    <label slot="acciones" class="flex h-11 w-full min-w-0 items-center gap-2 rounded-xl border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.5-3.5" />
@@ -69,12 +71,12 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
         data-buscar
       />
     </label>
-  </header>
+  </EncabezadoPagina>
 
   {/* Los ejemplos de Kodu van en su propia vitrina, teñida y con la K del
       logo, para que nunca se confundan con lo que publicaron los docentes. */}
   <section
-    class="mt-10 rounded-3xl border border-brand-100 bg-brand-50/60 p-5 sm:p-7"
+    class="rounded-3xl border border-brand-100 bg-brand-50/60 p-5 sm:p-7"
     aria-labelledby="ejemplos-title"
     data-seccion
   >
@@ -148,12 +150,15 @@ const inicial = (nombre: string) => nombre.trim().charAt(0).toUpperCase() || '?'
 
     {
       projects.length === 0 ? (
-        <div class="kodu-card mt-6 rounded-2xl p-10 text-center">
-          <h3 class="text-lg font-semibold text-ink-900">Todavía no hay recursos de la comunidad</h3>
-          <p class="mx-auto mt-2 max-w-md text-sm text-ink-500">
-            Cuando publiques un recurso desde el editor va a aparecer acá para el resto de la red.
-          </p>
-        </div>
+        <EstadoVacio class="mt-6" compacto dibujo="comunidad" title="La comunidad recién empieza">
+          Cuando un docente comparte un recurso desde el editor, aparece acá para el resto de la red.
+          ¿Querés ser de los primeros?
+          {user && (
+            <a slot="acciones" href="/app" class="kodu-btn-ghost">
+              Compartir uno de mis recursos
+            </a>
+          )}
+        </EstadoVacio>
       ) : (
         <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (

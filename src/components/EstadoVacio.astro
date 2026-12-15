@@ -1,0 +1,82 @@
+---
+/**
+ * Estado vacío con ilustración: "todavía no hay nada" no tiene que verse como
+ * un error ni como una caja de texto suelta. La ilustración es SVG en línea y
+ * pinta con los tokens (`var(--color-…)`), así sigue al modo oscuro sin una
+ * segunda versión.
+ *
+ * `dibujo` elige la escena: `recurso` (una ventana que se arma con la chispa
+ * de Kodu), `comunidad` (tarjetas apiladas con un corazón).
+ */
+interface Props {
+  title: string;
+  dibujo?: 'recurso' | 'comunidad';
+  /** Tarjeta grande (Mis recursos) o compacta (dentro de una sección). */
+  compacto?: boolean;
+  class?: string;
+}
+
+const { title, dibujo = 'recurso', compacto = false, class: clase } = Astro.props;
+// Compacto vive dentro de una sección que ya tiene su <h2>.
+const Titulo = compacto ? 'h3' : 'h2';
+---
+
+<div
+  class:list={[
+    'kodu-card relative flex flex-wrap items-center overflow-hidden rounded-2xl',
+    compacto ? 'gap-6 p-6 sm:p-8' : 'gap-8 p-7 sm:p-10',
+    clase,
+  ]}
+>
+  <div
+    class:list={[
+      'grid shrink-0 place-items-center rounded-2xl bg-brand-50',
+      compacto ? 'h-36 w-full sm:w-52' : 'h-48 w-full sm:w-72',
+    ]}
+    aria-hidden="true"
+  >
+    {
+      dibujo === 'recurso' ? (
+        <svg viewBox="0 0 240 160" class="h-[80%] w-auto" fill="none">
+          <rect x="34" y="22" width="172" height="116" rx="14" fill="var(--color-superficie)" stroke="var(--color-brand-200)" stroke-width="2" />
+          <path d="M34 36a14 14 0 0 1 14-14h144a14 14 0 0 1 14 14v6H34z" fill="var(--color-brand-100)" />
+          <circle cx="50" cy="32" r="3.5" fill="var(--color-brand-300)" />
+          <circle cx="62" cy="32" r="3.5" fill="var(--color-brand-300)" />
+          <circle cx="74" cy="32" r="3.5" fill="var(--color-brand-300)" />
+          <rect x="52" y="58" width="70" height="9" rx="4.5" fill="var(--color-brand-600)" />
+          <rect x="52" y="76" width="96" height="7" rx="3.5" fill="var(--color-linea)" />
+          <rect x="52" y="90" width="80" height="7" rx="3.5" fill="var(--color-linea)" />
+          <rect x="52" y="110" width="44" height="14" rx="7" fill="var(--color-brand-200)" />
+          <circle cx="166" cy="96" r="22" fill="var(--color-brand-50)" stroke="var(--color-brand-300)" stroke-width="2" stroke-dasharray="5 5" />
+          <path d="M196 30c2.5 8 5 10.5 13 13-8 2.5-10.5 5-13 13-2.5-8-5-10.5-13-13 8-2.5 10.5-5 13-13z" fill="#fcb547" />
+          <path d="M28 112c1.5 4.5 3 6 7.5 7.5-4.5 1.5-6 3-7.5 7.5-1.5-4.5-3-6-7.5-7.5 4.5-1.5 6-3 7.5-7.5z" fill="var(--color-brand-400)" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 240 160" class="h-[80%] w-auto" fill="none">
+          <rect x="44" y="40" width="112" height="84" rx="12" fill="var(--color-superficie)" stroke="var(--color-brand-200)" stroke-width="2" transform="rotate(-8 100 82)" />
+          <rect x="84" y="34" width="112" height="84" rx="12" fill="var(--color-superficie)" stroke="var(--color-brand-300)" stroke-width="2" />
+          <rect x="84" y="34" width="112" height="44" rx="12" fill="var(--color-brand-100)" />
+          <rect x="96" y="90" width="60" height="8" rx="4" fill="var(--color-brand-600)" />
+          <rect x="96" y="104" width="40" height="6" rx="3" fill="var(--color-linea)" />
+          <circle cx="190" cy="118" r="17" fill="var(--color-brand-600)" />
+          <path d="M190 126s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8c0 5.4-8 10-8 10z" fill="#fff" />
+          <path d="M60 22c2 6 4 8 10 10-6 2-8 4-10 10-2-6-4-8-10-10 6-2 8-4 10-10z" fill="#fcb547" />
+        </svg>
+      )
+    }
+  </div>
+
+  <div class="min-w-0 flex-[1_1_18rem]">
+    <Titulo class:list={['font-display leading-tight text-ink-900', compacto ? 'text-xl' : 'text-2xl sm:text-[1.75rem]']}>
+      {title}
+    </Titulo>
+    <div class="mt-2 max-w-lg text-[15px] leading-relaxed text-ink-500">
+      <slot />
+    </div>
+    {Astro.slots.has('acciones') && (
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <slot name="acciones" />
+      </div>
+    )}
+  </div>
+</div>

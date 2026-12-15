@@ -1,0 +1,48 @@
+---
+/**
+ * Encabezado de las páginas de la app (Mis recursos, Taller, Galería, Reglas,
+ * Mi plan, Mi organización). Antes cada página armaba su `<h1>` a mano y
+ * quedaban tres tamaños y dos tipografías distintas (Reglas ni usaba Archivo
+ * Black). Acá queda una sola receta, la misma voz que la portada:
+ * rótulo azul en mayúsculas + titular en Archivo Black + bajada en gris.
+ *
+ * `centrado` es para las páginas de una sola decisión (el Taller); el resto
+ * va alineado a la izquierda y puede llevar acciones a la derecha con el slot
+ * `acciones` (por ejemplo, el buscador de la galería).
+ */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  centrado?: boolean;
+  /** `grande` para las portadas de sección; `normal` para las de ajustes. */
+  tamano?: 'grande' | 'normal';
+}
+
+const { title, eyebrow, description, centrado = false, tamano = 'grande' } = Astro.props;
+const tituloClase =
+  tamano === 'grande'
+    ? 'text-3xl sm:text-[2.5rem]'
+    : 'text-[1.75rem] sm:text-[2rem]';
+---
+
+<header
+  class:list={[
+    'mb-8 flex flex-wrap items-end gap-4',
+    centrado && 'flex-col items-center text-center',
+  ]}
+>
+  <div class:list={['min-w-0', centrado ? 'max-w-2xl' : 'max-w-2xl flex-[1_1_24rem]']}>
+    {eyebrow && <p class="kodu-eyebrow">{eyebrow}</p>}
+    <h1 class:list={['font-display leading-[1.1] tracking-[-0.01em] text-ink-900', eyebrow && 'mt-2', tituloClase]}>
+      {title}
+    </h1>
+    {description && <p class="mt-2.5 text-base leading-relaxed text-ink-500 sm:text-[17px]">{description}</p>}
+    <slot />
+  </div>
+  {Astro.slots.has('acciones') && (
+    <div class:list={['flex min-w-0 items-center gap-2', !centrado && 'flex-[1_1_16rem] justify-end sm:ml-auto sm:max-w-sm']}>
+      <slot name="acciones" />
+    </div>
+  )}
+</header>

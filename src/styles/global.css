@@ -19,10 +19,14 @@
   --color-brand-700: oklch(0.4 0.225 273.2);
   --color-brand-800: oklch(0.335 0.185 273.2);
   --color-brand-900: oklch(0.28 0.145 273.2);
+  --color-brand-950: oklch(0.22 0.11 273.2);
 
   /* Grises con una pizca del tono de la marca, para que el texto no se lea
      "sucio" al lado del azul. */
   --color-ink-500: oklch(0.55 0.02 273.2);
+  /* `ink-600` se usaba en ~40 lugares sin existir (el texto heredaba el color
+     del padre); ahora es un paso real entre el 500 y el 700. */
+  --color-ink-600: oklch(0.46 0.02 273.2);
   --color-ink-700: oklch(0.38 0.02 273.2);
   --color-ink-900: oklch(0.24 0.03 273.2);
 
@@ -60,6 +64,7 @@
   --color-carbon: #f2f2f7;
 
   --color-ink-500: oklch(0.68 0.02 273.2);
+  --color-ink-600: oklch(0.75 0.02 273.2);
   --color-ink-700: oklch(0.82 0.02 273.2);
   --color-ink-900: oklch(0.95 0.01 273.2);
 
@@ -70,6 +75,20 @@
   --color-brand-300: oklch(0.62 0.19 273.2);
   --color-brand-600: oklch(0.62 0.21 273.2);
   --color-brand-700: oklch(0.72 0.16 273.2);
+
+  /* Avisos de error y de atención: en claro son fondos pastel con texto
+     oscuro; en oscuro ese pastel encandilaba. Se invierten igual que la
+     escala de la marca: fondo tenue y texto claro. */
+  --color-red-50: oklch(0.27 0.07 25);
+  --color-red-100: oklch(0.32 0.09 25);
+  --color-red-200: oklch(0.4 0.11 25);
+  --color-red-300: oklch(0.5 0.14 25);
+  --color-red-600: oklch(0.72 0.17 25);
+  --color-red-700: oklch(0.8 0.12 25);
+  --color-red-800: oklch(0.86 0.09 25);
+  --color-amber-50: oklch(0.29 0.06 75);
+  --color-amber-800: oklch(0.86 0.11 85);
+  --color-amber-900: oklch(0.9 0.09 85);
 }
 
 @layer base {
@@ -120,6 +139,48 @@
 
 @utility kodu-btn-ghost {
   @apply kodu-btn border border-linea bg-superficie text-ink-700 hover:border-ink-500;
+}
+
+/* Acción destructiva secundaria (Borrar, Quitar): no grita hasta el hover. */
+@utility kodu-btn-peligro {
+  @apply kodu-btn border border-linea bg-superficie text-ink-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700;
+}
+
+/* Botón de sólo ícono, cuadrado: acciones de tarjeta (editar, borrar, abrir). */
+@utility kodu-btn-icono {
+  @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink-500 transition-colors hover:bg-sutil hover:text-ink-900;
+}
+
+/* Rótulo chico arriba de un título de página ("MIS RECURSOS"). */
+@utility kodu-eyebrow {
+  @apply text-sm font-bold tracking-wide text-brand-600 uppercase;
+}
+
+/* Interruptor: un <button role="switch" aria-checked> con una perilla
+   adentro. Reemplaza a los checkbox sueltos para "activa / apagada". */
+@utility kodu-switch {
+  @apply relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-linea p-0.5 transition-colors;
+  @apply disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.kodu-switch::after {
+  content: '';
+  @apply h-5 w-5 rounded-full bg-superficie shadow-sm transition-transform;
+}
+
+.kodu-switch[aria-checked='true'] {
+  @apply bg-brand-600;
+}
+
+.kodu-switch[aria-checked='true']::after {
+  transform: translateX(1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kodu-switch,
+  .kodu-switch::after {
+    transition: none;
+  }
 }
 
 /* Brillo que recorre el texto de estado mientras la IA trabaja.
@@ -441,5 +502,24 @@
   .admin-entra,
   .admin-entra-demorado {
     animation: none;
+  }
+}
+
+/* Logo según el tema: la versión azul en claro, la "tiza" en oscuro. Va con
+   `display` y no con un `<picture>` porque el tema lo decide un atributo en
+   <html>, no la preferencia del sistema. */
+@layer base {
+  /* En @layer base para que `max-sm:hidden` (una utilidad) le siga ganando
+     en el celular, donde va sólo el ícono. */
+  .kodu-logo-oscuro {
+    display: none;
+  }
+
+  [data-theme='dark'] .kodu-logo-claro {
+    display: none;
+  }
+
+  [data-theme='dark'] .kodu-logo-oscuro {
+    display: block;
   }
 }
