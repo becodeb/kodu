@@ -23,7 +23,9 @@
 
   /* Grises con una pizca del tono de la marca, para que el texto no se lea
      "sucio" al lado del azul. */
-  --color-ink-500: oklch(0.55 0.02 273.2);
+  /* 0.52 y no 0.55: con 0.55 el gris sobre `sutil` quedaba en 4.4:1, apenas
+     por debajo del mínimo AA (4.5:1) que mide axe. */
+  --color-ink-500: oklch(0.52 0.02 273.2);
   /* `ink-600` se usaba en ~40 lugares sin existir (el texto heredaba el color
      del padre); ahora es un paso real entre el 500 y el 700. */
   --color-ink-600: oklch(0.46 0.02 273.2);
@@ -73,7 +75,9 @@
   --color-brand-50: oklch(0.28 0.09 273.2);
   --color-brand-100: oklch(0.34 0.12 273.2);
   --color-brand-300: oklch(0.62 0.19 273.2);
-  --color-brand-600: oklch(0.62 0.21 273.2);
+  /* 0.57 y no 0.62: con 0.62 el texto blanco de los botones primarios
+     quedaba en 3.9:1 (AA pide 4.5:1). */
+  --color-brand-600: oklch(0.57 0.22 273.2);
   --color-brand-700: oklch(0.72 0.16 273.2);
 
   /* Avisos de error y de atención: en claro son fondos pastel con texto
@@ -531,4 +535,13 @@
   [data-theme='dark'] .kodu-logo-oscuro {
     display: block;
   }
+}
+
+/* En oscuro, `brand-600` es el fondo de los botones (tiene que bancar texto
+   blanco encima) y por eso queda demasiado oscuro como color de TEXTO sobre
+   el carbón (4:1). Como texto se usa el 700, que en oscuro es el tono claro.
+   Va sin capa a propósito, para ganarle a la utilidad. */
+[data-theme='dark'] .text-brand-600,
+[data-theme='dark'] .kodu-eyebrow {
+  color: var(--color-brand-700);
 }

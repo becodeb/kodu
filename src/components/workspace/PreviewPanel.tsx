@@ -604,7 +604,7 @@ function PreviewPanel(props: PreviewPanelProps) {
       <header className="flex flex-wrap items-center gap-2 border-b border-linea bg-superficie px-3 py-2">
         <div className="flex rounded-lg bg-sutil p-0.5" role="tablist">
           {TABS.map(([value, label]) => (
-            <button
+            <button type="button"
               key={value}
               role="tab"
               aria-selected={tab === value}
