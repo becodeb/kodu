@@ -52,6 +52,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'borrar-regla',
+    fecha: '2026-12-15',
+    titulo: 'Borrar una regla, sin cartel del navegador',
+    resumen: 'En Reglas y contexto, borrar se confirma en el mismo botón, igual que en Mis recursos.',
+    pr: 19,
+    novedades: [
+      {
+        id: 'borrar-regla-dos-toques',
+        titulo: 'Dos toques en el tacho: el primero pregunta, el segundo borra',
+        descripcion:
+          'Al borrar una regla propia aparecía el cartel gris del navegador ("¿Borrar la regla…?"), que corta lo que estás haciendo y no se parece al resto de Kodu. Ahora el tacho se pone rojo y dice "¿Borrar?": un segundo toque la borra. Si no lo tocás de nuevo, apretás Escape o tocás en otro lado, vuelve a la normalidad solo.',
+        categoria: 'estetica',
+      },
+    ],
+  },
+  {
     id: 'copia-con-portada',
     fecha: '2026-12-15',
     titulo: 'Lo que duplicás llega con su portada',

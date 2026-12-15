@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { apiRequest } from '../lib/client/api.ts';
 
 export interface Rule {
@@ -68,6 +68,28 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [editando, setEditando] = useState<string | null>(null);
+  /** Regla con el tacho "armado": el primer toque arma, el segundo borra
+   *  (mismo gesto que el tacho de Mis recursos, sin `confirm()` del navegador). */
+  const [borrarArmado, setBorrarArmado] = useState<string | null>(null);
+
+  // Armado no es para siempre: se desarma solo, con Escape o al tocar afuera.
+  useEffect(() => {
+    if (!borrarArmado) return;
+    function afuera(event: MouseEvent) {
+      if (!(event.target as Element | null)?.closest?.('[data-borrar-regla]')) setBorrarArmado(null);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setBorrarArmado(null);
+    }
+    const timer = window.setTimeout(() => setBorrarArmado(null), 4_000);
+    document.addEventListener('click', afuera);
+    document.addEventListener('keydown', escape);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('click', afuera);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [borrarArmado]);
   const [borrador, setBorrador] = useState({ title: '', content: '' });
 
   const mine = rules.filter((rule) => !rule.isGlobal);
@@ -127,7 +149,11 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
   }
 
   async function remove(rule: Rule) {
-    if (!window.confirm(`¿Borrar la regla "${rule.title}"?`)) return;
+    if (borrarArmado !== rule.id) {
+      setBorrarArmado(rule.id);
+      return;
+    }
+    setBorrarArmado(null);
 
     const result = await apiRequest(`/api/rules/${rule.id}`, 'DELETE');
     if (result.ok) setRules((current) => current.filter((item) => item.id !== rule.id));
@@ -256,12 +282,22 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
                 </button>
                 <button
                   type="button"
+                  data-borrar-regla
                   onClick={() => void remove(rule)}
-                  className="kodu-btn-icono hover:bg-red-50 hover:text-red-700"
-                  aria-label={`Borrar la regla ${rule.title}`}
+                  className={
+                    borrarArmado === rule.id
+                      ? 'flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-red-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-red-700'
+                      : 'kodu-btn-icono hover:bg-red-50 hover:text-red-700'
+                  }
+                  aria-label={
+                    borrarArmado === rule.id
+                      ? `Confirmar: borrar la regla ${rule.title}`
+                      : `Borrar la regla ${rule.title}`
+                  }
                   title="Borrar"
                 >
                   <IconoTacho />
+                  {borrarArmado === rule.id && <span aria-hidden="true">¿Borrar?</span>}
                 </button>
               </div>
             )}
