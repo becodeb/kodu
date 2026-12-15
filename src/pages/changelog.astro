@@ -40,10 +40,17 @@ const totalComparaciones = entregas.reduce((t, e) => t + e.novedades.filter((n) 
 
   <div class="space-y-16">
     {
-      entregas.map((entrega) => (
-        <section aria-labelledby={`entrega-${entrega.id}`} data-entrega class="grid gap-6 lg:grid-cols-[12rem_1fr] lg:gap-10">
+      entregas.map((entrega, indice) => (
+        <section
+          aria-labelledby={`entrega-${entrega.id}`}
+          data-entrega
+          data-fecha={entrega.fecha}
+          class="grid gap-6 lg:grid-cols-[12rem_1fr] lg:gap-10"
+        >
           <div class="lg:sticky lg:top-24 lg:self-start">
-            <p class="text-sm font-semibold text-ink-900">
+            {/* La fecha va sólo en la primera entrega de cada día: con muchas
+                entregas el mismo día, repetida en cada una era puro ruido. */}
+            <p class="text-sm font-semibold text-ink-900" data-rotulo-fecha hidden={indice > 0 && entregas[indice - 1].fecha === entrega.fecha}>
               <time datetime={entrega.fecha}>{fechaLarga(entrega.fecha)}</time>
             </p>
             {entrega.pr && (
@@ -176,6 +183,14 @@ const totalComparaciones = entregas.reduce((t, e) => t + e.novedades.filter((n) 
         }
         entrega.classList.toggle('hidden', enEsta === 0);
         visibles += enEsta;
+      }
+      // Con el filtro puesto, la fecha la lleva la primera entrega VISIBLE de
+      // cada día (la que la tenía puede haber quedado oculta).
+      let fechaAnterior = '';
+      for (const entrega of document.querySelectorAll<HTMLElement>('[data-entrega]:not(.hidden)')) {
+        const rotulo = entrega.querySelector<HTMLElement>('[data-rotulo-fecha]');
+        if (rotulo) rotulo.hidden = entrega.dataset.fecha === fechaAnterior;
+        fechaAnterior = entrega.dataset.fecha ?? '';
       }
       sinResultados.classList.toggle('hidden', visibles > 0);
     }),
