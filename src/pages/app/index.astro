@@ -281,6 +281,29 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
     )}
   </section>
 
+  {/* Con un solo recurso, debajo del destacado quedaba la pantalla vacía.
+      Es el momento de mostrar qué más se puede armar y cómo seguir. */}
+  {projects.length === 1 && (
+    <section class="mt-10" aria-labelledby="tu-proximo-recurso" data-proximo-recurso>
+      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 id="tu-proximo-recurso" class="text-xl font-bold text-ink-900">Para tu próximo recurso</h2>
+        <a href="/app/taller" class="text-sm font-semibold text-brand-700 hover:underline">Pensalo con el Taller de ideas →</a>
+      </div>
+      <ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Si su único recurso es la copia de un ejemplo, ese no se repite. */}
+        {ejemplos.filter((ejemplo) => !projects[0].title.startsWith(ejemplo.titulo)).map((ejemplo) => (
+          <li class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-[14px]">
+            <a href={ejemplo.url} target="_blank" rel="noopener noreferrer" class="flex flex-1 flex-col after:absolute after:inset-0">
+              <VistaPrevia src={ejemplo.imagen} alt={ejemplo.alt} chico />
+              <span class="px-4 pt-3.5 text-[13px] font-semibold text-brand-600">{ejemplo.area}</span>
+              <span class="px-4 pt-1 pb-4 font-bold text-ink-900">{ejemplo.titulo}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {projects.length > 1 && (
     <section class="mt-12" aria-labelledby="todos-tus-recursos">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
