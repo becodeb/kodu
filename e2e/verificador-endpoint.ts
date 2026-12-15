@@ -159,8 +159,19 @@ async function asegurarMotorVerificador(adminPage: Page, mockUrl: string): Promi
     });
     assert.equal(respuesta.status(), 200, `alta del motor verificador: ${respuesta.status()} ${await respuesta.text()}`);
     modelId = ((await respuesta.json()) as { motor: { id: string } }).motor.id;
-  } else if (!modeloExistente!.enabled) {
-    await prisma.aiModel.update({ where: { id: modelId }, data: { enabled: true } });
+  } else {
+    if (!modeloExistente!.enabled) {
+      await prisma.aiModel.update({ where: { id: modelId }, data: { enabled: true } });
+    }
+    // La fila se comparte con verificador-editor.ts, que la da de alta SIN
+    // razonamiento: sin esto, el chequeo de "medium fijo" de la escena 2
+    // dependía de cuál de las dos suites corrió primero en esta base.
+    if (modeloExistente!.reasoningEffort !== 'high' || modeloExistente!.reasoningParam !== 'reasoning_effort') {
+      const ajuste = await adminPage.request.patch(`${BASE_URL}/api/admin/models/${modelId}`, {
+        data: { reasoningEffort: 'high', reasoningParam: 'reasoning_effort' },
+      });
+      assert.equal(ajuste.status(), 200, `razonamiento del motor verificador: ${ajuste.status()} ${await ajuste.text()}`);
+    }
   }
 
   // Siempre arranca SIN isVerifier: la escena "desactivado" depende de esto.
