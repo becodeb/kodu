@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'creditos-legibles',
+    fecha: '2026-12-15',
+    titulo: 'Créditos más fáciles de leer',
+    resumen: 'Los números grandes de créditos ahora llevan punto de miles.',
+    pr: 8,
+    novedades: [
+      {
+        id: 'creditos-miles',
+        titulo: '"1.678 créditos" en lugar de "1678 créditos"',
+        descripcion:
+          'El saldo de la barra de arriba, "Mi plan", los movimientos y la página de precios mostraban los créditos sin separador de miles. Ahora se escriben como cualquier número en Argentina: 1.678, 2.500.',
+        categoria: 'accesibilidad',
+        comparacion: {
+          base: '/novedades/2026-12-15/creditos-miles',
+          ...CAPTURA,
+          alt: 'La página Mi plan: antes el saldo decía 1678 créditos y un movimiento +1500; ahora dice 1.678 créditos y +1.500.',
+        },
+      },
+    ],
+  },
+  {
     id: 'portadas-provisorias',
     fecha: '2026-12-15',
     titulo: 'Tapas para los recursos sin portada',

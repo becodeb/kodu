@@ -1,4 +1,5 @@
 ---
+import { formatearCreditos } from '../lib/format/creditos.ts';
 import '../styles/global.css';
 import { getEnv } from '../lib/env.ts';
 import { prisma } from '../lib/db.ts';
@@ -293,7 +294,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                   class="flex items-center gap-2 rounded-lg border border-linea px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink-700 transition-colors hover:border-ink-500 hover:text-ink-900 max-md:hidden"
                 >
                   <span class="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true" />
-                  {saldoCreditos} créditos
+                  {formatearCreditos(saldoCreditos)} créditos
                 </a>
               )}
               {nombrePlanInstitucional && (
@@ -358,7 +359,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                     {saldoCreditos !== null && (
                       /* En pantallas chicas el saldo no entra en la barra. */
                       <a href="/app/plan" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil md:hidden">
-                        Te quedan {saldoCreditos} créditos
+                        Te quedan {formatearCreditos(saldoCreditos)} créditos
                       </a>
                     )}
                     {nombrePlanInstitucional && (
