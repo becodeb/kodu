@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react';
 import { ThinkingOrb } from 'thinking-orbs';
+import { useTituloPestana } from '../useTituloPestana.ts';
 import StreamedText from '../workspace/StreamedText.tsx';
 import PreguntasTaller from './PreguntasTaller.tsx';
 import FichaTaller from './FichaTaller.tsx';
@@ -127,10 +128,9 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
   }, [paso]);
 
   // El título de la pestaña lo arma el servidor al cargar; cuando la IA le
-  // pone nombre a la idea, se actualiza acá sin recargar.
-  useEffect(() => {
-    if (titulo) document.title = `${titulo} · ${NOMBRE_TALLER} · Kodu`;
-  }, [titulo]);
+  // pone nombre a la idea, se actualiza acá sin recargar. Mientras la IA
+  // responde dice "Generando…", y "✓ Listo" si terminó con la pestaña de fondo.
+  useTituloPestana(titulo ? `${titulo} · ${NOMBRE_TALLER} · Kodu` : null, ocupado, error);
 
   /** Trae la charla del servidor y la pone en pantalla tal cual. */
   const refrescar = useCallback(async (): Promise<boolean> => {

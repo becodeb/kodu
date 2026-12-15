@@ -4,7 +4,7 @@ import PreviewPanel from './PreviewPanel.tsx';
 import FichaDialog from './FichaDialog.tsx';
 import { accionesDeFeedback } from './feedbackTurno.ts';
 import { useGuardadoProyecto } from './useGuardadoProyecto.ts';
-import { useTituloPestana } from './useTituloPestana.ts';
+import { useTituloPestana } from '../useTituloPestana.ts';
 import DivisorChat from './DivisorChat.tsx';
 import { ANCHO_RECURSO_MIN } from '../../lib/client/ancho-chat.ts';
 import { usePreferenciasEditor } from './usePreferenciasEditor.ts';
@@ -156,7 +156,7 @@ export default function Workspace(props: WorkspaceProps) {
   const [isStreaming, setIsStreaming] = useState(false);
   const [aiPhase, setAiPhase] = useState<AiPhase>('idle');
   const [error, setError] = useState<string | null>(null);
-  useTituloPestana(title, isStreaming, error);
+  useTituloPestana(`${title.trim() || 'Recurso sin título'} · Kodu`, isStreaming, error);
 
   /**
    * HTML parcial del recurso mientras la IA todavía lo está escribiendo (T3,

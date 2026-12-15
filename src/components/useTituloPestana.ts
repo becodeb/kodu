@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * El título de la pestaña del editor acompaña lo que pasa adentro:
+ * El título de la pestaña acompaña lo que hace la IA (editor y Taller de ideas):
  *
- * - Sigue al título del recurso cuando el docente lo cambia (antes quedaba
- *   el que tenía al abrir la página).
- * - Mientras la IA trabaja: "Generando… · <recurso> · Kodu".
+ * - `base` es el título de siempre ("<recurso> · Kodu"); `null` deja el que
+ *   armó el servidor al cargar la página.
+ * - Mientras la IA trabaja: "Generando… · <base>".
  * - Si el turno termina con la pestaña de fondo (el docente se fue a otra
  *   mientras esperaba): "✓ Listo · …" o "Hubo un problema · …", hasta que
  *   vuelve a la pestaña. Así se entera sin tener que ir a mirar.
  */
-export function useTituloPestana(titulo: string, generando: boolean, error: string | null): void {
+export function useTituloPestana(base: string | null, generando: boolean, error: string | null): void {
+  const delServidor = useRef<string | null>(null);
   const [aviso, setAviso] = useState<'listo' | 'problema' | null>(null);
   const generabaAntes = useRef(generando);
 
@@ -31,13 +32,14 @@ export function useTituloPestana(titulo: string, generando: boolean, error: stri
   }, [aviso]);
 
   useEffect(() => {
-    const base = `${titulo.trim() || 'Recurso sin título'} · Kodu`;
+    delServidor.current ??= document.title;
+    const titulo = base ?? delServidor.current;
     document.title = generando
-      ? `Generando… · ${base}`
+      ? `Generando… · ${titulo}`
       : aviso === 'listo'
-        ? `✓ Listo · ${base}`
+        ? `✓ Listo · ${titulo}`
         : aviso === 'problema'
-          ? `Hubo un problema · ${base}`
-          : base;
-  }, [titulo, generando, aviso]);
+          ? `Hubo un problema · ${titulo}`
+          : titulo;
+  }, [base, generando, aviso]);
 }
