@@ -53,6 +53,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'precios-para-docentes',
+    fecha: '2026-12-15',
+    titulo: '"Precios" te lleva a tu plan',
+    resumen: 'Si tenés cuenta personal, el link a Precios abre directo la pestaña de docentes.',
+    pr: 58,
+    novedades: [
+      {
+        id: 'pestana-docentes',
+        titulo: 'Directo a los planes para docentes',
+        descripcion:
+          'La página de precios arranca mostrando las bandas para colegios. Ahora, si entrás con tu cuenta personal, el link "Precios" de la barra abre directamente la pestaña "Para docentes". Además, la pestaña elegida queda en la dirección: si compartís el link, se abre en la misma.',
+        categoria: 'estetica',
+      },
+    ],
+  },
+  {
     id: 'mostrar-contrasena-en-todos',
     fecha: '2026-12-15',
     titulo: '"Mostrar" en todas las contraseñas',

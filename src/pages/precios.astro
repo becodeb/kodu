@@ -435,9 +435,18 @@ const faqs = [
     panelInstituciones?.classList.toggle('hidden', !esInstituciones);
     panelDocentes?.classList.toggle('hidden', esInstituciones);
   }
-  tabInstituciones?.addEventListener('click', () => mostrarAudiencia('instituciones'));
-  tabDocentes?.addEventListener('click', () => mostrarAudiencia('docentes'));
+  // La pestaña queda en la dirección (#docentes), así un link compartido o
+  // "atrás" vuelve a la misma. replaceState: no llena el historial.
+  tabInstituciones?.addEventListener('click', () => {
+    mostrarAudiencia('instituciones');
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+  tabDocentes?.addEventListener('click', () => {
+    mostrarAudiencia('docentes');
+    history.replaceState(null, '', '#docentes');
+  });
   if (location.hash === '#docentes') mostrarAudiencia('docentes');
+  window.addEventListener('hashchange', () => mostrarAudiencia(location.hash === '#docentes' ? 'docentes' : 'instituciones'));
 
   // ── Toggle mensual / ciclo lectivo (instituciones) ──────────────
   const tabMensual = document.getElementById('tab-mensual');

@@ -71,6 +71,9 @@ const {
 } = Astro.props;
 
 const user = Astro.locals.user;
+// Un docente con cuenta personal que toca "Precios" busca SU plan, no las
+// bandas para colegios: entra directo a la pestaña de docentes.
+const hrefPrecios = user && user.organizationId === null && user.role !== 'ADMIN' ? '/precios#docentes' : '/precios';
 // Para marcar el enlace de la seccion en la que esta parado el docente.
 const ruta = Astro.url.pathname;
 // "Mis recursos" marca su sección y el editor, pero no el plan, las reglas ni
@@ -282,7 +285,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
               {/* odd/tasks/planes-y-cobros.md (T6): precios públicos, visible
                   para todos — con o sin sesión, docente u organización. */}
               <a
-                href="/precios"
+                href={hrefPrecios}
                 class={`kodu-nav-link ${user ? "max-sm:hidden" : ""}`}
                 aria-current={ruta.startsWith('/precios') ? 'page' : undefined}
               >
@@ -377,7 +380,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
                       </a>
                     )}
                     {/* En el celular "Precios" no entra en la cápsula de la barra. */}
-                    <a href="/precios" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil sm:hidden">
+                    <a href={hrefPrecios} class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil sm:hidden">
                       Precios
                     </a>
                     {esPotencialAdminDeOrganizacion && (
