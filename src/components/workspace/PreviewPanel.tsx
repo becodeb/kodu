@@ -1007,7 +1007,7 @@ function PreviewPanel(props: PreviewPanelProps) {
               value={props.subject}
               aria-label="Materia del recurso"
               onChange={(event) => props.onMetaChange({ subject: event.target.value })}
-              className="rounded-lg border border-linea bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none"
+              className={`rounded-lg border ${props.isInGallery && !props.subject ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none`}
             >
               <option value="">Materia</option>
               {MATERIAS.map((materia) => (
@@ -1020,7 +1020,7 @@ function PreviewPanel(props: PreviewPanelProps) {
               value={props.level}
               aria-label="Nivel del recurso"
               onChange={(event) => props.onMetaChange({ level: event.target.value })}
-              className="rounded-lg border border-linea bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none"
+              className={`rounded-lg border ${props.isInGallery && !props.level ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none`}
             >
               <option value="">Nivel</option>
               {NIVELES.map((nivel) => (
@@ -1035,6 +1035,17 @@ function PreviewPanel(props: PreviewPanelProps) {
             {props.saving ? 'Guardando…' : props.notice}
           </span>
         </div>
+
+        {props.isInGallery && (!props.subject || !props.level) && (
+          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-800" role="status" data-falta-materia-nivel>
+            {!props.subject && !props.level
+              ? 'Elegí la materia y el nivel'
+              : !props.subject
+                ? 'Elegí la materia'
+                : 'Elegí el nivel'}{' '}
+            para que otros docentes encuentren este recurso con los filtros de la galería.
+          </p>
+        )}
       </footer>
 
     </section>

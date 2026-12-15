@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'aviso-materia-nivel',
+    fecha: '2026-12-15',
+    titulo: 'Que tu recurso publicado aparezca en los filtros',
+    resumen: 'Si publicás un recurso sin materia o sin nivel, el editor te avisa qué falta.',
+    pr: 45,
+    novedades: [
+      {
+        id: 'aviso-filtros-galeria',
+        titulo: 'Un aviso cuando falta la materia o el nivel',
+        descripcion:
+          'La galería se filtra por materia y nivel, así que un recurso publicado sin esos datos queda afuera de los filtros. Ahora el editor marca el campo que falta y te lo dice abajo de la vista previa; apenas lo elegís, el aviso se va.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/materia-nivel',
+          ancho: 880,
+          alto: 200,
+          alt: 'Pie del editor de un recurso publicado sin nivel: antes no pasaba nada; ahora el selector de nivel aparece marcado y un aviso dice "Elegí el nivel para que otros docentes encuentren este recurso".',
+        },
+      },
+    ],
+  },
+  {
     id: 'busqueda-sin-tildes',
     fecha: '2026-12-15',
     titulo: 'Buscar sin preocuparse por las tildes',
