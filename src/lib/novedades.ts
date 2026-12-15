@@ -53,6 +53,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'proximo-recurso',
+    fecha: '2026-12-15',
+    titulo: 'Ideas para tu segundo recurso',
+    resumen: 'Con un solo recurso, Mis recursos ya no queda vacío: muestra ejemplos y el camino al Taller de ideas.',
+    pr: 53,
+    novedades: [
+      {
+        id: 'seccion-proximo-recurso',
+        titulo: '"Para tu próximo recurso"',
+        descripcion:
+          'Después del primer recurso, debajo de la tarjeta grande no había nada. Ahora aparecen los ejemplos de Kodu para inspirarte y un acceso al Taller de ideas. Si tu recurso es la copia de un ejemplo, ese no se repite. Cuando ya tenés dos o más, aparece la lista de siempre.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/proximo-recurso',
+          ...CAPTURA,
+          alt: 'Mis recursos con un solo recurso: antes, debajo quedaba vacío; ahora hay una sección "Para tu próximo recurso" con dos ejemplos y un link al Taller de ideas.',
+        },
+      },
+    ],
+  },
+  {
     id: 'ahorro-plan-anual',
     fecha: '2026-12-15',
     titulo: 'Cuánto ahorrás con el plan anual',
