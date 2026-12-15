@@ -84,6 +84,9 @@ try {
   const copy=await prisma.project.findFirstOrThrow({where:{userId},include:{threads:true}});
   assert.equal(copy.isInGallery,false);
   assert.equal(copy.threads.length,1);
+  // La copia hereda la portada del original (nace fresca, no "desactualizada").
+  assert.equal(copy.screenshotUrl,'/demos/assets/celula-preview.webp');
+  assert.ok(copy.screenshotAt);
   assert.match(copy.currentHtml,/quiz-panel/);
   assert.match(copy.currentHtml,/\/recursos\/celula\/ilustracion-v1.webp/);
   assert.notEqual(copy.slug,CELULA_EJEMPLO_ID);
