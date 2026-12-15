@@ -52,6 +52,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'icono-link-publico',
+    fecha: '2026-12-15',
+    titulo: 'El ícono de Kodu en los links compartidos',
+    resumen: 'La pestaña de un recurso abierto por su link público ahora muestra el ícono de Kodu.',
+    pr: 31,
+    novedades: [
+      {
+        id: 'favicon-ico',
+        titulo: 'Ícono en la pestaña de los recursos',
+        descripcion:
+          'Cuando un alumno abría un recurso por su link, la pestaña del navegador quedaba con el ícono genérico, porque el navegador buscaba un archivo de ícono que Kodu no tenía. Ahora lo tiene, y la pestaña muestra la K de Kodu: es más fácil encontrarla entre muchas pestañas abiertas.',
+        categoria: 'estetica',
+      },
+    ],
+  },
+  {
     id: 'descargar-sin-internet',
     fecha: '2026-12-15',
     titulo: 'Recursos para el aula sin internet',
