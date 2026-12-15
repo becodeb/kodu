@@ -103,6 +103,24 @@ export default function PlanOrgAcciones({ licenseStatus, declaredStudents, legal
     );
   }
 
+  async function guardarDatosFiscales() {
+    setError(null);
+    setAviso(null);
+    setPending(true);
+    const resultado = await apiRequest<{ cuit: string }>('/api/billing/org/datos-fiscales', 'POST', {
+      legalName: razonSocial,
+      cuit: cuitValue,
+      ivaCondition: ivaConditionValue,
+    });
+    setPending(false);
+    if (!resultado.ok) {
+      setError(resultado.error);
+      return;
+    }
+    setCuitValue(resultado.data.cuit);
+    setAviso('Datos de facturación guardados. Se usan desde la próxima factura.');
+  }
+
   async function pagar(interval: 'MONTHLY' | 'CYCLE') {
     if (!razonSocial.trim() || !cuitValue.trim() || !ivaConditionValue) {
       setError('Completá razón social, CUIT y condición frente al IVA antes de pagar.');
@@ -257,6 +275,21 @@ export default function PlanOrgAcciones({ licenseStatus, declaredStudents, legal
           </select>
           <p className="mt-1 text-xs text-ink-500">Hace falta para la Factura C (es un dato obligatorio de ARCA).</p>
         </div>
+        {/* Antes estos datos sólo se guardaban al pagar: con la licencia ya
+            activa no había forma de corregirlos para la próxima factura. */}
+        {!soloLectura && (
+          <div className="flex items-end sm:col-span-2">
+            <button
+              type="button"
+              className="kodu-btn kodu-btn-ghost"
+              disabled={pending}
+              onClick={() => void guardarDatosFiscales()}
+              data-guardar-datos-fiscales
+            >
+              Guardar datos de facturación
+            </button>
+          </div>
+        )}
       </div>
 
       {soloLectura ? (

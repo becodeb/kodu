@@ -108,13 +108,18 @@ async function html(page: Page, ruta: string): Promise<string> {
   return (await page.request.get(`${BASE_URL}${ruta}`)).text();
 }
 
-/** Las 5 rutas de facturación: ninguna debe dejar pasar a quien no es titular. */
+/** Las 6 rutas de facturación: ninguna debe dejar pasar a quien no es titular. */
 async function rutasDeFacturacion(page: Page): Promise<Respuesta[]> {
   return [
     await llamar(page, 'GET', '/api/billing/org/preview?interval=MONTHLY'),
     await llamar(page, 'POST', '/api/billing/org/matricula', { declaredStudents: 120 }),
     await llamar(page, 'POST', '/api/billing/org/checkout', {
       interval: 'MONTHLY',
+      legalName: 'Escuela E2E SRL',
+      cuit: '20123456786',
+      ivaCondition: 'MONOTRIBUTO',
+    }),
+    await llamar(page, 'POST', '/api/billing/org/datos-fiscales', {
       legalName: 'Escuela E2E SRL',
       cuit: '20123456786',
       ivaCondition: 'MONOTRIBUTO',
@@ -228,6 +233,11 @@ async function main(): Promise<void> {
     assert.equal(previewTitular.status, 200, `el titular llama a /api/billing/org/preview (llegó ${previewTitular.status}: ${JSON.stringify(previewTitular.json)})`);
     const matriculaTitular = await llamar(titular, 'POST', '/api/billing/org/matricula', { declaredStudents: 100 });
     assert.equal(matriculaTitular.status, 200, 'el titular llama a /api/billing/org/matricula');
+    const datosMalos = await llamar(titular, 'POST', '/api/billing/org/datos-fiscales', { legalName: 'Escuela E2E SRL', cuit: '20-12345678-0', ivaCondition: 'MONOTRIBUTO' });
+    assert.equal(datosMalos.status, 422, 'un CUIT inválido no se guarda');
+    const datosTitular = await llamar(titular, 'POST', '/api/billing/org/datos-fiscales', { legalName: 'Escuela E2E SRL', cuit: '20123456786', ivaCondition: 'MONOTRIBUTO' });
+    assert.equal(datosTitular.status, 200, `el titular guarda los datos fiscales (llegó ${datosTitular.status}: ${JSON.stringify(datosTitular.json)})`);
+    assert.equal(datosTitular.json.cuit, '20-12345678-6', 'el CUIT queda con guiones');
     console.log('✔ 1. el creador ve /org/plan, el link y puede llamar a la API de facturación');
 
     // ── 2. Promoción: el coordinador NO nace con facturación ─
@@ -256,7 +266,7 @@ async function main(): Promise<void> {
       assert.deepEqual(respuesta.json, extranoApi[i]!.json, `API #${i}: misma respuesta que un extraño`);
       assert.equal(extranoApi[i]!.status, 404);
     });
-    console.log('✔ 3. el coordinador: sin link, /org/plan redirige y las 5 APIs de facturación dan 404 (= extraño)');
+    console.log('✔ 3. el coordinador: sin link, /org/plan redirige y las 6 APIs de facturación dan 404 (= extraño)');
 
     // ── 4. Protección del titular (servidor) ─────────────────
     const demote = await llamar(coord, 'DELETE', `/api/org/organizaciones/${s.id}/admins/${ids.titular}`);
