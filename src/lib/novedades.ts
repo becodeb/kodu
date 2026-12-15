@@ -53,6 +53,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'guardar-al-salir',
+    fecha: '2026-12-15',
+    titulo: 'Tus cambios en el código no se pierden al salir',
+    resumen: 'Si salís del editor justo después de tocar el código, Kodu termina de guardarlo.',
+    pr: 61,
+    novedades: [
+      {
+        id: 'aviso-al-salir',
+        titulo: 'Guardado al salir, también en recursos grandes',
+        descripcion:
+          'Kodu guarda lo que escribís en el código un instante después de que dejás de tipear. Si salías justo en ese instante, en los recursos grandes (la mayoría) el último cambio se perdía sin aviso. Ahora el navegador te avisa que hay cambios sin guardar y, si te quedás, se terminan de guardar.',
+        categoria: 'editor',
+        detalles: ['En recursos chicos se guarda solo al salir, sin preguntar nada.'],
+      },
+    ],
+  },
+  {
     id: 'deshacer-borrado',
     fecha: '2026-12-15',
     titulo: '¿Borraste algo sin querer? Deshacelo',
