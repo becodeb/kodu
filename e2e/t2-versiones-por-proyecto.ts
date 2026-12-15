@@ -46,10 +46,13 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL ?? '' 
 const prisma = new PrismaClient({ adapter });
 
 async function asegurarDocente(email: string, password: string, nombre: string): Promise<string> {
+  // Acceso habilitado a mano: desde nov 2026 una cuenta gratuita no puede
+  // pedir "Varias versiones" (lib/billing/cuenta-gratuita.ts), que es justo
+  // lo que esta prueba ejercita.
   const fila = await prisma.user.upsert({
     where: { email },
-    update: { role: 'DOCENTE' },
-    create: { email, name: nombre, role: 'DOCENTE', passwordHash: await hashPassword(password) },
+    update: { role: 'DOCENTE', aiAccessOverride: true },
+    create: { email, name: nombre, role: 'DOCENTE', passwordHash: await hashPassword(password), aiAccessOverride: true },
     select: { id: true },
   });
   return fila.id;
@@ -276,8 +279,13 @@ async function main(): Promise<void> {
 
     const filaVersiones = docentePage.getByRole('group', { name: 'Versiones generadas' });
     await filaVersiones.waitFor({ state: 'visible', timeout: 30_000 });
+    // Fin del turno: el campo de texto vuelve a habilitarse (sólo lo
+    // deshabilita `isStreaming`). El botón "Enviar" no sirve de señal: con
+    // el compositor vacío queda deshabilitado aunque el turno haya terminado,
+    // y el primer `button[type=submit]` de la página puede ser otro.
     await docentePage.waitForFunction(
-      () => !document.querySelector('button[type="submit"]')?.hasAttribute('disabled'),
+      () => document.querySelector('textarea[placeholder="Preguntale a Kodu…"]')?.hasAttribute('disabled') === false,
+      undefined,
       { timeout: 30_000 },
     );
     await docentePage.screenshot({ path: `${SCREENSHOT_DIR}/4-tres-versiones.png` });

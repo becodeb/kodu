@@ -259,6 +259,14 @@ function PreviewPanel(props: PreviewPanelProps) {
     [props.html, props.verificadorActivo],
   );
 
+  // El srcdoc recién se le da al iframe DESPUÉS de hidratar. Si viniera ya
+  // en el HTML del servidor, el navegador lo carga antes de que React
+  // enganche `onLoad`: ese "load" se perdía, `listo` quedaba en `false` y
+  // "Publicar" y "Guardar portada" seguían deshabilitados hasta que el HTML
+  // cambiara (en un recurso recién abierto, para siempre).
+  const [hidratado, setHidratado] = useState(false);
+  useEffect(() => setHidratado(true), []);
+
   // ───────────────────────────────────────────────────────────
   // T3: vista previa que se arma mientras la IA escribe ("Progresivo" en
   // Decisiones del dueño). Doble búfer de dos iframes ocultos-uno-visible-uno:
@@ -724,8 +732,8 @@ function PreviewPanel(props: PreviewPanelProps) {
         <iframe
           ref={iframeRef}
           title="Vista previa del recurso"
-          srcDoc={srcDoc}
-          onLoad={() => setListo(true)}
+          srcDoc={hidratado ? srcDoc : undefined}
+          onLoad={() => { if (hidratado) setListo(true); }}
           // Sin allow-same-origin: el recurso no puede tocar la sesión del docente.
           sandbox="allow-scripts allow-popups allow-forms allow-modals"
           data-kodu-frente={parcialListoParaMostrar ? 'false' : 'true'}

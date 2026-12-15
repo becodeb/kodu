@@ -197,6 +197,7 @@ async function limpiarEstado(): Promise<void> {
   // Huérfanos de una corrida anterior que se cortó antes de su propia
   // limpieza: el nombre de la organización lleva un CORRIDA distinto cada
   // vez, así que se busca por el prefijo fijo, no por el nombre exacto.
+  await prisma.organizationLicense.deleteMany({ where: { organization: { name: { startsWith: 'Organización E2E M8 ' } } } });
   await prisma.organization.deleteMany({ where: { name: { startsWith: 'Organización E2E M8 ' } } });
   await prisma.aiModel.deleteMany({ where: { provider: { kind: MARCA_MOTOR_PRUEBA } } });
   await prisma.aiProvider.deleteMany({ where: { kind: MARCA_MOTOR_PRUEBA } });
@@ -220,6 +221,12 @@ async function main(): Promise<void> {
     const orgPrueba = await prisma.organization.create({
       data: { name: NOMBRE_ORG_PRUEBA, kind: 'CAMPUS' },
       select: { id: true },
+    });
+    // Desde planes-y-cobros, una organización sin licencia deja a sus
+    // docentes sin acceso a la IA, y /app/project/:id los manda a /app: el
+    // dueño nunca llegaba a ver la burbuja atribuida (paso 4).
+    await prisma.organizationLicense.create({
+      data: { organizationId: orgPrueba.id, status: 'TRIAL', declaredStudents: 100, trialEndsAt: new Date(Date.now() + 20 * 86_400_000) },
     });
     const duenioId = await asegurarDocente(EMAIL_DUENIO, 'Docente Dueño E2E M8', orgPrueba.id);
     await asegurarDocente(EMAIL_AJENO, 'Docente Ajeno E2E M8', orgPrueba.id);
@@ -551,7 +558,9 @@ async function main(): Promise<void> {
         await page.goto(`${BASE_URL}/admin/usuarios/${duenioId}`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('h1');
 
-        const enlace = page.locator(`a[href="/app/project/${recursoAjeno.id}"]`);
+        // La fila ahora tiene dos enlaces al recurso (la miniatura y el
+        // título): se usa el del título.
+        const enlace = page.getByRole('link', { name: TITULO_RECURSO_DUENIO });
         await enlace.waitFor();
         await enlace.click();
         await page.waitForURL(`${BASE_URL}/app/project/${recursoAjeno.id}`, { timeout: 10_000 });

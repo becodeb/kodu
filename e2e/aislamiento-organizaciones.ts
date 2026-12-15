@@ -160,6 +160,7 @@ const RUTAS_ESPERADAS = new Set<string>([
   'PATCH /api/org/miembros/[userId]',
   'POST /api/org/organizaciones/[id]/admins',
   'DELETE /api/org/organizaciones/[id]/admins/[userId]',
+  'PATCH /api/org/organizaciones/[id]/admins/[userId]',
   'DELETE /api/org/organizaciones/[id]/lista-blanca/[emailId]',
   'GET /api/org/organizaciones/[id]/lista-blanca',
   'POST /api/org/organizaciones/[id]/lista-blanca',
@@ -197,12 +198,33 @@ const RUTAS_ESPERADAS = new Set<string>([
   'PATCH /api/admin/settings',
   'GET /api/admin/users/[id]/consumo',
   'PATCH /api/admin/users/[id]',
+  'GET /api/admin/generacion',
+  'GET /api/admin/trazas.csv',
+  'GET /api/admin/trazas.json',
+  'GET /api/admin/uso.csv',
+  'GET /api/admin/uso.json',
+  'PATCH /api/admin/billing/precios',
+  'POST /api/admin/billing/altas/dominio',
+  'POST /api/admin/billing/altas/lead',
+  'POST /api/admin/billing/altas/manual-activar',
+  'POST /api/admin/billing/altas/manual-estado',
+  'POST /api/admin/billing/altas/matricula',
+  'POST /api/admin/billing/altas/prueba',
+  'POST /api/admin/billing/altas/revisar',
+  'POST /api/admin/billing/facturas/reintentar',
+  'POST /api/admin/billing/reintegro',
   // api/invitaciones
   'POST /api/invitaciones/aceptar',
   // páginas
   'PAGE /org',
+  'PAGE /org/plan',
   'PAGE /admin',
+  'PAGE /admin/altas',
   'PAGE /admin/demo',
+  'PAGE /admin/facturacion',
+  'PAGE /admin/precios',
+  'PAGE /admin/trazas',
+  'PAGE /admin/uso',
   'PAGE /admin/generacion',
   'PAGE /admin/metricas',
   'PAGE /admin/motores',
@@ -520,7 +542,19 @@ async function main(): Promise<void> {
       assert.ok(ubicacion(r)?.endsWith('/app'), `docente plano en /org debe ir a /app (fue a ${ubicacion(r)})`);
       contarCaso();
     }
-    console.log('✔ 6. docente plano en /org: redirige a /app');
+    {
+      const r = await get('/org/plan', teacherA1);
+      assert.ok([301, 302, 303, 307].includes(r.status), `docente plano en /org/plan debe redirigir (dio ${r.status})`);
+      assert.ok(ubicacion(r)?.endsWith('/app'), `docente plano en /org/plan debe ir a /app (fue a ${ubicacion(r)})`);
+      contarCaso();
+    }
+    {
+      // El plan de una sede ajena: mismo 404 que el resto de las rutas de org.
+      const r = await get(`/org/plan?sede=${campusB.id}`, adminA1);
+      assert.equal(r.status, 404, `adminA1 viendo el plan de B debe dar 404 (dio ${r.status})`);
+      contarCaso();
+    }
+    console.log('✔ 6. docente plano en /org y /org/plan: redirige a /app; el plan de una sede ajena da 404');
 
     // ───────────────────────────────────────────────────────────
     // 7. adminA1 (sólo administra A1): ids adivinados de A2 (hermana) y B
@@ -604,6 +638,15 @@ async function main(): Promise<void> {
       assert.equal(r.status, 404, `adminA1 degradando al admin de B debe dar 404 (dio ${r.status})`);
       const fila = await prisma.organizationAdmin.findUnique({ where: { userId_organizationId: { userId: userIds.adminB, organizationId: campusB.id } } });
       assert.ok(fila, 'adminB debe seguir siendo admin de B');
+      contarCaso();
+    }
+    // Tocar la facturación del admin REAL de B: 404, queda como estaba.
+    {
+      const antes = await prisma.organizationAdmin.findUnique({ where: { userId_organizationId: { userId: userIds.adminB, organizationId: campusB.id } } });
+      const r = await patch(`/api/org/organizaciones/${campusB.id}/admins/${userIds.adminB}`, { canManageBilling: !antes?.canManageBilling }, adminA1);
+      assert.equal(r.status, 404, `adminA1 cambiando la facturación del admin de B debe dar 404 (dio ${r.status})`);
+      const despues = await prisma.organizationAdmin.findUnique({ where: { userId_organizationId: { userId: userIds.adminB, organizationId: campusB.id } } });
+      assert.equal(despues?.canManageBilling, antes?.canManageBilling, 'la facturación de adminB no debe cambiar');
       contarCaso();
     }
     // Mover a un docente de una sede TOTALMENTE ajena (B) hacia adentro
@@ -760,12 +803,14 @@ async function main(): Promise<void> {
       // numérica suelta — "0.09"/"0,09" sueltos matchean por accidente con
       // valores oklch del CSS embebido (--color-brand-100: oklch(0.34 0.12
       // 273.2) trae un "0.09" que no tiene nada que ver con plata).
-      assert.ok(html.includes('US$ 0,05'), '/org de adminA1 debe mostrar el costo de SU sede (US$ 0,05)');
+      // Desde 155acbf el panel de /org ya no muestra costo (sólo adopción):
+      // ninguna de las tres cifras puede aparecer, y menos las de sedes ajenas.
+      assert.ok(!html.includes('US$ 0,05'), '/org ya no muestra costos, tampoco el de SU sede (US$ 0,05)');
       assert.ok(!html.includes('US$ 0,07'), '/org de adminA1 NO debe traer el costo de A2 (US$ 0,07)');
       assert.ok(!html.includes('US$ 0,09'), '/org de adminA1 NO debe traer el costo de B (US$ 0,09)');
       contarCaso();
     }
-    console.log('✔ 12. consumo de /org: coincide con la suma real filtrada por organizationId, sin mezclar sedes ajenas');
+    console.log('✔ 12. consumo de /org: la suma real de la sede está en base, y el panel no muestra costos propios ni de sedes ajenas');
 
     // ───────────────────────────────────────────────────────────
     // 13. Métricas de precio: un admin de organización NUNCA llega — ni la
@@ -816,6 +861,7 @@ async function main(): Promise<void> {
         { nombre: 'moverse a sí mismo', llamar: () => patch(`/api/org/miembros/${userIds.teacherA1}`, { destinoCampusId: campusA1.id }, teacherA1) },
         { nombre: 'promoverse a sí mismo admin', llamar: () => post(`/api/org/organizaciones/${campusA1.id}/admins`, { userId: userIds.teacherA1 }, teacherA1) },
         { nombre: 'degradar al admin real', llamar: () => del(`/api/org/organizaciones/${campusA1.id}/admins/${userIds.adminA1}`, {}, teacherA1) },
+        { nombre: 'quitarle la facturación al admin real', llamar: () => patch(`/api/org/organizaciones/${campusA1.id}/admins/${userIds.adminA1}`, { canManageBilling: false }, teacherA1) },
         { nombre: 'agregar a la lista blanca', llamar: () => post(`/api/org/organizaciones/${campusA1.id}/lista-blanca`, { email: `plano-${randomUUID()}@afuera.com` }, teacherA1) },
         { nombre: 'leer lista blanca', llamar: () => get(`/api/org/organizaciones/${campusA1.id}/lista-blanca`, teacherA1) },
         { nombre: 'leer miembros', llamar: () => get(`/api/org/organizaciones/${campusA1.id}/miembros`, teacherA1) },
