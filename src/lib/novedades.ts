@@ -54,6 +54,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'ver-en-galeria',
+    fecha: '2026-12-15',
+    titulo: 'Del editor a tu recurso en la galería',
+    resumen: 'Un recurso publicado tiene "Ver en la galería", que abre la galería justo en su tarjeta.',
+    pr: 69,
+    novedades: [
+      {
+        id: 'atajo-galeria',
+        titulo: '"Ver en la galería"',
+        descripcion:
+          'Cuando publicás un recurso, al lado de la materia y el nivel aparece "Ver en la galería". Abre la galería ordenada por "Más nuevos" y marca tu tarjeta, para que la veas como la ven los demás docentes.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/ver-en-galeria',
+          ...CAPTURA,
+          alt: 'La galería abierta desde "Ver en la galería": antes cargaba arriba de todo, sin marcar nada; ahora baja hasta el recurso y lo marca con un borde violeta.',
+        },
+        detalles: ['Si tu recurso queda más allá de los primeros 24, la galería abre las tandas que hagan falta.'],
+      },
+    ],
+  },
+  {
     id: 'recordar-orden',
     fecha: '2026-12-15',
     titulo: 'Mis recursos recuerda cómo los ordenaste',
