@@ -53,6 +53,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'org-mas-circulan',
+    fecha: '2026-12-15',
+    titulo: 'Las instituciones ven qué recursos de sus docentes circulan',
+    resumen: 'El panel de cada institución muestra lo que sus docentes publicaron y más se abre y se copia.',
+    pr: 55,
+    novedades: [
+      {
+        id: 'org-lo-que-mas-circula',
+        titulo: '"Lo que más circula", también en el panel de la escuela',
+        descripcion:
+          'Quien administra una escuela o una red ve, arriba de la lista de docentes, los recursos que su equipo publicó en la galería con más visitas y copias. Lo privado de cada docente no aparece.',
+        categoria: 'instituciones',
+        comparacion: {
+          base: '/novedades/2026-12-15/org-circula',
+          ...CAPTURA,
+          alt: 'Panel de una escuela: arriba de "Docentes", una sección nueva "Lo que más circula" con recursos, autora, visitas y copias.',
+        },
+      },
+    ],
+  },
+  {
     id: 'admin-mas-circulan',
     fecha: '2026-12-15',
     titulo: 'Qué recursos llegan más a las aulas',
