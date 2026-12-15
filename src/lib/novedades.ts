@@ -53,6 +53,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'titulos-buscadores',
+    fecha: '2026-12-15',
+    titulo: 'Mejores títulos y descripciones para los buscadores',
+    resumen: 'La portada dice qué es Kodu en el título, y los recursos publicados llevan descripción para Google.',
+    pr: 51,
+    novedades: [
+      {
+        id: 'titulo-portada',
+        titulo: 'Qué es Kodu, desde el título',
+        descripcion:
+          'La pestaña y el resultado de Google de la portada decían solo "Kodu". Ahora dicen "Kodu · Recursos interactivos para tu clase, hechos con IA". Además, el link público de cada recurso le pasa a los buscadores la descripción que escribiste en el editor, y su dirección oficial.',
+        categoria: 'rendimiento',
+        detalles: ['Si el recurso ya trae su propia descripción, se respeta.'],
+      },
+    ],
+  },
+  {
     id: 'sitemap-precios-ejemplos',
     fecha: '2026-12-15',
     titulo: 'Kodu, más fácil de encontrar en Google',

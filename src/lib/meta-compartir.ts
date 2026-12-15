@@ -22,6 +22,22 @@ function escaparAtributo(valor: string): string {
   return valor.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/**
+ * Además de la tarjeta para compartir, la descripción y la dirección canónica
+ * que usan los buscadores, sólo si el HTML no trae las suyas.
+ */
+function etiquetasParaBuscadores(html: string, datos: DatosParaCompartir): string[] {
+  const extra: string[] = [];
+  const descripcion = (datos.descripcion ?? '').trim();
+  if (descripcion && !/<meta[^>]+name=["']description["']/i.test(html)) {
+    extra.push(`<meta name="description" content="${escaparAtributo(descripcion)}">`);
+  }
+  if (!/<link[^>]+rel=["']canonical["']/i.test(html)) {
+    extra.push(`<link rel="canonical" href="${escaparAtributo(datos.url)}">`);
+  }
+  return extra;
+}
+
 export function etiquetasParaCompartir(datos: DatosParaCompartir): string {
   const descripcion = (datos.descripcion ?? '').trim() || 'Un recurso interactivo hecho con Kodu.';
   const pares: [string, string][] = [
@@ -40,7 +56,7 @@ export function etiquetasParaCompartir(datos: DatosParaCompartir): string {
 
 export function agregarMetaParaCompartir(html: string, datos: DatosParaCompartir): string {
   if (/<meta[^>]+property=["']og:title["']/i.test(html)) return html;
-  const etiquetas = etiquetasParaCompartir(datos);
+  const etiquetas = [etiquetasParaCompartir(datos), ...etiquetasParaBuscadores(html, datos)].join('\n');
 
   for (const patron of [/<head[^>]*>/i, /<html[^>]*>/i]) {
     const match = patron.exec(html);
