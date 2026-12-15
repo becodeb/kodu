@@ -53,6 +53,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'ordenar-mis-recursos',
+    fecha: '2026-12-15',
+    titulo: 'Ordenar Mis recursos',
+    resumen: 'Tus recursos se pueden ordenar por últimos editados, más visitados o por nombre.',
+    pr: 47,
+    novedades: [
+      {
+        id: 'selector-orden',
+        titulo: 'Más visitados primero, o de la A a la Z',
+        descripcion:
+          'Junto al buscador de Mis recursos hay un selector para ordenar la lista: los últimos que editaste (como siempre), los que más veces abrieron tus alumnos, o por nombre.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/ordenar-recursos',
+          ...CAPTURA,
+          alt: 'Mis recursos: ahora hay un selector "Ordenar" con "Más visitados" elegido, y primero aparece el recurso con 120 visitas.',
+        },
+      },
+    ],
+  },
+  {
     id: 'celula-mas-liviana',
     fecha: '2026-12-15',
     titulo: 'La célula 3D carga con menos datos',
