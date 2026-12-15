@@ -20,6 +20,7 @@ import { listarInvitaciones } from '../../lib/orgs/invitaciones.ts';
 import GraficoUsoOrg from '../../components/orgs/GraficoUsoOrg.astro';
 import { consumoDelPanel, docentesDelPanel, serieDelPanel } from '../../lib/orgs/panel.ts';
 import { mesActualBA, ultimosMeses, etiquetaMes } from '../../lib/metricas/consumo.ts';
+import { textoCopias, textoVisitas } from '../../lib/visitas.ts';
 
 /**
  * odd/tasks/organizaciones.md (T8): panel de la organización — para
@@ -104,6 +105,21 @@ const [consumo, docentesTotales, serie] = detalle
       serieDelPanel(campusIdsConsumo, ultimosMeses(6, mes)),
     ])
   : [null, 0, []];
+
+// Lo publicado en la galería por sus docentes que más se abre y se copia.
+// Sólo lo publicado: lo privado de cada docente no es asunto del panel.
+const masCirculan = detalle
+  ? await prisma.project.findMany({
+      where: {
+        isInGallery: true,
+        user: { organizationId: { in: campusIdsConsumo } },
+        OR: [{ visitas: { gt: 0 } }, { copias: { gt: 0 } }],
+      },
+      orderBy: [{ visitas: 'desc' }, { copias: 'desc' }],
+      take: 6,
+      select: { id: true, slug: true, title: true, visitas: true, copias: true, user: { select: { name: true } } },
+    })
+  : [];
 
 // Facturación (odd/tasks/org-admin-facturacion.md): la licencia vive en la
 // RAÍZ, y sólo la ve quien la gestiona (misma regla que `/org/plan.astro`, la
@@ -486,6 +502,31 @@ function urlConSede(sede: string | null, mesParam?: string): string {
                   puedeGestionarFacturacion={puedeFacturacion}
                 />
               </div>
+            </section>
+          )}
+
+          {masCirculan.length > 0 && (
+            <section class="kodu-card p-4" data-mas-circulan>
+              <h2 class="text-sm font-semibold text-ink-900">Lo que más circula</h2>
+              <p class="mt-0.5 text-xs text-ink-500">
+                Lo que tus docentes publicaron en la galería y más se abre y se copia.
+              </p>
+              <ol class="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                {masCirculan.map((recurso) => (
+                  <li class="min-w-0 text-sm">
+                    <a href={`/p/${recurso.slug}`} target="_blank" rel="noopener noreferrer" class="block truncate text-ink-900 hover:text-brand-600 hover:underline">
+                      {recurso.title}
+                    </a>
+                    <p class="text-xs text-ink-500">
+                      {recurso.user.name}
+                      {' · '}
+                      {[recurso.visitas > 0 && textoVisitas(recurso.visitas), recurso.copias > 0 && textoCopias(recurso.copias)]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  </li>
+                ))}
+              </ol>
             </section>
           )}
 
