@@ -28,8 +28,8 @@ const tituloClase =
 
 <header
   class:list={[
-    'mb-8 flex flex-wrap items-end gap-4',
-    centrado && 'flex-col items-center text-center',
+    'mb-8 flex gap-4',
+    centrado ? 'flex-col items-center text-center' : 'flex-wrap items-end',
   ]}
 >
   <div class:list={['min-w-0', centrado ? 'max-w-2xl' : 'max-w-2xl flex-[1_1_24rem]']}>
