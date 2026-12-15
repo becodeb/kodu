@@ -18,6 +18,8 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *  2. Recurso grande (> 64 KB): al salir enseguida el navegador avisa que hay
  *     cambios sin guardar; quedarse termina de guardarlos.
  *  3. Recurso grande, pasado el debounce: salir no pregunta nada.
+ *  4. Ctrl+S guarda en el acto (sin esperar el debounce), avisa "Guardado" y
+ *     no abre el "Guardar página como…" del navegador.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/guardar-al-salir.ts
  */
@@ -62,7 +64,8 @@ async function main(): Promise<void> {
     page.on('dialog', (dialogo) => {
       dialogos.push(dialogo.type());
       // Quedarse en la página (lo que haría quien no quiere perder el cambio).
-      void dialogo.dismiss();
+      // Si el navegador ya lo cerró solo (la navegación se canceló antes), no hay nada que descartar.
+      dialogo.dismiss().catch(() => {});
     });
 
     // 1.
@@ -93,6 +96,18 @@ async function main(): Promise<void> {
     const grandeFinal = await prisma.project.findUniqueOrThrow({ where: { id: grande.id } });
     assert.ok(grandeFinal.currentHtml.includes('<!--despues-->'));
     console.log('✔ 3. pasado el debounce, salir no pregunta nada');
+
+    // 4.
+    const descargas: string[] = [];
+    page.on('download', (d) => descargas.push(d.suggestedFilename()));
+    await editarAlFinal(page, chico.id, '<!--ctrl-s-->');
+    await page.keyboard.press('Control+s');
+    await page.waitForTimeout(400);
+    const trasCtrlS = await prisma.project.findUniqueOrThrow({ where: { id: chico.id } });
+    assert.ok(trasCtrlS.currentHtml.includes('<!--ctrl-s-->'), 'Ctrl+S debería guardar antes del debounce');
+    await page.getByText('Guardado', { exact: true }).first().waitFor({ timeout: 3_000 });
+    assert.deepEqual(descargas, []);
+    console.log('✔ 4. Ctrl+S guarda en el acto y avisa');
 
     console.log('\n✔ e2e/guardar-al-salir.ts: todos los escenarios pasaron');
   } finally {

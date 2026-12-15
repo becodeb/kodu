@@ -12,7 +12,8 @@ const TOPE_KEEPALIVE_BYTES = 60 * 1024;
  * después. Devuelve:
  * - `patchProject`: un PATCH inmediato (con `quiet`, sin el "Guardando…").
  * - `scheduleSave`: acumula cambios y los manda juntos a los 700 ms.
- * - `flushSave`: manda ya lo pendiente (antes de hablar con la IA).
+ * - `flushSave`: manda ya lo pendiente (antes de hablar con la IA, o con
+ *   Ctrl+S). Devuelve false si el PATCH falló.
  * - `saving` / `notice` / `flashNotice`: lo que muestra el pie del visor.
  *
  * `onError` recibe el mensaje del servidor cuando un PATCH falla.
@@ -82,8 +83,26 @@ export function useGuardadoProyecto(projectId: string, onError: (mensaje: string
 
     const payload = pendingSave.current;
     pendingSave.current = null;
-    if (payload) await patchProject(payload, true);
+    // true = no quedó nada sin guardar (no había nada pendiente o el PATCH anduvo).
+    return payload ? await patchProject(payload, true) : true;
   }, [patchProject]);
+
+  /**
+   * Ctrl+S / Cmd+S: muchos docentes lo aprietan por costumbre, y el navegador
+   * abría "Guardar página como…" (que baja el editor, no el recurso). Ahora
+   * guarda ya lo pendiente y lo confirma en el pie del visor.
+   */
+  useEffect(() => {
+    function alGuardar(event: KeyboardEvent) {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 's') return;
+      event.preventDefault();
+      void flushSave().then((guardado) => {
+        if (guardado) flashNotice('Guardado');
+      });
+    }
+    window.addEventListener('keydown', alGuardar, { capture: true });
+    return () => window.removeEventListener('keydown', alGuardar, { capture: true });
+  }, [flushSave, flashNotice]);
 
   useEffect(() => {
     return () => {

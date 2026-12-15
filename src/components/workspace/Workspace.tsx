@@ -1036,7 +1036,9 @@ export default function Workspace(props: WorkspaceProps) {
         }}
         isInGallery={isInGallery}
         onDespublicar={handleDespublicar}
-        onAntesDePublicar={flushSave}
+        onAntesDePublicar={async () => {
+          await flushSave();
+        }}
         screenshotUrl={screenshotUrl}
         onScreenshot={handleScreenshot}
         onDeleteScreenshot={() => void handleDeleteScreenshot()}

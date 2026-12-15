@@ -54,6 +54,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'ctrl-s',
+    fecha: '2026-12-15',
+    titulo: 'Ctrl+S guarda tu recurso',
+    resumen: 'En el editor, Ctrl+S (o Cmd+S en Mac) guarda en el acto en vez de abrir "Guardar página como…".',
+    pr: 70,
+    novedades: [
+      {
+        id: 'atajo-guardar',
+        titulo: 'El atajo de siempre, ahora en Kodu',
+        descripcion:
+          'Kodu guarda solo mientras editás, pero muchos apretamos Ctrl+S por costumbre, y el navegador abría su ventana para bajar la página del editor. Ahora guarda lo pendiente en el momento y lo confirma con "Guardado" abajo del recurso.',
+        categoria: 'editor',
+      },
+    ],
+  },
+  {
     id: 'ver-en-galeria',
     fecha: '2026-12-15',
     titulo: 'Del editor a tu recurso en la galería',
