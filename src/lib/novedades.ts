@@ -52,6 +52,23 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'privados-fuera-de-buscadores',
+    fecha: '2026-12-15',
+    titulo: 'Los recursos privados no aparecen en Google',
+    resumen: 'Compartir el link de un recurso privado ya no lo expone a los buscadores.',
+    pr: 33,
+    novedades: [
+      {
+        id: 'noindex-privados',
+        titulo: 'Privado de verdad, aunque compartas el link',
+        descripcion:
+          'Un recurso privado se puede compartir por link con un curso o con las familias. Si ese link terminaba publicado en una página abierta, Google lo podía indexar como cualquier otra página. Ahora los recursos privados les piden a los buscadores que no los muestren. Los publicados en la galería siguen igual.',
+        categoria: 'galeria',
+        detalles: ['La descarga para usar sin internet tampoco aparece en buscadores.'],
+      },
+    ],
+  },
+  {
     id: 'galeria-ver-mas',
     fecha: '2026-12-15',
     titulo: 'La galería ya no tiene techo',

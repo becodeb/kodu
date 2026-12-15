@@ -21,6 +21,9 @@ export const GET: APIRoute = () => {
     'Disallow: /app/',
     'Disallow: /admin/',
     'Disallow: /api/',
+    // Cada descarga arma un archivo pesado (scripts y fuentes adentro): para
+    // un buscador es la misma página que /p/:slug.
+    'Disallow: /p/*/descargar',
     '',
     `Sitemap: ${sitemap}`,
     '',
