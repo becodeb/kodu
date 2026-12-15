@@ -19,13 +19,22 @@ const user = Astro.locals.user;
  */
 const copiarAlVolver = user ? Astro.url.searchParams.get('copiar') : null;
 
+/**
+ * Se traen hasta GALERIA_MAXIMO de una vez (la búsqueda y los filtros corren
+ * en el navegador y tienen que ver todos), pero se muestran de a POR_TANDA:
+ * los que quedan esperan ocultos detrás de "Ver más", sin cargar su portada.
+ * Antes el tope era 60 y lo que pasaba de ahí no aparecía ni buscándolo.
+ */
+const GALERIA_MAXIMO = 400;
+const POR_TANDA = 24;
+
 const projects = await prisma.project.findMany({
   where: { isInGallery: true },
   // Más likes primero; a igual cantidad, el más recién tocado. El desempate
   // importa: sin él, los recursos con cero likes salen en orden arbitrario y
   // la galería cambia de orden sola entre dos recargas.
   orderBy: [{ likes: { _count: 'desc' } }, { updatedAt: 'desc' }],
-  take: 60,
+  take: GALERIA_MAXIMO,
   select: {
     id: true,
     title: true,
@@ -40,7 +49,7 @@ const projects = await prisma.project.findMany({
   },
 });
 
-// "¿Este docente likeó estos 60?" en UNA consulta, no en 60. Es
+// "¿Este docente likeó estos?" en UNA consulta, no en una por recurso. Es
 // `WHERE "userId" = $1 AND "projectId" IN (…)`, que cae entero sobre el
 // índice único (userId, projectId). Para un visitante anónimo la consulta ni
 // se hace.
@@ -209,10 +218,12 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
         </EstadoVacio>
       ) : (
         <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+          {projects.map((project, indice) => (
             <li
               class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-2xl"
               data-item
+              data-comunidad
+              hidden={indice >= POR_TANDA}
               data-texto={textoDeBusqueda(project.title, project.description, project.subject, project.level, project.user.name)}
               data-materia={project.subject ?? ''}
               data-nivel={project.level ?? ''}
@@ -273,6 +284,18 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
         </ul>
       )
     }
+
+    <div class="mt-8 flex justify-center">
+      <button
+        type="button"
+        class="kodu-btn-ghost px-5 py-2.5"
+        data-ver-mas
+        data-por-tanda={POR_TANDA}
+        hidden={projects.length <= POR_TANDA}
+      >
+        Ver más recursos <span class="font-normal text-ink-500" data-quedan>· quedan {projects.length - POR_TANDA}</span>
+      </button>
+    </div>
   </section>
 
   {/* Sin resultados: en vez de una línea gris sin salida, una forma de
@@ -293,30 +316,40 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
 
 <script>
   // Búsqueda y filtros de la galería, sin ir al servidor: los ejemplos y los
-  // 60 recursos de la comunidad ya están en la página. Texto, materia y nivel
-  // se combinan (los tres tienen que coincidir).
+  // recursos de la comunidad ya están en la página. Texto, materia y nivel
+  // se combinan (los tres tienen que coincidir). De la comunidad se muestran
+  // de a una tanda; "Ver más" suma la siguiente.
   const buscar = document.querySelector<HTMLInputElement>('[data-buscar]');
   const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
   const secciones = [...document.querySelectorAll<HTMLElement>('[data-seccion]')];
   const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]');
   const botonesMateria = [...document.querySelectorAll<HTMLButtonElement>('[data-materia-filtro]')];
   const botonesNivel = [...document.querySelectorAll<HTMLButtonElement>('[data-nivel-filtro]')];
+  const verMas = document.querySelector<HTMLButtonElement>('[data-ver-mas]');
+  const quedan = document.querySelector<HTMLElement>('[data-quedan]');
+  const porTanda = Number(verMas?.dataset.porTanda ?? 24);
   let materia = '';
   let nivel = '';
+  let limite = porTanda;
 
   const aplicar = () => {
     const texto = (buscar?.value ?? '').trim().toLowerCase();
     const activo = texto !== '' || materia !== '' || nivel !== '';
     let visibles = 0;
+    let deLaComunidad = 0;
 
     for (const item of items) {
       const coincide =
         (texto === '' || (item.dataset.texto ?? '').includes(texto)) &&
         (materia === '' || item.dataset.materia === materia) &&
         (nivel === '' || item.dataset.nivel === nivel);
-      item.hidden = !coincide;
+      const entra = !('comunidad' in item.dataset) || (coincide && ++deLaComunidad <= limite);
+      item.hidden = !coincide || !entra;
       if (coincide) visibles++;
     }
+    const restantes = deLaComunidad - limite;
+    if (verMas) verMas.hidden = restantes <= 0;
+    if (quedan) quedan.textContent = `· quedan ${restantes}`;
     // Una sección sin nada que mostrar se esconde entera, título incluido.
     for (const seccion of secciones) {
       const tieneItems = seccion.querySelector('[data-item]') !== null;
@@ -330,12 +363,28 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
       boton.addEventListener('click', () => {
         fijar(boton.dataset[clave] ?? '');
         for (const otro of botones) otro.setAttribute('aria-pressed', String(otro === boton));
-        aplicar();
+        desdeElPrincipio();
       });
     }
   };
 
-  buscar?.addEventListener('input', aplicar);
+  // Cambiar la búsqueda o un filtro vuelve a la primera tanda.
+  const desdeElPrincipio = () => {
+    limite = porTanda;
+    aplicar();
+  };
+
+  verMas?.addEventListener('click', () => {
+    const antes = items.filter((item) => 'comunidad' in item.dataset && !item.hidden).length;
+    limite += porTanda;
+    aplicar();
+    // El foco pasa a la primera tarjeta nueva: con teclado, seguir de largo
+    // desde el botón es seguir leyendo.
+    const nueva = items.filter((item) => 'comunidad' in item.dataset && !item.hidden)[antes];
+    nueva?.querySelector<HTMLAnchorElement>('a')?.focus();
+  });
+
+  buscar?.addEventListener('input', desdeElPrincipio);
   document.querySelector('[data-limpiar-filtros]')?.addEventListener('click', () => {
     if (buscar) buscar.value = '';
     materia = '';
@@ -343,7 +392,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
     for (const grupo of [botonesMateria, botonesNivel]) {
       grupo.forEach((boton, indice) => boton.setAttribute('aria-pressed', String(indice === 0)));
     }
-    aplicar();
+    desdeElPrincipio();
     buscar?.focus();
   });
   conectar(botonesMateria, 'materiaFiltro', (valor) => (materia = valor));
