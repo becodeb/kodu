@@ -16,6 +16,7 @@ export const CATEGORIAS = {
   editor: 'Editor',
   rendimiento: 'Rendimiento',
   instituciones: 'Instituciones',
+  cuenta: 'Tu cuenta',
 } as const;
 
 export type Categoria = keyof typeof CATEGORIAS;
@@ -52,6 +53,31 @@ export interface Entrega {
 const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
+  {
+    id: 'cerrar-sesiones',
+    fecha: '2026-12-15',
+    titulo: 'Cerrá tu sesión en la compu de la escuela',
+    resumen: 'Desde Mi cuenta podés cerrar la sesión en todos los otros dispositivos, y cambiar la contraseña también las cierra.',
+    pr: 62,
+    novedades: [
+      {
+        id: 'sesiones-abiertas',
+        titulo: '"Cerrar sesión en los otros dispositivos"',
+        descripcion:
+          'Si dejaste Kodu abierto en una compu compartida, en Mi cuenta hay un botón para cerrar la sesión en todos lados menos en el dispositivo que estás usando. Hasta ahora, una sesión abierta seguía andando hasta una semana aunque cambiaras la contraseña.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-15/cerrar-sesiones',
+          ...CAPTURA,
+          alt: 'Mi cuenta: antes sólo tenía tus datos y la contraseña; ahora suma la tarjeta "Sesiones abiertas" con el botón "Cerrar sesión en los otros dispositivos".',
+        },
+        detalles: [
+          'Cambiar la contraseña desde Mi cuenta cierra las otras sesiones; vos seguís adentro.',
+          'Restablecerla con el enlace de "¿Olvidaste tu contraseña?" cierra todas.',
+        ],
+      },
+    ],
+  },
   {
     id: 'guardar-al-salir',
     fecha: '2026-12-15',

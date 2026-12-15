@@ -3,6 +3,7 @@ import { prisma } from '../db.ts';
 import { getEnv, hasResendApiKey } from '../env.ts';
 import { enviarEmail } from '../email/resend.ts';
 import { hashPassword } from './password.ts';
+import { inicioDeSesionesValidas } from './session.ts';
 import { unirSiCorresponde } from '../orgs/membresia.ts';
 
 /**
@@ -141,6 +142,9 @@ export async function restablecerContrasena(tokenPlano: string, password: string
     where: { id: fila.userId },
     data: {
       passwordHash: await hashPassword(password),
+      // Quien restablece la contraseña puede estar echando a alguien que la
+      // sabía: todas las sesiones abiertas dejan de valer.
+      sessionsValidFrom: inicioDeSesionesValidas(),
       ...(actual.emailVerifiedAt === null ? { emailVerifiedAt: new Date(), emailVerificationSource: 'EMAIL' as const } : {}),
     },
     select: { email: true },

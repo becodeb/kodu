@@ -36,6 +36,21 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
   const [avisoClave, setAvisoClave] = useState<Aviso>(null);
   const [guardandoClave, setGuardandoClave] = useState(false);
 
+  const [avisoSesiones, setAvisoSesiones] = useState<Aviso>(null);
+  const [cerrandoSesiones, setCerrandoSesiones] = useState(false);
+
+  async function cerrarOtrasSesiones() {
+    setAvisoSesiones(null);
+    setCerrandoSesiones(true);
+    const result = await apiRequest('/api/cuenta/sesiones', 'POST');
+    setCerrandoSesiones(false);
+    setAvisoSesiones(
+      result.ok
+        ? { tipo: 'ok', texto: 'Listo: en los otros dispositivos te va a pedir que ingreses de nuevo.' }
+        : { tipo: 'error', texto: result.error },
+    );
+  }
+
   async function guardarNombre(event: FormEvent) {
     event.preventDefault();
     setAvisoNombre(null);
@@ -76,7 +91,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
       tipo: 'ok',
       texto: result.data.creada
         ? 'Listo: ahora también podés entrar con tu email y esta contraseña.'
-        : 'Listo, cambiamos tu contraseña.',
+        : 'Listo, cambiamos tu contraseña. Cerramos tu sesión en los otros dispositivos.',
     });
   }
 
@@ -175,6 +190,30 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
           </form>
         )}
       </section>
+
+      {!soloLectura && (
+        <section className="kodu-card space-y-4 p-5 sm:p-6 lg:col-span-2" aria-labelledby="cuenta-sesiones" data-sesiones>
+          <div>
+            <h2 id="cuenta-sesiones" className="text-base font-semibold text-ink-900">
+              Sesiones abiertas
+            </h2>
+            <p className="mt-1 text-sm text-ink-500">
+              ¿Dejaste Kodu abierto en una compu de la escuela? Cerrá la sesión en todos los otros dispositivos; en
+              este seguís adentro.
+            </p>
+          </div>
+          <AvisoLinea aviso={avisoSesiones} />
+          <button
+            type="button"
+            onClick={cerrarOtrasSesiones}
+            disabled={cerrandoSesiones}
+            data-cerrar-otras-sesiones
+            className="kodu-btn-ghost"
+          >
+            {cerrandoSesiones ? 'Cerrando…' : 'Cerrar sesión en los otros dispositivos'}
+          </button>
+        </section>
+      )}
     </div>
   );
 }

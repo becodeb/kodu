@@ -41,6 +41,12 @@ export interface SessionUser {
    * `middleware.ts` lo refresque en la próxima ruta gateada.
    */
   organizationId: string | null;
+  /**
+   * Segundos Unix en que se emitió el JWT (`iat`). Sólo lo llena
+   * `verifySessionToken`; el middleware lo compara con
+   * `User.sessionsValidFrom` para dar por cerradas las sesiones viejas.
+   */
+  issuedAt?: number;
 }
 
 function secretKey(): Uint8Array {
@@ -95,11 +101,29 @@ export async function verifySessionToken(token: string): Promise<SessionUser | n
       aiAccessOverride: null,
       isDemo: false,
       organizationId: null,
+      issuedAt: typeof payload.iat === 'number' ? payload.iat : undefined,
     };
   } catch {
     // Firma invalida, token expirado o manipulado: sesion inexistente.
     return null;
   }
+}
+
+/**
+ * Momento desde el que valen las sesiones al revocar las demás: redondeado al
+ * segundo, porque el `iat` del JWT viene en segundos. Así el token que se
+ * emite enseguida para la sesión actual (mismo segundo o después) sigue vivo.
+ */
+export function inicioDeSesionesValidas(): Date {
+  return new Date(Math.floor(Date.now() / 1000) * 1000);
+}
+
+/** ¿Este JWT se emitió antes de que se cerraran las sesiones de la cuenta? */
+export function sesionRevocada(issuedAt: number | undefined, validFrom: Date | null): boolean {
+  if (!validFrom) return false;
+  // Un token sin `iat` no se puede fechar: se lo trata como viejo.
+  if (issuedAt === undefined) return true;
+  return issuedAt * 1000 < validFrom.getTime();
 }
 
 export function setSessionCookie(
