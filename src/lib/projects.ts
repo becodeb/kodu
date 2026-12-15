@@ -181,8 +181,11 @@ export async function duplicateProject(
       createdByDemo,
     });
   }
+  // Se copia lo publicado en la galería y, además, cualquier recurso propio:
+  // el docente que armó algo para 3.º A lo quiere para 3.º B sin tocar el
+  // original. Lo ajeno y privado sigue sin poder copiarse.
   const source = await prisma.project.findFirst({
-    where: { id: sourceId, isInGallery: true },
+    where: { id: sourceId, OR: [{ isInGallery: true }, { userId: targetUserId }] },
     select: { title: true, description: true, subject: true, level: true, currentHtml: true, screenshotUrl: true },
   });
 
@@ -194,7 +197,7 @@ export async function duplicateProject(
   // portadas nunca se borran del disco, "Quitar" sólo suelta la referencia.
   return createProject({
     userId: targetUserId,
-    title: `${source.title} (copia)`,
+    title: tituloDeLaCopia(source.title),
     description: source.description,
     subject: source.subject,
     level: source.level,
@@ -202,6 +205,14 @@ export async function duplicateProject(
     screenshotUrl: source.screenshotUrl,
     createdByDemo,
   });
+}
+
+/**
+ * "Célula (copia)" al copiar "Célula", y otra vez "Célula (copia)" al copiar
+ * la copia: apilar "(copia) (copia)" no le dice nada al docente.
+ */
+export function tituloDeLaCopia(titulo: string): string {
+  return `${titulo.replace(/\s*\(copia\)$/i, '')} (copia)`;
 }
 
 /**

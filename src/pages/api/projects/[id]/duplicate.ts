@@ -4,7 +4,8 @@ import { fail, ok } from '../../../../lib/http.ts';
 
 /**
  * POST /api/projects/:id/duplicate — copia a la cuenta propia un recurso
- * publicado en la galería para adaptarlo (SPEC §5.3).
+ * publicado en la galería para adaptarlo (SPEC §5.3), o un recurso propio
+ * ("Hacer una copia" en Mis recursos).
  */
 export const POST: APIRoute = async ({ params, locals }) => {
   const user = locals.user!;
