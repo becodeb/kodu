@@ -15,6 +15,7 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *  4. Con datos válidos, la cuenta se crea y entra a /app.
  *  5. Ingreso con contraseña equivocada: el error del servidor sigue
  *     apareciendo en el cartel general.
+ *  6. "Mi cuenta" también ofrece "Mostrar" en sus campos de contraseña.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/formulario-acceso.ts
  */
@@ -74,6 +75,13 @@ async function main(): Promise<void> {
     await otra.getByRole('alert').waitFor();
     assert.ok(((await otra.getByRole('alert').textContent()) ?? '').length > 0);
     console.log('✔ 5. el error del servidor sigue en el cartel general');
+
+    // 6.
+    await page.goto(`${BASE_URL}/app/cuenta`);
+    const botones = page.locator('[data-ver-contrasena]');
+    await botones.first().waitFor();
+    assert.ok((await botones.count()) >= 2, 'nueva y repetir deberían tener "Mostrar"');
+    console.log('✔ 6. Mi cuenta también tiene "Mostrar"');
 
     console.log('\n✔ e2e/formulario-acceso.ts: todos los escenarios pasaron');
   } finally {

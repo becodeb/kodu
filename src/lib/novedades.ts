@@ -53,6 +53,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'mostrar-contrasena-en-todos',
+    fecha: '2026-12-15',
+    titulo: '"Mostrar" en todas las contraseñas',
+    resumen: 'El botón para ver la contraseña también está en Mi cuenta y al recuperar la contraseña.',
+    pr: 57,
+    novedades: [
+      {
+        id: 'campo-contrasena',
+        titulo: 'Ver lo que escribís, en todos lados',
+        descripcion:
+          'El botón "Mostrar" que se sumó al registro y al ingreso ahora también está al cambiar la contraseña en Mi cuenta y al elegir una nueva desde el enlace de recuperación.',
+        categoria: 'accesibilidad',
+      },
+    ],
+  },
+  {
     id: 'registro-errores-en-campo',
     fecha: '2026-12-15',
     titulo: 'Crear cuenta e ingresar, sin adivinar qué falló',

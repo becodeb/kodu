@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import CampoContrasena from './CampoContrasena.tsx';
 
 /**
  * Los dos formularios de "recuperar la contraseña": pedir el enlace por
@@ -96,29 +97,25 @@ export default function RecuperarContrasena(props: Props) {
             <label className="kodu-label" htmlFor="password">
               Contraseña nueva
             </label>
-            <input
+            <CampoContrasena
               id="password"
               name="password"
-              type="password"
               required
               minLength={8}
               autoComplete="new-password"
               placeholder="Mínimo 8 caracteres"
-              className="kodu-input"
             />
           </div>
           <div>
             <label className="kodu-label" htmlFor="repetir">
               Repetila
             </label>
-            <input
+            <CampoContrasena
               id="repetir"
               name="repetir"
-              type="password"
               required
               minLength={8}
               autoComplete="new-password"
-              className="kodu-input"
             />
           </div>
         </>
