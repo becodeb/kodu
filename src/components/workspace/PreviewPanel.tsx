@@ -1051,6 +1051,18 @@ function PreviewPanel(props: PreviewPanelProps) {
           <span className="shrink-0 text-xs text-ink-500">
             {props.saving ? 'Guardando…' : props.notice}
           </span>
+          {/* Publicado: un atajo para verlo como lo ven los demás docentes. */}
+          {props.isInGallery && (
+            <a
+              href={`/gallery?orden=nuevos#recurso-${rutaPublica.split('/').pop()}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 text-xs font-medium text-brand-600 hover:underline"
+              data-ver-en-galeria
+            >
+              Ver en la galería
+            </a>
+          )}
         </div>
 
         {props.isInGallery && (!props.subject || !props.level) && (

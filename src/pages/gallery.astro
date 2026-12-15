@@ -233,6 +233,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
           {projects.map((project, indice) => (
             <li
               class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-2xl"
+              id={`recurso-${project.slug}`}
               data-item
               data-comunidad
               data-indice={indice}
@@ -456,4 +457,24 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   });
   conectar(botonesMateria, 'materiaFiltro', (valor) => (materia = valor));
   conectar(botonesNivel, 'nivelFiltro', (valor) => (nivel = valor));
+
+  // "Ver en la galería" del editor llega con ?orden=nuevos#recurso-<slug>:
+  // se aplica ese orden, se abren tandas hasta que la tarjeta se vea y se la
+  // marca un momento, para que el docente encuentre lo que acaba de publicar.
+  const ordenPedido = new URLSearchParams(location.search).get('orden');
+  botonesOrden.find((boton) => boton.dataset.orden === ordenPedido && ordenPedido !== 'gustados')?.click();
+  const buscado = location.hash.startsWith('#recurso-')
+    ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    : null;
+  if (buscado) {
+    while (buscado.hidden && verMas && !verMas.hidden) {
+      limite += porTanda;
+      aplicar();
+    }
+    buscado.scrollIntoView({ block: 'center' });
+    buscado.classList.add('ring-2', 'ring-brand-500', 'ring-offset-2');
+    buscado.setAttribute('data-resaltado', '');
+    buscado.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    window.setTimeout(() => buscado.classList.remove('ring-2', 'ring-brand-500', 'ring-offset-2'), 4_000);
+  }
 </script>
