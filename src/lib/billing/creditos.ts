@@ -91,3 +91,27 @@ export function proximaRenovacionEtiqueta(now: Date): string {
   const mesSiguiente = month === 12 ? 1 : month + 1;
   return `1/${mesSiguiente}`;
 }
+
+/**
+ * Dic 2026: de qué está hecho el saldo, para mostrarlo en /app/plan sin
+ * confundir. Antes la barra comparaba el saldo TOTAL contra el tope mensual,
+ * así que una cuenta nueva (100 de bienvenida + 50 del mes) veía la barra
+ * llena y "150 créditos · de 50 créditos de este mes".
+ *
+ * Misma cuenta que el vencimiento de `ensureGrants`: lo gastado desde el
+ * otorgamiento del mes se descuenta primero de ese otorgamiento. Lo que
+ * queda es lo "del mes" (vence al cambiar de mes); el resto del saldo
+ * (bienvenida, ajustes) no vence.
+ */
+export function desgloseDelSaldo(args: {
+  saldo: number;
+  /** El `MONTHLY_GRANT`/`PLAN_GRANT` de este período (0 si todavía no hay). */
+  otorgamientoDelMes: number;
+  /** Lo gastado (movimientos negativos, en positivo) desde ese otorgamiento. */
+  gastadoDesdeElOtorgamiento: number;
+}): { delMes: number; queNoVence: number } {
+  const saldo = Math.max(0, args.saldo);
+  const restanteDelMes = Math.max(0, args.otorgamientoDelMes - Math.max(0, args.gastadoDesdeElOtorgamiento));
+  const delMes = Math.min(saldo, restanteDelMes);
+  return { delMes, queNoVence: saldo - delMes };
+}

@@ -238,6 +238,27 @@ async function saldoEnTx(tx: TxClient, userId: string): Promise<number> {
   return total._sum.delta ?? 0;
 }
 
+/**
+ * Lo que `desgloseDelSaldo` (creditos.ts) necesita leer del libro: el
+ * otorgamiento mensual de este período y lo gastado desde entonces.
+ */
+export async function datosDelOtorgamientoDelMes(
+  userId: string,
+  now: Date,
+): Promise<{ otorgamientoDelMes: number; gastadoDesdeElOtorgamiento: number }> {
+  const otorgamiento = await prisma.creditLedgerEntry.findFirst({
+    where: { userId, periodKey: monthlyGrantPeriodKey(now), kind: { in: ['MONTHLY_GRANT', 'PLAN_GRANT'] } },
+    orderBy: { createdAt: 'desc' },
+    select: { delta: true, createdAt: true },
+  });
+  if (!otorgamiento) return { otorgamientoDelMes: 0, gastadoDesdeElOtorgamiento: 0 };
+  const gastado = await prisma.creditLedgerEntry.aggregate({
+    where: { userId, createdAt: { gt: otorgamiento.createdAt }, delta: { lt: 0 } },
+    _sum: { delta: true },
+  });
+  return { otorgamientoDelMes: otorgamiento.delta, gastadoDesdeElOtorgamiento: Math.abs(gastado._sum.delta ?? 0) };
+}
+
 /** Saldo actual (suma de todos los movimientos) — no otorga nada por sí solo. */
 export async function balance(userId: string): Promise<number> {
   const total = await prisma.creditLedgerEntry.aggregate({ where: { userId }, _sum: { delta: true } });

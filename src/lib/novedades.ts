@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'saldo-claro',
+    fecha: '2026-12-15',
+    titulo: 'Mi plan explica de qué está hecho tu saldo',
+    resumen: 'La barra de créditos ya no aparece llena cuando no corresponde.',
+    pr: 10,
+    novedades: [
+      {
+        id: 'saldo-del-mes',
+        titulo: 'Créditos del mes y créditos que no vencen, por separado',
+        descripcion:
+          'Una cuenta nueva tiene 100 créditos de bienvenida y 50 del mes, pero "Mi plan" mostraba la barra llena y decía "de 50 créditos de este mes". Ahora la barra mide sólo lo que queda de los créditos del mes ("28 de 50 créditos del mes") y aparte dice cuántos son extra y no vencen.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/saldo-del-mes',
+          ...CAPTURA,
+          alt: 'Mi plan con 128 créditos: antes la barra estaba llena y decía "de 50 créditos de este mes"; ahora va por la mitad y dice "28 de 50 créditos del mes · 100 extra que no vencen".',
+        },
+      },
+    ],
+  },
+  {
     id: 'error-una-vez',
     fecha: '2026-12-15',
     titulo: 'Un pedido fallido se avisa una sola vez',

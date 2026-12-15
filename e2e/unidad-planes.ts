@@ -11,7 +11,7 @@ import {
   renewalChargeIndividualAnnual,
   renewalChargeOrgCycle,
 } from '../src/lib/billing/ciclo.ts';
-import { creditsForCost, monthlyGrantPeriodKey, WELCOME_PERIOD_KEY } from '../src/lib/billing/creditos.ts';
+import { creditsForCost, desgloseDelSaldo, monthlyGrantPeriodKey, WELCOME_PERIOD_KEY } from '../src/lib/billing/creditos.ts';
 import { isPublicEmailDomain, normalizarDominio } from '../src/lib/billing/dominios.ts';
 import { licenseAllowsAi, type LicenciaParaAcceso } from '../src/lib/billing/acceso-licencia.ts';
 
@@ -450,6 +450,36 @@ await prueba('renewalChargeIndividualAnnual: cobra el precio anual completo y el
   assert.equal(resultado.amountArs, 50_000);
   assert.equal(resultado.periodStart.getTime(), currentPeriodEnd.getTime());
   assert.equal(resultado.periodEnd.getTime(), medianocheAr(2028, 6, 15).getTime());
+});
+
+await prueba('desgloseDelSaldo: cuenta nueva (100 de bienvenida + 50 del mes) → 50 del mes, 100 que no vencen', () => {
+  assert.deepEqual(desgloseDelSaldo({ saldo: 150, otorgamientoDelMes: 50, gastadoDesdeElOtorgamiento: 0 }), {
+    delMes: 50,
+    queNoVence: 100,
+  });
+});
+
+await prueba('desgloseDelSaldo: lo gastado sale primero de lo del mes (misma regla que el vencimiento)', () => {
+  assert.deepEqual(desgloseDelSaldo({ saldo: 130, otorgamientoDelMes: 50, gastadoDesdeElOtorgamiento: 20 }), {
+    delMes: 30,
+    queNoVence: 100,
+  });
+  // Gastó más que lo del mes: ya no queda nada del mes, el resto es bienvenida.
+  assert.deepEqual(desgloseDelSaldo({ saldo: 80, otorgamientoDelMes: 50, gastadoDesdeElOtorgamiento: 70 }), {
+    delMes: 0,
+    queNoVence: 80,
+  });
+});
+
+await prueba('desgloseDelSaldo: saldo negativo o sin otorgamiento todavía', () => {
+  assert.deepEqual(desgloseDelSaldo({ saldo: -5, otorgamientoDelMes: 50, gastadoDesdeElOtorgamiento: 55 }), {
+    delMes: 0,
+    queNoVence: 0,
+  });
+  assert.deepEqual(desgloseDelSaldo({ saldo: 100, otorgamientoDelMes: 0, gastadoDesdeElOtorgamiento: 0 }), {
+    delMes: 0,
+    queNoVence: 100,
+  });
 });
 
 if (fallas > 0) {
