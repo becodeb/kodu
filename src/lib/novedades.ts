@@ -54,6 +54,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'insertar-aula-virtual',
+    fecha: '2026-12-15',
+    titulo: 'Tu recurso, adentro de tu aula virtual',
+    resumen: 'El diálogo del QR ahora da un código para insertar el recurso en Moodle, Google Sites o un blog.',
+    pr: 67,
+    novedades: [
+      {
+        id: 'codigo-insertar',
+        titulo: '"Insertar en tu aula virtual"',
+        descripcion:
+          'Abajo del QR hay una opción plegada con el código para insertar. Lo copiás, lo pegás en el modo HTML de Moodle, Google Sites o tu blog, y los chicos usan el recurso ahí mismo, sin salir del aula virtual.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/insertar-aula',
+          ...CAPTURA,
+          alt: 'El diálogo del QR: antes terminaba en los botones Copiar link, Enviar por WhatsApp y Cerrar; ahora suma "Insertar en tu aula virtual", con el código del iframe y el botón "Copiar código".',
+        },
+      },
+    ],
+  },
+  {
     id: 'admin-cerrar-sesiones',
     fecha: '2026-12-15',
     titulo: 'La administración puede cerrar las sesiones de un docente',

@@ -14,6 +14,8 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *     Escape lo cierra. El diálogo ofrece mandar el link por WhatsApp.
  *  3. En un celular (puntero táctil con navigator.share), "Copiar URL" pasa a
  *     ser "Compartir" y abre el menú de compartir con el link.
+ *  4. "Insertar en tu aula virtual" copia un <iframe> con el link público, y
+ *     ese iframe pegado en otra página muestra el recurso.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/qr-recurso.ts
  */
@@ -23,7 +25,7 @@ const SUFIJO = randomUUID().slice(0, 8);
 
 async function main(): Promise<void> {
   const docente = await prisma.user.create({ data: { email: `qr-${SUFIJO}@kodu.local`, name: 'Quique QR', emailVerifiedAt: new Date() } });
-  const recurso = await prisma.project.create({ data: { userId: docente.id, title: 'Mapa con QR', slug: `mapa-qr-${SUFIJO}` } });
+  const recurso = await prisma.project.create({ data: { userId: docente.id, title: 'Mapa con QR', slug: `mapa-qr-${SUFIJO}`, currentHtml: '<!DOCTYPE html><html><body><h1 id="hola">Mapa con QR</h1></body></html>' } });
   const navegador = await abrirNavegador();
   try {
     // 1.
@@ -79,6 +81,23 @@ async function main(): Promise<void> {
     assert.match(compartido[0].url, new RegExp(`/p/${recurso.slug}$`));
     await celular.close();
     console.log('✔ 3. en el celular, "Compartir" abre el menú de compartir con el link');
+
+    // 4.
+    await contexto.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE_URL });
+    await boton.click();
+    await dialogo.locator('[data-insertar] summary').click();
+    await dialogo.locator('[data-copiar-codigo]').click();
+    const copiado = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(copiado, new RegExp(`^<iframe src="[^"]*/p/${recurso.slug}" title="Mapa con QR" `));
+    assert.equal(await dialogo.locator('[data-codigo-insertar]').inputValue(), copiado);
+    // Pegado en otra página (otro origen), el iframe carga el recurso.
+    const ajena = await contexto.newPage();
+    const src = new URL(`/p/${recurso.slug}`, BASE_URL).href;
+    await ajena.setContent(`<html><body>${copiado.replace(/src="[^"]*"/, `src="${src}"`)}</body></html>`);
+    const marco = ajena.frameLocator('iframe');
+    await marco.locator('#hola').waitFor({ timeout: 10_000 });
+    await ajena.close();
+    console.log('✔ 4. el código para insertar copia un iframe que muestra el recurso');
 
     console.log('\n✔ e2e/qr-recurso.ts: todos los escenarios pasaron');
   } finally {
