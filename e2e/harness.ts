@@ -43,3 +43,16 @@ export async function iniciarSesion(page: Page, credenciales: Credenciales): Pro
     );
   }
 }
+
+/**
+ * Espera a que todas las islas de Astro de la página terminen de hidratar.
+ * Astro saca el atributo `ssr` de cada `<astro-island>` cuando su componente
+ * ya hidrató. Tipear antes de eso no sirve: React vuelve a poner el valor
+ * de su estado y se pierden las primeras letras (t4 escribía
+ * "no: creá algo…" en vez de "Turno uno: creá algo…").
+ */
+export async function esperarHidratacion(page: Page, timeout = 15_000): Promise<void> {
+  await page.waitForFunction(() => document.querySelectorAll('astro-island[ssr]').length === 0, undefined, {
+    timeout,
+  });
+}

@@ -4,8 +4,8 @@ import { mkdir } from 'node:fs/promises';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
-import { abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
-import { iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
+import { abrirNavegador, BASE_URL, esperarHidratacion, iniciarSesion } from './harness.ts';
+import { esPedidoDeChecklist, iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
 
 /**
  * Chequeo de navegador de T3 (odd/tasks/modo-prime.md, "Vista previa que se
@@ -155,6 +155,7 @@ async function main(): Promise<void> {
     // `pressSequentially` simula tecla por tecla de verdad y sí lo dispara.
     const campoMensaje = page.locator('textarea[placeholder="Preguntale a Kodu…"]');
     const mensaje = 'Hacé un quiz de la tabla del 7';
+    await esperarHidratacion(page);
     await campoMensaje.click();
     await campoMensaje.pressSequentially(mensaje, { delay: 10 });
     assert.equal(await campoMensaje.inputValue(), mensaje, 'no se pudo escribir el mensaje en el compositor');
@@ -188,7 +189,10 @@ async function main(): Promise<void> {
 
     // Fin del turno: el compositor se vuelve a habilitar (vuelve a decir
     // "Enviar") recién cuando `isStreaming` pasa a `false`.
-    await page.getByRole('button', { name: 'Enviar' }).waitFor({ state: 'visible', timeout: 30_000 });
+    // 120 s y no 30: después del turno corre la autoprueba del recurso
+    // (`autoprueba.ts`, tope de 50 s desde T17) y, si encuentra algo, una
+    // corrección. "Enviar" recién vuelve cuando termina todo eso.
+    await page.getByRole('button', { name: 'Enviar' }).waitFor({ state: 'visible', timeout: 120_000 });
     console.log('✔ el turno terminó');
 
     // Vuelve al iframe de siempre (con el puente de captura), con el
