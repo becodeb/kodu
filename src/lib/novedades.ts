@@ -52,6 +52,36 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'publicar-y-confeti',
+    fecha: '2026-12-15',
+    titulo: 'Publicar sin trabas y confeti en cualquier red',
+    resumen: 'Arreglos chicos que se notan al abrir un recurso y al usarlo en clase.',
+    pr: 4,
+    novedades: [
+      {
+        id: 'publicar-habilitado',
+        titulo: '"Publicar" y "Guardar portada" listos al abrir un recurso',
+        descripcion:
+          'Al abrir un recurso que ya existía, los botones "Publicar" y "Guardar portada" quedaban deshabilitados hasta hacer algún cambio. Ahora se pueden usar enseguida.',
+        categoria: 'editor',
+      },
+      {
+        id: 'confeti-espejo',
+        titulo: 'El confeti aparece aunque la red bloquee los CDN',
+        descripcion:
+          'Los recursos que festejan con confeti ahora cargan esa librería desde Kodu, así que funciona también en redes escolares que bloquean jsdelivr.',
+        categoria: 'editor',
+      },
+      {
+        id: 'aviso-captura',
+        titulo: 'Aviso al instante si no se puede sacar la portada',
+        descripcion:
+          'Si la captura de la portada no se puede tomar, el aviso aparece enseguida en lugar de después de 8 segundos de espera.',
+        categoria: 'editor',
+      },
+    ],
+  },
+  {
     id: 'editor-sin-cdn',
     fecha: '2026-12-15',
     titulo: 'El editor funciona aunque la red bloquee los CDN',
