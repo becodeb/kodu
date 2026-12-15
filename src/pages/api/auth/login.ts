@@ -3,6 +3,7 @@ import { prisma } from '../../../lib/db.ts';
 import { verifyPassword } from '../../../lib/auth/password.ts';
 import { firstIssue, loginSchema } from '../../../lib/auth/schemas.ts';
 import { createSessionToken, setSessionCookie } from '../../../lib/auth/session.ts';
+import { minutosDeEspera, olvidarFallos, registrarFallo } from '../../../lib/auth/intentos.ts';
 import { fail, ok, readBody } from '../../../lib/http.ts';
 import { unirSiCorresponde } from '../../../lib/orgs/membresia.ts';
 
@@ -22,6 +23,16 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
   const { email, password } = parsed.data;
 
+  // Antes de mirar la base: con el email frenado no se prueba ninguna
+  // contraseña, ni siquiera la correcta (si no, el freno no frena nada).
+  const espera = minutosDeEspera(email);
+  if (espera !== null) {
+    return fail(
+      `Hubo demasiados intentos con este email. Probá de nuevo en ${espera} ${espera === 1 ? 'minuto' : 'minutos'} o recuperá tu contraseña.`,
+      429,
+    );
+  }
+
   const user = await prisma.user.findUnique({ where: { email } });
 
   // Mensaje generico y deliberadamente igual para "no existe" y "clave mala":
@@ -29,6 +40,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   const credencialesInvalidas = fail('Email o contraseña incorrectos.', 401);
 
   if (!user) {
+    // También cuenta: si no, el 429 delataría qué emails tienen cuenta.
+    registrarFallo(email);
     return credencialesInvalidas;
   }
 
@@ -41,8 +54,10 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   }
 
   if (!(await verifyPassword(password, user.passwordHash))) {
+    registrarFallo(email);
     return credencialesInvalidas;
   }
+  olvidarFallos(email);
 
   // "Unirse ocurre en el momento" (decisión del dueño, odd/tasks/organizaciones.md
   // T2): un login opportunistamente intenta unir a quien todavía es personal
