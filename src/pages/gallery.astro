@@ -260,9 +260,20 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
     }
   </section>
 
-  <p class="mt-10 text-center text-sm text-ink-500" data-sin-resultados hidden>
-    Nada en la galería coincide con la búsqueda o los filtros.
-  </p>
+  {/* Sin resultados: en vez de una línea gris sin salida, una forma de
+      volver a ver todo y la invitación a crear justo eso con Kodu. */}
+  <div class="mt-8" data-sin-resultados hidden>
+    <EstadoVacio compacto dibujo="recurso" title="Todavía no hay recursos con eso">
+      Probá con otras palabras o sacá los filtros. Y si no está, Kodu te lo arma: contale qué querés que aprendan tus
+      estudiantes.
+      <Fragment slot="acciones">
+        <button type="button" class="kodu-btn-ghost" data-limpiar-filtros>Ver toda la galería</button>
+        <a href={user ? '/app/taller' : '/register'} class="kodu-btn-primary">
+          {user ? 'Crearlo con Kodu' : 'Crear mi cuenta y armarlo'}
+        </a>
+      </Fragment>
+    </EstadoVacio>
+  </div>
 </BaseLayout>
 
 <script>
@@ -310,6 +321,16 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   };
 
   buscar?.addEventListener('input', aplicar);
+  document.querySelector('[data-limpiar-filtros]')?.addEventListener('click', () => {
+    if (buscar) buscar.value = '';
+    materia = '';
+    nivel = '';
+    for (const grupo of [botonesMateria, botonesNivel]) {
+      grupo.forEach((boton, indice) => boton.setAttribute('aria-pressed', String(indice === 0)));
+    }
+    aplicar();
+    buscar?.focus();
+  });
   conectar(botonesMateria, 'materiaFiltro', (valor) => (materia = valor));
   conectar(botonesNivel, 'nivelFiltro', (valor) => (nivel = valor));
 </script>

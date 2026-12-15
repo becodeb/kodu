@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'galeria-sin-resultados',
+    fecha: '2026-12-15',
+    titulo: 'Cuando la galería no encuentra nada, te da una salida',
+    resumen: 'Una búsqueda sin resultados ahora ofrece ver todo o crear ese recurso con Kodu.',
+    pr: 23,
+    novedades: [
+      {
+        id: 'busqueda-vacia',
+        titulo: '"Todavía no hay recursos con eso", con dos caminos',
+        descripcion:
+          'Si buscabas algo que la galería no tenía, quedaba sólo una línea gris. Ahora hay un botón para volver a ver toda la galería (borra la búsqueda y los filtros) y otro para crear ese recurso con Kodu.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/galeria-sin-resultados',
+          ...CAPTURA,
+          alt: 'La galería con una búsqueda sin resultados: antes, una línea gris; ahora, una tarjeta con ilustración y los botones "Ver toda la galería" y "Crear mi cuenta y armarlo".',
+        },
+      },
+    ],
+  },
+  {
     id: 'barra-mi-cuenta',
     fecha: '2026-12-15',
     titulo: 'La barra ya no marca "Recursos" en Mi cuenta',
