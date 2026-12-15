@@ -133,3 +133,37 @@ export const STARTERS: Starter[] = [
         .join(' '),
   },
 ];
+
+/**
+ * Pedidos de ejemplo cuando el recurso YA tiene contenido y la conversación
+ * está vacía (un duplicado de la galería, o "+ Nuevo chat"). Ofrecer "un
+ * quiz" ahí invitaba a pisar el recurso con otro; estos piden un cambio sobre
+ * lo que hay. Van directo al cuadro de texto, sin formulario: el docente los
+ * completa o los manda tal cual.
+ */
+export interface AjusteSugerido {
+  id: string;
+  label: string;
+  /** Texto que se carga en el cuadro. Si termina en espacio, el docente sigue escribiendo. */
+  borrador: string;
+}
+
+export const AJUSTES_SUGERIDOS: AjusteSugerido[] = [
+  {
+    id: 'grado',
+    label: 'Adaptalo a otro grado',
+    borrador: 'Adaptá este recurso para ',
+  },
+  {
+    id: 'cierre',
+    label: 'Sumá una actividad de cierre',
+    borrador:
+      'Sumá al final una actividad de cierre que repase lo más importante, con corrección inmediata.',
+  },
+  {
+    id: 'proyector',
+    label: 'Que se lea mejor en el proyector',
+    borrador:
+      'Agrandá la letra y los botones para que se lea bien proyectado en el pizarrón, sin cambiar el contenido.',
+  },
+];
