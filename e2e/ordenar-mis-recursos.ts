@@ -15,6 +15,8 @@ import { BASE_URL } from './harness.ts';
  *     para que la lista muestre todos.
  *  3. "Nombre (A–Z)": orden alfabético sin importar tildes ni mayúsculas.
  *  4. Volver a "Últimos editados" restaura el orden y el destacado.
+ *  5. El orden elegido se recuerda al volver a entrar (en este navegador), y
+ *     elegir "Últimos editados" lo olvida.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/ordenar-mis-recursos.ts
  */
@@ -71,6 +73,18 @@ async function main(): Promise<void> {
     assert.deepEqual(await lista(), ['Mapa de ríos', 'Bicicletas y palancas', 'árboles nativos', 'Zoología básica']);
     assert.equal(await destacadoVisible(), true);
     console.log('✔ 4. volver a últimos editados restaura todo');
+
+    // 5.
+    await ordenar('nombre');
+    await page.reload();
+    assert.equal(await page.locator('[data-orden-recursos]').inputValue(), 'nombre');
+    assert.deepEqual(await lista(), ['árboles nativos', 'Bicicletas y palancas', 'Ecuaciones', 'Mapa de ríos', 'Zoología básica']);
+    assert.equal(await destacadoVisible(), false);
+    await ordenar('recientes');
+    await page.reload();
+    assert.equal(await page.locator('[data-orden-recursos]').inputValue(), 'recientes');
+    assert.equal(await destacadoVisible(), true);
+    console.log('✔ 5. el orden elegido se recuerda al volver');
 
     console.log('\n✔ e2e/ordenar-mis-recursos.ts: todos los escenarios pasaron');
   } finally {

@@ -435,6 +435,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
   const destacado = document.querySelector<HTMLElement>('[data-destacado]');
   const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]');
   const selectorOrden = document.querySelector<HTMLSelectElement>('[data-orden-recursos]');
+  const CLAVE_ORDEN = 'kodu:orden-mis-recursos';
 
   if (grilla && buscar) {
     let filtro = 'todos';
@@ -474,9 +475,30 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
     buscar.addEventListener('input', aplicar);
     selectorOrden?.addEventListener('change', () => {
       orden = selectorOrden.value;
+      // Se recuerda en este navegador: quien ordena por nombre suele querer
+      // encontrarlos siempre así, no volver a elegirlo cada vez que entra.
+      try {
+        localStorage.setItem(CLAVE_ORDEN, orden);
+      } catch {
+        // Modo privado o almacenamiento lleno: se ordena igual, sin recordarlo.
+      }
       ordenar();
       aplicar();
     });
+
+    // El orden que eligió la última vez, si sigue siendo una opción válida.
+    let guardado: string | null = null;
+    try {
+      guardado = localStorage.getItem(CLAVE_ORDEN);
+    } catch {
+      guardado = null;
+    }
+    if (selectorOrden && guardado && guardado !== 'recientes' && [...selectorOrden.options].some((o) => o.value === guardado)) {
+      selectorOrden.value = guardado;
+      orden = guardado;
+      ordenar();
+      aplicar();
+    }
     for (const boton of botones) {
       boton.addEventListener('click', () => {
         filtro = boton.dataset.filtro ?? 'todos';

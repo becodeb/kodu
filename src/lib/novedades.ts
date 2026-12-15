@@ -54,6 +54,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'recordar-orden',
+    fecha: '2026-12-15',
+    titulo: 'Mis recursos recuerda cómo los ordenaste',
+    resumen: 'Si ordenás por nombre o por visitas, la próxima vez que entres siguen así.',
+    pr: 68,
+    novedades: [
+      {
+        id: 'orden-recordado',
+        titulo: 'El orden queda elegido',
+        descripcion:
+          'El orden de "Todos tus recursos" (últimos editados, más visitados o por nombre) se recuerda en tu navegador. Volver a "Últimos editados" deja todo como antes.',
+        categoria: 'editor',
+      },
+    ],
+  },
+  {
     id: 'insertar-aula-virtual',
     fecha: '2026-12-15',
     titulo: 'Tu recurso, adentro de tu aula virtual',
