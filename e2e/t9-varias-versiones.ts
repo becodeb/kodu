@@ -67,10 +67,13 @@ function htmlLimpio(marca: string): string {
 // ─────────────────────────────────────────────────────────────
 
 async function asegurarDocente(email: string, password: string, nombre: string): Promise<string> {
+  // Acceso habilitado a mano: desde nov 2026 una cuenta gratuita no puede
+  // pedir "Varias versiones" (lib/billing/cuenta-gratuita.ts), que es justo
+  // lo que esta prueba ejercita.
   const fila = await prisma.user.upsert({
     where: { email },
-    update: { role: 'DOCENTE' },
-    create: { email, name: nombre, role: 'DOCENTE', passwordHash: await hashPassword(password) },
+    update: { role: 'DOCENTE', aiAccessOverride: true },
+    create: { email, name: nombre, role: 'DOCENTE', passwordHash: await hashPassword(password), aiAccessOverride: true },
     select: { id: true },
   });
   return fila.id;
