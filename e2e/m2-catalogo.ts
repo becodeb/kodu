@@ -4,8 +4,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
 import { abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
-import { cadenaDeMotores, invalidarCatalogo, motoresParaDocente } from '../src/lib/ai/catalogo.ts';
-import { debeMostrarSelectorDeMotor } from '../src/lib/workspace-types.ts';
+import { cadenaDeMotores, invalidarCatalogo } from '../src/lib/ai/catalogo.ts';
 import { cifrar } from '../src/lib/crypto/secretos.ts';
 
 /**
@@ -84,29 +83,35 @@ async function main(): Promise<void> {
     );
     console.log('✔ el recurso se asigna al motor por defecto sembrado (MiniMax M3) al abrirse');
 
-    // T6 (odd/tasks/verificador.md, follow-up 2026-09-26): en LA SEMILLA,
-    // MiniMax M3 es el único motor con selectableByTeacher=true (M2.7 y
-    // DeepSeek son sólo respaldo automático) — pero esta base de dev es
-    // COMPARTIDA con el resto de la familia de scripts (m3/t5/verificador-*),
-    // que dejan sus propios motores mock seleccionables como estado de
-    // reposo, así que "cuántos motores ve este docente" no es un número fijo
-    // acá. Se pregunta lo mismo que ya resuelve `motoresParaDocente` (misma
-    // fuente que usa `project/[id].astro`) para saber si corresponde un
-    // selector visible o no, en vez de asumir un conteo.
-    invalidarCatalogo();
-    const elegiblesDocente = await motoresParaDocente();
+    // Nov 2026: el docente ya no elige motor. En el chat no hay selector de
+    // motor (aunque haya varios elegibles en el catálogo): hay un interruptor
+    // "Modo rápido" que se guarda en este navegador.
     await page.getByPlaceholder('Preguntale a Kodu…').waitFor();
-    if (debeMostrarSelectorDeMotor(elegiblesDocente)) {
-      await page.waitForSelector('#selector-motor:has-text("MiniMax M3")');
-      console.log('✔ con 2+ motores elegibles, el selector del chat muestra "MiniMax M3" como motor activo');
-    } else {
-      assert.equal(
-        await page.locator('#selector-motor').count(),
-        0,
-        'con 0 o 1 motor elegible el selector no debería existir en el DOM',
-      );
-      console.log('✔ con un solo motor elegible, el selector de motor no se muestra (T6)');
-    }
+    assert.equal(
+      await page.locator('#selector-motor').count(),
+      0,
+      'el docente ya no elige motor: el selector no debería existir en el DOM',
+    );
+    const modoRapido = page.getByRole('switch', { name: /Modo rápido/ });
+    await modoRapido.waitFor();
+    assert.equal(await modoRapido.getAttribute('aria-checked'), 'false', 'el modo rápido arranca apagado');
+    console.log('✔ en el chat no hay selector de motor; está el interruptor "Modo rápido", apagado');
+
+    // La isla puede tardar un instante en hidratarse: se reintenta el click
+    // hasta que el interruptor reaccione.
+    await esperarHasta(async () => {
+      if ((await modoRapido.getAttribute('aria-checked')) !== 'true') await modoRapido.click();
+      return (await modoRapido.getAttribute('aria-checked')) === 'true';
+    });
+    await page.getByText('Responde más rápido').waitFor();
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await esperarHasta(async () => (await modoRapido.getAttribute('aria-checked')) === 'true');
+    console.log('✔ el modo rápido se prende y queda guardado al recargar');
+
+    await modoRapido.click();
+    await esperarHasta(async () => (await modoRapido.getAttribute('aria-checked')) === 'false');
+    await page.getByText('Kodu elige el motor que mejor resultado da.').waitFor();
+    console.log('✔ apagarlo vuelve al modo normal, en el que Kodu elige el motor');
 
     // 2. Un docente manda un mensaje: el turno recorre la cadena de motores
     //    (los tres están sin clave en este entorno) y falla de forma prolija
@@ -187,6 +192,15 @@ async function main(): Promise<void> {
     await browser.close();
     await prisma.$disconnect();
   }
+}
+
+async function esperarHasta(condicion: () => Promise<boolean>, timeoutMs = 5_000): Promise<void> {
+  const inicio = Date.now();
+  while (Date.now() - inicio < timeoutMs) {
+    if (await condicion()) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error('esperarHasta: la condición nunca se cumplió a tiempo');
 }
 
 main()

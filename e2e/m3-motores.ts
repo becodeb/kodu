@@ -8,9 +8,11 @@ import { invalidarCatalogo, motoresParaDocente } from '../src/lib/ai/catalogo.ts
 
 /**
  * Verificación de slice M3 + catalogo-de-proveedores: CRUD de cuentas de
- * proveedor en /admin/proveedores, CRUD de motores en /admin/motores + el
- * selector del docente (specs/ai-model-catalog/spec.md,
- * specs/ai-provider-catalog/spec.md).
+ * proveedor en /admin/proveedores, CRUD de motores en /admin/motores y lo
+ * que ve el docente (specs/ai-model-catalog/spec.md,
+ * specs/ai-provider-catalog/spec.md). Desde nov 2026 el docente no elige
+ * motor: en el chat sólo hay un interruptor "Modo rápido", y el catálogo se
+ * comprueba por `motoresParaDocente`.
  *
  * Reescrito íntegro por catalogo-de-proveedores (design.md §10): el motor ya
  * no carga proveedor/URL base/clave directamente — primero hace falta una
@@ -495,13 +497,12 @@ async function main(): Promise<void> {
 
     await contexto.close();
 
-    // 10. El selector del docente: nombre + descripción, nunca el id interno.
-    //     Desde publicacion-likes-y-motores es un listbox (design §8, item
-    //     16), no un grupo de botones segmentado: la descripción de cada
-    //     opción es texto SIEMPRE visible mientras la lista está abierta,
-    //     nunca un `title` (que sería sólo de mouse). `hasTouch` habilita
-    //     `.tap()` más abajo.
-    const contextoDocente = await browser.newContext({ hasTouch: true });
+    // 10. Lo que ve el docente (nov 2026): ya no elige motor. Aunque el
+    //     catálogo tenga varios motores "para el docente" (este recién
+    //     creado incluido), el chat no muestra selector, ni el nombre del
+    //     motor, ni su providerModel: sólo el interruptor "Modo rápido",
+    //     que se maneja entero con teclado.
+    const contextoDocente = await browser.newContext();
     const pageDocente = await contextoDocente.newPage();
     await iniciarSesion(pageDocente, { email: DOCENTE_EMAIL, password: DOCENTE_PASSWORD });
 
@@ -512,107 +513,33 @@ async function main(): Promise<void> {
     const { project } = (await creado.json()) as { project: { id: string } };
 
     await pageDocente.goto(`${BASE_URL}/app/project/${project.id}`, { waitUntil: 'domcontentloaded' });
+    const modoRapido = pageDocente.getByRole('switch', { name: /Modo rápido/ });
+    await modoRapido.waitFor();
 
-    const disparadorSelector = pageDocente.locator('#selector-motor');
-    const listbox = pageDocente.locator('ul[role="listbox"]');
-    const opciones = pageDocente.locator('li[role="option"]');
-    const opcionMotor = opciones.filter({ hasText: NOMBRE_MOTOR });
-    const opcionMiniMax = opciones.filter({ hasText: 'MiniMax M3' });
-
-    // La isla de React (`client:load`) puede tardar un instante en hidratarse
-    // después de que el HTML del SSR ya está en el DOM: un click justo en ese
-    // hueco no dispara nada. Se reintenta abrir hasta que el listbox aparezca.
-    await disparadorSelector.waitFor();
-    await esperarHasta(async () => {
-      await disparadorSelector.focus();
-      await pageDocente.keyboard.press('Enter');
-      return (await listbox.count()) > 0;
-    });
-
-    // La descripción vive como TEXTO adentro de la opción, nunca en un
-    // atributo `title` (que quedaría muerto para touch y teclado).
-    await opcionMotor.waitFor();
-    assert.equal(
-      await opcionMotor.getByText(DESCRIPCION_MOTOR).count(),
-      1,
-      'la descripción tiene que estar como texto dentro de la opción, no en un atributo title',
+    invalidarCatalogo();
+    assert.ok(
+      (await motoresParaDocente()).some((m) => m.id === motorCreado.id),
+      'el motor recién creado debería figurar en el catálogo para el docente',
     );
-    const tieneAtributoTitle = await opcionMotor.evaluate((el) => el.hasAttribute('title'));
-    assert.equal(tieneAtributoTitle, false, 'la opción no debe depender del atributo title para la descripción');
-    console.log('✔ el listbox muestra la descripción de cada opción como texto, nunca en un title');
-
-    // Navegar por teclado hasta la opción y elegirla con Enter — nada de
-    // mouse. `aria-activedescendant` en el `<ul>` dice cuál opción tiene el
-    // foco de teclado en este momento (no cuál está elegida todavía).
-    const idOpcionMotor = `opt-${motorCreado.id}`;
-    for (let vueltas = 0; vueltas < 20; vueltas++) {
-      if ((await listbox.getAttribute('aria-activedescendant')) === idOpcionMotor) break;
-      await pageDocente.keyboard.press('ArrowDown');
-    }
-    assert.equal(
-      await listbox.getAttribute('aria-activedescendant'),
-      idOpcionMotor,
-      'ArrowDown debería poder llegar a la opción del motor recién creado',
-    );
-    await pageDocente.keyboard.press('Enter');
-    await listbox.waitFor({ state: 'hidden' });
-    await pageDocente.waitForSelector(`#selector-motor:has-text("${NOMBRE_MOTOR}")`);
-    await pageDocente.waitForSelector(`text=${DESCRIPCION_MOTOR}`);
-    console.log('✔ el selector se maneja por completo con teclado: Enter, ArrowDown, Enter (item 16)');
-
+    assert.equal(await pageDocente.locator('#selector-motor').count(), 0, 'el chat no debería tener selector de motor');
+    assert.equal(await pageDocente.locator('[role="listbox"]').count(), 0, 'el chat no debería tener una lista de motores');
     const textoPagina = await pageDocente.content();
-    assert.ok(!textoPagina.includes(PROVIDER_MODEL_MOTOR), 'el selector nunca debe exponer el identificador interno del proveedor');
-    console.log('✔ el selector nunca expone el providerModel');
+    assert.ok(!textoPagina.includes(PROVIDER_MODEL_MOTOR), 'el editor nunca debe exponer el identificador interno del proveedor');
+    assert.equal(await pageDocente.getByText(NOMBRE_MOTOR).count(), 0, 'el editor no debería mostrar nombres de motores');
+    console.log('✔ con varios motores en el catálogo, el docente no ve selector, ni nombres, ni providerModel');
 
-    // El mismo recorrido, ahora con un tap (sin hover, sin teclado) — vuelve a
-    // MiniMax M3 y de nuevo a Motor E2E M3, probando que la opción es un
-    // target táctil completo (item 16).
-    await disparadorSelector.tap();
-    await listbox.waitFor();
-    await opcionMiniMax.tap();
-    await listbox.waitFor({ state: 'hidden' });
-    await pageDocente.waitForSelector('#selector-motor:has-text("MiniMax M3")');
-
-    await disparadorSelector.tap();
-    await listbox.waitFor();
-    await opcionMotor.tap();
-    await listbox.waitFor({ state: 'hidden' });
-    await pageDocente.waitForSelector(`#selector-motor:has-text("${NOMBRE_MOTOR}")`);
-    console.log('✔ la misma elección funciona con tap, sin pasar por hover (item 16)');
-
-    // T6 (odd/tasks/verificador.md, follow-up 2026-09-26): de acá para abajo
-    // `motorCreado` se apaga (11) y, apagado, sólo iba a quedar MiniMax M3
-    // seleccionable — con un solo motor elegible el selector ahora se OCULTA
-    // ENTERO, lo que taparía la prueba de repunteo de más abajo (12), que es
-    // sobre el AVISO, no sobre cuántos motores hay. Se da de alta un SEGUNDO
-    // motor elegible, independiente del que se apaga, para que el selector
-    // siga con 2+ opciones durante 12 — igual que antes de T6. Queda
-    // limpiado solo por `limpiarEstado()` (misma cuenta `PROVIDER_KIND`). El
-    // nombre NO puede contener `NOMBRE_MOTOR` como substring — `opcionMotor`
-    // (arriba) lo matchea por `hasText`, y un "Motor E2E M3 — algo" cuenta
-    // como el mismo motor para ese locator.
-    // `contexto`/`page` (la sesión admin original) ya se cerró más arriba
-    // (paso 9), así que esto abre su propia sesión admin de corta vida —
-    // mismo patrón que el paso 11, un poco más abajo.
-    const contextoMotorDeApoyo = await browser.newContext();
-    const pageMotorDeApoyo = await contextoMotorDeApoyo.newPage();
-    await iniciarSesion(pageMotorDeApoyo, { email: ADMIN_EMAIL, password: ADMIN_PASSWORD });
-    const respuestaMotorDeApoyo = await pageMotorDeApoyo.request.post(`${BASE_URL}/api/admin/models`, {
-      data: {
-        providerId: proveedorCreado.id,
-        providerModel: 'test-e2e-refuerzo-selector-t6',
-        displayName: 'Refuerzo selector T6',
-      },
+    // Con teclado: foco en el interruptor y Espacio lo prende y lo apaga. La
+    // isla puede tardar en hidratarse, así que el primer cambio se reintenta.
+    await esperarHasta(async () => {
+      await modoRapido.focus();
+      await pageDocente.keyboard.press('Space');
+      return (await modoRapido.getAttribute('aria-checked')) === 'true';
     });
-    assert.equal(
-      respuestaMotorDeApoyo.status(),
-      200,
-      `crear el motor de apoyo para la prueba de repunteo debería dar 200, dio ${respuestaMotorDeApoyo.status()}`,
-    );
-    await contextoMotorDeApoyo.close();
-    console.log('✔ motor de apoyo creado para que el selector siga con 2+ opciones durante la prueba de repunteo (T6)');
+    await pageDocente.keyboard.press('Space');
+    await esperarHasta(async () => (await modoRapido.getAttribute('aria-checked')) === 'false');
+    console.log('✔ el interruptor "Modo rápido" se maneja con teclado (Espacio)');
 
-    // 11. Deshabilitarlo lo saca del selector (Requirement "Ordering,
+    // 11. Deshabilitarlo lo saca del catálogo del docente (Requirement "Ordering,
     //     enable/disable, single default" — ya no es default, así que se puede).
     const respuestaApagado = await pageDocente.request.patch(`${BASE_URL}/api/admin/models/${motorCreado.id}`, {
       data: { enabled: false },
@@ -630,21 +557,19 @@ async function main(): Promise<void> {
     assert.equal(respuestaApagadoAdmin.status(), 200, `apagar un motor no-default debería dar 200, dio ${respuestaApagadoAdmin.status()}`);
     await contextoAdmin2.close();
 
-    await pageDocente.reload({ waitUntil: 'domcontentloaded' });
-    await disparadorSelector.waitFor();
-    await disparadorSelector.click();
-    await listbox.waitFor();
-    const sigueEnSelector = await opcionMotor.count();
-    assert.equal(sigueEnSelector, 0, 'un motor deshabilitado no debería seguir en el selector del docente');
-    await pageDocente.keyboard.press('Escape');
-    console.log('✔ deshabilitar un motor no-default lo saca del selector del docente');
+    invalidarCatalogo();
+    assert.ok(
+      !(await motoresParaDocente()).some((m) => m.id === motorCreado.id),
+      'un motor deshabilitado no debería seguir en el catálogo del docente',
+    );
+    console.log('✔ deshabilitar un motor no-default lo saca del catálogo del docente');
 
-    // 12. Aviso quieto de repunteo (Requirement "Fallback when a project's
-    //     model is disabled", scenarios "silently repoints and notifies
-    //     once" y "notice does not repeat"). Se usan proyectos propios,
-    //     aparte del de arriba, para no gastar el "una sola vez" antes de
-    //     poder comprobarlo y para cubrir los dos temas por separado.
-    const AVISO_REPUNTEO = 'Cambiamos el motor de este proyecto porque el anterior ya no está disponible.';
+    // 12. Repunteo silencioso (Requirement "Fallback when a project's model
+    //     is disabled"). Un proyecto que tenía el motor recién apagado pasa
+    //     al default vigente al abrirse. Desde dic 2026 sin aviso: el
+    //     docente no ve ni elige motor, así que "cambiamos el motor" hablaba
+    //     de algo que no existe para él. Se prueba en los dos temas.
+    const AVISO_REPUNTEO = 'Cambiamos el motor de este proyecto';
 
     async function creaProyectoDocente(titulo: string): Promise<string> {
       const respuestaCreacion2 = await pageDocente.request.post(`${BASE_URL}/api/projects`, { data: { title: titulo } });
@@ -653,63 +578,28 @@ async function main(): Promise<void> {
       return proyectoCreado.id;
     }
 
-    /** Polling corto: el aviso lo dispara un `useEffect` al hidratar (no está
-     *  en el HTML del SSR) y se auto-oculta a los 2.5s, así que hay que
-     *  encuestar seguido en vez de una sola lectura tardía. */
-    async function hayAvisoRepunteo(timeoutMs = 6_000): Promise<boolean> {
-      const inicio = Date.now();
-      while (Date.now() - inicio < timeoutMs) {
-        if ((await pageDocente.getByText(AVISO_REPUNTEO).count()) > 0) return true;
-        await new Promise((resolve) => setTimeout(resolve, 50));
-      }
-      return false;
+    for (const tema of ['light', 'dark'] as const) {
+      const idProyecto = await creaProyectoDocente(`Recurso E2E M3 — repunteo ${tema}`);
+      await prisma.project.update({ where: { id: idProyecto }, data: { aiModelId: motorCreado.id } });
+      await conTema(pageDocente, tema);
+      await pageDocente.goto(`${BASE_URL}/app/project/${idProyecto}`, { waitUntil: 'domcontentloaded' });
+      await modoRapido.waitFor();
+      // El aviso viejo lo disparaba un useEffect al hidratar: se le da un
+      // momento para aparecer antes de afirmar que no está.
+      await pageDocente.waitForTimeout(1_500);
+      assert.equal(
+        await pageDocente.getByText(AVISO_REPUNTEO).count(),
+        0,
+        `el repunteo no debería mostrar ningún aviso (tema ${tema})`,
+      );
+      const proyectoTrasAbrir = await prisma.project.findUniqueOrThrow({ where: { id: idProyecto } });
+      assert.equal(
+        proyectoTrasAbrir.aiModelId,
+        MINIMAX_M3_ID,
+        `el proyecto debería quedar apuntando al default vigente tras el repunteo (tema ${tema})`,
+      );
+      console.log(`✔ repunteo silencioso: tema ${tema}, motor apagado → default vigente, sin aviso`);
     }
-
-    // 12a. Proyecto que ya tenía el motor recién apagado (`motorCreado`, no
-    //      default): abrirlo en tema LIGHT tiene que repuntear al default
-    //      vigente Y mostrar el aviso.
-    const idProyectoLight = await creaProyectoDocente('Recurso E2E M3 — repunteo light');
-    await prisma.project.update({ where: { id: idProyectoLight }, data: { aiModelId: motorCreado.id } });
-    await conTema(pageDocente, 'light');
-    await pageDocente.goto(`${BASE_URL}/app/project/${idProyectoLight}`, { waitUntil: 'domcontentloaded' });
-    assert.ok(await hayAvisoRepunteo(), 'el aviso de repunteo debería aparecer en tema light al abrir el proyecto');
-    const proyectoLightTrasAbrir = await prisma.project.findUniqueOrThrow({ where: { id: idProyectoLight } });
-    assert.equal(
-      proyectoLightTrasAbrir.aiModelId,
-      MINIMAX_M3_ID,
-      'el proyecto debería quedar apuntando al default vigente tras el repunteo',
-    );
-    console.log('✔ repunteo + aviso quieto: tema light, motor apagado → default vigente');
-
-    // 12b. Reabrir el MISMO proyecto: el aviso ya se vio y `aiModelId` ya es
-    //      igual al vigente, así que no tiene que repetirse.
-    await pageDocente.reload({ waitUntil: 'domcontentloaded' });
-    assert.equal(
-      await hayAvisoRepunteo(1_500),
-      false,
-      'el aviso de repunteo no debería repetirse al reabrir el mismo proyecto',
-    );
-    console.log('✔ el aviso de repunteo no se repite al reabrir el mismo proyecto');
-
-    // 12c. Mismo escenario en tema DARK — la spec pide los dos temas para el
-    //      scenario "silently repoints and notifies once".
-    const idProyectoDark = await creaProyectoDocente('Recurso E2E M3 — repunteo dark');
-    await prisma.project.update({ where: { id: idProyectoDark }, data: { aiModelId: motorCreado.id } });
-    await conTema(pageDocente, 'dark');
-    await pageDocente.goto(`${BASE_URL}/app/project/${idProyectoDark}`, { waitUntil: 'domcontentloaded' });
-    assert.ok(await hayAvisoRepunteo(), 'el aviso de repunteo debería aparecer en tema dark al abrir el proyecto');
-    console.log('✔ repunteo + aviso quieto: tema dark, motor apagado → default vigente');
-
-    // 12d. Un proyecto recién creado (sin motor todavía, `aiModelId: null`)
-    //      no es un repunteo: nunca tiene que mostrar el aviso.
-    const idProyectoNuevo = await creaProyectoDocente('Recurso E2E M3 — sin motor');
-    await pageDocente.goto(`${BASE_URL}/app/project/${idProyectoNuevo}`, { waitUntil: 'domcontentloaded' });
-    assert.equal(
-      await hayAvisoRepunteo(1_500),
-      false,
-      'un proyecto nuevo sin motor no debería mostrar el aviso de repunteo',
-    );
-    console.log('✔ un proyecto nuevo sin motor nunca muestra el aviso de repunteo');
 
     await contextoDocente.close();
 
