@@ -53,6 +53,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'admin-mas-circulan',
+    fecha: '2026-12-15',
+    titulo: 'Qué recursos llegan más a las aulas',
+    resumen: 'El resumen del panel de administración muestra los recursos con más visitas y copias.',
+    pr: 54,
+    novedades: [
+      {
+        id: 'lo-que-mas-circula',
+        titulo: '"Lo que más circula"',
+        descripcion:
+          'Con los nuevos contadores de visitas y copias, el resumen de /admin suma una tarjeta con los seis recursos que más se abren y se copian, con su autor. Sirve para ver qué funciona en las aulas y a quién reconocer.',
+        categoria: 'instituciones',
+        comparacion: {
+          base: '/novedades/2026-12-15/mas-circulan',
+          ...CAPTURA,
+          alt: 'Resumen del panel de administración: abajo, una tarjeta nueva "Lo que más circula" con recursos, autor, visitas y copias.',
+        },
+      },
+    ],
+  },
+  {
     id: 'proximo-recurso',
     fecha: '2026-12-15',
     titulo: 'Ideas para tu segundo recurso',
