@@ -2,6 +2,8 @@
 import AdminLayout from '../../layouts/AdminLayout.astro';
 import ResumenHero from '../../components/admin/ResumenHero.tsx';
 import { resumenAdmin, parsearRangoResumen, RANGOS_RESUMEN } from '../../lib/admin/resumen.ts';
+import { prisma } from '../../lib/db.ts';
+import { textoCopias, textoVisitas } from '../../lib/visitas.ts';
 
 /**
  * odd/tasks/admin-ui-redesign.md (T02): `/admin` deja de redirigir a
@@ -17,6 +19,17 @@ const rango = parsearRangoResumen(Astro.url.searchParams.get('rango'));
 const resumen = await resumenAdmin(new Date(), rango);
 
 const sinActividadNunca = resumen.kpis.docentesTotal === 0;
+
+// Lo que de verdad llega a las aulas: visitas al link público y copias de
+// otros docentes. Son contadores acumulados (no dependen del rango elegido).
+const masCirculan = sinActividadNunca
+  ? []
+  : await prisma.project.findMany({
+      where: { OR: [{ visitas: { gt: 0 } }, { copias: { gt: 0 } }] },
+      orderBy: [{ visitas: 'desc' }, { copias: 'desc' }],
+      take: 6,
+      select: { id: true, title: true, visitas: true, copias: true, user: { select: { id: true, name: true } } },
+    });
 
 function hrefConRango(valor: number): string {
   return valor === 30 ? '/admin' : `/admin?rango=${valor}`;
@@ -133,6 +146,35 @@ function hrefConRango(valor: number): string {
                 </li>
               ))}
             </ul>
+          )}
+        </div>
+
+        <div class="kodu-card min-w-0 p-5 lg:col-span-3" data-mas-circulan>
+          <h2 class="font-display text-base font-bold text-ink-900">Lo que más circula</h2>
+          <p class="mt-0.5 text-xs text-ink-500">
+            Recursos con más visitas al link público y copias de otros docentes, desde que se empezó a contar.
+          </p>
+          {masCirculan.length === 0 ? (
+            <p class="mt-4 text-sm text-ink-500">Todavía nadie abrió un link público ni copió un recurso.</p>
+          ) : (
+            <ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+              {masCirculan.map((recurso) => (
+                <li class="min-w-0 text-sm">
+                  <a href={`/app/project/${recurso.id}`} class="block truncate text-ink-900 hover:text-brand-600 hover:underline">
+                    {recurso.title}
+                  </a>
+                  <p class="text-xs text-ink-500">
+                    <a href={`/admin/usuarios/${recurso.user.id}`} class="hover:text-brand-600 hover:underline">
+                      {recurso.user.name}
+                    </a>
+                    {' · '}
+                    {[recurso.visitas > 0 && textoVisitas(recurso.visitas), recurso.copias > 0 && textoCopias(recurso.copias)]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </li>
+              ))}
+            </ol>
           )}
         </div>
       </div>
