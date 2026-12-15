@@ -52,6 +52,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'precios-celular',
+    fecha: '2026-12-15',
+    titulo: 'Precios más prolijos en el celular',
+    resumen: 'El selector entre pago mensual y ciclo lectivo entra en una sola línea.',
+    pr: 11,
+    novedades: [
+      {
+        id: 'selector-intervalo',
+        titulo: '"Mensual / Ciclo lectivo" sin renglones partidos',
+        descripcion:
+          'En pantallas chicas, el botón "Ciclo lectivo" y su etiqueta "Pagás 10 meses, usás 12" se partían en cuatro renglones. Ahora el selector entra en una línea y, en el celular, la etiqueta dice "2 meses gratis".',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/precios-celular',
+          ancho: 750,
+          alto: 1000,
+          alt: 'La página de precios en un celular: antes, el botón "Ciclo lectivo" y su etiqueta ocupaban cuatro renglones; ahora "Mensual", "Ciclo lectivo" y "2 meses gratis" entran en una línea.',
+        },
+      },
+    ],
+  },
+  {
     id: 'saldo-claro',
     fecha: '2026-12-15',
     titulo: 'Mi plan explica de qué está hecho tu saldo',
