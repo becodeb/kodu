@@ -53,6 +53,28 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'reglas-plegadas',
+    fecha: '2026-12-15',
+    titulo: 'Reglas: primero las tuyas',
+    resumen: 'En "Reglas y contexto", las reglas técnicas de la institución quedan plegadas y lo que se ve primero son las tuyas.',
+    pr: 38,
+    novedades: [
+      {
+        id: 'reglas-institucionales-plegadas',
+        titulo: 'Las reglas institucionales, a un clic',
+        descripcion:
+          'La página de reglas mostraba abiertas las cinco reglas de la institución: instrucciones técnicas para la IA, con palabras como "autoportante" o "CDN", que el docente no puede cambiar y que ocupaban más lugar que sus propias reglas. Ahora quedan plegadas detrás de "Ver las 5 reglas": siguen a mano para quien quiera saber con qué criterios trabaja Kodu.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/reglas-plegadas',
+          ...CAPTURA,
+          alt: 'Reglas y contexto: antes las cinco reglas institucionales ocupaban media pantalla con texto técnico; ahora queda sólo el enlace "Ver las 5 reglas".',
+        },
+        detalles: ['Quien administra Kodu las sigue viendo abiertas, porque son las que edita.'],
+      },
+    ],
+  },
+  {
     id: 'panel-institucion',
     fecha: '2026-12-15',
     titulo: 'El panel de la institución, en palabras claras',

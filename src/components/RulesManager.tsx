@@ -444,7 +444,37 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
             ? 'Las editás vos como administrador; se inyectan en todas las conversaciones de la red.'
             : 'Las define el equipo administrador y se aplican siempre. Las ves para saber con qué criterios trabaja la IA.'}
         </p>
-        <ul className="grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, isAdmin))}</ul>
+        {isAdmin ? (
+          <ul className="grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, isAdmin))}</ul>
+        ) : (
+          /* Para el docente quedan plegadas: son instrucciones técnicas para
+             la IA ("autoportante", CDN, iframe) que no puede cambiar, y
+             abiertas ocupaban más que sus propias reglas. Siguen a un clic,
+             para quien quiera saber con qué criterios trabaja Kodu. */
+          global.length > 0 && (
+            <details className="group" data-reglas-institucionales>
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-700 hover:underline [&::-webkit-details-marker]:hidden">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="transition-transform group-open:rotate-90"
+                >
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+                <span className="group-open:hidden">Ver las {global.length} reglas</span>
+                <span className="hidden group-open:inline">Ocultar las reglas</span>
+              </summary>
+              <ul className="mt-4 grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, isAdmin))}</ul>
+            </details>
+          )
+        )}
       </section>
     </div>
   );
