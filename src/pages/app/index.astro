@@ -146,7 +146,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
       /* Toda la tarjeta lleva al editor (el `after:` del título la cubre),
          pero es un <div>: adentro van el link público, la copia y el tacho,
          que antes no estaban para el recurso más reciente. */
-      <div class="kodu-card kodu-elev kodu-alza relative flex min-w-0 flex-[999_1_34rem] flex-wrap overflow-hidden rounded-2xl">
+      <div class="kodu-card kodu-elev kodu-alza relative flex min-w-0 flex-[999_1_34rem] flex-wrap overflow-hidden rounded-2xl" data-recurso-id={destacado.id}>
         <span class="block min-w-0 flex-[1_1_20rem]">
           <VistaPrevia
             src={destacado.screenshotUrl}
@@ -352,6 +352,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
           <li
             class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-[14px]"
             data-recurso
+            data-recurso-id={project.id}
             data-estado={project.isInGallery ? 'galeria' : 'privado'}
             data-texto={textoBuscable(project.title, project.description)}
             data-indice={indice}
