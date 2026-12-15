@@ -53,6 +53,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'visitas-link',
+    fecha: '2026-12-15',
+    titulo: 'Cuántas veces abrieron tu recurso',
+    resumen: 'En Mis recursos ahora ves cuántas veces se abrió el link público de cada recurso.',
+    pr: 42,
+    novedades: [
+      {
+        id: 'contador-de-visitas',
+        titulo: 'Un contador de visitas al link',
+        descripcion:
+          'Cada vez que alguien abre el link público de un recurso, Kodu suma una visita. La ves en la tarjeta del recurso en Mis recursos, así sabés si tus alumnos llegaron a abrirlo.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/visitas',
+          ...CAPTURA,
+          alt: 'Mis recursos: antes la tarjeta no decía nada de visitas; ahora muestra un ojito con "27 visitas al link".',
+        },
+        detalles: [
+          'Tus propias aperturas no cuentan, y tampoco las de buscadores y robots.',
+          'No se guarda nada de quién abrió el recurso: solo el número.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'galeria-mas-nuevos',
     fecha: '2026-12-15',
     titulo: 'La galería, también por lo más nuevo',

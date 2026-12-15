@@ -1179,6 +1179,11 @@ model Project {
   /// como FRESCA, nunca como vieja.
   screenshotAt           DateTime?
   isInGallery            Boolean           @default(false)
+  /// Cuántas veces se abrió el link público (/p/:slug) en un navegador, sin
+  /// contar al dueño ni a los robots de buscadores y redes. Se suma con SQL
+  /// crudo para no tocar `updatedAt` (que marca la última EDICIÓN: orden de
+  /// "Mis recursos" y portada vieja). No guarda nada de quien mira.
+  visitas                Int               @default(0)
   /// dato historico, no leer: reemplazado por aiModelId (ver AiModel).
   selectedModel          ModelChoice       @default(MINIMAX)
   aiModelId              String?

@@ -9,6 +9,7 @@ import VistaPrevia from '../../components/VistaPrevia.astro';
 import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
 import { prisma } from '../../lib/db.ts';
 import { haceTiempo } from '../../lib/format/fecha.ts';
+import { textoVisitas } from '../../lib/visitas.ts';
 import { resolverAccesoIa } from '../../lib/orgs/acceso.ts';
 import { leerFichaGuardada, nombreDeLaIdea } from '../../lib/taller/ficha.ts';
 import { billingNow } from '../../lib/env.ts';
@@ -65,6 +66,7 @@ const projects = bloqueada
         subject: true,
         updatedAt: true,
         lastAdminActionAt: true,
+        visitas: true,
       },
     });
 
@@ -165,6 +167,15 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
           </a>
           {destacado.description && (
             <span class="line-clamp-3 text-[15px] leading-relaxed text-ink-500">{destacado.description}</span>
+          )}
+          {destacado.visitas > 0 && (
+            <span class="inline-flex items-center gap-1.5 text-sm text-ink-500" title="Veces que se abrió el link público (sin contarte a vos)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              {textoVisitas(destacado.visitas)} al link
+            </span>
           )}
           {editadoPorAdministracion(destacado.lastAdminActionAt) && (
             <span class="text-xs text-brand-600">
@@ -334,6 +345,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
                   aria-hidden="true"
                 />
                 {project.isInGallery ? 'En la galería' : 'Privado'} · {haceTiempo(project.updatedAt)}
+                {project.visitas > 0 && <> · {textoVisitas(project.visitas)}</>}
               </span>
               <a
                 href={`/p/${project.slug}`}
