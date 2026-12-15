@@ -53,6 +53,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'qr-para-clase',
+    fecha: '2026-12-15',
+    titulo: 'Un QR para que la clase entre de una',
+    resumen: 'El editor muestra un código QR grande del link del recurso, para proyectarlo y que los chicos entren con el celular.',
+    pr: 40,
+    novedades: [
+      {
+        id: 'boton-qr',
+        titulo: 'Botón "QR" en el editor',
+        descripcion:
+          'Dictar un link en el aula es lento y siempre alguien se equivoca en una letra. Ahora, junto a "Copiar URL" y "Abrir", hay un botón "QR": muestra el código grande, listo para el proyector o la pizarra digital. Los chicos lo escanean con la cámara del celular y entran directo al recurso.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/qr',
+          ...CAPTURA,
+          alt: 'El editor: antes no había forma de mostrar un QR; ahora el botón "QR" abre un recuadro con el código grande, el link y los botones "Copiar link" y "Cerrar".',
+        },
+        detalles: [
+          'El código se dibuja en el servidor, así se ve nítido en cualquier proyector.',
+          'Se cierra con Escape o tocando afuera.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'movimientos-con-recurso',
     fecha: '2026-12-15',
     titulo: 'En qué se fueron tus créditos',
