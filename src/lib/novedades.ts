@@ -52,6 +52,32 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'descargar-sin-internet',
+    fecha: '2026-12-15',
+    titulo: 'Recursos para el aula sin internet',
+    resumen: 'Cada recurso se puede descargar como un archivo que se abre con doble clic, aunque no haya conexión.',
+    pr: 30,
+    novedades: [
+      {
+        id: 'boton-descargar',
+        titulo: 'Botón "Descargar" en el editor',
+        descripcion:
+          'Muchas aulas no tienen internet, o lo tienen a ratos. Ahora, junto a "Copiar URL" y "Abrir", hay un botón "Descargar" que baja el recurso como un solo archivo .html con todo adentro: estilos, íconos y tipografías. Se lleva en un pendrive o se deja en el escritorio de la compu del aula y se abre con doble clic, sin conexión.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-15/descargar',
+          ...CAPTURA,
+          alt: 'Barra del editor: antes terminaba en "Copiar URL" y "Abrir"; ahora suma un botón "Descargar" con una flecha hacia abajo.',
+        },
+        detalles: [
+          'El archivo lleva el nombre del recurso, por ejemplo "Fracciones para 3.º A.html".',
+          'Los recursos con escenas 3D, como la célula, todavía necesitan internet para cargar los modelos.',
+          'En el celular el botón queda en el renglón de la portada, como un ícono.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'copiar-sin-sesion',
     fecha: '2026-12-15',
     titulo: 'Duplicar desde la galería, aunque no hayas entrado',

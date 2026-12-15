@@ -710,6 +710,10 @@ function PreviewPanel(props: PreviewPanelProps) {
                 lectores de pantalla. */}
             <span>{publicando ? 'Publicando…' : 'Publicar'}</span>
           </label>
+
+          {/* En el celular va en este renglón: arriba, al lado de las
+              pestañas, ya no entraba. */}
+          <BotonDescargar href={`${props.publicUrl}/descargar`} className="ml-auto px-2 sm:hidden" compacto />
         </div>
 
         <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:gap-1.5">
@@ -724,6 +728,7 @@ function PreviewPanel(props: PreviewPanelProps) {
           >
             Abrir
           </a>
+          <BotonDescargar href={`${props.publicUrl}/descargar`} className="max-sm:hidden" />
         </div>
       </header>
 
@@ -1012,3 +1017,22 @@ function PreviewPanel(props: PreviewPanelProps) {
 }
 
 export default PreviewPanel;
+
+/** Un solo .html con todo adentro (src/lib/descarga.ts): para el aula sin internet o el pendrive. */
+function BotonDescargar({ href, className, compacto = false }: { href: string; className: string; compacto?: boolean }) {
+  return (
+    <a
+      href={href}
+      download
+      title="Descargar un archivo que se abre sin internet"
+      aria-label="Descargar para usar sin internet"
+      data-descargar-recurso
+      className={`kodu-btn-ghost flex items-center gap-1.5 py-1.5 text-xs ${compacto ? '' : 'px-2.5'} ${className}`}
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+      </svg>
+      {compacto ? <span className="sr-only">Descargar</span> : 'Descargar'}
+    </a>
+  );
+}
