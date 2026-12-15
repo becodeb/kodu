@@ -15,6 +15,7 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *  3. Si el turno termina con la pestaña de fondo, queda "✓ Listo · …" hasta
  *     volver a la pestaña.
  *  4. Si termina con error de fondo, "Hubo un problema · …".
+ *  5. En el Taller de ideas pasa lo mismo mientras Kodu responde.
  *
  * El turno de la IA se simula interceptando /api/chat/stream (el sandbox no
  * llega a ningún proveedor). La pestaña "de fondo" se simula pisando
@@ -113,9 +114,24 @@ async function main(): Promise<void> {
     await esperarTitulo(page, /^Hubo un problema · Fracciones para 4\.º · Kodu$/);
     console.log('✔ 4. terminado con error de fondo: "Hubo un problema"');
 
+    // 5.
+    const idea = await prisma.ideaSession.create({ data: { userId: docente.id, mode: 'TOPIC', title: 'Ciclo del agua' } });
+    const taller = await contexto.newPage();
+    await taller.goto(`${BASE_URL}/app/taller/${idea.id}`);
+    await taller.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+    const delServidor = await titulo(taller);
+    assert.match(delServidor, /^Ciclo del agua · .* · Kodu$/);
+    await taller.route('**/api/taller/*/turno', turnoSimulado(2_000, [{ type: 'error', message: 'No pude contestarte.' }]));
+    await pedir(taller, 'Para segundo año');
+    await esperarTitulo(taller, new RegExp(`^Generando… · ${delServidor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    await taller.evaluate(() => (window as unknown as { __ocultar: (v: boolean) => void }).__ocultar(true));
+    await esperarTitulo(taller, /^Hubo un problema · Ciclo del agua · /);
+    console.log('✔ 5. el Taller de ideas también avisa en la pestaña');
+
     console.log('\n✔ e2e/titulo-pestana.ts: todos los escenarios pasaron');
   } finally {
     await navegador.close();
+    await prisma.ideaSession.deleteMany({ where: { userId: docente.id } });
     await prisma.project.deleteMany({ where: { userId: docente.id } });
     await prisma.user.delete({ where: { id: docente.id } });
     await prisma.$disconnect();

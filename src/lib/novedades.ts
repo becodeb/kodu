@@ -54,6 +54,22 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'titulo-pestana-taller',
+    fecha: '2026-12-15',
+    titulo: 'El Taller de ideas también avisa en la pestaña',
+    resumen: 'Mientras Kodu te responde en el Taller, la pestaña dice "Generando…" y después "✓ Listo".',
+    pr: 65,
+    novedades: [
+      {
+        id: 'pestana-taller',
+        titulo: 'Mismo aviso en el Taller de ideas',
+        descripcion:
+          'Igual que en el editor: si te vas a otra pestaña mientras Kodu piensa la respuesta en el Taller, cuando termina la pestaña dice "✓ Listo" (o "Hubo un problema") hasta que volvés.',
+        categoria: 'editor',
+      },
+    ],
+  },
+  {
     id: 'titulo-pestana',
     fecha: '2026-12-15',
     titulo: 'La pestaña te avisa cuando la IA termina',
