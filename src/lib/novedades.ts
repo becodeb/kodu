@@ -1,0 +1,185 @@
+/**
+ * Contenido de /changelog: qué cambió en Kodu, entrega por entrega, con
+ * capturas de antes y después cuando el cambio se ve.
+ *
+ * Es un archivo de datos a propósito (no una tabla): cada entrega sale con un
+ * pull request, así que la novedad se escribe en el mismo PR que el cambio.
+ * Las capturas viven en `public/novedades/<fecha>/` como `<nombre>-antes.webp`
+ * y `<nombre>-despues.webp`, del mismo tamaño las dos (el comparador las
+ * superpone). La entrega más nueva va primero.
+ */
+
+export const CATEGORIAS = {
+  estetica: 'Estética',
+  galeria: 'Galería',
+  accesibilidad: 'Accesibilidad',
+  editor: 'Editor',
+  rendimiento: 'Rendimiento',
+} as const;
+
+export type Categoria = keyof typeof CATEGORIAS;
+
+export interface Comparacion {
+  /** Ruta pública sin el sufijo: `/novedades/2026-12-15/reglas` → `…-antes.webp` y `…-despues.webp`. */
+  base: string;
+  ancho: number;
+  alto: number;
+  /** Qué se ve en la captura, para lectores de pantalla. */
+  alt: string;
+}
+
+export interface Novedad {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  categoria: Categoria;
+  comparacion?: Comparacion;
+  /** Detalles cortos que no entran en la descripción. */
+  detalles?: string[];
+}
+
+export interface Entrega {
+  id: string;
+  /** AAAA-MM-DD */
+  fecha: string;
+  titulo: string;
+  resumen: string;
+  pr?: number;
+  novedades: Novedad[];
+}
+
+const CAPTURA = { ancho: 1280, alto: 800 };
+
+export const entregas: Entrega[] = [
+  {
+    id: 'editor-sin-cdn',
+    fecha: '2026-12-15',
+    titulo: 'El editor funciona aunque la red bloquee los CDN',
+    resumen:
+      'Pensado para las redes escolares, que suelen filtrar los dominios de los CDN. Por debajo, el Taller quedó más ordenado.',
+    pr: 2,
+    novedades: [
+      {
+        id: 'vista-previa-espejo',
+        titulo: 'Vista previa y autoprueba desde el espejo propio de Kodu',
+        descripcion:
+          'La vista previa del Taller y la autoprueba ahora cargan Tailwind, los íconos y el resto de las librerías desde Kodu, igual que la página pública del recurso. Antes, en una red que bloqueaba esos dominios, la autoprueba creía que el recurso estaba roto y pedía hasta dos correcciones por turno.',
+        categoria: 'editor',
+        detalles: [
+          'Menos créditos gastados en correcciones que no podían arreglar nada.',
+          'El HTML del turno ya no queda pisado por una corrección inútil.',
+        ],
+      },
+      {
+        id: 'taller-ordenado',
+        titulo: 'El código del Taller, en partes más chicas',
+        descripcion:
+          'El editor pasó de 1.800 a 1.180 líneas: el verificador, la autoprueba y el cierre de cada turno viven en archivos propios. No cambia nada de lo que ve el docente, pero los próximos cambios van a ser más rápidos y seguros.',
+        categoria: 'rendimiento',
+      },
+    ],
+  },
+  {
+    id: 'estetica-y-galeria',
+    fecha: '2026-12-15',
+    titulo: 'Una sola estética en toda la app',
+    resumen:
+      'La app adentro ahora se ve como la portada: misma tipografía, mismos encabezados y estados vacíos que invitan a arrancar. Además, la galería suma filtros y todo se lee mejor.',
+    pr: 1,
+    novedades: [
+      {
+        id: 'reglas',
+        titulo: 'Reglas en tarjetas, con interruptor',
+        descripcion:
+          'Cada regla se lee entera, se prende y se apaga con un interruptor y se edita en el lugar. Si todavía no tenés reglas propias, Kodu te sugiere algunas para empezar.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/reglas',
+          ...CAPTURA,
+          alt: 'Página de Reglas y contexto: antes con un formulario largo y casillas, después con tarjetas e interruptores.',
+        },
+      },
+      {
+        id: 'encabezados',
+        titulo: 'El mismo encabezado en todas las páginas',
+        descripcion:
+          'Mis recursos, Taller, Galería, Reglas, Mi plan y Mi organización usan un solo estilo de título: rótulo azul, titular en Archivo Black y una bajada corta. Antes había tres tamaños y dos tipografías distintas.',
+        categoria: 'estetica',
+      },
+      {
+        id: 'estado-vacio',
+        titulo: 'Pantallas vacías que ayudan a arrancar',
+        descripcion:
+          'Cuando todavía no hay nada, en lugar de un texto suelto aparece una ilustración, un botón para ir al Taller y los ejemplos de Kodu para duplicar.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/mis-recursos-vacio',
+          ...CAPTURA,
+          alt: 'Mis recursos sin recursos: antes un recuadro con texto, después una ilustración con un botón y ejemplos.',
+        },
+      },
+      {
+        id: 'galeria-filtros',
+        titulo: 'Filtros por materia y nivel en la galería',
+        descripcion:
+          'Al crear un recurso se puede indicar la materia y el nivel, y la galería los usa para filtrar. Los recursos que ya estaban publicados aparecen en "Todas" hasta que su docente los clasifique.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-15/galeria',
+          ...CAPTURA,
+          alt: 'Galería: después aparecen botones para filtrar por materia y por nivel debajo del título.',
+        },
+      },
+      {
+        id: 'modo-oscuro',
+        titulo: 'El logo se ve en modo oscuro',
+        descripcion:
+          'En oscuro el logo pasa a un tono tiza que se distingue del fondo. También se arreglaron los avisos rojos y ámbar, que casi no se leían.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/modo-oscuro',
+          ...CAPTURA,
+          alt: 'Taller de ideas en modo oscuro: antes el logo azul casi no se ve, después el logo es claro.',
+        },
+      },
+      {
+        id: 'portada',
+        titulo: 'La portada usa la misma barra que el resto del sitio',
+        descripcion:
+          'Pasar de la portada a la galería ya no cambia el menú de lugar. La barra suma atajos a "Cómo funciona" e "Instituciones" y en el celular ya no se desborda.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/portada',
+          ...CAPTURA,
+          alt: 'Parte de arriba de la portada, con la barra de navegación antes y después.',
+        },
+      },
+      {
+        id: 'contraste',
+        titulo: 'Mejor contraste y etiquetas para lectores de pantalla',
+        descripcion:
+          'Revisamos Mis recursos, Reglas, Taller, Galería, Mi plan y Precios con un verificador automático de accesibilidad, en claro y en oscuro: de 26 problemas de contraste y etiquetas pasamos a cero.',
+        categoria: 'accesibilidad',
+        detalles: ['Los textos más chicos de la portada pasaron de 8–9 px a 10–11 px.'],
+      },
+      {
+        id: 'barra-rapida',
+        titulo: 'Las páginas cargan un poco más rápido',
+        descripcion:
+          'Los datos de la barra de arriba (créditos, plan, organización) se consultan en paralelo en lugar de uno detrás de otro.',
+        categoria: 'rendimiento',
+      },
+    ],
+  },
+];
+
+/** "15 de diciembre de 2026", sin depender de la zona horaria del servidor. */
+export function fechaLarga(fecha: string): string {
+  const [anio, mes, dia] = fecha.split('-').map(Number);
+  return new Date(Date.UTC(anio, mes - 1, dia)).toLocaleDateString('es-AR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

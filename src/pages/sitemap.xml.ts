@@ -56,6 +56,7 @@ export const GET: APIRoute = async () => {
       changefreq: 'daily',
       priority: '0.8',
     },
+    { ruta: '/changelog', changefreq: 'weekly', priority: '0.5' },
     { ruta: '/login', changefreq: 'monthly', priority: '0.3' },
   ];
 

@@ -1,0 +1,89 @@
+---
+/**
+ * Dos capturas del mismo tamaño superpuestas, con una línea que se arrastra
+ * para mostrar más de una o de la otra. Debajo, tres botones para ver sólo
+ * "Antes", comparar o ver sólo "Después" (en el celular arrastrar sobre una
+ * captura chica es incómodo, y los botones resuelven igual).
+ *
+ * El control real es un `<input type="range">` transparente encima de toda
+ * la imagen: se maneja con el mouse, con el dedo y con las flechas del
+ * teclado sin escribir ningún manejo de punteros. El script que lo conecta
+ * está en /changelog y sirve para todos los comparadores de la página.
+ */
+import type { Comparacion } from '../lib/novedades.ts';
+
+interface Props {
+  comparacion: Comparacion;
+  titulo: string;
+}
+
+const { comparacion, titulo } = Astro.props;
+const antes = `${comparacion.base}-antes.webp`;
+const despues = `${comparacion.base}-despues.webp`;
+---
+
+<figure class="m-0" data-comparador>
+  <div
+    class="relative overflow-hidden rounded-xl border border-linea bg-sutil select-none"
+    style={`aspect-ratio: ${comparacion.ancho} / ${comparacion.alto}; --pos: 50%;`}
+  >
+    <img
+      src={despues}
+      alt={`Después: ${comparacion.alt}`}
+      width={comparacion.ancho}
+      height={comparacion.alto}
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-top"
+    />
+    <img
+      src={antes}
+      alt={`Antes: ${comparacion.alt}`}
+      width={comparacion.ancho}
+      height={comparacion.alto}
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-top"
+      style="clip-path: inset(0 calc(100% - var(--pos)) 0 0);"
+      data-antes
+    />
+
+    <span class="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/75 px-2.5 py-1 text-xs font-semibold text-white" data-rotulo-antes>
+      Antes
+    </span>
+    <span class="pointer-events-none absolute right-3 bottom-3 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white" data-rotulo-despues>
+      Después
+    </span>
+
+    <div class="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.15)]" style="left: var(--pos);" data-linea>
+      <span class="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-600 shadow-md ring-1 ring-black/10">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 7-5 5 5 5" /><path d="m15 7 5 5-5 5" />
+        </svg>
+      </span>
+    </div>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="1"
+      value="50"
+      aria-label={`Comparar antes y después: ${titulo}`}
+      class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+      data-deslizador
+    />
+  </div>
+
+  <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="inline-flex rounded-lg bg-sutil p-1 text-sm font-semibold" role="group" aria-label="Qué mostrar">
+      <button type="button" class="rounded-md px-3 py-1.5 text-ink-600 hover:text-ink-900" data-ver="100">Antes</button>
+      <button type="button" class="rounded-md px-3 py-1.5 text-ink-600 hover:text-ink-900" data-ver="50" aria-pressed="true">Comparar</button>
+      <button type="button" class="rounded-md px-3 py-1.5 text-ink-600 hover:text-ink-900" data-ver="0">Después</button>
+    </div>
+    <span class="flex gap-3 text-sm">
+      <a href={antes} target="_blank" rel="noopener" class="font-semibold text-ink-600 hover:text-brand-600">Antes en grande</a>
+      <a href={despues} target="_blank" rel="noopener" class="font-semibold text-brand-600 hover:text-brand-700">Después en grande</a>
+    </span>
+  </figcaption>
+</figure>
