@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'mi-cuenta',
+    fecha: '2026-12-15',
+    titulo: 'Mi cuenta: tu nombre y tu contraseña',
+    resumen: 'Ya podés cambiar tu nombre y tu contraseña sin pedírselo a nadie.',
+    pr: 21,
+    novedades: [
+      {
+        id: 'pagina-mi-cuenta',
+        titulo: '"Mi cuenta" en el menú de tu perfil',
+        descripcion:
+          'No había dónde corregir el nombre con el que aparecés en la galería ni cambiar la contraseña. Ahora, en el menú de tu perfil, "Mi cuenta" te deja hacer las dos cosas. Para cambiar la contraseña te pide la actual. Si entrás con Google, podés crear una contraseña para entrar también con tu email.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/mi-cuenta',
+          ...CAPTURA,
+          alt: 'El menú del perfil abierto: antes iba de "Reglas de la IA" a "Salir"; ahora suma "Mi cuenta" arriba de todo.',
+        },
+      },
+    ],
+  },
+  {
     id: 'recuperar-contrasena',
     fecha: '2026-12-15',
     titulo: 'Recuperar la contraseña',

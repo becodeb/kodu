@@ -21,6 +21,7 @@ import { prisma } from './lib/db.ts';
 const PROTECTED_PAGE_PREFIXES = ['/app', '/admin', '/org'];
 const PROTECTED_API_PREFIXES = [
   '/api/projects',
+  '/api/cuenta',
   '/api/chat',
   '/api/rules',
   '/api/uploads',
