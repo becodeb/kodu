@@ -52,6 +52,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'novedades-por-dia',
+    fecha: '2026-12-15',
+    titulo: 'Novedades más fáciles de recorrer',
+    resumen: 'En esta página, la fecha aparece una sola vez por día en lugar de repetirse en cada entrega.',
+    pr: 34,
+    novedades: [
+      {
+        id: 'fecha-una-vez',
+        titulo: 'La fecha, una vez por día',
+        descripcion:
+          'Con muchas mejoras el mismo día, cada entrega repetía "15 de diciembre de 2026" al costado y la columna se llenaba de lo mismo. Ahora la fecha va sólo en la primera entrega de cada día y el resto muestra únicamente su número. Si filtrás por tema, la fecha pasa a la primera entrega que queda a la vista.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/novedades-fecha',
+          ...CAPTURA,
+          alt: 'La columna izquierda de Novedades: antes cada entrega repetía la fecha; ahora sólo dice "Entrega #32", "Entrega #31", etc.',
+        },
+      },
+    ],
+  },
+  {
     id: 'privados-fuera-de-buscadores',
     fecha: '2026-12-15',
     titulo: 'Los recursos privados no aparecen en Google',
