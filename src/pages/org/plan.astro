@@ -29,7 +29,9 @@ let organizationId: string | null = null;
 
 if (sedeParam) {
   const auth = await requireOrgAdmin(Astro.locals, sedeParam);
-  if (auth instanceof Response) return auth;
+  // El 404 de la guarda es JSON (sirve a las APIs); en una página se ve la
+  // pantalla de "no encontrada" con el mismo código, sin confirmar nada.
+  if (auth instanceof Response) return auth.status === 404 ? Astro.rewrite('/404') : auth;
   organizationId = sedeParam;
 } else {
   const fila = await prisma.user.findUnique({ where: { id: actor.id }, select: { organizationId: true } });

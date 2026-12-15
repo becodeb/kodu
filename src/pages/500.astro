@@ -1,0 +1,17 @@
+---
+/**
+ * Falla inesperada del servidor. Nunca muestra el detalle técnico al docente:
+ * ese queda en los registros del servidor.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PantallaDeError from '../components/PantallaDeError.astro';
+
+const conSesion = Boolean(Astro.locals.user);
+---
+
+<BaseLayout title="Algo salió mal">
+  <PantallaDeError codigo="500" titulo="Algo salió mal de nuestro lado" conSesion={conSesion}>
+    No es algo que hayas hecho vos. Probá de nuevo en unos minutos y, si sigue
+    pasando, avisale a la administración.
+  </PantallaDeError>
+</BaseLayout>

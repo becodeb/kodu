@@ -64,7 +64,7 @@ export function asegurarViewport(html: string): string {
   return META_VIEWPORT + '\n' + html;
 }
 
-export const GET: APIRoute = async ({ params, url }) => {
+export const GET: APIRoute = async ({ params, url, rewrite }) => {
   const project = params.slug === CELULA_EJEMPLO_ID
     ? { currentHtml: await leerCelulaEjemplo() }
     : await prisma.project.findUnique({
@@ -72,12 +72,9 @@ export const GET: APIRoute = async ({ params, url }) => {
     select: { currentHtml: true },
   });
 
-  if (!project) {
-    return new Response(
-      '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Recurso no encontrado</title></head><body style="font-family:system-ui;padding:3rem;text-align:center"><h1>Este recurso no existe</h1><p>Puede que lo hayan borrado o que el enlace esté mal escrito.</p></body></html>',
-      { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
-    );
-  }
+  // Mismo 404 que el resto del sitio (barra, explicación y salidas), en vez
+  // de una página suelta sin estilos.
+  if (!project) return rewrite('/404');
 
   const html = await precompilarTailwind(asegurarViewport(project.currentHtml));
 

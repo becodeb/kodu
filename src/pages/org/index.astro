@@ -51,7 +51,9 @@ if (sedeParam) {
   // usan las APIs, así que un id adivinado de una sede/red ajena da
   // exactamente el mismo 404 acá que en `/api/org/**`.
   const auth = await requireOrgAdmin(Astro.locals, sedeParam);
-  if (auth instanceof Response) return auth;
+  // El 404 de la guarda es JSON (sirve a las APIs); en una página se ve la
+  // pantalla de "no encontrada" con el mismo código, sin confirmar nada.
+  if (auth instanceof Response) return auth.status === 404 ? Astro.rewrite('/404') : auth;
   organizationId = sedeParam;
 } else if (alcance.redIds.size > 0) {
   organizationId = [...alcance.redIds][0]!;

@@ -1,0 +1,24 @@
+---
+/**
+ * Página "no encontrada" de Kodu. Antes una dirección mal escrita (o un
+ * recurso borrado) mostraba la pantalla genérica de Astro, en inglés y sin
+ * salida. Ahora mantiene la barra, explica qué pudo pasar y ofrece volver a lo
+ * de cada uno: Mis recursos con sesión, la portada sin ella.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PantallaDeError from '../components/PantallaDeError.astro';
+
+const conSesion = Boolean(Astro.locals.user);
+Astro.response.status = 404;
+---
+
+<BaseLayout title="Página no encontrada">
+  <PantallaDeError
+    codigo="404"
+    titulo="No encontramos esta página"
+    conSesion={conSesion}
+  >
+    Puede que el enlace esté mal escrito o que el recurso se haya borrado.
+    Revisá la dirección o volvé a un lugar conocido.
+  </PantallaDeError>
+</BaseLayout>

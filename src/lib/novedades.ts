@@ -52,6 +52,32 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'pagina-no-encontrada',
+    fecha: '2026-12-15',
+    titulo: 'Una página propia cuando algo no existe',
+    resumen: 'Un enlace roto ya no te deja en una pantalla en inglés y sin salida.',
+    pr: 14,
+    novedades: [
+      {
+        id: 'pagina-404',
+        titulo: '"No encontramos esta página", con la barra y dos salidas',
+        descripcion:
+          'Si escribías mal una dirección o abrías un recurso que se borró, aparecía la pantalla genérica del sistema, en inglés y sin forma de volver. Ahora se ve una página de Kodu que explica qué pudo pasar y te lleva a Mis recursos (o al inicio, si no ingresaste) o a la galería.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-15/pagina-404',
+          ...CAPTURA,
+          alt: 'Una dirección que no existe: antes, la pantalla genérica "404: Not found" en inglés; ahora, una página de Kodu con la barra, una ilustración, el título "No encontramos esta página" y los botones "Ir al inicio" y "Explorar la galería".',
+        },
+        detalles: [
+          'El enlace público de un recurso borrado también muestra esta página, en vez de un texto suelto sin estilos.',
+          'En "Mi organización", abrir una sede ajena muestra la misma página en lugar de un mensaje técnico.',
+          'Si algo falla del lado del servidor, hay una pantalla equivalente que pide probar de nuevo en unos minutos.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'deslizador-oscuro',
     fecha: '2026-12-15',
     titulo: 'El calculador de precios, prolijo en modo oscuro',
