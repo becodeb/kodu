@@ -52,6 +52,26 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'editor-por-dentro',
+    fecha: '2026-12-15',
+    titulo: 'El chat del editor, más ordenado por dentro',
+    resumen: 'Un cambio que no se ve, pero hace que los próximos arreglos del chat sean más rápidos y seguros.',
+    pr: 6,
+    novedades: [
+      {
+        id: 'turno-del-chat',
+        titulo: 'Cómo se arma cada respuesta del chat, separado y con pruebas',
+        descripcion:
+          'La parte del editor que va armando la respuesta de la IA (el texto, la vista previa mientras escribe, las versiones y el cierre del turno) quedó en una pieza aparte, con pruebas propias. El editor funciona igual que antes.',
+        categoria: 'rendimiento',
+        detalles: [
+          'Se sacaron restos del viejo selector de motor que ya no se usaban.',
+          'Las pruebas automáticas del Taller de ideas ya no dejan cambiado el motor predeterminado.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'errores-claros',
     fecha: '2026-12-15',
     titulo: 'Errores del chat que se entienden',

@@ -1,5 +1,7 @@
 import type { StreamEvent } from '../../lib/client/api.ts';
-import type { VersionEnCurso, WorkspaceMessage } from '../../lib/workspace-types.ts';
+import { htmlParcialDeArgumentos } from '../../lib/client/html-parcial.ts';
+import type { ItemChecklist } from '../../lib/ai/checklist.ts';
+import type { AiPhase, VersionEnCurso, WorkspaceMessage } from '../../lib/workspace-types.ts';
 
 /**
  * Piezas puras del turno de chat (`handleSend` en Workspace.tsx): no tocan
@@ -89,4 +91,120 @@ export function cerrarTurnoEnMensajes(
       ...(event.feedbackPrompt ? { feedbackPrompt: event.feedbackPrompt } : {}),
     },
   ];
+}
+
+/**
+ * Lo que un turno va acumulando mientras llegan los eventos del stream.
+ * Plano y no estado de React: `handleSend` lo lee de forma síncrona después
+ * del `for await` (autoprueba, verificador) y en el "done".
+ */
+export interface EstadoDelTurno {
+  /** El HTML con el que arrancó el turno (T4: para saber si lo cambió). */
+  readonly htmlInicial: string;
+  /** Texto de la respuesta, acumulado. */
+  texto: string;
+  /** Buffer crudo de los `code_delta` (T3), se decodifica en cada tanda. */
+  argumentosCrudos: string;
+  /** Si el ÚLTIMO "code" dejó un HTML distinto del inicial. */
+  cambioElHtml: boolean;
+  /** El HTML del "code" más reciente del turno. */
+  ultimoHtml: string | null;
+  /** T9: progreso de las versiones, si el servidor confirmó un turno de versiones. */
+  versiones: VersionEnCurso[] | null;
+  /** T5: id del mensaje "assistant" que cierra el turno (llega en "done"). */
+  mensajeId: string | null;
+}
+
+export function nuevoEstadoDelTurno(htmlInicial: string): EstadoDelTurno {
+  return {
+    htmlInicial,
+    texto: '',
+    argumentosCrudos: '',
+    cambioElHtml: false,
+    ultimoHtml: null,
+    versiones: null,
+    mensajeId: null,
+  };
+}
+
+/** Lo que un evento le hace a la pantalla. Workspace.tsx lo conecta a su estado. */
+export interface AccionesDelTurno {
+  texto(texto: string): void;
+  fase(fase: AiPhase): void;
+  aviso(mensaje: string): void;
+  /** `null` = no hay parcial (se vuelve al iframe de siempre). */
+  htmlParcial(html: string | null): void;
+  /** El HTML final de un "code": pasa a ser el vigente. */
+  htmlFinal(html: string): void;
+  checklist(items: ItemChecklist[]): void;
+  versiones(versiones: VersionEnCurso[]): void;
+  error(evento: Extract<StreamEvent, { type: 'error' }>): void;
+  cerrar(evento: EventoDone, cierre: CierreDeTurno): void;
+}
+
+/**
+ * Aplica UN evento del stream al turno en curso: actualiza `turno` (lo muta)
+ * y le avisa a la pantalla por `acciones`. Separado de `handleSend` para que
+ * el orden de los eventos se pueda probar sin montar el editor.
+ */
+export function aplicarEventoDelTurno(turno: EstadoDelTurno, evento: StreamEvent, acciones: AccionesDelTurno): void {
+  switch (evento.type) {
+    case 'text':
+      turno.texto += evento.delta;
+      acciones.texto(turno.texto);
+      acciones.fase('writing');
+      return;
+    case 'notice':
+      // No es un error: el turno sigue vivo, sólo está esperando.
+      acciones.aviso(evento.message);
+      return;
+    case 'phase':
+      // La vista previa NO se toca acá: sigue mostrando el último "code".
+      acciones.fase(evento.phase);
+      return;
+    case 'code_start':
+      // Llega apenas arranca el tool call: sin esto el chat seguía diciendo
+      // "escribiéndote la respuesta" mientras ya armaba el código.
+      acciones.fase('coding');
+      return;
+    case 'code_delta':
+      // T3: la vista previa se va armando mientras la IA todavía escribe.
+      turno.argumentosCrudos += evento.delta;
+      acciones.htmlParcial(htmlParcialDeArgumentos(turno.argumentosCrudos));
+      return;
+    case 'code_reset':
+      // El parcial quedó obsoleto (reintento, otro motor, re-pedido forzado).
+      turno.argumentosCrudos = '';
+      acciones.htmlParcial(null);
+      return;
+    case 'code':
+      // El código nunca entra al chat: va derecho al visor. Sólo el último
+      // "code" del turno importa (reintento, salto de motor).
+      turno.cambioElHtml = evento.html !== turno.htmlInicial;
+      turno.ultimoHtml = evento.html;
+      acciones.htmlFinal(evento.html);
+      acciones.fase('coding');
+      // El HTML final reemplaza al parcial.
+      turno.argumentosCrudos = '';
+      acciones.htmlParcial(null);
+      return;
+    case 'checklist':
+      // T16/T18: sólo en un turno que crea un recurso nuevo, antes de
+      // cualquier "code". Reemplaza entero al checklist anterior.
+      acciones.checklist(evento.items);
+      return;
+    case 'variant':
+      // T9: `ready: false` anuncia que el índice va a existir; `ready: true`
+      // es que terminó. Siempre lo confirma el servidor.
+      turno.versiones = actualizarVersionEnCurso(turno.versiones, evento.index, evento.ready);
+      acciones.versiones(turno.versiones);
+      return;
+    case 'error':
+      acciones.error(evento);
+      return;
+    case 'done':
+      turno.mensajeId = evento.messageId;
+      acciones.cerrar(evento, { cambioElHtml: turno.cambioElHtml, versionesDelTurno: turno.versiones });
+      return;
+  }
 }

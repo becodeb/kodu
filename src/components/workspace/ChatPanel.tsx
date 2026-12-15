@@ -10,7 +10,6 @@ import { mensajeParaVersiones } from '../../lib/client/versiones.ts';
 import { FeedbackTurno, PreguntaFeedback, type FaceRating, type RespuestaPregunta } from './FeedbackTurno.tsx';
 import {
   type AiPhase,
-  type MotorPublico,
   type VersionEnCurso,
   type WorkspaceAsset,
   type WorkspaceMessage,
@@ -33,9 +32,6 @@ interface ChatPanelProps {
   /** Llega cuando la demo agota su tope (M7): un link real a /register. */
   registerUrl: string | null;
   /** El `id` del `AiModel` vigente. */
-  model: string;
-  motoresDisponibles: MotorPublico[];
-  onModelChange: (modelId: string) => void;
   /** Modo rápido (Haiku) en vez de elegir motor. */
   rapido: boolean;
   onRapidoChange: (rapido: boolean) => void;
