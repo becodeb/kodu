@@ -103,7 +103,7 @@ const DIAS_SPARKLINE = 14;
 export async function listarUsuariosAdmin(): Promise<FilaUsuarioAdmin[]> {
   const [usuarios, filasUso, proyectosPorUsuario] = await Promise.all([
     prisma.user.findMany({
-      where: { isDemo: false },
+      where: { isDemo: false, deletedAt: null },
       select: {
         id: true,
         name: true,

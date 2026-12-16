@@ -84,6 +84,7 @@ async function resolverIdentidadFresca(
         isDemo: true,
         organizationId: true,
         sessionsValidFrom: true,
+        deletedAt: true,
       },
     });
 
@@ -94,7 +95,9 @@ async function resolverIdentidadFresca(
 
     // Cambió la contraseña o cerró las otras sesiones después de emitirse
     // este JWT: la cookie quedó vieja (ver `User.sessionsValidFrom`).
-    if (sesionRevocada(sesion.issuedAt, fila.sessionsValidFrom)) {
+    // Una cuenta borrada no tiene sesión válida, la haya emitido quien la
+    // haya emitido (ver `lib/auth/borrar-cuenta.ts`).
+    if (fila.deletedAt || sesionRevocada(sesion.issuedAt, fila.sessionsValidFrom)) {
       return { user: null, fresh: false };
     }
 

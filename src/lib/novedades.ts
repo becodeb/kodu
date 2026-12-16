@@ -54,6 +54,31 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'borrar-cuenta',
+    fecha: '2026-12-15',
+    titulo: 'Podés borrar tu cuenta desde Mi cuenta',
+    resumen: 'Si ya no vas a usar Kodu, borrás tu cuenta y todo lo que creaste sin tener que escribirle a nadie.',
+    pr: 73,
+    novedades: [
+      {
+        id: 'borrar-mi-cuenta',
+        titulo: 'Borrar mi cuenta',
+        descripcion:
+          'Al final de Mi cuenta hay una sección nueva, plegada, que explica qué se borra y pide confirmar con tu contraseña (o con tu email, si entrás con Google). Se borran tus recursos, tus reglas y tus ideas del Taller, se cierra la sesión en todos los dispositivos y el email queda libre por si algún día querés volver.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-15/borrar-cuenta',
+          ...CAPTURA,
+          alt: 'Final de Mi cuenta: antes terminaba en "Sesiones abiertas"; ahora debajo está "Borrar mi cuenta", con un aviso en rojo de lo que se borra, el campo para confirmar con la contraseña y el botón rojo "Borrar mi cuenta para siempre".',
+        },
+        detalles: [
+          'Si tenés un plan pago que se sigue cobrando, Kodu te pide cancelarlo primero en Mi plan.',
+          'El consumo y los pagos quedan registrados sin tus datos, para que las cuentas de la administración sigan cerrando.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'restablecer-entra',
     fecha: '2026-12-15',
     titulo: 'Elegís la contraseña nueva y ya estás adentro',
