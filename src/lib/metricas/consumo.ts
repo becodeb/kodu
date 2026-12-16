@@ -207,7 +207,7 @@ export async function docentesHoyPorOrganizacion(organizationIds: string[]): Pro
 /** "Docentes hoy" del grupo "Sin organización": cuentas personales, e
  *  históricas de usuarios sin organización (nunca la demo). */
 export async function docentesHoySinOrganizacion(): Promise<number> {
-  return prisma.user.count({ where: { organizationId: null, isDemo: false } });
+  return prisma.user.count({ where: { organizationId: null, isDemo: false, deletedAt: null } });
 }
 
 // ─────────────────────────────────────────────────────────────

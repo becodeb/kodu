@@ -185,7 +185,7 @@ export async function resumenAdmin(ahora: Date = new Date(), rango: RangoResumen
     recursosRecientesRaw,
     modelos,
   ] = await Promise.all([
-    prisma.user.count({ where: { isDemo: false } }),
+    prisma.user.count({ where: { isDemo: false, deletedAt: null } }),
     prisma.tokenUsage.findMany({
       where: { createdAt: { gte: desdeDoble }, user: { isDemo: false } },
       select: { userId: true, promptTokens: true, completionTokens: true, costUsd: true, createdAt: true, aiModelId: true },

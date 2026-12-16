@@ -9,6 +9,8 @@ interface Props {
   tieneContrasena: boolean;
   /** Cuenta compartida de demo: se muestra, pero no se edita. */
   soloLectura: boolean;
+  /** Las cuentas de administración no se borran desde acá. */
+  esAdmin?: boolean;
 }
 
 type Aviso = { tipo: 'ok' | 'error'; texto: string } | null;
@@ -26,7 +28,7 @@ function AvisoLinea({ aviso }: { aviso: Aviso }) {
 }
 
 /** "Mi cuenta": nombre y contraseña, cada uno con su propio guardar. */
-export default function CuentaPropia({ nombreInicial, email, tieneContrasena, soloLectura }: Props) {
+export default function CuentaPropia({ nombreInicial, email, tieneContrasena, soloLectura, esAdmin = false }: Props) {
   const [nombre, setNombre] = useState(nombreInicial);
   const [nombreGuardado, setNombreGuardado] = useState(nombreInicial);
   const [avisoNombre, setAvisoNombre] = useState<Aviso>(null);
@@ -38,6 +40,25 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
 
   const [avisoSesiones, setAvisoSesiones] = useState<Aviso>(null);
   const [cerrandoSesiones, setCerrandoSesiones] = useState(false);
+
+  const [avisoBorrar, setAvisoBorrar] = useState<Aviso>(null);
+  const [borrando, setBorrando] = useState(false);
+
+  async function borrarCuenta(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const datos = Object.fromEntries(new FormData(event.currentTarget).entries()) as Record<string, string>;
+    setAvisoBorrar(null);
+    setBorrando(true);
+    const result = await apiRequest<{ redirect: string }>('/api/cuenta/borrar', 'POST', {
+      confirmacion: datos.confirmacion ?? '',
+    });
+    if (!result.ok) {
+      setBorrando(false);
+      setAvisoBorrar({ tipo: 'error', texto: result.error });
+      return;
+    }
+    window.location.href = result.data.redirect;
+  }
 
   async function cerrarOtrasSesiones() {
     setAvisoSesiones(null);
@@ -212,6 +233,59 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
           >
             {cerrandoSesiones ? 'Cerrando…' : 'Cerrar sesión en los otros dispositivos'}
           </button>
+        </section>
+      )}
+
+      {!soloLectura && !esAdmin && (
+        <section className="kodu-card p-5 sm:p-6 lg:col-span-2" aria-labelledby="cuenta-borrar" data-borrar-cuenta>
+          <details className="group">
+            <summary className="cursor-pointer list-none">
+              <h2 id="cuenta-borrar" className="inline text-base font-semibold text-ink-900">
+                Borrar mi cuenta
+              </h2>
+              <span className="ml-2 text-sm text-ink-500 group-open:hidden">Mostrar</span>
+              <p className="mt-1 text-sm text-ink-500">
+                Si ya no vas a usar Kodu, podés borrar tu cuenta y todo lo que creaste.
+              </p>
+            </summary>
+            <form onSubmit={borrarCuenta} className="mt-4 space-y-4">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+                <p className="font-semibold">Esto no se puede deshacer.</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                  <li>Se borran tus recursos (también los publicados en la galería), tus reglas y tus ideas del Taller.</li>
+                  <li>Los enlaces y códigos QR que compartiste dejan de funcionar.</li>
+                  <li>Se cierra tu sesión en todos los dispositivos. Si tenés un plan pago, cancelalo antes en Mi plan.</li>
+                </ul>
+              </div>
+              <div>
+                <label className="kodu-label" htmlFor="cuenta-confirmar-borrado">
+                  {conContrasena ? 'Para confirmar, escribí tu contraseña' : 'Para confirmar, escribí tu email'}
+                </label>
+                {conContrasena ? (
+                  <CampoContrasena
+                    id="cuenta-confirmar-borrado"
+                    name="confirmacion"
+                    required
+                    autoComplete="current-password"
+                  />
+                ) : (
+                  <input
+                    id="cuenta-confirmar-borrado"
+                    name="confirmacion"
+                    type="email"
+                    required
+                    autoComplete="off"
+                    placeholder={email}
+                    className="kodu-input"
+                  />
+                )}
+              </div>
+              <AvisoLinea aviso={avisoBorrar} />
+              <button type="submit" disabled={borrando} data-confirmar-borrado className="kodu-btn bg-red-600 text-white hover:bg-red-700">
+                {borrando ? 'Borrando…' : 'Borrar mi cuenta para siempre'}
+              </button>
+            </form>
+          </details>
         </section>
       )}
     </div>

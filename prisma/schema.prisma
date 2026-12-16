@@ -731,6 +731,11 @@ model User {
   /// rutas gateadas. Se mueve al cambiar o restablecer la contraseña y con
   /// "Cerrar sesión en los otros dispositivos" (`/app/cuenta`). `null` = todas valen.
   sessionsValidFrom                DateTime?
+  /// El docente borró su cuenta desde Mi cuenta (`lib/auth/borrar-cuenta.ts`):
+  /// sus recursos, reglas e ideas se borraron y la fila quedó anónima (sin
+  /// email real, nombre ni forma de entrar). Se conserva sólo para que el
+  /// consumo y los pagos ya registrados sigan cerrando; los listados la omiten.
+  deletedAt                        DateTime?
   /// `sub` de Google. Identifica la cuenta aunque cambie el correo visible.
   googleId                         String?                    @unique
   name                             String

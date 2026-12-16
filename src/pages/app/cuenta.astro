@@ -25,5 +25,6 @@ const fila = await prisma.user.findUniqueOrThrow({
     email={fila.email}
     tieneContrasena={fila.passwordHash !== null}
     soloLectura={fila.isDemo}
+    esAdmin={user.role === 'ADMIN'}
   />
 </BaseLayout>
