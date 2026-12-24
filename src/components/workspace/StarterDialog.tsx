@@ -18,10 +18,13 @@ import type { Starter } from './starters.ts';
 interface StarterDialogProps {
   starter: Starter | null;
   onCerrar: () => void;
-  onListo: (prompt: string) => void;
+  /** Lo manda tal cual. */
+  onCrear: (prompt: string) => void;
+  /** Lo deja escrito en el chat para retocarlo. */
+  onEditar: (prompt: string) => void;
 }
 
-export default function StarterDialog({ starter, onCerrar, onListo }: StarterDialogProps) {
+export default function StarterDialog({ starter, onCerrar, onCrear, onEditar }: StarterDialogProps) {
   const [valores, setValores] = useState<Record<string, string>>({});
 
   if (!starter) return null;
@@ -29,28 +32,26 @@ export default function StarterDialog({ starter, onCerrar, onListo }: StarterDia
   const valor = (id: string) => valores[id] ?? starter.campos.find((c) => c.id === id)?.valorInicial ?? '';
   const completo = starter.campos.every((campo) => !campo.requerido || valor(campo.id).trim());
 
+  function terminar(accion: (prompt: string) => void) {
+    if (!starter) return;
+    const datos = Object.fromEntries(starter.campos.map((c) => [c.id, valor(c.id).trim()]));
+    accion(starter.armarPrompt(datos));
+    setValores({});
+  }
+
   return (
     <Modal
       abierto={starter !== null}
       titulo={starter.label}
-      descripcion="Contestá esto y te armo el pedido. Después lo podés editar antes de enviarlo."
+      descripcion="Contestá esto y Kodu lo empieza a armar."
       onCerrar={onCerrar}
       pie={
         <>
-          <button type="button" onClick={onCerrar} className="kodu-btn-ghost text-sm">
-            Cancelar
+          <button type="button" disabled={!completo} onClick={() => terminar(onEditar)} className="kodu-btn-ghost text-sm">
+            Retocar el pedido
           </button>
-          <button
-            type="button"
-            disabled={!completo}
-            onClick={() => {
-              const datos = Object.fromEntries(starter.campos.map((c) => [c.id, valor(c.id).trim()]));
-              onListo(starter.armarPrompt(datos));
-              setValores({});
-            }}
-            className="kodu-btn-primary text-sm"
-          >
-            Armar el pedido
+          <button type="button" disabled={!completo} onClick={() => terminar(onCrear)} className="kodu-btn-primary text-sm">
+            Crear
           </button>
         </>
       }

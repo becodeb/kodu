@@ -1,6 +1,6 @@
 ---
 import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
-import EstadoVacio from '../../components/EstadoVacio.astro';
+import EmpezarRecurso from '../../components/EmpezarRecurso.tsx';
 import { ejemplos } from '../../lib/ejemplos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCardActions from '../../components/ProjectCardActions.tsx';
@@ -15,6 +15,9 @@ import { textoBuscable } from '../../lib/format/busqueda.ts';
 import { resolverAccesoIa } from '../../lib/orgs/acceso.ts';
 import { leerFichaGuardada, nombreDeLaIdea } from '../../lib/taller/ficha.ts';
 import { billingNow } from '../../lib/env.ts';
+import { hayTurnoRegistrado } from '../../lib/ai/turnos-en-curso.ts';
+import { pendienteChequeosPosteriores } from '../../lib/ai/post-checks-db.ts';
+import { DEFAULT_HTML } from '../../lib/projects.ts';
 
 // El middleware ya garantiza sesión en /app/**; esto es sólo para el tipo.
 const user = Astro.locals.user!;
@@ -118,6 +121,24 @@ const primerNombre = user.name.trim().split(/\s+/)[0] ?? user.name;
 const [destacado] = projects;
 const conFiltros = projects.length > 4;
 const enLaGaleria = projects.filter((project) => project.isInGallery).length;
+
+/**
+ * Quien dejó un recurso creándose y volvió: ¿sigue en eso, o ya terminó y
+ * nunca lo abrió? Lo segundo es lo mismo que mira el editor al abrirse.
+ */
+const hiloDelDestacado = destacado
+  ? (await prisma.chatThread.findMany({ where: { projectId: destacado.id }, select: { id: true } })).find(({ id }) =>
+      hayTurnoRegistrado(id),
+    )
+  : undefined;
+const armandose = hiloDelDestacado !== undefined;
+const listoSinVer = destacado !== undefined && !armandose && (await pendienteChequeosPosteriores(destacado.id)) !== null;
+
+/** Tiene recursos, pero en todos quedó la hoja en blanco: sigue sin haber creado nada. */
+const nadaCreado =
+  !armandose &&
+  (projects.length === 0 ||
+    (await prisma.project.count({ where: { userId: user.id, currentHtml: { notIn: [DEFAULT_HTML, ''] } } })) === 0);
 ---
 
 <BaseLayout title="Mis recursos">
@@ -143,12 +164,18 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
         : 'Seguí donde lo dejaste. Tocá cualquier recurso para seguir editándolo.'}
   />
 
+  {nadaCreado && (
+    <div class="mb-10">
+      <EmpezarRecurso client:load titulo="¿Qué tema vas a dar?" />
+    </div>
+  )}
+
   <section class="flex flex-wrap items-stretch gap-x-10 gap-y-8" aria-label="Seguí donde lo dejaste" data-destacado>
     {destacado ? (
       /* Toda la tarjeta lleva al editor (el `after:` del título la cubre),
          pero es un <div>: adentro van el link público, la copia y el tacho,
          que antes no estaban para el recurso más reciente. */
-      <div class="kodu-destacado group relative flex min-w-0 flex-[999_1_36rem] flex-wrap overflow-hidden rounded-3xl bg-brand-50" data-recurso-id={destacado.id}>
+      <div data-armandose={hiloDelDestacado?.id} class="kodu-destacado group relative flex min-w-0 flex-[999_1_36rem] flex-wrap overflow-hidden rounded-3xl bg-brand-50" data-recurso-id={destacado.id}>
         <span class="relative block aspect-[16/10] min-w-0 flex-[1_1_19rem] self-stretch overflow-hidden">
           <VistaPrevia
             src={destacado.screenshotUrl}
@@ -162,7 +189,11 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
         </span>
         <span class="flex flex-[1.05_1_19rem] flex-col gap-3 p-6 xl:p-7">
           <span class="text-sm font-semibold text-brand-700">
-            Último que editaste · {haceTiempo(destacado.updatedAt)}
+            {armandose
+              ? 'Kodu lo está armando ahora'
+              : listoSinVer
+                ? '✓ Ya está listo, todavía no lo probaste'
+                : `Último que editaste · ${haceTiempo(destacado.updatedAt)}`}
           </span>
           <a
             href={`/app/project/${destacado.id}`}
@@ -198,7 +229,7 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
           )}
           <span class="mt-auto flex flex-wrap items-center gap-2 pt-4">
             <span class="kodu-btn-primary px-3.5 group-hover:bg-brand-700" aria-hidden="true">
-              Seguir editando
+              {armandose ? 'Ver cómo va' : listoSinVer ? 'Probarlo' : 'Seguir editando'}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -222,26 +253,10 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
         </span>
       </div>
     ) : (
-      /* Sin recursos: la pantalla entera está vacía, así que acá sí va un
-         botón propio. Lleva al Taller (el camino recomendado); "Crear
-         recurso" de la barra sigue siendo el que ofrece los dos caminos.
-         Abajo, los ejemplos de Kodu para que se vea qué se puede armar. */
+      /* Sin recursos: arriba está la pregunta para crear el primero; acá, los
+         ejemplos de Kodu para que se vea qué se puede armar. */
       <div class="min-w-0 flex-[999_1_34rem]">
-        <EstadoVacio title="Tu primer recurso empieza acá">
-          Contale a Kodu qué querés que aprendan tus estudiantes y lo vas a ver armarse en vivo. Si
-          todavía no tenés la idea cerrada, la pensamos juntos.
-          <Fragment slot="acciones">
-            <a href="/app/taller" class="kodu-btn-primary px-5 py-2.5">
-              Pensar mi primer recurso
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a href="/gallery" class="text-sm font-semibold text-brand-700 hover:underline">Ver ejemplos en la galería</a>
-          </Fragment>
-        </EstadoVacio>
-
-        <h2 class="mt-10 text-xl font-bold text-ink-900">Para inspirarte</h2>
+        <h2 class="text-xl font-bold text-ink-900">Para inspirarte</h2>
         <ul class="mt-4 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
           {ejemplos.map((ejemplo) => (
             <li class="kodu-ficha group relative flex flex-col">
@@ -294,6 +309,11 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
         <h2 id="tu-proximo-recurso" class="text-xl font-bold text-ink-900">Para tu próximo recurso</h2>
         <a href="/app/taller" class="text-sm font-semibold text-brand-700 hover:underline">Pensalo con el Taller de ideas →</a>
       </div>
+      {!nadaCreado && (
+        <div class="mt-4 mb-10">
+          <EmpezarRecurso client:visible titulo="¿Qué tema sigue?" conTaller={false} />
+        </div>
+      )}
       <ul class="mt-4 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
         {/* Si su único recurso es la copia de un ejemplo, ese no se repite. */}
         {ejemplos.filter((ejemplo) => !projects[0].title.startsWith(ejemplo.titulo)).map((ejemplo) => (
@@ -428,6 +448,23 @@ const enLaGaleria = projects.filter((project) => project.isInGallery).length;
     </>
   )}
 </BaseLayout>
+
+<script>
+  // Kodu está armando el recurso destacado: cuando la respuesta llega, la
+  // página se recarga sola para mostrarlo listo.
+  const armandose = document.querySelector<HTMLElement>('[data-armandose]');
+  if (armandose) {
+    const { armandose: hilo, recursoId } = armandose.dataset;
+    const reloj = window.setInterval(async () => {
+      if (document.hidden) return;
+      const respuesta = await fetch(`/api/projects/${recursoId}/threads?threadId=${hilo}`).catch(() => null);
+      const datos = respuesta?.ok ? ((await respuesta.json()) as { messages: Array<{ role: string }> }) : null;
+      if (datos?.messages.at(-1)?.role !== 'assistant') return;
+      window.clearInterval(reloj);
+      window.location.reload();
+    }, 6_000);
+  }
+</script>
 
 <script>
   import { normalizarBusqueda } from '../../lib/format/busqueda.ts';

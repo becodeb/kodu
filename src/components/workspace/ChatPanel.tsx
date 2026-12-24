@@ -3,8 +3,10 @@ import { ThinkingOrb } from 'thinking-orbs';
 import AiStatus from './AiStatus.tsx';
 import StreamedText from './StreamedText.tsx';
 import StarterDialog from './StarterDialog.tsx';
+import EsperaCreacion, { type DatosDeEspera } from './EsperaCreacion.tsx';
+import SiguientePaso from './SiguientePaso.tsx';
 import ModoRapido from './ModoRapido.tsx';
-import { AJUSTES_SUGERIDOS, STARTERS, type Starter } from './starters.ts';
+import { AJUSTES_SUGERIDOS, STARTERS, type AjusteSugerido, type Starter } from './starters.ts';
 import { mensajeParaDeshacer } from '../../lib/client/undo.ts';
 import { mensajeParaVersiones } from '../../lib/client/versiones.ts';
 import { FeedbackTurno, PreguntaFeedback, type FaceRating, type RespuestaPregunta } from './FeedbackTurno.tsx';
@@ -23,6 +25,12 @@ interface ChatPanelProps {
   aiPhase: AiPhase;
   /** Epoch ms de arranque del turno, para el cronómetro. */
   turnoDesde: number | null;
+  /** Sólo mientras se crea el recurso: cuánto tarda y que se puede ir. */
+  espera: (DatosDeEspera & { projectId: string; threadId: string }) | null;
+  /** Sólo con el recurso recién creado: qué hacer con él. */
+  recienCreado: { publicUrl: string; titulo: string } | null;
+  /** En el celular, pasa a la pestaña del recurso. */
+  onVerRecurso: () => void;
   onDetener: () => void;
   error: string | null;
   /** Hay un pedido fallido que se puede volver a mandar tal cual. */
@@ -175,7 +183,18 @@ export default function ChatPanel(props: ChatPanelProps) {
   // Autoscroll mientras llega el stream.
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [props.messages.length, props.streamingText]);
+  }, [props.messages.length, props.streamingText, props.recienCreado !== null]);
+
+  /** Deja el pedido escrito en el cuadro, con el cursor al final, para mandarlo o completarlo. */
+  function cargarAjuste(ajuste: AjusteSugerido) {
+    setDraft(ajuste.borrador);
+    requestAnimationFrame(() => {
+      const cuadro = textareaRef.current;
+      if (!cuadro) return;
+      cuadro.focus();
+      cuadro.setSelectionRange(cuadro.value.length, cuadro.value.length);
+    });
+  }
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -275,7 +294,11 @@ export default function ChatPanel(props: ChatPanelProps) {
       <StarterDialog
         starter={starterAbierto}
         onCerrar={() => setStarterAbierto(null)}
-        onListo={(prompt) => {
+        onCrear={(prompt) => {
+          setStarterAbierto(null);
+          props.onSend(prompt);
+        }}
+        onEditar={(prompt) => {
           setStarterAbierto(null);
           setDraft(prompt);
         }}
@@ -356,15 +379,7 @@ export default function ChatPanel(props: ChatPanelProps) {
                     <li key={ajuste.id}>
                       <button
                         type="button"
-                        onClick={() => {
-                          setDraft(ajuste.borrador);
-                          requestAnimationFrame(() => {
-                            const cuadro = textareaRef.current;
-                            if (!cuadro) return;
-                            cuadro.focus();
-                            cuadro.setSelectionRange(cuadro.value.length, cuadro.value.length);
-                          });
-                        }}
+                        onClick={() => cargarAjuste(ajuste)}
                         className="w-full rounded-xl border border-linea bg-superficie px-3 py-2.5 text-sm text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
                       >
                         {ajuste.label}
@@ -489,6 +504,10 @@ export default function ChatPanel(props: ChatPanelProps) {
           </div>
         )}
 
+        {props.recienCreado && (
+          <SiguientePaso {...props.recienCreado} onAjuste={cargarAjuste} onVerRecurso={props.onVerRecurso} />
+        )}
+
         {props.error && (
           <div role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
             <p>{errorYaEnElHilo ? 'El pedido no se completó.' : props.error}</p>
@@ -517,6 +536,7 @@ export default function ChatPanel(props: ChatPanelProps) {
 
       <form onSubmit={submit} className="space-y-2 p-3 pt-1">
         {/* El estado acompaña todo el turno, al lado de donde se escribe. */}
+        {props.espera && <EsperaCreacion {...props.espera} desde={props.turnoDesde} />}
         {props.aiPhase !== 'idle' && (
           <AiStatus
             phase={props.aiPhase}

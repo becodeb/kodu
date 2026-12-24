@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ChatPanel from './ChatPanel.tsx';
 import PreviewPanel from './PreviewPanel.tsx';
-import FichaDialog from './FichaDialog.tsx';
+import type { DatosDeEspera } from './EsperaCreacion.tsx';
 import { accionesDeFeedback } from './feedbackTurno.ts';
 import { useGuardadoProyecto } from './useGuardadoProyecto.ts';
 import { useTituloPestana } from '../useTituloPestana.ts';
@@ -17,6 +17,7 @@ import type { ResultadoPrueba } from '../../lib/ai/autoprueba.ts';
 import { esRecursoInicial } from '../../lib/ai/versiones.ts';
 import { estadoDeChecklist } from '../../lib/client/checklist.ts';
 import { tomarPedidoDirecto } from '../../lib/client/pedido-directo.ts';
+import { TITULO_SIN_NOMBRE, tituloDesdePedido } from '../../lib/client/titulo-pedido.ts';
 import type { ItemChecklist } from '../../lib/ai/checklist.ts';
 import type {
   AiPhase,
@@ -88,6 +89,8 @@ interface WorkspaceProps {
    * hubiera escrito. `null` en cualquier otro caso.
    */
   pedidoInicial?: { texto: string; adjuntos: string[] } | null;
+  /** Cuánto suele tardar una creación y si se puede avisar por mail. */
+  espera: DatosDeEspera;
 }
 
 /**
@@ -289,15 +292,6 @@ export default function Workspace(props: WorkspaceProps) {
   /** Otro motor sugerido cuando el elegido falló. */
   /** Llega cuando la demo agota su tope (M7): un link real, no sólo texto. */
   const [registerUrl, setRegisterUrl] = useState<string | null>(null);
-
-  /**
-   * La ficha se pide al abrir un recurso recién creado: título y descripción
-   * son lo que lo hace encontrable, y pedírselos al final —cuando el docente ya
-   * consiguió lo que quería— es asegurarse de que queden vacíos.
-   */
-  const [fichaAbierta, setFichaAbierta] = useState(
-    props.messages.length === 0 && props.project.title === 'Nuevo Recurso',
-  );
 
   // Guardado con debounce, avisos "Guardado" y el flush al salir: ver
   // `useGuardadoProyecto.ts`. Un error del PATCH cae en el mismo `error` que
@@ -515,6 +509,13 @@ export default function Workspace(props: WorkspaceProps) {
       ]);
     }
     setPendingAssets([]);
+
+    // Sin nombre todavía: se lo pone el pedido, así no queda un "Nuevo Recurso" más.
+    if (title.trim() === TITULO_SIN_NOMBRE && esRecursoInicial(html)) {
+      const tituloNuevo = tituloDesdePedido(message);
+      setTitle(tituloNuevo);
+      void patchProject({ title: tituloNuevo }, true);
+    }
 
     // Lo que el turno va acumulando (texto, parcial, último HTML, versiones):
     // ver `aplicarEventoDelTurno` en turnoChat.ts.
@@ -889,6 +890,17 @@ export default function Workspace(props: WorkspaceProps) {
     }
   }
 
+  const creando = isStreaming && esRecursoInicial(html);
+  // Recién creado: un solo pedido en todo el recurso y ya hay algo para mostrar.
+  const recienCreado =
+    !isStreaming &&
+    !error &&
+    !esRecursoInicial(html) &&
+    threads.length === 1 &&
+    messages.filter((message) => message.role === 'user').length === 1 &&
+    messages.at(-1)?.role === 'assistant' &&
+    !messages.at(-1)?.undoneAt;
+
   return (
     // El alto lo reparte la página (`pantallaCompleta` en BaseLayout): el
     // editor se queda con todo lo que dejan el encabezado y los avisos.
@@ -928,27 +940,6 @@ export default function Workspace(props: WorkspaceProps) {
         }
         className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden border-t border-linea bg-superficie lg:rounded-2xl lg:border lg:grid-cols-[min(var(--ancho-chat),calc(100%_-_var(--ancho-recurso-min)))_1fr]"
       >
-      <FichaDialog
-        abierto={fichaAbierta}
-        tituloInicial={props.project.title}
-        onOmitir={() => setFichaAbierta(false)}
-        onGuardar={(datos) => {
-          setFichaAbierta(false);
-          setTitle(datos.title);
-          setDescription(datos.description);
-          setSubject(datos.subject);
-          setLevel(datos.level);
-          void patchProject({
-            title: datos.title,
-            description: datos.description || null,
-            subject: datos.subject || null,
-            level: datos.level || null,
-          }).then((okResult) => {
-            if (okResult) flashNotice('Ficha guardada');
-          });
-        }}
-      />
-
       <div className={`relative min-h-0 min-w-0 ${vistaMovil === 'chat' ? 'flex' : 'hidden'} lg:flex`}>
       <DivisorChat
         ancho={anchoChat}
@@ -961,6 +952,9 @@ export default function Workspace(props: WorkspaceProps) {
         isStreaming={isStreaming}
         aiPhase={aiPhase}
         turnoDesde={turnoDesde}
+        espera={creando ? { ...props.espera, projectId, threadId: activeThreadId } : null}
+        recienCreado={recienCreado ? { publicUrl, titulo: title } : null}
+        onVerRecurso={() => setVistaMovil('recurso')}
         onDetener={() => void handleStop()}
         error={error}
         canRetry={failedMessage !== null && !isStreaming}

@@ -27,7 +27,7 @@ export interface Starter {
   armarPrompt: (datos: Record<string, string>) => string;
 }
 
-const GRADOS = [
+export const GRADOS = [
   '1.º grado',
   '2.º grado',
   '3.º grado',
@@ -166,4 +166,28 @@ export const AJUSTES_SUGERIDOS: AjusteSugerido[] = [
     borrador:
       'Agrandá la letra y los botones para que se lea bien proyectado en el pizarrón, sin cambiar el contenido.',
   },
+];
+
+/**
+ * Lo que se ofrece apenas se crea un recurso. Salen de lo que los docentes
+ * pidieron cambiar entre octubre y diciembre de 2026: la dificultad, el
+ * puntaje y algo que no andaba fueron los temas más repetidos.
+ */
+export const AJUSTES_RECIEN_CREADO: AjusteSugerido[] = [
+  {
+    id: 'mas-facil',
+    label: 'Más fácil',
+    borrador: 'Hacelo más fácil: consignas más cortas y una pista para el que se traba. No cambies el tema.',
+  },
+  {
+    id: 'mas-dificil',
+    label: 'Más difícil',
+    borrador: 'Hacelo más difícil: sumá un desafío para los que terminan rápido. No cambies el tema.',
+  },
+  {
+    id: 'puntaje',
+    label: 'Con puntaje',
+    borrador: 'Sumale puntaje a la vista y un cierre que diga cómo le fue a cada uno.',
+  },
+  { id: 'no-anda', label: 'Algo no anda', borrador: 'Esto no funciona: ' },
 ];

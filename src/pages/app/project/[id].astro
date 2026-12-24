@@ -4,7 +4,7 @@ import Workspace from '../../../components/workspace/Workspace.tsx';
 import IndicadorConsumo from '../../../components/workspace/IndicadorConsumo.tsx';
 import BannerAdmin from '../../../components/admin/BannerAdmin.astro';
 import { prisma } from '../../../lib/db.ts';
-import { getEnv } from '../../../lib/env.ts';
+import { getEnv, hasResendApiKey } from '../../../lib/env.ts';
 import { findWorkspaceProjectForActor, portadaDesactualizada } from '../../../lib/projects.ts';
 import { motorVerificador, normalizarMotor } from '../../../lib/ai/catalogo.ts';
 import { costoPorProyecto, nivelDeConsumo } from '../../../lib/ai/usage.ts';
@@ -16,6 +16,7 @@ import { type CapacidadesEditor } from '../../../lib/workspace-types.ts';
 import { resolverAccesoIa, mensajeAccesoIa } from '../../../lib/orgs/acceso.ts';
 import { esCuentaGratuita } from '../../../lib/billing/cuenta-gratuita.ts';
 import { pedidoParaElEditor } from '../../../lib/taller/prompt.ts';
+import { estimarMinutosDeCreacion } from '../../../lib/ai/espera.ts';
 
 const user = Astro.locals.user!;
 
@@ -173,6 +174,11 @@ const pedidoInicial =
         adjuntos: project.assets.filter((asset) => asset.fileType === 'image').map((asset) => asset.url),
       }
     : null;
+
+const espera = {
+  minutos: await estimarMinutosDeCreacion(),
+  puedeAvisar: hasResendApiKey() && !user.isDemo && user.id === project.userId,
+};
 ---
 
 <BaseLayout title={project.title} description={project.description ?? undefined} pantallaCompleta>
@@ -270,6 +276,7 @@ const pedidoInicial =
     siteUrl={siteUrl}
     authorName={user.name}
     capacidades={capacidadesEditor}
+    espera={espera}
     initialChecklist={checklistDelRecurso}
     verificadorActivo={verificadorActivo}
     pulidoActivo={pulidoActivo}

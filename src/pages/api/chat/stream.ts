@@ -68,7 +68,8 @@ import { readImageAsDataUrl } from '../../../lib/uploads.ts';
 import { fail, readBody } from '../../../lib/http.ts';
 import { fingerprintHtml } from '../../../lib/ai/fingerprint.ts';
 import { marcarChequeosPosteriores } from '../../../lib/ai/post-checks-db.ts';
-import { registrarTurnoEnCurso, type MotivoAbortTurno } from '../../../lib/ai/turnos-en-curso.ts';
+import { registrarTurnoEnCurso, tomarAviso, type MotivoAbortTurno } from '../../../lib/ai/turnos-en-curso.ts';
+import { avisarSiLoPidio } from '../../../lib/ai/espera.ts';
 
 /**
  * POST /api/chat/stream — proxy de streaming contra DeepSeek (SPEC §2 y §4).
@@ -1276,6 +1277,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
         // un mensaje sin motores ni errores crudos del proveedor.
         const detalle = mensajeDeFallaParaDocente(error);
 
+        // Con "Detener" no hay nada que avisar: lo frenó el mismo docente.
+        if (motivoAbortTurno === 'stop') tomarAviso(thread.id);
+        else void avisarSiLoPidio(thread.id, project.id, false);
+
         // T4: el docente tocó "Detener" antes de que ni siquiera un motor
         // contestara — `/api/chat/cancel` ya dejó constancia en el hilo
         // ("Frenaste este pedido"). Crear OTRO mensaje acá lo duplicaría.
@@ -1742,6 +1747,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
          * "assistant": eso duplicaría el aviso que el docente ya vio.
          */
         if (motivoAbortTurno === 'stop') {
+          tomarAviso(thread.id);
           try {
             if (generatedHtml) {
               await prisma.project.update({ where: { id: project.id }, data: { currentHtml: generatedHtml } });
@@ -1930,6 +1936,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
         } catch (error) {
           console.error('[chat/stream] no se pudo persistir el turno:', error);
         }
+
+        void avisarSiLoPidio(thread.id, project.id, Boolean(generatedHtml));
 
         clearInterval(heartbeat);
         console.log(

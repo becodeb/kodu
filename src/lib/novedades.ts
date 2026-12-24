@@ -54,6 +54,56 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'primer-recurso',
+    fecha: '2026-12-24',
+    titulo: 'Del tema al aula, con menos pasos',
+    resumen: 'Crear el primer recurso es más directo, la espera se explica y al terminar Kodu te dice cómo seguir.',
+    pr: 78,
+    novedades: [
+      {
+        id: 'empezar-con-el-tema',
+        titulo: 'Empezá con el tema y el grado',
+        descripcion:
+          'Si todavía no creaste nada, Mis recursos te pregunta qué vas a dar y lo arma directo. El Taller de ideas sigue ahí si preferís pensarlo antes.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-24/primer-inicio',
+          ...CAPTURA,
+          alt: 'Mis recursos sin recursos: antes un mensaje con un botón al Taller; ahora un formulario con el tema, el grado y qué armar.',
+        },
+        detalles: [
+          'Ya no se abre un cuadro pidiendo título y descripción antes de empezar: el título sale de tu pedido y lo cambiás cuando quieras.',
+          'Los pedidos de ejemplo del editor se crean de un toque.',
+        ],
+      },
+      {
+        id: 'espera-explicada',
+        titulo: 'Sabés cuánto falta y podés irte',
+        descripcion:
+          'Mientras se crea un recurso, Kodu dice cuánto suele tardar. Podés cerrar la página: se sigue armando y Mis recursos te muestra cuándo está.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-24/primer-espera',
+          ...CAPTURA,
+          alt: 'El editor mientras se crea un recurso: ahora el chat dice cuánto suele tardar, que se puede cerrar la página y ofrece avisar por mail.',
+        },
+        detalles: ['Si el correo está configurado en Kodu, también te puede avisar por mail cuando termina.'],
+      },
+      {
+        id: 'como-seguimos',
+        titulo: 'Y ahora, a clase',
+        descripcion:
+          'Apenas termina un recurso, el chat te ofrece llevarlo a clase con un link o un código QR, y los cambios que más se piden: más fácil, más difícil, con puntaje o arreglar algo que no anda.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-24/primer-listo',
+          ...CAPTURA,
+          alt: 'El editor con un recurso recién creado: ahora el chat muestra "Tu recurso está listo" con el botón Usarlo en clase y cuatro ajustes para elegir.',
+        },
+      },
+    ],
+  },
+  {
     id: 'medir-el-uso',
     fecha: '2026-12-24',
     titulo: 'Kodu empieza a medir qué se usa',
