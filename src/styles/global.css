@@ -35,13 +35,19 @@
   /* Neutros del sistema. Son TOKENS, no colores sueltos: en modo oscuro se
      redefinen más abajo y toda la app sigue el cambio sin tocar un componente.
      Por eso en el código no debería aparecer `bg-white` ni `bg-slate-*`. */
-  --color-linea: #e4e4e0;
-  --color-lienzo: #f7f7f5;
+  --color-linea: #e2e1ee;
+  --color-lienzo: #fafafd;
   --color-carbon: #101014;
   /* Superficie de paneles y tarjetas (lo que antes era `bg-white`). */
   --color-superficie: #ffffff;
   /* Relleno tenue: barras de pestañas, burbujas de la IA, vacíos. */
-  --color-sutil: #f1f5f9;
+  --color-sutil: #f0effa;
+
+  /* Los dos colores que acompañan al azul, salidos del logo: la noche (fondo
+     de la barra lateral y de los bloques oscuros; igual en los dos temas) y
+     el oro de la chispa. El oro es para UNA cosa por pantalla: crear. */
+  --color-noche: #1b1454;
+  --color-oro: #ffc44d;
 }
 
 /* Pantalla de escritorio con altura de sobra: ahí la charla del Taller fija
@@ -57,10 +63,10 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --color-linea: #2b2b35;
-  --color-lienzo: #0f0f14;
-  --color-superficie: #17171e;
-  --color-sutil: #20202a;
+  --color-linea: #302e42;
+  --color-lienzo: #111019;
+  --color-superficie: #191825;
+  --color-sutil: #242236;
   /* El carbón se invierte: es el fondo del botón de mayor peso, y el texto que
      va encima usa `text-lienzo`, que también se invirtió. */
   --color-carbon: #f2f2f7;
@@ -117,14 +123,14 @@
 
 /* Utilidades compartidas. En Tailwind v4 se declaran con @utility (no dentro de
    @layer components) para que se puedan componer entre sí vía @apply.
-   El radio queda contenido a propósito: 10px en cajas, 8px en controles. */
+   16px en cajas, 10px en controles. */
 
 @utility kodu-card {
-  @apply rounded-[10px] border border-linea bg-superficie;
+  @apply rounded-2xl border border-linea bg-superficie;
 }
 
 @utility kodu-input {
-  @apply w-full rounded-lg border border-linea bg-superficie px-3 py-2 text-sm text-ink-900;
+  @apply w-full rounded-[10px] border border-linea bg-superficie px-3.5 py-2.5 text-sm text-ink-900;
   @apply placeholder:text-ink-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
   @apply disabled:cursor-not-allowed disabled:bg-sutil;
   /* Campo con error (aria-invalid): borde rojo, también al enfocarlo. */
@@ -136,7 +142,7 @@
 }
 
 @utility kodu-btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold;
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold;
   @apply transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 
@@ -160,11 +166,6 @@
 /* Botón de sólo ícono, cuadrado: acciones de tarjeta (editar, borrar, abrir). */
 @utility kodu-btn-icono {
   @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink-500 transition-colors hover:bg-sutil hover:text-ink-900;
-}
-
-/* Rótulo chico arriba de un título de página ("MIS RECURSOS"). */
-@utility kodu-eyebrow {
-  @apply text-sm font-bold tracking-wide text-brand-600 uppercase;
 }
 
 /* Interruptor: un <button role="switch" aria-checked> con una perilla
@@ -400,16 +401,10 @@
   box-shadow: var(--kodu-elev);
 }
 
-/* Enlaces de la barra: botones agrupados en una cápsula. La página en la que
-   estás parado queda rellena y subrayada con el azul de la marca, así se lee
-   de un vistazo dónde estás (antes era sólo un cambio de color del texto y
-   pasaba desapercibido). */
-@utility kodu-nav-grupo {
-  @apply flex items-center gap-1 rounded-xl border border-linea bg-lienzo p-1;
-}
-
+/* Enlaces de la barra pública. La página en la que estás queda en azul y
+   subrayada. */
 @utility kodu-nav-link {
-  @apply rounded-[9px] px-3 py-1.5 text-[15px] font-semibold whitespace-nowrap text-ink-700 transition-colors sm:px-3.5 sm:py-2;
+  @apply rounded-lg px-2.5 py-2 text-[15px] font-semibold whitespace-nowrap text-ink-700 transition-colors sm:px-3;
 }
 
 .kodu-nav-link:hover {
@@ -417,17 +412,79 @@
 }
 
 .kodu-nav-link[aria-current='page'] {
-  @apply bg-sutil text-ink-900;
-  box-shadow: inset 0 -2px 0 var(--color-brand-600);
+  @apply text-brand-700 underline decoration-2 underline-offset-8;
 }
 
-/* La acción principal de toda la app ("Crear recurso"): el único botón con
-   anillo y sombra de color, para que no compita con nada más en la pantalla. */
+/* La barra de la portada va sobre el azul de la marca. */
+.kodu-barra-portada {
+  background: #3b2ce7;
+}
+
+.kodu-barra-portada .kodu-nav-link {
+  color: #fff;
+}
+
+.kodu-barra-portada .kodu-nav-link:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+/* Destinos de la barra lateral. El actual va en azul pleno: se ve desde la
+   otra punta de la pantalla. */
+@utility kodu-destino {
+  @apply flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] font-semibold text-white/80 transition-colors;
+}
+
+.kodu-destino:hover {
+  @apply bg-white/10 text-white;
+}
+
+.kodu-destino[aria-current='page'] {
+  background: #3b2ce7;
+  color: #fff;
+}
+
+.kodu-destino-riel {
+  @apply flex-col gap-1 px-1 py-2.5 text-[11.5px];
+}
+
+.kodu-lateral :focus-visible {
+  outline-color: var(--color-oro);
+}
+
+@utility kodu-saldo {
+  @apply flex items-baseline gap-1.5 rounded-[10px] bg-white/10 px-3 py-2.5 text-sm text-white/80 transition-colors hover:bg-white/16;
+}
+
+.kodu-saldo strong {
+  @apply text-base text-white;
+}
+
+.kodu-saldo-riel {
+  @apply flex-col items-center gap-0 px-1 py-2 text-center text-[11px] leading-tight;
+}
+
+/* Pestañas del celular, con lugar para la barra de gestos del teléfono. */
+.kodu-pestanas {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@utility kodu-pestana {
+  @apply flex min-w-0 flex-1 flex-col items-center gap-1 py-2.5 text-xs font-semibold text-ink-500;
+}
+
+.kodu-pestana[aria-current='page'] {
+  @apply text-brand-700;
+}
+
+/* El botón de oro: la acción principal sobre fondos azules y de noche. */
+@utility kodu-btn-oro {
+  @apply kodu-btn bg-oro font-bold text-[#1b1454] hover:brightness-105;
+}
+
+/* "Crear recurso": lo único de oro en la pantalla del docente. */
 @utility kodu-cta {
-  @apply kodu-btn rounded-xl bg-brand-600 px-4 py-2.5 text-[15px] font-bold text-white hover:brightness-110;
-  box-shadow:
-    0 0 0 4px var(--color-brand-50),
-    0 8px 24px color-mix(in oklch, var(--color-brand-600) 35%, transparent);
+  @apply kodu-btn-oro rounded-xl py-3 text-[15px];
 }
 
 /* Filtros segmentados ("Todos / En la galería / Privados"). */
@@ -446,6 +503,29 @@
 
 .kodu-chip[aria-pressed='true'] {
   @apply border-brand-600 bg-brand-600 text-white;
+}
+
+/* Ficha de un recurso: la portada y, abajo, el texto suelto sobre el lienzo.
+   Sin caja alrededor: con doce en pantalla, doce marcos pesaban más que las
+   doce portadas. */
+.kodu-tapa {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--color-linea);
+  transition: box-shadow 150ms ease-out;
+}
+
+.kodu-ficha:hover .kodu-tapa,
+.kodu-ficha:focus-within .kodu-tapa {
+  box-shadow: 0 0 0 3px var(--color-brand-500);
+}
+
+/* El recurso destacado de Mis recursos: la portada llena su mitad. */
+.kodu-destacado {
+  transition: box-shadow 150ms ease-out;
+}
+
+.kodu-destacado:hover {
+  box-shadow: 0 0 0 3px var(--color-brand-500);
 }
 
 /* Tarjetas que son un único enlace: se levantan un poco al pasar por encima,
@@ -548,8 +628,7 @@
    blanco encima) y por eso queda demasiado oscuro como color de TEXTO sobre
    el carbón (4:1). Como texto se usa el 700, que en oscuro es el tono claro.
    Va sin capa a propósito, para ganarle a la utilidad. */
-[data-theme='dark'] .text-brand-600,
-[data-theme='dark'] .kodu-eyebrow {
+[data-theme='dark'] .text-brand-600 {
   color: var(--color-brand-700);
 }
 

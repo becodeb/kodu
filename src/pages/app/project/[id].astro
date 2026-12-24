@@ -175,20 +175,23 @@ const pedidoInicial =
     : null;
 ---
 
-<BaseLayout title={project.title} description={project.description ?? undefined} wide compactMobile>
-  {/* Sin "volver a Mis recursos": la barra de arriba ya lo tiene marcado como
-      la sección actual, y dos links al mismo lugar en la misma pantalla eran
-      ruido. El título va en la tipografía de la marca, que es lo único que
-      identifica de verdad a este recurso. */}
-  <div class="mb-2 flex min-h-7 items-center gap-3 lg:mb-3">
-    <h1 class="font-display truncate text-sm tracking-tight text-ink-900 uppercase max-lg:min-w-0">
+<BaseLayout title={project.title} description={project.description ?? undefined} pantallaCompleta>
+  {/* El editor ocupa toda la ventana: esta franja es su encabezado. En el
+      celular la flecha es la única salida (ahí no hay barra de abajo). */}
+  <div class="flex h-12 shrink-0 items-center gap-3 px-3 lg:h-14 lg:px-5">
+    <a href="/app" class="kodu-btn-icono -ml-1.5 lg:hidden" aria-label="Volver a Mis recursos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </a>
+    <h1 class="min-w-0 truncate font-display text-lg tracking-[-0.02em] text-ink-900">
       {project.title}
     </h1>
 
     {ideaDeOrigen && (
       <a
         href={`/app/taller/${ideaDeOrigen.id}`}
-        class="shrink-0 text-xs whitespace-nowrap text-brand-600 hover:underline max-sm:hidden"
+        class="shrink-0 text-sm whitespace-nowrap text-brand-600 hover:underline max-sm:hidden"
       >
         Ver cómo pensamos esta idea
       </a>
@@ -209,14 +212,14 @@ const pedidoInicial =
   {/* M8 (design.md §7): sólo cuando el admin no es el dueño. Un docente en
       su propio recurso — incluida la demo — nunca la ve. */}
   {actuaComoAdminAjeno && (
-    <BannerAdmin ownerName={project.user.name} backHref={`/admin/usuarios/${project.userId}`} />
+    <div class="shrink-0 px-3 lg:px-5"><BannerAdmin ownerName={project.user.name} backHref={`/admin/usuarios/${project.userId}`} /></div>
   )}
 
   {/* odd/tasks/planes-y-cobros.md (T3): sólo lectura por estado de licencia
       -- distinto texto para quien administra la institución vs. un docente
       miembro cualquiera (decisión del dueño). */}
   {soloLectura && (
-    <div class="kodu-card mb-4 border-brand-300 bg-brand-50 p-4 text-sm text-ink-700 dark:bg-brand-950/30">
+    <div class="mx-3 mb-3 shrink-0 rounded-xl bg-brand-50 p-4 text-sm text-ink-700 lg:mx-5">
       <p class="font-medium text-ink-900">{mensajeAccesoIa(accesoIa)}</p>
       {accesoIa.esAdminOrg && (
         <a href="/org/plan" class="kodu-btn kodu-btn-primary mt-3 inline-flex">Contratar</a>

@@ -881,14 +881,11 @@ export default function Workspace(props: WorkspaceProps) {
   }
 
   return (
-    // T5 (odd/tasks/responsive-celulares.md): 8.5rem en mobile porque el
-    // `<main>` de esta página ahora usa `compactMobile` (padding chico), la
-    // fila del "volver" y su margen — medido a 390×664, sin eso el composer
-    // quedaba bajo el pliegue. En `lg` el `<main>` vuelve a `py-8` de
-    // siempre, por eso ahí sigue siendo un valor distinto.
-    <div className="flex h-[calc(100dvh-8.5rem)] min-h-[28rem] flex-col lg:h-[calc(100dvh-8.5rem)]">
+    // El alto lo reparte la página (`pantallaCompleta` en BaseLayout): el
+    // editor se queda con todo lo que dejan el encabezado y los avisos.
+    <div className="flex min-h-[28rem] flex-1 flex-col lg:px-5 lg:pb-5">
       {/* Conmutador de pantallas chicas. */}
-      <div className="mb-2 flex rounded-lg bg-sutil p-0.5 lg:hidden" role="tablist">
+      <div className="mx-3 mb-2 flex rounded-[10px] bg-sutil p-1 lg:hidden" role="tablist">
         {(
           [
             ['chat', 'Chat'],
@@ -920,7 +917,7 @@ export default function Workspace(props: WorkspaceProps) {
             '--ancho-recurso-min': `${ANCHO_RECURSO_MIN}px`,
           } as React.CSSProperties
         }
-        className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden rounded-2xl border border-linea bg-superficie shadow-sm lg:grid-cols-[min(var(--ancho-chat),calc(100%_-_var(--ancho-recurso-min)))_1fr]"
+        className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden border-t border-linea bg-superficie lg:rounded-2xl lg:border lg:grid-cols-[min(var(--ancho-chat),calc(100%_-_var(--ancho-recurso-min)))_1fr]"
       >
       <FichaDialog
         abierto={fichaAbierta}

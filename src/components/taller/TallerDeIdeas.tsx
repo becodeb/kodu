@@ -481,7 +481,7 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
   );
 
   return (
-    <div className="flex flex-col alto:h-[calc(100dvh-9.5rem)] alto:min-h-[32rem]">
+    <div className="flex flex-col alto:h-[calc(100dvh-3rem)] alto:min-h-[32rem]">
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <a
           href="/app/taller"
@@ -692,7 +692,7 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
               className={`flex shrink-0 flex-col gap-4 rounded-[20px] border-2 bg-superficie p-4 sm:p-5 ${
                 preguntaActual
                   ? 'kodu-elev border-brand-600 shadow-[0_0_0_5px_var(--color-brand-50)]'
-                  : 'border-linea'
+                  : 'border-linea focus-within:border-brand-500'
               }`}
             >
               {/* La pregunta va siempre entera, sin scroll propio: con uno, las
@@ -723,7 +723,7 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
                     rows={2}
                     disabled={ocupado}
                     placeholder={ocupado ? 'Kodu está contestando…' : 'Escribile a Kodu…'}
-                    className="kodu-input resize-none rounded-[14px] px-3.5 py-3 text-base"
+                    className="block w-full resize-none rounded-lg bg-transparent px-1 text-base leading-relaxed text-ink-900 placeholder:text-ink-500 focus:outline-none"
                   />
                 </>
               )}
@@ -804,7 +804,7 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
 
         {/* Ficha */}
         <aside
-          className={`kodu-card w-full rounded-[20px] p-5 lg:sticky lg:top-20 lg:block lg:w-[22rem] lg:shrink-0 alto:static alto:min-h-0 alto:overflow-y-auto ${vistaMovil === 'idea' ? 'block' : 'hidden'}`}
+          className={`kodu-card w-full rounded-[20px] p-5 lg:sticky lg:top-6 lg:block lg:w-[22rem] lg:shrink-0 alto:static alto:min-h-0 alto:overflow-y-auto ${vistaMovil === 'idea' ? 'block' : 'hidden'}`}
           aria-label="Tu idea"
         >
           {panelFicha}

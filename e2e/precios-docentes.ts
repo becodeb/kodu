@@ -30,7 +30,9 @@ async function main(): Promise<void> {
     await conSesion.addCookies([{ name: SESSION_COOKIE, value: token, url: BASE_URL }]);
     const page = await conSesion.newPage();
     await page.goto(`${BASE_URL}/app`);
-    const link = page.locator('nav a.kodu-nav-link', { hasText: 'Precios' });
+    // Con sesión, "Precios" vive en el menú de la cuenta (barra lateral).
+    await page.locator('aside [data-menu] summary').click();
+    const link = page.locator('aside [data-menu] a', { hasText: 'Precios' });
     assert.equal(await link.getAttribute('href'), '/precios#docentes');
     await link.click();
     await page.waitForURL(/\/precios#docentes$/);

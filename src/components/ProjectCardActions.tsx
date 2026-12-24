@@ -166,9 +166,9 @@ export default function ProjectCardActions({ projectId, title, deletePath, copia
           <div
             role="status"
             data-aviso-borrado
-            className="fixed inset-x-0 bottom-5 z-50 flex justify-center px-4"
+            className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 max-lg:bottom-24"
           >
-            <div className="flex max-w-md items-center gap-3 rounded-xl bg-ink-900 py-2.5 pr-2.5 pl-4 text-sm text-white shadow-lg">
+            <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl bg-noche py-2.5 pr-2.5 pl-4 text-sm text-white shadow-lg">
               <span className="min-w-0 truncate">
                 Borraste <strong className="font-semibold">{title}</strong>
               </span>
@@ -221,7 +221,7 @@ export default function ProjectCardActions({ projectId, title, deletePath, copia
         className={`group/borrar flex h-8 items-center justify-end overflow-hidden rounded-full transition-all duration-200 ease-out disabled:opacity-60 max-sm:h-10 ${
           armado
             ? 'w-[6.5rem] bg-red-600 text-white'
-            : 'w-8 bg-red-50 text-red-600 hover:w-[6rem] hover:bg-red-100 max-sm:w-10'
+            : 'w-8 text-ink-500 hover:w-[6rem] hover:bg-red-50 hover:text-red-700 focus-visible:text-red-700 max-sm:w-10'
         }`}
       >
         {/* El texto ocupa lugar sólo cuando el botón ya se ensanchó, así no

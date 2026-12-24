@@ -634,7 +634,7 @@ function PreviewPanel(props: PreviewPanelProps) {
 
   return (
     <section className="flex h-full min-h-0 w-full flex-col bg-sutil">
-      <header className="flex flex-wrap items-center gap-1.5 border-b border-linea bg-superficie px-3 py-2 sm:gap-2">
+      <header className="flex flex-wrap items-center gap-1.5 border-b border-linea bg-superficie px-3 py-2 sm:gap-2 lg:min-h-13">
         <div className="order-1 flex rounded-lg bg-sutil p-0.5" role="tablist">
           {TABS.map(([value, label]) => (
             <button type="button"
@@ -662,7 +662,7 @@ function PreviewPanel(props: PreviewPanelProps) {
             type="button"
             onClick={() => pedirCaptura()}
             disabled={capturing}
-            className="kodu-btn-ghost relative px-2.5 py-1.5 text-xs"
+            className="relative rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 transition-colors hover:bg-sutil disabled:opacity-60"
             title={
               props.portadaVieja
                 ? 'El recurso cambió después de la última portada.'
@@ -691,14 +691,14 @@ function PreviewPanel(props: PreviewPanelProps) {
             <button
               type="button"
               onClick={props.onDeleteScreenshot}
-              className="px-1 text-xs text-ink-500 underline underline-offset-2 hover:text-red-600"
+              className="px-1 text-[13px] text-ink-500 underline underline-offset-2 hover:text-red-600"
             >
               Quitar
             </button>
           )}
 
           <label
-            className="flex cursor-pointer items-center gap-2 rounded-lg border border-linea px-2.5 py-1.5 text-xs text-ink-700"
+            className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 hover:bg-sutil"
             title={props.isInGallery ? 'Publicado en la galería' : 'Publicar en la galería institucional'}
           >
             <input
@@ -719,11 +719,11 @@ function PreviewPanel(props: PreviewPanelProps) {
             <span
               aria-hidden="true"
               className={`flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                props.isInGallery ? 'bg-brand-600' : 'bg-linea'
+                props.isInGallery ? 'bg-brand-600' : 'bg-ink-500/45'
               }`}
             >
               <span
-                className={`h-3 w-3 rounded-full bg-superficie shadow-sm transition-transform ${
+                className={`h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
                   props.isInGallery ? 'translate-x-3' : 'translate-x-0'
                 }`}
               />
@@ -736,20 +736,23 @@ function PreviewPanel(props: PreviewPanelProps) {
 
           {/* En el celular va en este renglón: arriba, al lado de las
               pestañas, ya no entraba. */}
-          <BotonDescargar href={`${rutaPublica}/descargar`} className="ml-auto px-2 sm:hidden" compacto />
+          <BotonDescargar href={`${rutaPublica}/descargar`} className="ml-auto sm:hidden" />
         </div>
 
-        <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:gap-1.5">
-          <button type="button" onClick={copyUrl} className="kodu-btn-ghost px-2 py-1.5 text-xs sm:px-2.5" data-compartir-link>
-            {copied ? '¡Copiada!' : puedeCompartir ? 'Compartir' : 'Copiar URL'}
-          </button>
+        {/* Abrir, QR y descargar son íconos con su nombre al pasar por encima;
+            el botón lleno es el que más se usa al terminar: llevar el link. */}
+        <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:border-l sm:border-linea sm:pl-2">
           <a
             href={props.publicUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="kodu-btn-ghost px-2 py-1.5 text-xs sm:px-2.5"
+            title="Abrir en otra pestaña"
+            aria-label="Abrir"
+            className="kodu-btn-icono"
           >
-            Abrir
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+            </svg>
           </a>
           {/* Para proyectar en clase: en el celular no hace falta. */}
           <button
@@ -758,17 +761,19 @@ function PreviewPanel(props: PreviewPanelProps) {
             title="Mostrar un código QR para que los chicos entren con el celular"
             aria-label="Mostrar código QR"
             data-abrir-qr
-            className="kodu-btn-ghost flex items-center gap-1.5 px-2.5 py-1.5 text-xs max-sm:hidden"
+            className="kodu-btn-icono max-sm:hidden"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1" />
               <rect x="14" y="3" width="7" height="7" rx="1" />
               <rect x="3" y="14" width="7" height="7" rx="1" />
               <path d="M14 14h3v3M21 14v.01M14 21h7M21 17v4" />
             </svg>
-            QR
           </button>
           <BotonDescargar href={`${rutaPublica}/descargar`} className="max-sm:hidden" />
+          <button type="button" onClick={copyUrl} className="kodu-btn-primary ml-1 px-3.5 py-2 text-[13px]" data-compartir-link>
+            {copied ? '¡Copiada!' : puedeCompartir ? 'Compartir' : 'Copiar URL'}
+          </button>
         </div>
       </header>
 
@@ -1006,7 +1011,7 @@ function PreviewPanel(props: PreviewPanelProps) {
             aria-label="Título del recurso"
             placeholder="Nombre del recurso"
             onChange={(event) => props.onMetaChange({ title: event.target.value })}
-            className="w-full rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-ink-900 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none sm:w-56"
+            className="w-full rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-ink-900 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none sm:w-44 xl:w-56"
           />
 
           <input
@@ -1015,7 +1020,7 @@ function PreviewPanel(props: PreviewPanelProps) {
             aria-label="Descripción del recurso"
             placeholder="Descripción: qué enseña y para qué grado"
             onChange={(event) => props.onMetaChange({ description: event.target.value })}
-            className="w-full flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm text-ink-700 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none"
+            className="w-full min-w-0 flex-1 truncate rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm text-ink-700 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none"
           />
 
           {/* Materia y nivel: lo que usan los filtros de la galería. */}
@@ -1024,7 +1029,7 @@ function PreviewPanel(props: PreviewPanelProps) {
               value={props.subject}
               aria-label="Materia del recurso"
               onChange={(event) => props.onMetaChange({ subject: event.target.value })}
-              className={`rounded-lg border ${props.isInGallery && !props.subject ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none`}
+              className={`rounded-lg border ${props.isInGallery && !props.subject ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1.5 text-[13px] text-ink-700 focus:border-brand-500 focus:outline-none sm:max-w-32`}
             >
               <option value="">Materia</option>
               {MATERIAS.map((materia) => (
@@ -1037,7 +1042,7 @@ function PreviewPanel(props: PreviewPanelProps) {
               value={props.level}
               aria-label="Nivel del recurso"
               onChange={(event) => props.onMetaChange({ level: event.target.value })}
-              className={`rounded-lg border ${props.isInGallery && !props.level ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1 text-sm text-ink-700 focus:border-brand-500 focus:outline-none`}
+              className={`rounded-lg border ${props.isInGallery && !props.level ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1.5 text-[13px] text-ink-700 focus:border-brand-500 focus:outline-none sm:max-w-32`}
             >
               <option value="">Nivel</option>
               {NIVELES.map((nivel) => (
@@ -1048,7 +1053,7 @@ function PreviewPanel(props: PreviewPanelProps) {
             </select>
           </div>
 
-          <span className="shrink-0 text-xs text-ink-500">
+          <span className="shrink-0 text-[13px] text-ink-500">
             {props.saving ? 'Guardando…' : props.notice}
           </span>
           {/* Publicado: un atajo para verlo como lo ven los demás docentes. */}
@@ -1057,7 +1062,7 @@ function PreviewPanel(props: PreviewPanelProps) {
               href={`/gallery?orden=nuevos#recurso-${rutaPublica.split('/').pop()}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-xs font-medium text-brand-600 hover:underline"
+              className="shrink-0 text-[13px] font-medium text-brand-600 hover:underline"
               data-ver-en-galeria
             >
               Ver en la galería
@@ -1084,7 +1089,7 @@ function PreviewPanel(props: PreviewPanelProps) {
 export default PreviewPanel;
 
 /** Un solo .html con todo adentro (src/lib/descarga.ts): para el aula sin internet o el pendrive. */
-function BotonDescargar({ href, className, compacto = false }: { href: string; className: string; compacto?: boolean }) {
+function BotonDescargar({ href, className }: { href: string; className: string }) {
   return (
     <a
       href={href}
@@ -1092,12 +1097,11 @@ function BotonDescargar({ href, className, compacto = false }: { href: string; c
       title="Descargar un archivo que se abre sin internet"
       aria-label="Descargar para usar sin internet"
       data-descargar-recurso
-      className={`kodu-btn-ghost flex items-center gap-1.5 py-1.5 text-xs ${compacto ? '' : 'px-2.5'} ${className}`}
+      className={`kodu-btn-icono ${className}`}
     >
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
       </svg>
-      {compacto ? <span className="sr-only">Descargar</span> : 'Descargar'}
     </a>
   );
 }

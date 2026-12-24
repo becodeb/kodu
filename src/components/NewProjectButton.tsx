@@ -14,7 +14,7 @@ import { guardarPedidoDirecto } from '../lib/client/pedido-directo.ts';
  * al elegir "directo" — por el Taller se crea al final, con título y todo, así
  * no quedan borradores vacíos llamados "Nuevo Recurso".
  */
-export default function NewProjectButton() {
+export default function NewProjectButton({ forma = 'ancho' }: { forma?: 'ancho' | 'icono' | 'pestana' }) {
   const [abierto, setAbierto] = useState(false);
   const [pending, setPending] = useState(false);
   const [pedido, setPedido] = useState('');
@@ -47,12 +47,13 @@ export default function NewProjectButton() {
         onClick={() => setAbierto(true)}
         disabled={pending}
         aria-label="Crear recurso"
-        className="kodu-cta max-sm:px-2.5 max-sm:py-2"
+        title={forma === 'ancho' ? undefined : 'Crear recurso'}
+        className={forma === 'ancho' ? 'kodu-cta w-full' : 'kodu-cta h-12 w-12 px-0'}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+        <svg width={forma === 'ancho' ? 18 : 22} height={forma === 'ancho' ? 18 : 22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
-        <span className="max-sm:hidden">Crear recurso</span>
+        {forma === 'ancho' && 'Crear recurso'}
       </button>
 
       <Modal

@@ -128,7 +128,7 @@ export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
 
   return (
     <div>
-      <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {PUERTAS.map((puerta) => (
           <button
             key={puerta.modo}
@@ -149,7 +149,7 @@ export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
             </span>
             <span className="flex items-center gap-4 px-6 pt-5 pb-6 sm:px-7 sm:pt-6 sm:pb-7">
               <span className="flex flex-1 flex-col gap-1">
-                <span className="font-display text-2xl text-ink-900">{puerta.titulo}</span>
+                <span className="font-display text-2xl tracking-[-0.02em] text-ink-900">{puerta.titulo}</span>
                 <span className="text-base text-ink-500">{puerta.frase}</span>
               </span>
               <FlechaRedonda cargando={pendiente === puerta.modo} />
@@ -159,7 +159,7 @@ export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
       </div>
 
       {props.mostrarAtajo && (
-        <p className="mt-6 text-center text-[15px] text-ink-500">
+        <p className="mt-5 text-[15px] text-ink-500">
           ¿Ya sabés exactamente qué pedir?{' '}
           <button
             type="button"
@@ -173,7 +173,7 @@ export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
       )}
 
       {error && (
-        <p role="alert" className="mt-3 text-center text-sm text-red-600">
+        <p role="alert" className="mt-3 text-sm text-red-600">
           {error}
         </p>
       )}

@@ -1,6 +1,7 @@
 ---
 import { nextSeguro } from '../lib/http.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PantallaAcceso from '../components/PantallaAcceso.astro';
 import AuthForm from '../components/AuthForm.tsx';
 import GoogleButton from '../components/GoogleButton.astro';
 import { isGoogleEnabled } from '../lib/env.ts';
@@ -28,26 +29,13 @@ const errorGoogle = ERRORES[Astro.url.searchParams.get('error') ?? ''];
 const googleActivo = isGoogleEnabled();
 ---
 
-<BaseLayout title="Ingresar">
-  <div class="mx-auto max-w-md py-8">
-    <div class="kodu-card p-6 sm:p-8">
-      <img
-        src="/brand/kodu-marca.png"
-        alt=""
-        width="180"
-        height="252"
-        class="mb-5 h-10 w-auto"
-      />
+<BaseLayout title="Ingresar" bleed>
+  <PantallaAcceso title="Ingresar" description="Accedé con tu cuenta institucional.">
       {errorGoogle && (
         <p role="alert" class="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           {errorGoogle}
         </p>
       )}
-
-      <h1 class="font-display text-2xl font-bold text-ink-900">Ingresar</h1>
-      <p class="mt-1 mb-6 text-sm text-ink-500">Accedé con tu cuenta institucional.</p>
-
-
       {googleActivo && (
         <>
           <GoogleButton next={safeNext} />
@@ -61,7 +49,7 @@ const googleActivo = isGoogleEnabled();
 
       <AuthForm client:load mode="login" nextUrl={safeNext} />
 
-      <p class="mt-6 text-center text-sm text-ink-500">
+      <p class="mt-6 text-[15px] text-ink-500">
         ¿No tenés cuenta?{' '}
         <a href={safeNext ? `/register?next=${encodeURIComponent(safeNext)}` : '/register'} class="font-medium text-brand-600 hover:underline">Registrate</a>
       </p>
@@ -73,7 +61,7 @@ const googleActivo = isGoogleEnabled();
         pegada a la izquierda en vez de centrada y chica.
       */}
       {demoEnabled && (
-        <div class="mt-3 text-center text-xs text-ink-500">
+        <div class="mt-3 text-sm text-ink-500">
           <form method="POST" action="/api/auth/demo" class="inline">
             <button type="submit" class="underline decoration-dotted underline-offset-2 hover:text-ink-700">
               ¿Sólo estás mirando? Entrá a la demo
@@ -81,6 +69,5 @@ const googleActivo = isGoogleEnabled();
           </form>
         </div>
       )}
-    </div>
-  </div>
+  </PantallaAcceso>
 </BaseLayout>

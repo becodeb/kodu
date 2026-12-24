@@ -1,0 +1,93 @@
+---
+import { formatearCreditos } from '../lib/format/creditos.ts';
+
+/**
+ * El menú de la cuenta: todo lo que es ajuste (organización, cuenta, reglas,
+ * tema, salir) y no un lugar al que uno va todos los días. Se dibuja dos veces
+ * en BaseLayout, una al pie de la barra lateral (se abre hacia arriba) y otra
+ * en la franja del celular (se abre hacia abajo), por eso el botón del tema se
+ * busca por `data-toggle-tema` en plural.
+ */
+interface Props {
+  nombre: string;
+  email: string;
+  variante: 'lateral' | 'riel' | 'movil';
+  saldoCreditos: number | null;
+  plan: { nombre: string; href: string } | null;
+  hrefPrecios: string;
+  conOrganizacion: boolean;
+  conPanel: boolean;
+  soloClaro?: boolean;
+}
+
+const { nombre, email, variante, saldoCreditos, plan, hrefPrecios, conOrganizacion, conPanel, soloClaro = false } = Astro.props;
+const movil = variante === 'movil';
+const item = 'block rounded-lg px-3 py-2 text-ink-700 hover:bg-sutil hover:text-ink-900';
+---
+
+<details class="relative" data-menu>
+  <summary
+    class:list={[
+      'flex cursor-pointer list-none items-center gap-2.5 rounded-xl text-white transition-colors [&::-webkit-details-marker]:hidden',
+      variante === 'lateral' && 'px-2.5 py-2 hover:bg-white/10',
+      variante === 'riel' && 'justify-center p-2 hover:bg-white/10',
+      movil && 'p-1',
+    ]}
+    aria-label={`Menú de cuenta: ${nombre}`}
+  >
+    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-sm font-bold text-noche" aria-hidden="true">
+      {nombre.trim().charAt(0).toUpperCase()}
+    </span>
+    {variante === 'lateral' && (
+      <>
+        <span class="min-w-0 flex-1 truncate text-sm font-semibold">{nombre}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-white/70">
+          <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+        </svg>
+      </>
+    )}
+  </summary>
+
+  <div
+    class:list={[
+      'kodu-card absolute z-50 w-64 p-1.5 text-sm text-ink-900 shadow-xl',
+      movil ? 'top-full right-0 mt-2' : 'bottom-full left-0 mb-2',
+    ]}
+  >
+    <div class="px-3 py-2">
+      <p class="truncate font-semibold text-ink-900">{nombre}</p>
+      <p class="truncate text-xs text-ink-500">{email}</p>
+    </div>
+    <div class="my-1 h-px bg-linea"></div>
+
+    {movil && saldoCreditos !== null && (
+      <a href="/app/plan" class={item}>Te quedan {formatearCreditos(saldoCreditos)} créditos</a>
+    )}
+    {movil && plan && (
+      <a href={plan.href} class={item}>Plan {plan.nombre} · sin límite de créditos</a>
+    )}
+    {conOrganizacion && <a href="/org" class={item}>Mi organización</a>}
+    {movil && conPanel && <a href="/admin" class={item}>Administración</a>}
+    <a href="/app/cuenta" class={item}>Mi cuenta</a>
+    {movil && <a href="/app/rules" class={item}>Reglas de la IA</a>}
+    <a href={hrefPrecios} class={item}>Precios</a>
+    <a href="/changelog" class={item}>Novedades</a>
+
+    <button
+      type="button"
+      data-toggle-tema
+      hidden={soloClaro}
+      class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-ink-700 hover:bg-sutil hover:text-ink-900"
+    >
+      Modo oscuro
+      <span aria-hidden="true" class="flex h-5 w-9 shrink-0 items-center rounded-full bg-linea p-0.5 transition-colors" data-riel>
+        <span class="h-4 w-4 rounded-full bg-superficie shadow-sm transition-transform" data-perilla></span>
+      </span>
+    </button>
+
+    <div class="my-1 h-px bg-linea"></div>
+    <form method="POST" action="/api/auth/logout">
+      <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-ink-700 hover:bg-sutil hover:text-ink-900">Salir</button>
+    </form>
+  </div>
+</details>
