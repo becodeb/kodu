@@ -54,6 +54,41 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'sin-vueltas-en-falso',
+    fecha: '2026-12-24',
+    titulo: 'Sin recursos repetidos ni charlas vacías',
+    resumen: 'Un corte de internet ya no te hace crear lo mismo dos veces, y el Taller arranca con lo que ya le contaste.',
+    pr: 79,
+    novedades: [
+      {
+        id: 'taller-puertas',
+        titulo: 'El Taller empieza con tu tema',
+        descripcion:
+          'Escribís el tema o la idea en la misma tarjeta y Kodu ya te contesta. Mis ideas muestra sólo las charlas en las que contaste algo.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-24/taller-puertas',
+          ...CAPTURA,
+          alt: 'El Taller de ideas: antes dos tarjetas con una flecha y dos ideas sin nombre en la lista; ahora cada tarjeta tiene un campo para escribir y la lista está limpia.',
+        },
+      },
+      {
+        id: 'corte-de-conexion',
+        titulo: 'Si se corta internet, tu recurso sigue',
+        descripcion:
+          'Kodu sigue trabajando aunque se corte la conexión, y el editor espera el resultado. Sólo te ofrece reintentar si el pedido no terminó.',
+        categoria: 'editor',
+        detalles: ['Dos pedidos al mismo tiempo sobre un recurso ya no se pisan: Kodu te avisa que todavía está con el primero.'],
+      },
+      {
+        id: 'sin-recursos-en-blanco',
+        titulo: 'Crear recurso pide una frase',
+        descripcion: 'Ya no abre un editor vacío: contás qué querés y Kodu empieza a armarlo.',
+        categoria: 'editor',
+      },
+    ],
+  },
+  {
     id: 'primer-recurso',
     fecha: '2026-12-24',
     titulo: 'Del tema al aula, con menos pasos',

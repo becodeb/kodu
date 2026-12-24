@@ -68,7 +68,7 @@ import { readImageAsDataUrl } from '../../../lib/uploads.ts';
 import { fail, readBody } from '../../../lib/http.ts';
 import { fingerprintHtml } from '../../../lib/ai/fingerprint.ts';
 import { marcarChequeosPosteriores } from '../../../lib/ai/post-checks-db.ts';
-import { registrarTurnoEnCurso, tomarAviso, type MotivoAbortTurno } from '../../../lib/ai/turnos-en-curso.ts';
+import { esperarRecursoLibre, liberarRecurso, reclamarRecurso, registrarTurnoEnCurso, tomarAviso, type MotivoAbortTurno } from '../../../lib/ai/turnos-en-curso.ts';
 import { avisarSiLoPidio } from '../../../lib/ai/espera.ts';
 
 /**
@@ -88,6 +88,9 @@ import { avisarSiLoPidio } from '../../../lib/ai/espera.ts';
  * servidor. El límite que le importa al docente es el del proveedor.
  */
 const MAX_MESSAGE_CHARS = 500_000;
+
+const MENSAJE_OCUPADO =
+  'Kodu todavía está trabajando en tu pedido anterior. Esperá a que termine y volvé a mandarlo.';
 
 const schema = z.object({
   projectId: z.string().min(1),
@@ -614,6 +617,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   const { projectId, threadId, message, attachmentUrls, model, codeEditedByTeacher, variants, rapido } = parsed.data;
 
+  if (!(await esperarRecursoLibre(projectId))) return fail(MENSAJE_OCUPADO, 409);
+
   const project = await findProjectForActor(projectId, user);
   if (!project) return fail('El recurso no existe o no es tuyo.', 404);
 
@@ -896,6 +901,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
     currentResourceBlock,
   );
 
+  if (!reclamarRecurso(project.id)) return fail(MENSAJE_OCUPADO, 409);
+  // De acá al stream, una falla tiene que soltar el recurso; adentro, lo
+  // suelta `start` al terminar, haya salido como haya salido.
+  const soltarYFallar = (error: unknown): never => {
+    liberarRecurso(project.id);
+    throw error;
+  };
+
   // T9: cualquier turno nuevo del proyecto invalida las versiones guardadas
   // de turnos anteriores (ver la tarea: "the next turn removes ... the
   // stored versions") — se hace para TODO turno, sea o no de versiones:
@@ -905,7 +918,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // `currentHtml` es del proyecto, no de un hilo puntual.
   await prisma.resourceVariant.deleteMany({
     where: { chatMessage: { thread: { projectId: project.id } } },
-  });
+  }).catch(soltarYFallar);
 
   // Se persiste ANTES de llamar a la IA: si el turno se corta, el docente no
   // pierde lo que escribió.
@@ -925,7 +938,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       authorUserId: actuaComoAdmin ? user.id : null,
     },
     select: { id: true },
-  });
+  }).catch(soltarYFallar);
 
   // odd/tasks/ahorro-tokens.md (T5): señales implícitas (a) y (c), sobre el
   // turno ANTERIOR que de verdad cerró (la traza más nueva de este proyecto
@@ -970,8 +983,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     ];
   }
 
-  const stream = new ReadableStream<Uint8Array>({
-    async start(controller) {
+  const turnoCompleto = {
+    async start(controller: ReadableStreamDefaultController<Uint8Array>) {
       /**
        * T4: el pedido al proveedor ya NO se ata a `request.signal` — cerrar
        * la pestaña no debe frenar la generación, sólo la entrega por SSE
@@ -1953,6 +1966,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
         }
       }
     },
+  };
+  const stream = new ReadableStream<Uint8Array>({
+    start: (controller) => turnoCompleto.start(controller).finally(() => liberarRecurso(project.id)),
   });
 
   return new Response(stream, {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { apiRequest } from '../lib/client/api.ts';
 import Modal from './workspace/Modal.tsx';
 import { NOMBRE_TALLER } from '../lib/taller/prompt.ts';
@@ -21,7 +21,16 @@ export default function NewProjectButton({ forma = 'ancho' }: { forma?: 'ancho' 
   const [pedido, setPedido] = useState('');
   const [error, setError] = useState<string | null>(null);
 
+  const cajaPedido = useRef<HTMLTextAreaElement>(null);
+
   async function crearDirecto() {
+    // Sin pedido se creaba un recurso en blanco, y ahí se quedaban.
+    if (!pedido.trim()) {
+      setError('Contale a Kodu qué querés crear. Con una frase alcanza.');
+      cajaPedido.current?.focus();
+      return;
+    }
+
     setPending(true);
     setError(null);
 
@@ -37,7 +46,7 @@ export default function NewProjectButton({ forma = 'ancho' }: { forma?: 'ancho' 
 
     // El editor lo manda solo al abrirse (Workspace.tsx), igual que el pedido
     // que llega del Taller: el docente no tiene que volver a escribirlo.
-    if (pedido.trim()) guardarPedidoDirecto(result.data.project.id, pedido.trim());
+    guardarPedidoDirecto(result.data.project.id, pedido.trim());
     window.location.href = result.data.redirect;
   }
 
@@ -111,10 +120,11 @@ export default function NewProjectButton({ forma = 'ancho' }: { forma?: 'ancho' 
             </label>
             <textarea
               id="pedido-directo"
+              ref={cajaPedido}
               rows={4}
               value={pedido}
               onChange={(event) => setPedido(event.target.value)}
-              placeholder="Escribilo acá y Kodu empieza a armarlo apenas entres al editor."
+              placeholder="Ej.: un quiz de fracciones para 5.º grado, con dibujos y pistas"
               className="kodu-input resize-none"
             />
             {/* Más callado que el del Taller: es el camino alternativo, no el
@@ -124,7 +134,7 @@ export default function NewProjectButton({ forma = 'ancho' }: { forma?: 'ancho' 
               disabled={pending}
               className="kodu-btn border-2 border-dashed border-brand-600 bg-transparent py-2.5 text-brand-700 hover:bg-brand-50/50"
             >
-              {pending ? 'Creando…' : pedido.trim() ? 'Crear y abrir el editor' : 'Abrir el editor vacío'}
+              {pending ? 'Creando…' : 'Crear mi recurso'}
             </button>
           </form>
         </div>

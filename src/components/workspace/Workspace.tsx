@@ -30,6 +30,9 @@ import type {
   WorkspaceThread,
 } from '../../lib/workspace-types.ts';
 
+/** La hora del navegador puede no coincidir con la del servidor. */
+const MARGEN_DE_RELOJ_MS = 10 * 60_000;
+
 interface WorkspaceProps {
   project: WorkspaceProject;
   threads: WorkspaceThread[];
@@ -311,29 +314,47 @@ export default function Workspace(props: WorkspaceProps) {
   useEffect(() => {
     const ultimo = props.messages[props.messages.length - 1];
     if (!ultimo || ultimo.role !== 'user') return;
+    // El turno arrancó cuando se guardó el mensaje del docente, no ahora: si no,
+    // al recargar el cronómetro volvía a cero y mentía sobre la espera real.
+    return esperarRespuestaPendiente(ultimo.content, ultimo.createdAt ?? Date.now());
+    // Sólo al montar: es la reanudación después de recargar la página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
+  /**
+   * Consulta hasta que aparezca la respuesta de `pedido`. Sirve al recargar y
+   * también cuando se corta la conexión a mitad de un turno: el servidor lo
+   * termina igual, y ofrecer "Reintentar" ahí hacía crear el recurso de nuevo.
+   */
+  function esperarRespuestaPendiente(pedido: string, desde: number): () => void {
     let cancelado = false;
     let intentos = 0;
+    let sinNadieTrabajando = 0;
     // 450 intentos × 4 s = 30 minutos. Estaba en 6 y era MUY poco: un recurso
     // grande tarda 15 o 20 minutos, así que el editor se rendía y avisaba que
     // habia fallado justo cuando el turno estaba por terminar bien.
     const MAX_INTENTOS = 450;
+    // El servidor dice que no está haciendo nada y la respuesta no aparece: el
+    // turno se perdió (un reinicio) o el pedido nunca llegó. Ahí sí, reintentar.
+    const MAX_SIN_NADIE = 3;
 
     setAiPhase('thinking');
     setIsStreaming(true);
-    // El turno arrancó cuando se guardó el mensaje del docente, no ahora: si no,
-    // al recargar el cronómetro volvía a cero y mentía sobre la espera real.
-    setTurnoDesde(ultimo.createdAt ?? Date.now());
+    setTurnoDesde(desde);
+
+    const terminar = () => {
+      window.clearInterval(timer);
+      resumeTimer.current = null;
+      setIsStreaming(false);
+      setAiPhase('idle');
+      setTurnoDesde(null);
+    };
 
     const timer = window.setInterval(() => {
       if (cancelado) return;
 
       if (++intentos > MAX_INTENTOS) {
-        window.clearInterval(timer);
-        resumeTimer.current = null;
-        setIsStreaming(false);
-        setAiPhase('idle');
-        setTurnoDesde(null);
+        terminar();
         // No se ofrece reenviar: el turno puede seguir corriendo en el servidor
         // y mandarlo de nuevo duplicaría el trabajo. Recargar es lo correcto.
         setError(
@@ -347,15 +368,31 @@ export default function Workspace(props: WorkspaceProps) {
         currentHtml: string;
         checklist: ItemChecklist[];
         pendingPostChecks: ChequeosPosterioresPendientes | null;
+        enCurso: boolean;
       }>(`/api/projects/${projectId}/threads?threadId=${encodeURIComponent(activeThreadId)}`).then((result) => {
-        if (cancelado || !result.ok) return;
+        // Sin conexión no se sabe nada: se sigue probando.
+        if (cancelado || resumeTimer.current !== timer || !result.ok) return;
 
-        const llegoRespuesta = result.data.messages.at(-1)?.role === 'assistant';
-        if (!llegoRespuesta) return;
+        // El pedido tiene que estar guardado y contestado: si nunca llegó, el
+        // último mensaje es la respuesta de otro turno, más vieja.
+        const { messages: delServidor, enCurso } = result.data;
+        const ultimoPedido = delServidor.findLast((message) => message.role === 'user');
+        const llegoRespuesta =
+          delServidor.at(-1)?.role === 'assistant' &&
+          ultimoPedido?.content.trim() === pedido.trim() &&
+          (ultimoPedido.createdAt ?? 0) >= desde - MARGEN_DE_RELOJ_MS;
 
-        window.clearInterval(timer);
-        resumeTimer.current = null;
-        setMessages(result.data.messages);
+        if (!llegoRespuesta) {
+          sinNadieTrabajando = enCurso ? 0 : sinNadieTrabajando + 1;
+          if (sinNadieTrabajando < MAX_SIN_NADIE) return;
+          terminar();
+          setError('Se cortó antes de terminar. Tu pedido no se perdió: tocá Reintentar.');
+          setFailedMessage(pedido);
+          return;
+        }
+
+        terminar();
+        setMessages(delServidor);
         setHtml(result.data.currentHtml);
         setAutopruebaAdvertencia(false);
         setUltimasPruebas(undefined); // T17/T18: mismo criterio, el HTML acá es otro.
@@ -369,9 +406,6 @@ export default function Workspace(props: WorkspaceProps) {
         // frescos, en vez de confiar en lo que se calculó al cargar la
         // página (antes de que este turno existiera).
         setPendingPostChecks(result.data.pendingPostChecks);
-        setIsStreaming(false);
-        setAiPhase('idle');
-        setTurnoDesde(null);
         flashNotice('Llegó la respuesta que había quedado en camino');
       });
     }, 4_000);
@@ -381,9 +415,7 @@ export default function Workspace(props: WorkspaceProps) {
       cancelado = true;
       window.clearInterval(timer);
     };
-    // Sólo al montar: es la reanudación después de recargar la página.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }
 
   /** T5: deja constancia en el servidor de que el self-test, la corrección
    *  y el verificador del navegador YA corrieron para ese turno — si el
@@ -474,13 +506,15 @@ export default function Workspace(props: WorkspaceProps) {
     setError(null);
     setFailedMessage(null);
     setRegisterUrl(null);
+    const arranque = Date.now();
+    let seCorto = false;
     // T12: un turno nuevo empieza de cero — el aviso de la autoprueba, si
     // había quedado uno del turno anterior, ya no aplica al recurso que
     // está por escribirse.
     setAutopruebaAdvertencia(false);
     setUltimasPruebas(undefined); // T17/T18: mismo criterio.
     cancelarVerificacion(); // T4: mismo criterio.
-    setTurnoDesde(Date.now());
+    setTurnoDesde(arranque);
     setIsStreaming(true);
     setAiPhase('thinking');
     setStreamingText('');
@@ -558,6 +592,7 @@ export default function Workspace(props: WorkspaceProps) {
       },
     };
 
+    let cerro = false;
     try {
       // T5: si el pipeline de chequeos reanudados (el efecto de arriba)
       // estaba corriendo en segundo plano sobre un turno VIEJO, un turno
@@ -584,7 +619,10 @@ export default function Workspace(props: WorkspaceProps) {
         abortador.current.signal,
       )) {
         aplicarEventoDelTurno(turno, event, accionesDelTurno);
+        if (event.type === 'done' || event.type === 'error') cerro = true;
       }
+      // El proxy también puede cortar sin error: el stream termina y ya.
+      seCorto = !cerro;
 
       // T12 (round 3, "Autoprueba + autocorrección"): el ÚLTIMO chequeo
       // antes de soltarle el recurso al docente (es el gate final sobre lo
@@ -615,10 +653,9 @@ export default function Workspace(props: WorkspaceProps) {
       }
     } catch (error) {
       // Un abort es el docente tocando "Detener": no es una falla que reportar.
-      if ((error as Error)?.name !== 'AbortError') {
-        setError('Se cortó la conexión con el servidor.');
-        setFailedMessage(message);
-      }
+      // Y con el turno ya cerrado, lo que falló fue algo de después (la
+      // autoprueba): la respuesta está en pantalla.
+      if ((error as Error)?.name !== 'AbortError') seCorto = !cerro;
     } finally {
       abortador.current = null;
       setIsStreaming(false);
@@ -634,6 +671,10 @@ export default function Workspace(props: WorkspaceProps) {
       // cortó por error o "Detener", no hay nada que ofrecer y no debe
       // quedar una fila pendiente colgada para el próximo turno.
       setVersionesEnCurso(null);
+      if (seCorto) {
+        flashNotice('Se cortó la conexión, pero Kodu sigue trabajando');
+        esperarRespuestaPendiente(message, arranque);
+      }
     }
   }
 

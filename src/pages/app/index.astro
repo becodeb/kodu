@@ -1,6 +1,7 @@
 ---
 import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
 import EmpezarRecurso from '../../components/EmpezarRecurso.tsx';
+import { CHARLA_EMPEZADA } from '../../lib/taller/sesiones.ts';
 import { ejemplos } from '../../lib/ejemplos.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCardActions from '../../components/ProjectCardActions.tsx';
@@ -87,7 +88,7 @@ const IDEAS_A_MOSTRAR = 3;
 const ideasEnCurso = bloqueada
   ? []
   : await prisma.ideaSession.findMany({
-      where: { userId: user.id, projectId: null },
+      where: { userId: user.id, projectId: null, ...CHARLA_EMPEZADA },
       orderBy: { updatedAt: 'desc' },
       take: IDEAS_A_MOSTRAR,
       select: { id: true, title: true, brief: true, finalPrompt: true, updatedAt: true },
@@ -95,7 +96,7 @@ const ideasEnCurso = bloqueada
 const cantidadDeIdeas =
   ideasEnCurso.length < IDEAS_A_MOSTRAR
     ? ideasEnCurso.length
-    : await prisma.ideaSession.count({ where: { userId: user.id, projectId: null } });
+    : await prisma.ideaSession.count({ where: { userId: user.id, projectId: null, ...CHARLA_EMPEZADA } });
 
 const ideas = ideasEnCurso.map((sesion) => ({
   id: sesion.id,

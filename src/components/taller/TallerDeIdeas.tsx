@@ -4,6 +4,7 @@ import { useTituloPestana } from '../useTituloPestana.ts';
 import StreamedText from '../workspace/StreamedText.tsx';
 import PreguntasTaller from './PreguntasTaller.tsx';
 import FichaTaller from './FichaTaller.tsx';
+import { tomarPedidoDirecto } from '../../lib/client/pedido-directo.ts';
 import { apiRequest, leerEventosSse } from '../../lib/client/api.ts';
 import { armarRespuestas, respuestaParaMostrar, type FichaIdea } from '../../lib/taller/ficha.ts';
 import { NOMBRE_TALLER } from '../../lib/taller/prompt.ts';
@@ -164,7 +165,15 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
   }, [refrescar]);
 
   useEffect(() => {
-    if (props.enCurso) void esperarTurnoEnCurso();
+    if (props.enCurso) {
+      void esperarTurnoEnCurso();
+      return;
+    }
+    // Lo que ya escribió en la puerta (PuertasTaller.tsx).
+    const primeraRespuesta = tomarPedidoDirecto(sesionId);
+    if (primeraRespuesta && !props.sesion.messages.some((mensaje) => mensaje.role === 'user')) {
+      void enviar(primeraRespuesta, []);
+    }
     // Sólo al montar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

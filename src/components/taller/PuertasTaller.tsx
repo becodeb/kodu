@@ -1,6 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { apiRequest } from '../../lib/client/api.ts';
-import type { ModoTaller } from '../../lib/taller/prompt.ts';
+import { guardarPedidoDirecto } from '../../lib/client/pedido-directo.ts';
+import { armarRespuestas } from '../../lib/taller/ficha.ts';
+import { APERTURAS, type ModoTaller } from '../../lib/taller/prompt.ts';
+import EmpezarRecurso from '../EmpezarRecurso.tsx';
 
 /**
  * Las dos puertas del Taller de ideas (odd/tasks/taller-de-ideas.md).
@@ -8,7 +11,11 @@ import type { ModoTaller } from '../../lib/taller/prompt.ts';
  * Antes cada puerta explicaba en un párrafo para quién era, y en la página
  * pasaban de largo: dos cajas de texto iguales al fondo. Ahora cada una cuenta
  * lo que pasa con un dibujo (un tema que se abre en ideas; una idea que se
- * vuelve una lista completa) y una sola frase. Toda la tarjeta es el botón.
+ * vuelve una lista completa) y una sola frase.
+ *
+ * La primera respuesta se escribe acá mismo y la charla recién se crea con
+ * ella: cuando la tarjeta entera era un botón, quedaban charlas abiertas en las
+ * que nadie había escrito nada.
  */
 
 function FlechaRedonda({ cargando }: { cargando: boolean }) {
@@ -93,90 +100,111 @@ function DibujoIdea() {
   );
 }
 
-const PUERTAS: Array<{ modo: ModoTaller; titulo: string; frase: string; dibujo: ReactNode }> = [
-  { modo: 'TOPIC', titulo: 'Tengo el tema', frase: 'Kodu te propone ideas para elegir.', dibujo: <DibujoTema /> },
-  { modo: 'IDEA', titulo: 'Ya tengo la idea', frase: 'La completan juntos, con detalle.', dibujo: <DibujoIdea /> },
+const PUERTAS: Array<{ modo: ModoTaller; titulo: string; frase: string; ejemplo: string; dibujo: ReactNode }> = [
+  { modo: 'TOPIC', titulo: 'Tengo el tema', frase: 'Kodu te propone ideas para elegir.', ejemplo: 'Ej.: fracciones, 4.º grado', dibujo: <DibujoTema /> },
+  { modo: 'IDEA', titulo: 'Ya tengo la idea', frase: 'La completan juntos, con detalle.', ejemplo: 'Ej.: una balanza para comparar pesos', dibujo: <DibujoIdea /> },
 ];
 
 export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
-  const [pendiente, setPendiente] = useState<ModoTaller | 'directo' | null>(null);
+  const [respuestas, setRespuestas] = useState<Record<ModoTaller, string>>({ TOPIC: '', IDEA: '' });
+  const [pendiente, setPendiente] = useState<ModoTaller | null>(null);
+  const [directo, setDirecto] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function entrar(modo: ModoTaller) {
+  async function entrar(event: FormEvent, modo: ModoTaller) {
+    event.preventDefault();
+    const respuesta = respuestas[modo].trim();
+    if (!respuesta || pendiente) return;
+
     setPendiente(modo);
     setError(null);
-    const resultado = await apiRequest<{ redirect: string }>('/api/taller', 'POST', { mode: modo });
+    const resultado = await apiRequest<{ id: string; redirect: string }>('/api/taller', 'POST', { mode: modo });
     if (!resultado.ok) {
       setError(resultado.error);
       setPendiente(null);
       return;
     }
-    window.location.href = resultado.data.redirect;
-  }
-
-  async function directo() {
-    setPendiente('directo');
-    setError(null);
-    const resultado = await apiRequest<{ redirect: string }>('/api/projects', 'POST', { title: 'Nuevo Recurso' });
-    if (!resultado.ok) {
-      setError(resultado.error);
-      setPendiente(null);
-      return;
-    }
+    // La charla la manda sola al abrirse (TallerDeIdeas.tsx), como respuesta a
+    // la primera pregunta de esa puerta.
+    guardarPedidoDirecto(resultado.data.id, armarRespuestas(APERTURAS[modo].questions, {}, { 0: respuesta }));
     window.location.href = resultado.data.redirect;
   }
 
   return (
     <div>
       <div className="grid gap-6 md:grid-cols-2">
-        {PUERTAS.map((puerta) => (
-          <button
-            key={puerta.modo}
-            type="button"
-            onClick={() => void entrar(puerta.modo)}
-            disabled={pendiente !== null}
-            className="kodu-card kodu-elev kodu-alza group flex flex-col overflow-hidden rounded-3xl text-left disabled:opacity-70"
-          >
-            {/* El dibujo mide 410×220: centrado, y achicado donde la tarjeta es
-                más angosta (celular, y las dos columnas de una tablet) para que
-                nunca se corte por los costados. En el celular además la franja
-                es más baja, así las dos puertas entran en la primera pantalla
-                y se ve que hay para elegir. */}
-            <span aria-hidden="true" className="relative block h-[164px] overflow-hidden bg-brand-50 sm:h-[220px]">
-              <span className="absolute top-1/2 left-1/2 block h-[220px] w-[410px] -translate-x-1/2 -translate-y-1/2 max-sm:scale-[0.74] md:max-lg:scale-[0.85]">
-                {puerta.dibujo}
+        {PUERTAS.map((puerta) => {
+          const idCampo = `puerta-${puerta.modo.toLowerCase()}`;
+          return (
+            <form
+              key={puerta.modo}
+              onSubmit={(event) => void entrar(event, puerta.modo)}
+              className="kodu-card kodu-elev flex flex-col overflow-hidden rounded-3xl"
+            >
+              {/* El dibujo mide 410×220: centrado, y achicado donde la tarjeta es
+                  más angosta (celular, y las dos columnas de una tablet) para que
+                  nunca se corte por los costados. En el celular además la franja
+                  es más baja, así las dos puertas entran en la primera pantalla
+                  y se ve que hay para elegir. */}
+              <span aria-hidden="true" className="relative block h-[132px] overflow-hidden bg-brand-50 sm:h-[220px]">
+                <span className="absolute top-1/2 left-1/2 block h-[220px] w-[410px] -translate-x-1/2 -translate-y-1/2 max-sm:scale-[0.6] md:max-lg:scale-[0.85]">
+                  {puerta.dibujo}
+                </span>
               </span>
-            </span>
-            <span className="flex items-center gap-4 px-6 pt-5 pb-6 sm:px-7 sm:pt-6 sm:pb-7">
-              <span className="flex flex-1 flex-col gap-1">
-                <span className="font-display text-2xl tracking-[-0.02em] text-ink-900">{puerta.titulo}</span>
+              <span className="flex flex-col gap-1 px-5 pt-5 pb-5 sm:px-7 sm:pt-6 sm:pb-7">
+                <label htmlFor={idCampo} className="font-display text-2xl tracking-[-0.02em] text-ink-900">
+                  {puerta.titulo}
+                </label>
                 <span className="text-base text-ink-500">{puerta.frase}</span>
+                <span className="mt-3 flex items-center gap-2.5">
+                  <input
+                    id={idCampo}
+                    className="kodu-input h-13 min-w-0 flex-1"
+                    value={respuestas[puerta.modo]}
+                    maxLength={2_000}
+                    required
+                    autoComplete="off"
+                    placeholder={puerta.ejemplo}
+                    onChange={(event) => setRespuestas((actuales) => ({ ...actuales, [puerta.modo]: event.target.value }))}
+                  />
+                  <button
+                    type="submit"
+                    disabled={pendiente !== null}
+                    aria-label={`Empezar: ${puerta.titulo}`}
+                    className="group shrink-0 rounded-full disabled:opacity-70"
+                  >
+                    <FlechaRedonda cargando={pendiente === puerta.modo} />
+                  </button>
+                </span>
               </span>
-              <FlechaRedonda cargando={pendiente === puerta.modo} />
-            </span>
-          </button>
-        ))}
+            </form>
+          );
+        })}
       </div>
-
-      {props.mostrarAtajo && (
-        <p className="mt-5 text-[15px] text-ink-500">
-          ¿Ya sabés exactamente qué pedir?{' '}
-          <button
-            type="button"
-            onClick={() => void directo()}
-            disabled={pendiente !== null}
-            className="font-semibold text-brand-600 underline-offset-2 hover:underline disabled:opacity-60"
-          >
-            {pendiente === 'directo' ? 'Creando…' : 'Crear directo'}
-          </button>
-        </p>
-      )}
 
       {error && (
         <p role="alert" className="mt-3 text-sm text-red-600">
           {error}
         </p>
       )}
+
+      {props.mostrarAtajo &&
+        (directo ? (
+          <div className="mt-6">
+            <EmpezarRecurso titulo="Crear directo" conTaller={false} />
+          </div>
+        ) : (
+          <p className="mt-5 text-[15px] text-ink-500">
+            ¿Ya sabés exactamente qué pedir?{' '}
+            <button
+              type="button"
+              onClick={() => setDirecto(true)}
+              className="font-semibold text-brand-600 underline-offset-2 hover:underline"
+            >
+              Crear directo
+            </button>
+          </p>
+        ))}
     </div>
   );
 }
