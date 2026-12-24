@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
-import { timingSafeEqual } from 'node:crypto';
-import { getEnv } from '../../../lib/env.ts';
+import { tokenDeEstadisticasValido } from '../../../lib/auth/token-estadisticas.ts';
 import { leerAppSettings } from '../../../lib/settings.ts';
 import { parsearRangoQuery, resumenUso } from '../../../lib/admin/uso.ts';
 
@@ -27,28 +26,8 @@ import { parsearRangoQuery, resumenUso } from '../../../lib/admin/uso.ts';
  * emails/nombres (sólo pseudónimos los exports que los llevan; este
  * endpoint ni eso: todo lo que devuelve son números agregados).
  */
-function tokenCoincide(recibido: string, esperado: string): boolean {
-  const a = Buffer.from(recibido);
-  const b = Buffer.from(esperado);
-  // timingSafeEqual exige el MISMO largo — comparar los largos primero sólo
-  // filtra "cuánto mide el token recibido", nunca su contenido, y es
-  // inevitable: no hay forma de comparar en tiempo constante dos buffers de
-  // largo distinto.
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
-
 export const GET: APIRoute = async ({ request, url }) => {
-  const env = getEnv();
-  if (!env.STATS_API_TOKEN || env.STATS_API_TOKEN.length < 32) {
-    return new Response(null, { status: 404 });
-  }
-
-  const header = request.headers.get('authorization') ?? '';
-  const recibido = header.startsWith('Bearer ') ? header.slice('Bearer '.length).trim() : '';
-  if (!recibido || !tokenCoincide(recibido, env.STATS_API_TOKEN)) {
-    return new Response(null, { status: 404 });
-  }
+  if (!tokenDeEstadisticasValido(request)) return new Response(null, { status: 404 });
 
   const settings = await leerAppSettings();
   const rango = parsearRangoQuery(url.searchParams, settings.billingCycleDay);

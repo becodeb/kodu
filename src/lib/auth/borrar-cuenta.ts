@@ -5,7 +5,7 @@ import { inicioDeSesionesValidas } from './session.ts';
  * Borra la cuenta de un docente ("Borrar mi cuenta" en Mi cuenta).
  *
  * Lo que es SUYO se borra de verdad: recursos (con sus charlas, versiones,
- * adjuntos y "me gusta"), reglas, ideas del Taller, "me gusta" que dio,
+ * adjuntos y "me gusta"), reglas, ideas del Taller, "me gusta" que dio, eventos de uso,
  * enlaces pendientes y su rol de administración en organizaciones.
  *
  * La fila `User` NO se borra: el consumo de IA, los movimientos de créditos,
@@ -21,6 +21,7 @@ export async function borrarCuenta(userId: string): Promise<void> {
     prisma.customRule.deleteMany({ where: { userId } }),
     prisma.ideaSession.deleteMany({ where: { userId } }),
     prisma.projectLike.deleteMany({ where: { userId } }),
+    prisma.usageEvent.deleteMany({ where: { userId } }),
     prisma.passwordResetToken.deleteMany({ where: { userId } }),
     prisma.emailVerificationToken.deleteMany({ where: { userId } }),
     prisma.organizationAdmin.deleteMany({ where: { userId } }),

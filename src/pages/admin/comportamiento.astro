@@ -1,0 +1,239 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import {
+  informeDeComportamiento,
+  parsearRangoComportamiento,
+  RANGOS_COMPORTAMIENTO,
+} from '../../lib/admin/comportamiento.ts';
+
+/**
+ * Cómo usan Kodu los docentes: qué mirar primero, dónde se quedan, qué usan,
+ * qué le corrigen a la IA y qué pasa con lo que crean. La cuenta la hace
+ * `lib/admin/comportamiento.ts`; el rango viaja en la URL, como en el resumen.
+ */
+const rango = parsearRangoComportamiento(Astro.url.searchParams.get('rango'));
+const { informe, cuentasQuietas } = await informeDeComportamiento(rango);
+const { embudo, correcciones, recursos, visitantes, bloqueos } = informe;
+
+const CUENTAS_A_MOSTRAR = 10;
+const cuando = rango === 0 ? 'desde siempre' : `en los últimos ${rango} días`;
+const n = (valor: number) => valor.toLocaleString('es-AR');
+const plural = (valor: number, uno: string, varios: string) => `${n(valor)} ${valor === 1 ? uno : varios}`;
+const midiendoDesde = informe.midiendoDesde
+  ? new Date(informe.midiendoDesde).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' })
+  : null;
+
+const senales = [
+  { nombre: 'Volvió a escribir porque algo no andaba', valor: correcciones.seQuejaron },
+  { nombre: 'Deshizo lo que hizo la IA', valor: correcciones.deshechos },
+  { nombre: 'Tocó el código a mano', valor: correcciones.codigoAMano },
+  { nombre: 'El cambio no se pudo aplicar', valor: correcciones.fallidos },
+  { nombre: 'Marcó carita mala', valor: correcciones.caritas.malas },
+  { nombre: 'Marcó carita buena', valor: correcciones.caritas.buenas },
+];
+---
+
+<AdminLayout title="Comportamiento" description="Cómo usan Kodu los docentes, y qué conviene mejorar.">
+  <div slot="acciones" class="flex items-center gap-0.5 rounded-[10px] bg-sutil p-1" role="group" aria-label="Elegir ventana de tiempo">
+    {RANGOS_COMPORTAMIENTO.map((valor) => (
+      <a
+        href={valor === 90 ? '/admin/comportamiento' : `/admin/comportamiento?rango=${valor}`}
+        aria-current={rango === valor ? 'true' : undefined}
+        class:list={['kodu-filtro', rango === valor && 'bg-superficie text-ink-900 shadow-sm']}
+      >
+        {valor === 0 ? 'Todo' : `${valor} días`}
+      </a>
+    ))}
+  </div>
+
+  <section class="kodu-card p-5 sm:p-6" data-hallazgos>
+    <h2 class="text-lg font-bold text-ink-900">Qué mirar primero</h2>
+    {informe.hallazgos.length === 0 ? (
+      <p class="mt-2 text-sm text-ink-500">
+        {informe.docentesActivos < 5
+          ? `Usaron Kodu ${plural(informe.docentesActivos, 'docente', 'docentes')} ${cuando}. Con tan pocos casos todavía no se puede sacar una conclusión.`
+          : 'Nada fuera de lo esperable en este período.'}
+      </p>
+    ) : (
+      <ol class="mt-4 space-y-4">
+        {informe.hallazgos.map((hallazgo) => (
+          <li>
+            <p class="font-semibold text-ink-900">{hallazgo.titulo}</p>
+            <p class="mt-0.5 text-sm text-ink-700">{hallazgo.sugerencia}</p>
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+    <section class="min-w-0" data-embudo>
+      <h2 class="text-lg font-bold text-ink-900">Del registro al aula</h2>
+      <p class="mt-0.5 text-sm text-ink-500">Cuentas creadas {cuando} y hasta dónde llegaron.</p>
+      <ol class="mt-4 space-y-3">
+        {embudo.map((paso) => (
+          <li>
+            <div class="mb-1 flex items-baseline justify-between gap-3 text-sm">
+              <span class="text-ink-900">{paso.nombre}</span>
+              <span class="shrink-0 text-ink-500 tabular-nums">
+                {n(paso.docentes)}{paso.porcentaje !== null && ` · ${paso.porcentaje} %`}
+              </span>
+            </div>
+            <div class="h-2 overflow-hidden rounded-full bg-sutil" aria-hidden="true">
+              <div class="h-full rounded-full bg-brand-600" style={`width: ${paso.porcentaje ?? 0}%`} />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 text-sm text-ink-500">
+        Antes de registrarse, sin contar robots: {plural(visitantes.portada, 'visita', 'visitas')} a la portada,
+        {' '}{n(visitantes.precios)} a precios y {n(visitantes.registro)} al registro.
+      </p>
+    </section>
+
+    <section class="min-w-0" data-cuentas-quietas>
+      <h2 class="text-lg font-bold text-ink-900">Se registraron y no hicieron nada</h2>
+      <p class="mt-0.5 text-sm text-ink-500">Sin recursos, sin pedidos a la IA y sin ideas en el Taller.</p>
+      {cuentasQuietas.length === 0 ? (
+        <p class="mt-4 text-sm text-ink-500">Ninguna cuenta en este período.</p>
+      ) : (
+        <>
+          <ul class="mt-4 divide-y divide-linea text-sm">
+            {cuentasQuietas.slice(0, CUENTAS_A_MOSTRAR).map((cuenta) => (
+              <li class="flex items-baseline justify-between gap-3 py-2">
+                <a href={`/admin/usuarios/${cuenta.id}`} class="truncate text-ink-900 hover:text-brand-600 hover:underline">
+                  {cuenta.nombre}
+                </a>
+                <span class="shrink-0 text-ink-500">
+                  {cuenta.bloqueada ? 'No pudo crear · ' : cuenta.volvio ? 'Volvió a entrar · ' : ''}hace {plural(cuenta.dias, 'día', 'días')}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {cuentasQuietas.length > CUENTAS_A_MOSTRAR && (
+            <p class="mt-2 text-sm text-ink-500">y {n(cuentasQuietas.length - CUENTAS_A_MOSTRAR)} más.</p>
+          )}
+        </>
+      )}
+    </section>
+
+    <section class="min-w-0 border-t border-linea pt-8 lg:col-span-2" data-funciones>
+      <h2 class="text-lg font-bold text-ink-900">Qué usan y qué no</h2>
+      <p class="mt-0.5 text-sm text-ink-500">
+        Sobre {plural(informe.docentesActivos, 'docente que usó', 'docentes que usaron')} Kodu {cuando}.
+        {midiendoDesde && ` Galería, compartir, descargar y códigos se miden desde el ${midiendoDesde}.`}
+      </p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-linea text-left text-ink-500">
+              <th scope="col" class="py-2 pr-3 font-medium">Función</th>
+              <th scope="col" class="px-3 py-2 text-right font-medium">Docentes</th>
+              <th scope="col" class="py-2 pl-3 text-right font-medium">Usos</th>
+            </tr>
+          </thead>
+          <tbody>
+            {informe.funciones.map((funcion) => (
+              <tr class="border-b border-linea last:border-0">
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ink-900">{funcion.nombre}</th>
+                {funcion.estado === 'usada' ? (
+                  <>
+                    <td class="px-3 py-2 text-right text-ink-900 tabular-nums">
+                      {n(funcion.docentes)}{funcion.porcentaje !== null && <span class="text-ink-500"> · {funcion.porcentaje} %</span>}
+                    </td>
+                    <td class="py-2 pl-3 text-right text-ink-500 tabular-nums">{n(funcion.usos)}</td>
+                  </>
+                ) : (
+                  <td colspan="2" class="py-2 pl-3 text-right text-ink-500">
+                    {funcion.estado === 'sin_uso' ? 'Nadie todavía' : 'Recién se empieza a medir'}
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="min-w-0 border-t border-linea pt-8" data-correcciones>
+      <h2 class="text-lg font-bold text-ink-900">Qué le corrigen a la IA</h2>
+      {correcciones.turnos === 0 ? (
+        <p class="mt-2 text-sm text-ink-500">No hubo pedidos a la IA {cuando}.</p>
+      ) : (
+        <>
+          <p class="mt-0.5 text-sm text-ink-500">
+            {plural(correcciones.turnos, 'pedido', 'pedidos')} en {plural(correcciones.recursos, 'recurso', 'recursos')}. A {n(correcciones.recursosAjustados)} les
+            pidieron cambios; lo típico es {plural(correcciones.medianaAjustes ?? 0, 'cambio', 'cambios')} por recurso.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm">
+            {senales.map((senal) => (
+              <li class="flex items-baseline justify-between gap-3">
+                <span class="text-ink-900">{senal.nombre}</span>
+                <span class="shrink-0 text-ink-500 tabular-nums">{n(senal.valor)}</span>
+              </li>
+            ))}
+          </ul>
+          {correcciones.temas.length > 0 && (
+            <>
+              <h3 class="mt-6 font-semibold text-ink-900">Sobre qué son los cambios</h3>
+              <p class="mt-0.5 text-sm text-ink-500">Aproximado, según las palabras del pedido. Uno puede contar en dos temas.</p>
+              <ul class="mt-3 space-y-3">
+                {correcciones.temas.map((tema) => (
+                  <li>
+                    <div class="mb-1 flex items-baseline justify-between gap-3 text-sm">
+                      <span class="text-ink-900">{tema.nombre}</span>
+                      <span class="shrink-0 text-ink-500 tabular-nums">{n(tema.pedidos)} · {tema.porcentaje} %</span>
+                    </div>
+                    <div class="h-2 overflow-hidden rounded-full bg-sutil" aria-hidden="true">
+                      <div class="h-full rounded-full bg-brand-600" style={`width: ${tema.porcentaje}%`} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <a href="/admin/trazas" class="mt-4 inline-block text-sm text-brand-600 hover:underline">Leer los pedidos en Trazas</a>
+        </>
+      )}
+    </section>
+
+    <div class="min-w-0 space-y-10 border-t border-linea pt-8">
+      <section data-recursos>
+        <h2 class="text-lg font-bold text-ink-900">Qué pasa con los recursos</h2>
+        <p class="mt-0.5 text-sm text-ink-500">Los creados {cuando}.</p>
+        <dl class="mt-4 space-y-2 text-sm">
+          {[
+            ['Creados', recursos.creados],
+            ['Quedaron vacíos: nunca le pidieron nada a la IA', recursos.vacios],
+            ['Hechos con la IA que nadie compartió, publicó ni abrió', recursos.guardados],
+            ['Con visitas en el link público', recursos.conVisitas],
+            ['Visitas en total', recursos.visitas],
+          ].map(([nombre, valor]) => (
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="text-ink-900">{nombre}</dt>
+              <dd class="shrink-0 text-ink-500 tabular-nums">{n(Number(valor))}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section data-bloqueos>
+        <h2 class="text-lg font-bold text-ink-900">Cuándo Kodu les dijo que no</h2>
+        {bloqueos.length === 0 ? (
+          <p class="mt-2 text-sm text-ink-500">Nadie se topó con un límite o un error {cuando}.</p>
+        ) : (
+          <ul class="mt-4 space-y-2 text-sm">
+            {bloqueos.map((bloqueo) => (
+              <li class="flex items-baseline justify-between gap-3">
+                <span class="text-ink-900">{bloqueo.motivo}</span>
+                <span class="shrink-0 text-ink-500 tabular-nums">
+                  {plural(bloqueo.docentes, 'docente', 'docentes')} · {plural(bloqueo.veces, 'vez', 'veces')}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  </div>
+</AdminLayout>

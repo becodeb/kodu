@@ -54,6 +54,27 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'medir-el-uso',
+    fecha: '2026-12-24',
+    titulo: 'Kodu empieza a medir qué se usa',
+    resumen: 'Para mejorar lo que hace falta, ahora sabemos qué partes de Kodu se usan y dónde se traba la gente.',
+    pr: 76,
+    novedades: [
+      {
+        id: 'medicion-de-uso',
+        titulo: 'Qué medimos y qué no',
+        descripcion:
+          'Cuando usás Kodu queda registrado qué páginas abrís y qué funciones usás, como copiar el link, mostrar el QR o descargar un recurso. Lo ve sólo la administración de Kodu.',
+        categoria: 'cuenta',
+        detalles: [
+          'No se guarda tu IP ni tu navegador, y no se comparte con otras empresas.',
+          'De tus alumnos no se registra nada: el link público sigue sumando sólo un número de visitas.',
+          'Los registros se borran a los 400 días, o cuando borrás tu cuenta.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'rediseno-segunda-parte',
     fecha: '2026-12-24',
     titulo: 'La interfaz nueva llega al resto de Kodu',

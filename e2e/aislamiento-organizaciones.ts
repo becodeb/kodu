@@ -222,6 +222,7 @@ const RUTAS_ESPERADAS = new Set<string>([
   'PAGE /org/plan',
   'PAGE /admin',
   'PAGE /admin/altas',
+  'PAGE /admin/comportamiento',
   'PAGE /admin/demo',
   'PAGE /admin/facturacion',
   'PAGE /admin/precios',

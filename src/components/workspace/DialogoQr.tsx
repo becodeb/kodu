@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { medir } from '../../lib/client/medir.ts';
 
 interface DialogoQrProps {
   abierto: boolean;
@@ -40,12 +41,14 @@ export default function DialogoQr({ abierto, onCerrar, publicUrl, titulo }: Dial
 
   async function copiar() {
     await navigator.clipboard.writeText(publicUrl);
+    medir('enlace_copiado');
     setCopiado(true);
     window.setTimeout(() => setCopiado(false), 2000);
   }
 
   async function copiarCodigo() {
     await navigator.clipboard.writeText(codigo);
+    medir('codigo_insertar');
     setCodigoCopiado(true);
     window.setTimeout(() => setCodigoCopiado(false), 2000);
   }
@@ -89,6 +92,7 @@ export default function DialogoQr({ abierto, onCerrar, publicUrl, titulo }: Dial
             target="_blank"
             rel="noopener noreferrer"
             className="kodu-btn-ghost px-4 py-2 text-sm"
+            onClick={() => medir('whatsapp')}
             data-enviar-whatsapp
           >
             Enviar por WhatsApp

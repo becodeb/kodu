@@ -4,6 +4,7 @@ import { espejarCdn } from '../../../lib/cdn-proxy.ts';
 import { armarParaDescargar, nombreDeArchivo, type Traer } from '../../../lib/descarga.ts';
 import { getEnv } from '../../../lib/env.ts';
 import { precompilarTailwind } from '../../../lib/tailwind-precompilado.ts';
+import { registrarEvento } from '../../../lib/uso/registrar.ts';
 import { asegurarViewport } from '../[slug].ts';
 
 /**
@@ -44,12 +45,15 @@ const traer: Traer = async (url) => {
   return res ? new Uint8Array(await res.arrayBuffer()) : null;
 };
 
-export const GET: APIRoute = async ({ params, rewrite }) => {
+export const GET: APIRoute = async ({ params, rewrite, locals }) => {
   const project = await prisma.project.findUnique({
     where: { slug: params.slug! },
-    select: { currentHtml: true, title: true },
+    select: { id: true, userId: true, currentHtml: true, title: true },
   });
   if (!project) return rewrite('/404');
+  if (locals.user?.id === project.userId) {
+    void registrarEvento('recurso_descargado', locals.user, { projectId: project.id });
+  }
 
   const html = await armarParaDescargar(
     await precompilarTailwind(asegurarViewport(project.currentHtml)),

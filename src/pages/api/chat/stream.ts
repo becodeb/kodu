@@ -54,6 +54,7 @@ import { recordAiTrace, vincularTrazaAMensaje, aplicarSenalesImplicitas } from '
 import { detectarFraseDefecto } from '../../../lib/feedback/clasificador.ts';
 import { resolverAccesoIa, mensajeAccesoIa } from '../../../lib/orgs/acceso.ts';
 import { consumoDeLaDemo } from '../../../lib/demo.ts';
+import { registrarEvento } from '../../../lib/uso/registrar.ts';
 import { leerAppSettings } from '../../../lib/settings.ts';
 import {
   UPDATE_RESOURCE_CODE,
@@ -703,6 +704,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Una cuenta gratuita, sin modo rápido, crea sus primeros recursos con
   // Sonnet y después Haiku (lib/billing/cuenta-gratuita.ts). Si esos presets
   // no están habilitados, sigue el camino de siempre.
+  if (rapido) void registrarEvento('modo_rapido', user, { projectId: project.id });
   const motorForzado = rapido
     ? await motorModoRapido()
     : cuentaGratuita

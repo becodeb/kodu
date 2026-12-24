@@ -4,6 +4,7 @@ import { fail } from './lib/http.ts';
 import { crossOriginForbiddenResponse, isForbiddenCrossOrigin } from './lib/csrf.ts';
 import { requireAdmin, requireFreshAdmin } from './lib/auth/guards.ts';
 import { prisma } from './lib/db.ts';
+import { medirPedido } from './lib/uso/registrar.ts';
 
 /**
  * Resuelve la sesion en cada request y protege las areas privadas.
@@ -25,6 +26,7 @@ const PROTECTED_API_PREFIXES = [
   '/api/chat',
   '/api/rules',
   '/api/uploads',
+  '/api/eventos',
   '/api/admin',
   '/api/org',
   // odd/tasks/taller-de-ideas.md: las páginas del Taller viven bajo /app.
@@ -186,5 +188,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     if (resultado instanceof Response) return resultado;
   }
 
-  return next();
+  const respuesta = await next();
+  medirPedido(context, respuesta);
+  return respuesta;
 });

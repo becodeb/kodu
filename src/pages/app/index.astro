@@ -10,6 +10,7 @@ import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
 import { prisma } from '../../lib/db.ts';
 import { haceTiempo } from '../../lib/format/fecha.ts';
 import { textoCopias, textoVisitas } from '../../lib/visitas.ts';
+import { registrarEvento } from '../../lib/uso/registrar.ts';
 import { textoBuscable } from '../../lib/format/busqueda.ts';
 import { resolverAccesoIa } from '../../lib/orgs/acceso.ts';
 import { leerFichaGuardada, nombreDeLaIdea } from '../../lib/taller/ficha.ts';
@@ -26,6 +27,8 @@ const user = Astro.locals.user!;
  */
 const accesoIa = await resolverAccesoIa(user);
 const bloqueada = !accesoIa.allowed && user.role !== 'ADMIN';
+// Entró y no encontró el botón de crear: es el motivo más silencioso de "se registró y no hizo nada".
+if (bloqueada) void registrarEvento('bloqueado', user, { detalle: `inicio:${accesoIa.reason}` });
 
 // T4b: aviso de renovación del plan Individual anual (`resolverAccesoIa`,
 // arriba, ya corrió `ensureGrants` → reconcilió un vencimiento sin renovar).
