@@ -200,23 +200,14 @@ async function main(): Promise<void> {
     console.log('✔ 4. Borrar la portada despublica el recurso y avisa que salió de la galería');
 
     // ───────────────────────────────────────────────────────────
-    // 5. El diálogo de creación no tiene ni el toggle viejo ni "pestaña
-    //    Ficha" — un cambio a medio terminar no puede pasar esta prueba.
+    // 5. Un recurso recién creado abre directo en el chat: la ficha previa
+    //    ("¿Qué vas a armar?") ya no se interpone (e2e/primer-recurso.ts).
     // ───────────────────────────────────────────────────────────
-    // La ficha se abre sola en un recurso recién creado sin título propio:
-    // se crea uno así por API y se navega a él.
     const proyectoFicha = await crearProyecto(pageA);
     await pageA.goto(`${BASE_URL}/app/project/${proyectoFicha.id}`, { waitUntil: 'domcontentloaded' });
-    await pageA.getByText('¿Qué vas a armar?').waitFor();
-    const textoDialogo = (await pageA.locator('body').innerText()) ?? '';
-    assert.ok(
-      !textoDialogo.includes('Publicar en la galería institucional'),
-      'el diálogo de creación no debe tener el toggle de publicar',
-    );
-    assert.ok(!textoDialogo.includes('pestaña Ficha'), 'el diálogo de creación no debe mencionar una "pestaña Ficha"');
-    console.log('✔ 5. El diálogo "¿Qué vas a armar?" no tiene el toggle viejo ni menciona la "pestaña Ficha"');
-    // Descartar el diálogo para no interferir con lo que sigue.
-    await pageA.getByRole('button', { name: 'Después' }).click();
+    await pageA.getByText('¿Qué vas a dar hoy?').waitFor();
+    assert.equal(await pageA.getByRole('dialog').count(), 0, 'no tiene que abrirse ningún cuadro al entrar');
+    console.log('✔ 5. Un recurso nuevo abre directo en el chat, sin ficha previa');
 
     // ───────────────────────────────────────────────────────────
     // 6. Ida y vuelta de like, incluida la carrera del doble click. Se

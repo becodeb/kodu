@@ -53,3 +53,29 @@ export function cancelarTurnoEnCurso(threadId: string): boolean {
   turno.abortar('stop');
   return true;
 }
+
+/** ¿Kodu está trabajando ahora mismo en este hilo? (Mis recursos lo muestra). */
+export function hayTurnoRegistrado(threadId: string): boolean {
+  return registro.has(threadId);
+}
+
+/**
+ * "Avisame por mail cuando esté": hilos cuyo turno en curso tiene a alguien
+ * esperando afuera. En memoria por el mismo motivo que el registro de arriba:
+ * si el proceso se reinicia se pierde el turno, y con él lo que habría que avisar.
+ */
+const avisos = new Map<string, { email: string; nombre: string }>();
+
+/** `false` si ya no hay nada corriendo: no queda qué avisar. */
+export function pedirAviso(threadId: string, destinatario: { email: string; nombre: string }): boolean {
+  if (!registro.has(threadId)) return false;
+  avisos.set(threadId, destinatario);
+  return true;
+}
+
+/** Se lee una sola vez, al cerrar el turno. */
+export function tomarAviso(threadId: string): { email: string; nombre: string } | null {
+  const aviso = avisos.get(threadId) ?? null;
+  avisos.delete(threadId);
+  return aviso;
+}

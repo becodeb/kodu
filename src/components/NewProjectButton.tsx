@@ -3,6 +3,7 @@ import { apiRequest } from '../lib/client/api.ts';
 import Modal from './workspace/Modal.tsx';
 import { NOMBRE_TALLER } from '../lib/taller/prompt.ts';
 import { guardarPedidoDirecto } from '../lib/client/pedido-directo.ts';
+import { tituloDesdePedido } from '../lib/client/titulo-pedido.ts';
 
 /**
  * "Crear recurso": la acción principal de la barra y el ÚNICO punto de entrada
@@ -25,7 +26,7 @@ export default function NewProjectButton({ forma = 'ancho' }: { forma?: 'ancho' 
     setError(null);
 
     const result = await apiRequest<{ redirect: string; project: { id: string } }>('/api/projects', 'POST', {
-      title: 'Nuevo Recurso',
+      title: tituloDesdePedido(pedido),
     });
 
     if (!result.ok) {

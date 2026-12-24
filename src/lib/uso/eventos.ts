@@ -19,6 +19,13 @@ export const EVENTOS_DEL_NAVEGADOR = [
   'pestana_codigo',
   /** Cerró o dejó el editor con la IA todavía trabajando. */
   'salio_esperando',
+  /** Pidió que le avisen cuando termine de crearse. */
+  'aviso_pedido',
+  /** Los botones de "¿Cómo seguimos?", apenas se crea un recurso. */
+  'siguiente_clase',
+  'siguiente_ajuste',
+  /** Creó desde la pregunta "¿Qué tema vas a dar?" de Mis recursos. */
+  'inicio_rapido',
 ] as const;
 
 export type EventoDelNavegador = (typeof EVENTOS_DEL_NAVEGADOR)[number];

@@ -298,6 +298,10 @@ export function armarInforme(
     deEvento('Descargar sin internet', 'recurso_descargado'),
     deEvento('Abrir el recurso para la clase', 'recurso_abierto'),
     deEvento('Modo rápido', 'modo_rapido'),
+    deEvento('Crear desde Mis recursos', 'inicio_rapido'),
+    deEvento('Pedir aviso al terminar', 'aviso_pedido'),
+    deEvento('Usar en clase, recién creado', 'siguiente_clase'),
+    deEvento('Ajuste sugerido, recién creado', 'siguiente_ajuste'),
     deEvento('Mirar la pestaña Código', 'pestana_codigo'),
   ]
     .map(({ nombre, filas, medido }): FilaFuncion => {
