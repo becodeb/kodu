@@ -7,6 +7,7 @@ import { leerCelulaEjemplo } from '../../lib/ejemplos-servidor.ts';
 import { getEnv } from '../../lib/env.ts';
 import { reescribirScriptsCdn } from '../../lib/cdn-proxy.ts';
 import { precompilarTailwind } from '../../lib/tailwind-precompilado.ts';
+import { esNavegacion, registrarEvento } from '../../lib/uso/registrar.ts';
 import { contarVisita, esVisitaContable } from '../../lib/visitas.ts';
 
 /**
@@ -87,6 +88,10 @@ export const GET: APIRoute = async ({ params, url, rewrite, request, locals }) =
   // Sin esperar: la página no se demora por el contador.
   if ('userId' in project && esVisitaContable(request, project.userId, locals.user?.id)) {
     void contarVisita(project.id);
+  }
+  // El dueño abriendo lo suyo no es una visita, pero sí un uso: así lo proyecta en clase.
+  if ('userId' in project && locals.user?.id === project.userId && esNavegacion(request)) {
+    void registrarEvento('recurso_abierto', locals.user, { projectId: project.id });
   }
 
   // Las URLs absolutas salen de PUBLIC_SITE_URL (detrás del proxy, `url` cree

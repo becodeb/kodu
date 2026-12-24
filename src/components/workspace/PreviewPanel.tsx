@@ -9,6 +9,7 @@ import { esRecursoInicial } from '../../lib/ai/versiones.ts';
 import type { AiPhase } from '../../lib/workspace-types.ts';
 
 import DialogoQr from './DialogoQr.tsx';
+import { medir } from '../../lib/client/medir.ts';
 
 const CodeEditor = lazy(() => import('./CodeEditor.tsx'));
 
@@ -616,6 +617,7 @@ function PreviewPanel(props: PreviewPanelProps) {
     if (puedeCompartir) {
       try {
         await navigator.share({ title: props.title, url: props.publicUrl });
+        medir('enlace_compartido');
         return;
       } catch (error) {
         // Cerrar el menú sin elegir nada no es un error; cualquier otra falla
@@ -625,6 +627,7 @@ function PreviewPanel(props: PreviewPanelProps) {
     }
     try {
       await navigator.clipboard.writeText(props.publicUrl);
+      medir('enlace_copiado');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1_800);
     } catch {
@@ -641,7 +644,10 @@ function PreviewPanel(props: PreviewPanelProps) {
               key={value}
               role="tab"
               aria-selected={tab === value}
-              onClick={() => setTab(value)}
+              onClick={() => {
+                setTab(value);
+                if (value === 'code' && tab !== 'code') medir('pestana_codigo');
+              }}
               className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3 ${
                 tab === value ? 'bg-superficie text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'
               }`}
@@ -757,7 +763,10 @@ function PreviewPanel(props: PreviewPanelProps) {
           {/* Para proyectar en clase: en el celular no hace falta. */}
           <button
             type="button"
-            onClick={() => setQrAbierto(true)}
+            onClick={() => {
+              setQrAbierto(true);
+              medir('qr_abierto');
+            }}
             title="Mostrar un código QR para que los chicos entren con el celular"
             aria-label="Mostrar código QR"
             data-abrir-qr

@@ -4,6 +4,7 @@ import { prisma } from '../../../lib/db.ts';
 import { findProjectForActor, marcarSiActuaAdmin } from '../../../lib/projects.ts';
 import { fail, ok, readBody } from '../../../lib/http.ts';
 import { motoresParaDocente } from '../../../lib/ai/catalogo.ts';
+import { registrarEvento } from '../../../lib/uso/registrar.ts';
 import { MATERIAS, NIVELES } from '../../../lib/clasificacion.ts';
 
 const updateSchema = z.object({
@@ -90,6 +91,11 @@ export const PATCH: APIRoute = async ({ params, request, locals }) => {
       updatedAt: true,
     },
   });
+
+  if (parsed.data.isInGallery !== undefined && parsed.data.isInGallery !== project.isInGallery) {
+    const evento = parsed.data.isInGallery ? 'recurso_publicado' : 'recurso_despublicado';
+    void registrarEvento(evento, user, { projectId: project.id });
+  }
 
   return ok({ project: updated });
 };

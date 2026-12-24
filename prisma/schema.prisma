@@ -807,6 +807,8 @@ model User {
   feedbackPromptsDisabled          Boolean                    @default(false)
   /// odd/tasks/ahorro-tokens.md (T4): back-relation de AiTrace.user.
   aiTraces                         AiTrace[]
+  /// Back-relation de UsageEvent.user.
+  usageEvents                      UsageEvent[]
 
   @@index([organizationId])
 }
@@ -1810,4 +1812,26 @@ model ArcaAccessTicket {
   updatedAt      DateTime @updatedAt
 
   @@unique([cuit, entorno, service])
+}
+
+/// Qué partes de Kodu se usan, para decidir qué mejorar (panel
+/// `/admin/comportamiento`). `name` sale del vocabulario cerrado de
+/// `src/lib/uso/eventos.ts`. A propósito no guarda IP, navegador ni textos:
+/// `userId` es `null` cuando no hay sesión, y ahí sólo se sabe que alguien
+/// abrió esa página. Se borra a los 400 días y al borrar la cuenta.
+model UsageEvent {
+  id        BigInt   @id @default(autoincrement())
+  name      String
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Sin FK a propósito: el evento sobrevive a un recurso borrado (haberlo
+  /// borrado también es un dato de uso).
+  projectId String?
+  /// Sólo códigos cortos ("proyecto:no_credits"), nunca texto del docente.
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([name, createdAt])
+  @@index([userId, createdAt])
+  @@index([createdAt])
 }
