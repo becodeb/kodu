@@ -36,8 +36,8 @@ export default function ElegirSede({ redName, sedes }: Props) {
   }
 
   return (
-    <div className="mx-auto mt-6 max-w-sm text-left">
-      <p className="text-center text-xs font-medium tracking-wide text-ink-500 uppercase">{redName}</p>
+    <div className="max-w-sm pt-3">
+      <p className="text-sm font-medium text-ink-500">{redName}</p>
       <ul className="mt-3 flex flex-col gap-2">
         {sedes.map((sede) => (
           <li key={sede.id}>
@@ -45,7 +45,7 @@ export default function ElegirSede({ redName, sedes }: Props) {
               type="button"
               onClick={() => elegir(sede.id)}
               disabled={pending !== null}
-              className="w-full rounded-lg border border-linea px-4 py-2.5 text-sm font-medium text-ink-900 transition-colors hover:border-brand-600 disabled:opacity-60"
+              className="w-full rounded-[10px] border border-linea bg-superficie px-4 py-3 text-left text-[15px] font-medium text-ink-900 transition-colors hover:border-brand-600 disabled:opacity-60"
             >
               {pending === sede.id ? 'Uniéndote…' : sede.name}
             </button>
@@ -53,7 +53,7 @@ export default function ElegirSede({ redName, sedes }: Props) {
         ))}
       </ul>
       {error && (
-        <p role="alert" className="mt-3 text-center text-xs text-red-600">
+        <p role="alert" className="mt-3 text-sm text-red-600">
           {error}
         </p>
       )}

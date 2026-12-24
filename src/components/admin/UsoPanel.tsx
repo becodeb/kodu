@@ -65,10 +65,10 @@ export default function UsoPanel({ initial }: Props) {
   const maxGastoDia = Math.max(...credito.gastoPorDia.map((p) => p.gastoUsd), 0.0001);
 
   return (
-    <div className="max-w-4xl space-y-8">
+    <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-ink-900">Uso real</h2>
+          <h2 className="text-lg font-bold text-ink-900">Uso real</h2>
           <p className="mt-1 text-sm text-ink-500">
             Crédito, costo, tiempo, y cómo interactúan los docentes — {new Date(resumen.rango.desdeIso).toLocaleDateString('es-AR')} a{' '}
             {new Date(resumen.rango.hastaIso).toLocaleDateString('es-AR')}.
@@ -111,7 +111,7 @@ export default function UsoPanel({ initial }: Props) {
 
       {/* Crédito */}
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-ink-900">Crédito</h3>
+        <h3 className="text-lg font-bold text-ink-900">Crédito</h3>
         <div className={`kodu-card space-y-2 p-4 text-sm ${sobraCredito ? 'border-red-300 bg-red-50 text-red-800' : ''}`}>
           <p>
             Gastado este ciclo: <strong>{usd(credito.gastoCicloUsd)}</strong> de {usd(credito.monthlyCreditUsd)} · tope premium:{' '}
@@ -149,7 +149,7 @@ export default function UsoPanel({ initial }: Props) {
 
       {/* Docentes */}
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-ink-900">Comportamiento docente</h3>
+        <h3 className="text-lg font-bold text-ink-900">Comportamiento docente</h3>
         <div className="kodu-card grid grid-cols-2 gap-4 p-4 text-sm sm:grid-cols-3">
           <Metrica etiqueta="Docentes activos" valor={String(resumen.docentes.activos)} />
           <Metrica etiqueta="Recursos por docente (media)" valor={num(resumen.docentes.recursosCreadosPorDocenteMedia)} />
@@ -172,7 +172,7 @@ export default function UsoPanel({ initial }: Props) {
 
       {/* ¿Sobra crédito? */}
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-ink-900">¿Sobra crédito?</h3>
+        <h3 className="text-lg font-bold text-ink-900">¿Sobra crédito?</h3>
         <div className="kodu-card space-y-2 p-4 text-sm">
           <p>
             A este ritmo, se proyecta gastar <strong>{usd(resumen.sobraCredito.proyeccionCierreUsd)}</strong> este ciclo, contra{' '}
@@ -217,7 +217,7 @@ function Metrica({ etiqueta, valor }: { etiqueta: string; valor: string }) {
 function TablaPorClave({ titulo, filas }: { titulo: string; filas: FilaUsoPorClave[] }) {
   return (
     <section className="space-y-3">
-      <h3 className="text-sm font-semibold text-ink-900">{titulo}</h3>
+      <h3 className="text-lg font-bold text-ink-900">{titulo}</h3>
       <div className="kodu-card overflow-x-auto p-4" tabIndex={0} role="region" aria-label={`Tabla ${titulo.toLowerCase()}`}>
         {filas.length === 0 ? (
           <p className="text-sm text-ink-500">Sin turnos en este rango.</p>

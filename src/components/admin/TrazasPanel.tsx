@@ -30,23 +30,23 @@ export default function TrazasPanel({ modelos }: Props) {
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <div>
-        <h2 className="font-display text-lg font-semibold text-ink-900">Trazas de turnos de IA</h2>
+        <h2 className="text-lg font-bold text-ink-900">Trazas de turnos de IA</h2>
         <p className="mt-1 text-sm text-ink-500">
           El export está anonimizado (docentes y organizaciones quedan como un pseudónimo estable, nunca su email ni
           su nombre) e incluye lo que cada docente le pidió a la IA en texto.
         </p>
       </div>
 
-      <div className="flex flex-wrap items-end gap-4 rounded-xl border border-linea bg-superficie p-4">
+      <div className="flex flex-wrap items-end gap-4 kodu-card p-5">
         <label className="flex flex-col gap-1 text-sm text-ink-700">
           Desde
           <input
             type="date"
             value={desde}
             onChange={(event) => setDesde(event.target.value)}
-            className="rounded-lg border border-linea bg-superficie px-2 py-1"
+            className="kodu-input w-auto"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-700">
@@ -55,7 +55,7 @@ export default function TrazasPanel({ modelos }: Props) {
             type="date"
             value={hasta}
             onChange={(event) => setHasta(event.target.value)}
-            className="rounded-lg border border-linea bg-superficie px-2 py-1"
+            className="kodu-input w-auto"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-700">
@@ -63,7 +63,7 @@ export default function TrazasPanel({ modelos }: Props) {
           <select
             value={plan}
             onChange={(event) => setPlan(event.target.value)}
-            className="rounded-lg border border-linea bg-superficie px-2 py-1"
+            className="kodu-input w-auto"
           >
             <option value="">Todos</option>
             <option value="FREE">Gratis</option>
@@ -76,7 +76,7 @@ export default function TrazasPanel({ modelos }: Props) {
           <select
             value={modelo}
             onChange={(event) => setModelo(event.target.value)}
-            className="rounded-lg border border-linea bg-superficie px-2 py-1"
+            className="kodu-input w-auto"
           >
             <option value="">Todos</option>
             {modelos.map((id) => (

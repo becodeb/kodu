@@ -17,6 +17,6 @@ try {
 const miembros = organizacion.kind === 'CAMPUS' ? await listarMiembros(Astro.locals.user!, Astro.params.id!) : [];
 ---
 
-<AdminLayout title={organizacion.name}>
+<AdminLayout title={organizacion.name} sinEncabezado>
   <OrganizacionDetalle client:load initialOrganizacion={organizacion} initialMiembros={miembros} />
 </AdminLayout>

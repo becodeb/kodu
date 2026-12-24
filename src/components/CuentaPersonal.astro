@@ -1,4 +1,5 @@
 ---
+import PantallaAviso from './PantallaAviso.astro';
 import { prisma } from '../lib/db.ts';
 import { hasResendApiKey } from '../lib/env.ts';
 import { emailConfiable } from '../lib/orgs/membresia.ts';
@@ -59,74 +60,64 @@ const requiereElegirSede =
   resolucion !== null && 'red' in resolucion && resolucion.sedes.length > 0 ? resolucion : null;
 ---
 
-<div class="kodu-card mx-auto mt-8 max-w-lg p-8 text-center sm:mt-16">
-  {
-    sinVerificar ? (
-      <>
-        <h1 class="font-display text-xl font-bold text-ink-900">Confirmá tu email</h1>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
-          Te mandamos un enlace de confirmación a tu correo. Entrá a tu bandeja (y a spam, por las
-          dudas) y tocalo para empezar a usar la IA.
-        </p>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-500">
-          Si tu colegio te mandó un enlace de invitación, podés usarlo igual sin confirmar el email
-          primero.
-        </p>
-        <div class="mt-5">
-          <ReenviarVerificacion client:load />
-        </div>
-      </>
-    ) : requiereElegirSede ? (
-      <>
-        <h1 class="font-display text-xl font-bold text-ink-900">Elegí tu sede</h1>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
-          Tu email es de una red de colegios. Elegí a cuál de sus sedes pertenecés para empezar a usar
-          la IA.
-        </p>
-        <ElegirSede
-          client:load
-          redName={requiereElegirSede.red.name}
-          sedes={requiereElegirSede.sedes}
-        />
-      </>
-    ) : razonConcreta && razonConcreta.reason === 'no_credits' ? (
-      <>
-        <h1 class="font-display text-xl font-bold text-ink-900">Te quedaste sin créditos</h1>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">{mensajeAccesoIa(razonConcreta)}</p>
-        <a href="/app/plan" class="kodu-btn kodu-btn-primary mt-5 inline-flex">Ver mi plan</a>
-      </>
-    ) : razonConcreta && razonConcreta.reason === 'license_pending_payment' ? (
-      <>
-        {/* T11: nunca "tu prueba terminó" — esta institución nunca tuvo prueba. */}
-        <h1 class="font-display text-xl font-bold text-ink-900">Contratá para empezar a usar Kodu</h1>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">{mensajeAccesoIa(razonConcreta)}</p>
-        {razonConcreta.esAdminOrg && (
-          <a href="/org/plan" class="kodu-btn kodu-btn-primary mt-5 inline-flex">Contratar</a>
-        )}
-      </>
-    ) : razonConcreta ? (
-      <>
-        <h1 class="font-display text-xl font-bold text-ink-900">
-          {razonConcreta.esAdminOrg ? 'Tu licencia no está activa' : 'La licencia de tu institución no está activa'}
-        </h1>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">{mensajeAccesoIa(razonConcreta)}</p>
-        {razonConcreta.esAdminOrg && (
-          <a href="/org/plan" class="kodu-btn kodu-btn-primary mt-5 inline-flex">Contratar</a>
-        )}
-      </>
-    ) : (
-      <>
-        <h1 class="font-display text-xl font-bold text-ink-900">Tu cuenta es personal</h1>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
-          Todavía no usás la IA de Kodu desde ninguna institución. Un colegio te suma cuando te manda
-          un enlace de invitación, o cuando agrega tu email a su lista — apenas eso pase, vas a poder
-          seguir usando la IA.
-        </p>
-        <p class="mx-auto mt-3 max-w-md text-sm text-ink-500">
-          Tus recursos ya creados no se borraron: te vuelven a quedar disponibles en cuanto te sumes a
-          una organización.
-        </p>
-      </>
-    )
-  }
-</div>
+{
+  sinVerificar ? (
+    <PantallaAviso title="Confirmá tu email" dibujo="sobre">
+      <p>
+        Te mandamos un enlace de confirmación a tu correo. Entrá a tu bandeja (y a spam, por las
+        dudas) y tocalo para empezar a usar la IA.
+      </p>
+      <p class="text-ink-500">
+        Si tu colegio te mandó un enlace de invitación, podés usarlo igual sin confirmar el email
+        primero.
+      </p>
+      <ReenviarVerificacion slot="acciones" client:load />
+    </PantallaAviso>
+  ) : requiereElegirSede ? (
+    <PantallaAviso title="Elegí tu sede" dibujo="escuela">
+      <p>
+        Tu email es de una red de colegios. Elegí a cuál de sus sedes pertenecés para empezar a usar
+        la IA.
+      </p>
+      <ElegirSede
+        client:load
+        redName={requiereElegirSede.red.name}
+        sedes={requiereElegirSede.sedes}
+      />
+    </PantallaAviso>
+  ) : razonConcreta && razonConcreta.reason === 'no_credits' ? (
+    <PantallaAviso title="Te quedaste sin créditos" dibujo="enlace">
+      <p>{mensajeAccesoIa(razonConcreta)}</p>
+      <a slot="acciones" href="/app/plan" class="kodu-btn-primary">Ver mi plan</a>
+    </PantallaAviso>
+  ) : razonConcreta ? (
+    <PantallaAviso
+      title={
+        // T11: nunca "tu prueba terminó" — una institución pendiente de pago nunca tuvo prueba.
+        razonConcreta.reason === 'license_pending_payment'
+          ? 'Contratá para empezar a usar Kodu'
+          : razonConcreta.esAdminOrg
+            ? 'Tu licencia no está activa'
+            : 'La licencia de tu institución no está activa'
+      }
+      dibujo="escuela"
+    >
+      <p>{mensajeAccesoIa(razonConcreta)}</p>
+      <Fragment slot="acciones">
+        {razonConcreta.esAdminOrg && <a href="/org/plan" class="kodu-btn-primary">Contratar</a>}
+      </Fragment>
+    </PantallaAviso>
+  ) : (
+    <PantallaAviso title="Tu cuenta es personal" dibujo="escuela">
+      <p>
+        Todavía no usás la IA de Kodu desde ninguna institución. Un colegio te suma cuando te manda
+        un enlace de invitación, o cuando agrega tu email a su lista — apenas eso pase, vas a poder
+        seguir usando la IA.
+      </p>
+      <p class="text-ink-500">
+        Tus recursos ya creados no se borraron: te vuelven a quedar disponibles en cuanto te sumes a
+        una organización.
+      </p>
+    </PantallaAviso>
+  )
+}

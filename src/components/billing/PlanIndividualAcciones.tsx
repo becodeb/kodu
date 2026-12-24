@@ -104,10 +104,10 @@ export default function PlanIndividualAcciones({
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-lg border border-linea bg-sutil p-1 text-sm">
+          <div className="inline-flex rounded-[10px] bg-superficie p-1 text-sm">
             <button
               type="button"
-              className={`rounded-md px-3 py-1.5 font-semibold ${interval === 'MONTHLY' ? 'bg-superficie text-brand-700 shadow-sm' : 'text-ink-500'}`}
+              className={`rounded-md px-3 py-1.5 font-semibold ${interval === 'MONTHLY' ? 'bg-brand-100 text-brand-700' : 'text-ink-500'}`}
               onClick={() => setInterval_('MONTHLY')}
               disabled={pending}
             >
@@ -116,7 +116,7 @@ export default function PlanIndividualAcciones({
             {annualPriceArs !== null && (
               <button
                 type="button"
-                className={`rounded-md px-3 py-1.5 font-semibold ${interval === 'ANNUAL' ? 'bg-superficie text-brand-700 shadow-sm' : 'text-ink-500'}`}
+                className={`rounded-md px-3 py-1.5 font-semibold ${interval === 'ANNUAL' ? 'bg-brand-100 text-brand-700' : 'text-ink-500'}`}
                 onClick={() => setInterval_('ANNUAL')}
                 disabled={pending}
               >
@@ -130,7 +130,7 @@ export default function PlanIndividualAcciones({
           {annualPriceArs !== null && annualPriceArs < monthlyPriceArs * 12 && (
             // Sin esto, "Anual · $ 79.000" al lado de "Mensual · $ 7.900" no
             // decía si convenía: había que hacer la cuenta.
-            <p className="basis-full text-xs text-ink-500" data-ahorro-anual>
+            <p className="basis-full text-sm text-ink-500" data-ahorro-anual>
               {interval === 'ANNUAL'
                 ? `Equivale a ${formateador.format(Math.round(annualPriceArs / 12))} por mes: ahorrás ${formateador.format(monthlyPriceArs * 12 - annualPriceArs)} en el año.`
                 : `Con el plan anual ahorrás ${formateador.format(monthlyPriceArs * 12 - annualPriceArs)} en el año.`}

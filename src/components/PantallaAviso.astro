@@ -1,0 +1,71 @@
+---
+/**
+ * Pantallas de una sola cosa para decir (una invitación, el email confirmado,
+ * la cuenta borrada, el alta sin sesión): el dibujo sobre el azul de la marca
+ * y, al lado, qué pasó y qué hacer. Reemplaza a la tarjetita centrada que cada
+ * una armaba por su cuenta.
+ */
+interface Props {
+  title: string;
+  dibujo: 'sobre' | 'escuela' | 'enlace' | 'listo';
+  /** El título de la página ya está arriba: acá va un `<h2>`. */
+  secundario?: boolean;
+  class?: string;
+}
+const { title, dibujo, secundario = false, class: clase } = Astro.props;
+const Titulo = secundario ? 'h2' : 'h1';
+---
+
+<div class:list={['mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-[20rem_1fr] md:gap-14', !secundario && 'sm:mt-10', clase]}>
+  <div class="grid h-44 place-items-center rounded-[20px] bg-[#3b2ce7] md:h-80" aria-hidden="true">
+    <svg viewBox="0 0 200 200" class="h-[78%] w-auto" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {dibujo === 'sobre' && (
+        <>
+          <path d="M34 82 100 34l66 48v72a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10z" fill="#1b1454" />
+          <rect x="52" y="52" width="96" height="84" rx="8" fill="#fff" />
+          <path d="M68 74h64M68 90h40" stroke="#b9c0ff" stroke-width="7" />
+          <path d="M34 84l66 46 66-46v70a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10z" fill="#8f97ff" />
+          <path d="m38 160 48-40M162 160l-48-40" stroke="#3b2ce7" stroke-width="4" />
+        </>
+      )}
+      {dibujo === 'escuela' && (
+        <>
+          <path d="M100 26v30" stroke="#fff" stroke-width="5" />
+          <path d="M102 28h30l-8 9 8 9h-30z" fill="#8f97ff" />
+          <path d="M28 98h144v66H28z" fill="#fff" />
+          <path d="m62 92 38-36 38 36v72H62z" fill="#b9c0ff" />
+          <circle cx="100" cy="94" r="11" fill="#1b1454" />
+          <path d="M86 164v-28a14 14 0 0 1 28 0v28z" fill="#1b1454" />
+          <path d="M40 114h12v14H40zM148 114h12v14h-12zM40 138h12v14H40zM148 138h12v14h-12z" fill="#3b2ce7" />
+        </>
+      )}
+      {dibujo === 'enlace' && (
+        <>
+          <rect x="22" y="78" width="74" height="44" rx="22" stroke="#fff" stroke-width="13" />
+          <rect x="104" y="78" width="74" height="44" rx="22" stroke="#8f97ff" stroke-width="13" />
+          <path d="M100 30v22M76 38l8 16M124 38l-8 16M100 170v-22M76 162l8-16M124 162l-8-16" stroke="#fff" stroke-width="6" />
+        </>
+      )}
+      {dibujo === 'listo' && (
+        <>
+          <circle cx="100" cy="100" r="62" fill="#fff" />
+          <path d="m72 102 20 20 38-42" stroke="#3b2ce7" stroke-width="14" />
+        </>
+      )}
+    </svg>
+  </div>
+
+  <div class="min-w-0">
+    <Titulo class:list={['font-display leading-[1.05] tracking-[-0.03em] text-balance text-ink-900', secundario ? 'text-[1.75rem]' : 'text-[2rem] sm:text-[2.5rem]']}>
+      {title}
+    </Titulo>
+    <div class="mt-4 max-w-md space-y-2 text-base leading-relaxed text-ink-700">
+      <slot />
+    </div>
+    {Astro.slots.has('acciones') && (
+      <div class="mt-7 flex flex-wrap gap-3">
+        <slot name="acciones" />
+      </div>
+    )}
+  </div>
+</div>

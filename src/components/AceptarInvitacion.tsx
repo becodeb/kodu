@@ -31,7 +31,7 @@ export default function AceptarInvitacion({ token, sedeName }: Props) {
   }
 
   return (
-    <div className="mt-6 flex flex-col items-center gap-2">
+    <div className="pt-4 flex flex-col items-start gap-2">
       <button type="button" onClick={aceptar} disabled={pending} className="kodu-btn-primary">
         {pending ? 'Uniéndote…' : `Unirme a ${sedeName}`}
       </button>

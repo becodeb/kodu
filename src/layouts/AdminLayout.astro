@@ -8,8 +8,8 @@ import { resumenMonotributo } from '../lib/billing/monotributo.ts';
 import { enviarRecordatoriosDeRenovacion } from '../lib/billing/recordatorios.ts';
 
 /**
- * Cascarón de /admin (odd/tasks/admin-ui-redesign.md, T01): barra lateral
- * agrupada en escritorio (≥1024px), cajón en celular, encabezado por página
+ * Cascarón de /admin (odd/tasks/admin-ui-redesign.md, T01): las secciones van
+ * agrupadas en la barra lateral de BaseLayout (≥1024px) y en un cajón en celular, encabezado por página
  * (ver `EncabezadoAdmin.astro`).
  *
  * Reemplaza la fila horizontal de 13 pestañas sueltas (sin agrupar, sin
@@ -24,9 +24,11 @@ interface Props {
   title?: string;
   description?: string;
   breadcrumb?: { etiqueta: string; href?: string }[];
+  /** La pantalla dibuja su propio título (ej. una organización, que se puede renombrar). */
+  sinEncabezado?: boolean;
 }
 
-const { title = 'Panel', description, breadcrumb } = Astro.props;
+const { title = 'Panel', description, breadcrumb, sinEncabezado = false } = Astro.props;
 const ruta = Astro.url.pathname;
 
 /**
@@ -107,8 +109,9 @@ const GRUPOS = [
 ];
 ---
 
-<BaseLayout title={title} wide>
-  <div class="lg:flex lg:items-start lg:gap-8">
+<BaseLayout title={title} wide panel>
+  <NavAdmin slot="lateral" ruta={ruta} resumen={RESUMEN} grupos={GRUPOS} variante="escritorio" />
+  <div>
     {/* Barra superior de celular: sólo el botón que abre el cajón — el
         encabezado de la página (EncabezadoAdmin) ya dice en qué pantalla
         está, así que no hace falta repetir "Panel" acá. */}
@@ -127,14 +130,6 @@ const GRUPOS = [
       </button>
     </div>
 
-    {/* Barra lateral de escritorio: fija al hacer scroll, nunca se superpone
-        porque el contenido vive en una columna flex hermana con min-w-0. */}
-    <aside class="hidden lg:block lg:w-56 lg:shrink-0">
-      <div class="sticky top-8">
-        <NavAdmin ruta={ruta} resumen={RESUMEN} grupos={GRUPOS} variante="escritorio" />
-      </div>
-    </aside>
-
     {/* Cajón de celular: oculto por defecto (`hidden`, lo saca el script de
         abajo), por encima de todo. El fondo semitransparente cierra al
         tocarlo, igual que el `<details data-menu>` del header de
@@ -152,12 +147,16 @@ const GRUPOS = [
       </div>
     </div>
 
-    <div class="min-w-0 flex-1">
-      <EncabezadoAdmin title={title} description={description} breadcrumb={breadcrumb} />
+    <div class="min-w-0">
+      {!sinEncabezado && (
+        <EncabezadoAdmin title={title} description={description} breadcrumb={breadcrumb}>
+          <slot name="acciones" slot="acciones" />
+        </EncabezadoAdmin>
+      )}
 
       {
         resendApagado && (
-          <div class="mb-6 max-w-2xl rounded-lg border border-brand-300 bg-brand-50 px-4 py-3 text-sm text-brand-700">
+          <div class="mb-6 rounded-[10px] bg-brand-50 px-4 py-2.5 text-sm text-brand-700">
             La verificación de email está apagada: falta <code class="font-mono">RESEND_API_KEY</code>. Toda
             cuenta nueva se toma como verificada.
           </div>
@@ -168,7 +167,7 @@ const GRUPOS = [
         monotributoCritico && (
           <div
             id="aviso-monotributo"
-            class="mb-6 max-w-2xl rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+            class="mb-6 rounded-[10px] border border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-800"
             data-porcentaje={Math.round(monotributo.porcentaje! * 100)}
           >
             <div class="flex items-start justify-between gap-3">
@@ -186,7 +185,7 @@ const GRUPOS = [
 
       {
         cola.length > 0 && (
-          <div class="mb-6 max-w-2xl rounded-lg border border-linea bg-sutil px-4 py-3 text-sm">
+          <div class="mb-6 rounded-[10px] bg-sutil px-4 py-3 text-sm">
             <p class="font-medium text-ink-900">
               {cola.length} {cola.length === 1 ? 'institución espera' : 'instituciones esperan'} revisión
             </p>

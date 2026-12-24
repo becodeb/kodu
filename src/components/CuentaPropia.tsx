@@ -27,6 +27,9 @@ function AvisoLinea({ aviso }: { aviso: Aviso }) {
   );
 }
 
+/** Cada ajuste es un renglón: qué es a la izquierda, los campos a la derecha. */
+const FILA = 'grid gap-x-12 gap-y-5 py-8 lg:grid-cols-[17rem_1fr]';
+
 /** "Mi cuenta": nombre y contraseña, cada uno con su propio guardar. */
 export default function CuentaPropia({ nombreInicial, email, tieneContrasena, soloLectura, esAdmin = false }: Props) {
   const [nombre, setNombre] = useState(nombreInicial);
@@ -117,15 +120,15 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="kodu-card space-y-4 p-5 sm:p-6" aria-labelledby="cuenta-datos">
+    <div className="divide-y divide-linea border-t border-linea">
+      <section className={FILA} aria-labelledby="cuenta-datos">
         <div>
-          <h2 id="cuenta-datos" className="text-base font-semibold text-ink-900">
+          <h2 id="cuenta-datos" className="text-lg font-bold text-ink-900">
             Tus datos
           </h2>
           <p className="mt-1 text-sm text-ink-500">Tu nombre aparece en los recursos que publicás en la galería.</p>
         </div>
-        <form onSubmit={guardarNombre} className="space-y-4">
+        <form onSubmit={guardarNombre} className="max-w-md space-y-4">
           <div>
             <label className="kodu-label" htmlFor="cuenta-nombre">
               Nombre y apellido
@@ -159,9 +162,9 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
         </form>
       </section>
 
-      <section className="kodu-card space-y-4 p-5 sm:p-6" aria-labelledby="cuenta-clave">
+      <section className={FILA} aria-labelledby="cuenta-clave">
         <div>
-          <h2 id="cuenta-clave" className="text-base font-semibold text-ink-900">
+          <h2 id="cuenta-clave" className="text-lg font-bold text-ink-900">
             {conContrasena ? 'Contraseña' : 'Crear una contraseña'}
           </h2>
           <p className="mt-1 text-sm text-ink-500">
@@ -173,7 +176,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
         {soloLectura ? (
           <p className="text-sm text-ink-500">La cuenta de demo no tiene contraseña propia.</p>
         ) : (
-          <form onSubmit={guardarClave} className="space-y-4">
+          <form onSubmit={guardarClave} className="max-w-md space-y-4">
             {conContrasena && (
               <div>
                 <label className="kodu-label" htmlFor="cuenta-actual">
@@ -213,9 +216,9 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
       </section>
 
       {!soloLectura && (
-        <section className="kodu-card space-y-4 p-5 sm:p-6 lg:col-span-2" aria-labelledby="cuenta-sesiones" data-sesiones>
+        <section className={FILA} aria-labelledby="cuenta-sesiones" data-sesiones>
           <div>
-            <h2 id="cuenta-sesiones" className="text-base font-semibold text-ink-900">
+            <h2 id="cuenta-sesiones" className="text-lg font-bold text-ink-900">
               Sesiones abiertas
             </h2>
             <p className="mt-1 text-sm text-ink-500">
@@ -223,6 +226,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
               este seguís adentro.
             </p>
           </div>
+          <div className="space-y-4">
           <AvisoLinea aviso={avisoSesiones} />
           <button
             type="button"
@@ -233,14 +237,15 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
           >
             {cerrandoSesiones ? 'Cerrando…' : 'Cerrar sesión en los otros dispositivos'}
           </button>
+          </div>
         </section>
       )}
 
       {!soloLectura && !esAdmin && (
-        <section className="kodu-card p-5 sm:p-6 lg:col-span-2" aria-labelledby="cuenta-borrar" data-borrar-cuenta>
+        <section className="py-8" aria-labelledby="cuenta-borrar" data-borrar-cuenta>
           <details className="group">
             <summary className="cursor-pointer list-none">
-              <h2 id="cuenta-borrar" className="inline text-base font-semibold text-ink-900">
+              <h2 id="cuenta-borrar" className="inline text-lg font-bold text-ink-900">
                 Borrar mi cuenta
               </h2>
               <span className="ml-2 text-sm text-ink-500 group-open:hidden">Mostrar</span>
@@ -248,7 +253,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
                 Si ya no vas a usar Kodu, podés borrar tu cuenta y todo lo que creaste.
               </p>
             </summary>
-            <form onSubmit={borrarCuenta} className="mt-4 space-y-4">
+            <form onSubmit={borrarCuenta} className="mt-6 max-w-xl space-y-4">
               <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
                 <p className="font-semibold">Esto no se puede deshacer.</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-5">

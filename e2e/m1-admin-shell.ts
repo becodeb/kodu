@@ -118,8 +118,10 @@ async function main(): Promise<void> {
         const linksBarraLateral = page.locator('nav[aria-label="Secciones del panel"] a');
         await assertCantidad(linksBarraLateral, 14, `la barra lateral debe tener 14 links (tema ${tema})`);
 
-        const pillPanel = page.locator('a[href="/admin"]', { hasText: 'Panel' });
-        await assertVisible(pillPanel, `el nav debe mostrar el pill "Panel" para ADMIN (tema ${tema})`);
+        // Dic 2026: las secciones ocupan la barra lateral, así que adentro del
+        // panel no hay enlace "Panel" sino la vuelta a la app del docente.
+        const volver = page.locator('aside a[href="/app"]', { hasText: 'Volver a Mis recursos' });
+        await assertVisible(volver, `el panel debe ofrecer volver a Mis recursos (tema ${tema})`);
 
         if (tema === 'dark') {
           const themeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
@@ -127,6 +129,10 @@ async function main(): Promise<void> {
         }
         console.log(`✔ ADMIN: cascarón de /admin renderiza en tema ${tema}`);
       }
+
+      await page.goto(`${BASE_URL}/app`, { waitUntil: 'domcontentloaded' });
+      const enlacePanel = page.locator('aside a[href="/admin"]', { hasText: 'Panel' });
+      await assertVisible(enlacePanel, 'la barra lateral de la app debe llevar al Panel para ADMIN');
 
       // GET a /api/admin/* con rol ADMIN: el middleware deja pasar (no 401/403/503).
       // No hay endpoint real todavía (llega en M3), así que el 404 de Astro es
