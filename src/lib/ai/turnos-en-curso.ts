@@ -79,3 +79,36 @@ export function tomarAviso(threadId: string): { email: string; nombre: string } 
   avisos.delete(threadId);
   return aviso;
 }
+
+/**
+ * Un solo turno por recurso a la vez. Dos turnos juntos escriben el mismo
+ * `currentHtml`, gastan el doble y el docente ve pisarse las respuestas.
+ * Se espera un momento antes de decir que no: después de "Detener" el turno
+ * viejo tarda un instante en terminar de cerrarse.
+ */
+const recursosOcupados = new Set<string>();
+const ESPERA_POR_EL_ANTERIOR_MS = 5_000;
+
+/** Va ANTES de leer el recurso, así el turno nuevo parte de lo que dejó el anterior. */
+export async function esperarRecursoLibre(projectId: string): Promise<boolean> {
+  const limite = Date.now() + ESPERA_POR_EL_ANTERIOR_MS;
+  while (recursosOcupados.has(projectId)) {
+    if (Date.now() >= limite) return false;
+    await new Promise((listo) => setTimeout(listo, 200));
+  }
+  return true;
+}
+
+export function reclamarRecurso(projectId: string): boolean {
+  if (recursosOcupados.has(projectId)) return false;
+  recursosOcupados.add(projectId);
+  return true;
+}
+
+export function liberarRecurso(projectId: string): void {
+  recursosOcupados.delete(projectId);
+}
+
+export function recursoOcupado(projectId: string): boolean {
+  return recursosOcupados.has(projectId);
+}

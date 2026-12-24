@@ -76,6 +76,14 @@ export async function chequearTopes(user: SessionUser, motor: ProviderConfig): P
   return null;
 }
 
+/**
+ * Charlas en las que el docente dijo algo. Las que se abrieron y quedaron con
+ * la primera pregunta sin contestar no son una idea: no se listan.
+ */
+export const CHARLA_EMPEZADA = {
+  OR: [{ messages: { some: { role: 'user' } } }, { title: { not: null } }],
+};
+
 /** La charla, sólo si es de este docente. Un admin tampoco ve charlas ajenas. */
 export async function buscarSesionPropia(sessionId: string, userId: string) {
   return prisma.ideaSession.findFirst({ where: { id: sessionId, userId } });

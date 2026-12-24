@@ -7,6 +7,7 @@ import { prisma } from '../../../lib/db.ts';
 import { haceTiempo } from '../../../lib/format/fecha.ts';
 import { puedeUsarLaIa } from '../../../lib/orgs/acceso.ts';
 import { leerFichaGuardada, nombreDeLaIdea, progresoFicha } from '../../../lib/taller/ficha.ts';
+import { CHARLA_EMPEZADA } from '../../../lib/taller/sesiones.ts';
 import { NOMBRE_TALLER } from '../../../lib/taller/prompt.ts';
 
 /**
@@ -22,7 +23,7 @@ if (!(await puedeUsarLaIa(user))) {
 }
 
 const sesiones = await prisma.ideaSession.findMany({
-  where: { userId: user.id },
+  where: { userId: user.id, ...CHARLA_EMPEZADA },
   orderBy: { updatedAt: 'desc' },
   select: {
     id: true,

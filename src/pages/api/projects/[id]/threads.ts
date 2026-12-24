@@ -4,6 +4,7 @@ import { prisma } from '../../../../lib/db.ts';
 import { findProjectForActor } from '../../../../lib/projects.ts';
 import { checklistActual } from '../../../../lib/ai/checklist-db.ts';
 import { pendienteChequeosPosteriores } from '../../../../lib/ai/post-checks-db.ts';
+import { recursoOcupado } from '../../../../lib/ai/turnos-en-curso.ts';
 import { fail, ok, readBody } from '../../../../lib/http.ts';
 
 const schema = z.object({
@@ -56,6 +57,10 @@ export const GET: APIRoute = async ({ params, url, locals }) => {
     });
     return ok({ threads });
   }
+
+  // Antes de leer los mensajes: si se leyera después, un turno que termina en
+  // el medio parecería caído sin haber contestado.
+  const enCurso = recursoOcupado(project.id);
 
   const thread = await prisma.chatThread.findFirst({
     where: { id: threadId, projectId: project.id },
@@ -111,6 +116,7 @@ export const GET: APIRoute = async ({ params, url, locals }) => {
   // docente veria la respuesta nueva pero el visor seguiria con la version
   // vieja hasta recargar de nuevo.
   return ok({
+    enCurso,
     currentHtml: project.currentHtml,
     checklist,
     pendingPostChecks,
