@@ -1,5 +1,6 @@
 ---
 import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
+import PantallaAviso from '../../components/PantallaAviso.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlanOrgAcciones from '../../components/billing/PlanOrgAcciones.tsx';
 import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
@@ -119,10 +120,10 @@ function etiquetaEstado(l: NonNullable<typeof license>): string {
 ---
 
 <BaseLayout title="Plan de mi institución">
-  <div class="mx-auto max-w-2xl space-y-6">
+  <div class="max-w-4xl">
     {/* Se llega desde "Plan y facturación" de Mi organización: sin este
         enlace, la única vuelta era el botón atrás del navegador. */}
-    <a href="/org" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-brand-600">
+    <a href="/org" class="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-brand-600">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M11 18l-6-6 6-6" />
       </svg>
@@ -146,22 +147,21 @@ function etiquetaEstado(l: NonNullable<typeof license>): string {
     }
     {
       !license ? (
-        <div class="kodu-card p-6 text-center">
-          <h2 class="font-display text-lg font-bold text-ink-900">No encontramos la licencia</h2>
-          <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">Escribinos y lo vemos.</p>
-        </div>
+        <PantallaAviso title="No encontramos la licencia" dibujo="enlace" secundario>
+          <p>Escribinos y lo vemos.</p>
+        </PantallaAviso>
       ) : (
         <>
-          <section class="kodu-card p-4">
-            <h2 class="text-sm font-semibold text-ink-900">Estado</h2>
-            <p class="mt-2 text-lg text-ink-900">{etiquetaEstado(license)}</p>
+          <section class="rounded-[20px] bg-[#3b2ce7] p-7 text-white sm:p-9">
+            <h2 class="text-[15px] text-white/90">Estado</h2>
+            <p class="mt-2 font-display text-[1.75rem] leading-tight tracking-[-0.03em] text-balance sm:text-[2.25rem]">{etiquetaEstado(license)}</p>
             {license.status === 'PENDING_PAYMENT' && (
-              <p class="mt-2 text-sm text-ink-600">Contratá para empezar a usar Kodu con tu institución.</p>
+              <p class="mt-3 text-[15px] text-white/90">Contratá para empezar a usar Kodu con tu institución.</p>
             )}
           </section>
 
-          <section class="kodu-card p-4">
-            <h2 class="mb-4 text-sm font-semibold text-ink-900">Matrícula y facturación</h2>
+          <section class="mt-10 border-t border-linea pt-8">
+            <h2 class="mb-4 text-xl font-bold text-ink-900">Matrícula y facturación</h2>
             <PlanOrgAcciones
               client:load
               licenseStatus={license.status}
@@ -174,8 +174,8 @@ function etiquetaEstado(l: NonNullable<typeof license>): string {
             />
           </section>
 
-          <section class="kodu-card p-4">
-            <h2 class="mb-3 text-sm font-semibold text-ink-900">Pagos</h2>
+          <section class="mt-10 border-t border-linea pt-8">
+            <h2 class="mb-3 text-xl font-bold text-ink-900">Pagos</h2>
             {pagos.length === 0 ? (
               <p class="text-sm text-ink-500">Todavía no hay pagos.</p>
             ) : (

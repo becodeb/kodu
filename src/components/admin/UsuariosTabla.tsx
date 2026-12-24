@@ -158,7 +158,7 @@ function CabeceraOrdenable({
   return (
     <th
       aria-sort={activa ? (estado.direccion === 'asc' ? 'ascending' : 'descending') : 'none'}
-      className={`px-4 py-3 font-medium ${alinear === 'right' ? 'text-right' : ''}`}
+      className={`px-2.5 py-3 font-medium ${alinear === 'right' ? 'text-right' : ''}`}
     >
       <button
         type="button"
@@ -483,14 +483,14 @@ export default function UsuariosTabla({ initialUsuarios }: Props) {
               <thead className="border-b border-linea text-xs text-ink-500">
                 <tr>
                   <CabeceraOrdenable campo="name" etiqueta="Docente" estado={estado} onClick={alternarOrden} />
-                  <th className="px-4 py-3 font-medium">Rol</th>
-                  <th className="px-4 py-3 font-medium">Organización</th>
-                  <th className="px-4 py-3 font-medium">Acceso a la IA</th>
+                  <th className="px-2.5 py-3 font-medium">Rol</th>
+                  <th className="px-2.5 py-3 font-medium">Organización</th>
+                  <th className="px-2.5 py-3 font-medium">Acceso a la IA</th>
                   <CabeceraOrdenable campo="proyectos" etiqueta="Recursos" alinear="right" estado={estado} onClick={alternarOrden} />
                   <CabeceraOrdenable campo="tokens" etiqueta="Tokens" alinear="right" estado={estado} onClick={alternarOrden} />
-                  <th className="px-4 py-3 text-right font-medium">USD</th>
+                  <th className="px-2.5 py-3 text-right font-medium">USD</th>
                   <CabeceraOrdenable campo="ultimaActividad" etiqueta="Última actividad" estado={estado} onClick={alternarOrden} />
-                  <th className="px-4 py-3">
+                  <th className="px-2.5 py-3">
                     <span className="sr-only">Acciones</span>
                   </th>
                 </tr>
@@ -502,18 +502,21 @@ export default function UsuariosTabla({ initialUsuarios }: Props) {
                     onClick={(evento) => alHacerClicEnFila(evento, usuario.id)}
                     className="cursor-pointer border-b border-linea last:border-0 hover:bg-sutil/60"
                   >
-                    <td className="px-4 py-3">
+                    <td className="px-2.5 py-3">
                       <div className="flex items-center gap-2.5">
                         <Avatar id={usuario.id} nombre={usuario.name} />
-                        <div className="min-w-0">
+                        <div className="max-w-[10.5rem] 2xl:max-w-[18rem] min-w-0">
                           <a
                             href={`/admin/usuarios/${usuario.id}`}
-                            className="flex items-center gap-1.5 font-medium text-ink-900 hover:text-brand-600"
+                            className="block truncate font-medium text-ink-900 hover:text-brand-600"
+                            title={usuario.name}
                           >
                             {usuario.name}
                           </a>
                           <span className="flex items-center gap-1.5 text-xs text-ink-500">
-                            {usuario.email}
+                            <span className="truncate" title={usuario.email}>
+                              {usuario.email}
+                            </span>
                             {usuario.esGoogle && (
                               <span
                                 title="Inició sesión con Google"
@@ -527,8 +530,8 @@ export default function UsuariosTabla({ initialUsuarios }: Props) {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-ink-700">{usuario.role === 'ADMIN' ? 'Admin' : 'Docente'}</td>
-                    <td className="px-4 py-3 text-ink-700">
+                    <td className="px-2.5 py-3 text-ink-700">{usuario.role === 'ADMIN' ? 'Admin' : 'Docente'}</td>
+                    <td className="px-2.5 py-3 whitespace-nowrap text-ink-700">
                       {usuario.organizationName && usuario.organizationId ? (
                         <a href={`/admin/organizaciones/${usuario.organizationId}`} className="hover:text-brand-600">
                           {usuario.organizationName}
@@ -537,21 +540,21 @@ export default function UsuariosTabla({ initialUsuarios }: Props) {
                         'Cuenta personal'
                       )}
                     </td>
-                    <td className="px-4 py-3 text-ink-700">
+                    <td className="px-2.5 py-3 text-ink-700">
                       <PildoraAcceso valor={usuario.accesoIa} />
                     </td>
-                    <td className="px-4 py-3 text-right tabular-nums text-ink-700">{usuario.proyectos}</td>
-                    <td className="px-4 py-3 text-right tabular-nums text-ink-700">
+                    <td className="px-2.5 py-3 text-right tabular-nums text-ink-700">{usuario.proyectos}</td>
+                    <td className="px-2.5 py-3 text-right tabular-nums text-ink-700">
                       <div className="flex items-center justify-end gap-2">
                         <Sparkline valores={usuario.sparkline} />
                         <span>{usuario.tokens.toLocaleString('es-AR')}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap tabular-nums text-ink-900">
+                    <td className="px-2.5 py-3 text-right whitespace-nowrap tabular-nums text-ink-900">
                       {usuario.costoDisplay}
                     </td>
-                    <td className="px-4 py-3 text-ink-500">{usuario.ultimaActividad}</td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-2.5 py-3 whitespace-nowrap text-ink-500">{usuario.ultimaActividad}</td>
+                    <td className="px-2.5 py-3 text-right">
                       <MenuAcciones usuario={usuario} />
                     </td>
                   </tr>

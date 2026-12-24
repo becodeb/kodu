@@ -277,7 +277,7 @@ export default function MiembrosLista(props: MiembrosListaProps) {
                 <col className="w-40" />
                 <col className="w-12" />
               </colgroup>
-              <thead className="border-b border-linea text-xs text-ink-500 uppercase">
+              <thead className="border-b border-linea text-sm text-ink-500">
                 <tr>
                   <th className="truncate py-2 pr-2 font-medium">Docente</th>
                   {mostrarVerificacion && <th className="truncate py-2 pr-2 font-medium">Verificación</th>}

@@ -136,20 +136,20 @@ const faqs = [
   }`}
   bleed
 >
-  <section class="bg-brand-50">
-    <div class="mx-auto max-w-4xl px-4 py-12 text-center sm:py-16">
-      <h1 class="font-display text-[2.25rem] leading-[1.02] tracking-[-0.035em] text-balance text-ink-900 sm:text-[3.5rem]">
+  <section class="bg-[#3b2ce7] text-white">
+    <div class="mx-auto max-w-4xl px-4 pt-14 pb-12 text-center sm:pt-20 sm:pb-16">
+      <h1 class="font-display text-[2.25rem] leading-[1.02] tracking-[-0.035em] text-balance sm:text-[3.75rem]">
         Precios simples para docentes y colegios
       </h1>
-      <p class="mx-auto mt-4 max-w-xl text-base text-ink-500 sm:text-lg">
+      <p class="mx-auto mt-5 max-w-xl text-base text-balance text-white/90 sm:text-lg">
         Un costo fijo si sos una institución, o créditos si venís solo. Sin letra chica.
       </p>
 
-      <div class="mt-8 inline-flex rounded-xl bg-superficie p-1" role="tablist" aria-label="Para quién es el precio">
-        <button type="button" id="tab-instituciones" class="audiencia-tab rounded-md px-4 py-2 text-sm font-semibold" aria-selected="true" role="tab">
+      <div class="mt-8 inline-flex rounded-xl bg-white/15 p-1" role="tablist" aria-label="Para quién es el precio">
+        <button type="button" id="tab-instituciones" class="audiencia-tab rounded-lg px-4 py-2 text-sm font-semibold" aria-selected="true" role="tab">
           Para instituciones
         </button>
-        <button type="button" id="tab-docentes" class="audiencia-tab rounded-md px-4 py-2 text-sm font-semibold" aria-selected="false" role="tab">
+        <button type="button" id="tab-docentes" class="audiencia-tab rounded-lg px-4 py-2 text-sm font-semibold" aria-selected="false" role="tab">
           Para docentes
         </button>
       </div>
@@ -194,32 +194,27 @@ const faqs = [
       {
         bandasData.map((b) => (
           <div class="kodu-card banda-card flex flex-col p-6" data-band-key={b.key}>
-            <h3 class="font-display text-lg text-ink-900">{b.name}</h3>
-            <p class="text-xs text-ink-500">
+            <h3 class="text-lg leading-snug font-bold text-ink-900">{b.name}</h3>
+            <p class="mt-1 text-sm text-ink-500">
               {b.minStudents}
               {b.maxStudents ? `–${b.maxStudents}` : '+'} alumnos
             </p>
-            <p class="precio-mensual mt-4 font-display text-3xl text-ink-900">
+            <p class="precio-mensual mt-6 font-display text-[2rem] leading-tight tracking-[-0.03em] text-ink-900">
               {formateador.format(b.monthlyPriceArs)}
-              <span class="text-sm font-sans font-normal text-ink-500">/mes</span>
+              <span class="ml-1 font-sans text-sm font-normal tracking-normal text-ink-500">/mes</span>
             </p>
-            <p class="precio-ciclo mt-4 hidden font-display text-3xl text-ink-900">
+            <p class="precio-mensual mt-1.5 mb-6 text-sm text-ink-500">
+              o {formateador.format(b.cyclePriceArs)} el ciclo lectivo
+            </p>
+            <p class="precio-ciclo mt-6 hidden font-display text-[2rem] leading-tight tracking-[-0.03em] text-ink-900">
               {formateador.format(Math.round(b.cyclePriceArs / 12))}
-              <span class="text-sm font-sans font-normal text-ink-500">/mes equiv.</span>
+              <span class="ml-1 font-sans text-sm font-normal tracking-normal text-ink-500">/mes equiv.</span>
             </p>
-            <p class="precio-ciclo-total hidden text-xs text-ink-500">
+            <p class="precio-ciclo-total mt-1.5 mb-6 hidden text-sm text-ink-500">
               {formateador.format(b.cyclePriceArs)} el ciclo completo
             </p>
-            <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
-              {bulletsInstitucion.map((bullet) => (
-                <li class="flex gap-2">
-                  <span class="text-brand-600" aria-hidden="true">✓</span>
-                  {bullet}
-                </li>
-              ))}
-            </ul>
             <a
-              class="alta-link kodu-btn kodu-btn-primary mt-5 w-full"
+              class="alta-link kodu-btn-primary mt-auto w-full"
               data-band-key={b.key}
               href={`/instituciones/alta?alumnos=${b.minStudents}`}
             >
@@ -230,19 +225,26 @@ const faqs = [
       }
 
       <div class="kodu-card banda-card flex flex-col p-6" data-band-key="HABLEMOS">
-        <h3 class="font-display text-lg text-ink-900">Red o más de 1.500 alumnos</h3>
-        <p class="text-xs text-ink-500">Matrícula grande o varias sedes</p>
-        <p class="mt-4 font-display text-3xl text-ink-900">Hablemos</p>
-        <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
-          <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Precio a medida</li>
-          <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Varias sedes y dominios</li>
-          <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Factura C</li>
-        </ul>
-        <a href="/instituciones/alta" class="kodu-btn kodu-btn-ghost mt-5 w-full">Hablemos</a>
+        <h3 class="text-lg leading-snug font-bold text-ink-900">Red o más de 1.500 alumnos</h3>
+        <p class="mt-1 text-sm text-ink-500">Matrícula grande o varias sedes</p>
+        <p class="mt-6 font-display text-[2rem] leading-tight tracking-[-0.03em] text-ink-900">Hablemos</p>
+        <p class="mt-1.5 mb-6 text-sm text-ink-500">Precio a medida, con todas tus sedes y dominios.</p>
+        <a href="/instituciones/alta" class="kodu-btn-ghost mt-auto w-full">Hablemos</a>
       </div>
     </div>
 
-    <p class="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-500">
+    <ul class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2.5 text-[15px] font-medium text-ink-900" aria-label="Todas las licencias incluyen">
+      {
+        bulletsInstitucion.map((bullet) => (
+          <li class="flex gap-2">
+            <span class="text-brand-600" aria-hidden="true">✓</span>
+            {bullet}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mx-auto mt-6 max-w-2xl text-center text-sm text-ink-500">
       El ciclo lectivo va de marzo a febrero. Si arrancás de septiembre a diciembre, lo que queda del año va de
       regalo; en marzo-agosto pagás sólo la parte proporcional hasta fin de febrero.
     </p>
@@ -270,8 +272,8 @@ const faqs = [
     <div class="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
       {
         free && (
-          <div class="kodu-card flex flex-col p-5">
-            <h3 class="font-display text-lg text-ink-900">Gratis</h3>
+          <div class="kodu-card flex flex-col p-7">
+            <h3 class="text-lg leading-snug font-bold text-ink-900">Gratis</h3>
             <p class="mt-4 font-display text-3xl text-ink-900">$0</p>
             <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(free.welcomeCredits)} créditos de bienvenida</li>
@@ -283,16 +285,16 @@ const faqs = [
       }
       {
         individual && (
-          <div class="kodu-card flex flex-col p-5">
-            <h3 class="font-display text-lg text-ink-900">Individual</h3>
+          <div class="kodu-card plan-destacado flex flex-col p-7">
+            <h3 class="text-lg leading-snug font-bold text-ink-900">Individual</h3>
             <p class="precio-ind-mensual mt-4 font-display text-3xl text-ink-900">
               {formateador.format(individual.monthlyPriceArs.toNumber())}
-              <span class="text-sm font-sans font-normal text-ink-500">/mes</span>
+              <span class="ml-1 font-sans text-sm font-normal tracking-normal text-ink-500">/mes</span>
             </p>
             {individual.annualPriceArs && (
               <p class="precio-ind-anual mt-4 hidden font-display text-3xl text-ink-900">
                 {formateador.format(individual.annualPriceArs.toNumber())}
-                <span class="text-sm font-sans font-normal text-ink-500">/año</span>
+                <span class="ml-1 font-sans text-sm font-normal tracking-normal text-ink-500">/año</span>
               </p>
             )}
             <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
@@ -314,10 +316,10 @@ const faqs = [
 
   <!-- ───────────────────────── Comparación ───────────────────────── -->
   <section class="border-y border-linea bg-lienzo">
-    <div class="mx-auto max-w-5xl px-4 py-12">
+    <div class="mx-auto max-w-6xl px-4 py-16">
       <h2 class="font-display text-2xl text-ink-900 tracking-[-0.02em] sm:text-[2rem]">Comparar todo</h2>
       <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Comparación de planes">
-        <table class="w-full min-w-[640px] text-left text-sm">
+        <table class="w-full min-w-[640px] text-left text-[15px]">
           <thead class="border-b border-linea text-sm text-ink-500">
             <tr>
               <th class="py-2 pr-3 font-medium">Plan</th>
@@ -365,17 +367,17 @@ const faqs = [
   </section>
 
   <!-- ───────────────────────── FAQ ───────────────────────── -->
-  <section class="mx-auto max-w-3xl px-4 py-12">
+  <section class="mx-auto grid max-w-6xl gap-x-16 px-4 py-16 lg:grid-cols-[18rem_1fr]">
     <h2 class="font-display text-2xl text-ink-900 tracking-[-0.02em] sm:text-[2rem]">Preguntas frecuentes</h2>
-    <div class="mt-6 divide-y divide-linea">
+    <div class="mt-6 divide-y divide-linea lg:mt-0">
       {
         faqs.map((faq) => (
-          <details class="group py-3">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink-900">
+          <details class="group py-4 first:pt-1">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink-900">
               {faq.pregunta}
               <span class="shrink-0 text-ink-500 transition-transform group-open:rotate-45">+</span>
             </summary>
-            <p class="mt-2 text-sm leading-relaxed text-ink-600">{faq.respuesta}</p>
+            <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-700">{faq.respuesta}</p>
           </details>
         ))
       }
@@ -398,9 +400,33 @@ const faqs = [
   .intervalo-ind-tab[aria-pressed='false'] {
     color: var(--color-ink-500);
   }
-  .banda-card[data-match='true'] {
-    border-color: var(--color-brand-600);
-    box-shadow: 0 0 0 1px var(--color-brand-600);
+  /* La licencia que te toca (y el plan Individual) va llena, en azul noche.
+     Se redefinen los tokens adentro de la tarjeta: el texto, los tildes y el
+     precio se acomodan solos, también cuando el deslizador cambia de banda. */
+  .banda-card {
+    transition: background-color 150ms ease-out;
+  }
+  .banda-card[data-match='true'],
+  .plan-destacado {
+    --color-ink-900: #fff;
+    --color-ink-700: rgb(255 255 255 / 0.9);
+    --color-ink-500: rgb(255 255 255 / 0.78);
+    --color-brand-600: #fff;
+    background: var(--color-noche);
+    border-color: var(--color-noche);
+  }
+  .banda-card[data-match='true'] :global(.kodu-btn-primary),
+  .banda-card[data-match='true'] :global(.kodu-btn-ghost),
+  .plan-destacado :global(.kodu-btn-primary) {
+    background: #fff;
+    color: #1b1454;
+  }
+  .audiencia-tab[aria-selected='true'] {
+    background: #fff;
+    color: #1b1454;
+  }
+  .audiencia-tab[aria-selected='false'] {
+    color: #fff;
   }
 </style>
 

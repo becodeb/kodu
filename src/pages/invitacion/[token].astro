@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PantallaAviso from '../../components/PantallaAviso.astro';
 import AceptarInvitacion from '../../components/AceptarInvitacion.tsx';
 import { prisma } from '../../lib/db.ts';
 import { resolverInvitacionPublica } from '../../lib/orgs/invitaciones.ts';
@@ -50,72 +51,47 @@ const next = `/invitacion/${encodeURIComponent(token)}`;
 ---
 
 <BaseLayout title="Invitación" sinAccesoEnBarra>
-  <div class="kodu-card mx-auto mt-8 max-w-lg p-8 text-center sm:mt-16">
-    {
-      !resolucion.valida ? (
-        <>
-          <h1 class="font-display text-xl font-bold text-ink-900">Invitación no disponible</h1>
-          <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
-            Este enlace ya no sirve, pedile uno nuevo a tu colegio.
-          </p>
-          <p class="mx-auto mt-2 max-w-md text-xs text-ink-500">
-            Una invitación puede vencer, llegar a su límite de usos o ser dada de baja por el colegio.
-          </p>
-          <a
-            href={sessionUser ? '/app' : '/login'}
-            class="mt-6 inline-block rounded-lg border border-linea px-4 py-2 text-sm font-medium text-ink-700 transition-colors hover:border-ink-500"
-          >
-            {sessionUser ? 'Ir a Mis recursos' : 'Ir a iniciar sesión'}
-          </a>
-        </>
-      ) : (
-        <>
-          <h1 class="font-display text-xl font-bold text-ink-900">Te invitaron a {resolucion.organizacion.name}</h1>
-          {resolucion.red && <p class="mt-1 text-sm text-ink-500">Parte de la red {resolucion.red.name}</p>}
+  {
+    !resolucion.valida ? (
+      <PantallaAviso title="Invitación no disponible" dibujo="enlace">
+        <p>Este enlace ya no sirve, pedile uno nuevo a tu colegio.</p>
+        <p class="text-sm text-ink-500">
+          Una invitación puede vencer, llegar a su límite de usos o ser dada de baja por el colegio.
+        </p>
+        <a slot="acciones" href={sessionUser ? '/app' : '/login'} class="kodu-btn-ghost">
+          {sessionUser ? 'Ir a Mis recursos' : 'Ir a iniciar sesión'}
+        </a>
+      </PantallaAviso>
+    ) : (
+      <PantallaAviso title={`Te invitaron a ${resolucion.organizacion.name}`} dibujo="sobre">
+        {resolucion.red && <p class="text-ink-500">Parte de la red {resolucion.red.name}</p>}
 
+        {estadoUsuario.tipo === 'anonimo' && <p>Creá tu cuenta o ingresá con la tuya para sumarte.</p>}
+
+        {estadoUsuario.tipo === 'puede_unirse' && (
+          <AceptarInvitacion client:load token={token} sedeName={resolucion.organizacion.name} />
+        )}
+
+        {estadoUsuario.tipo === 'misma_sede' && <p>Ya sos parte de {resolucion.organizacion.name}.</p>}
+
+        {estadoUsuario.tipo === 'otra_organizacion' && (
+          <p>
+            Tu cuenta ya pertenece a {estadoUsuario.nombre}. Su administrador te tiene que sacar de
+            ahí antes de que puedas sumarte a otra.
+          </p>
+        )}
+
+        {estadoUsuario.tipo === 'demo' && <p>La cuenta de demo no puede aceptar invitaciones.</p>}
+
+        <Fragment slot="acciones">
           {estadoUsuario.tipo === 'anonimo' && (
             <>
-              <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
-                Creá tu cuenta o ingresá con la tuya para sumarte.
-              </p>
-              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <a href={`/register?next=${encodeURIComponent(next)}`} class="kodu-btn-primary">
-                  Crear cuenta
-                </a>
-                <a
-                  href={`/login?next=${encodeURIComponent(next)}`}
-                  class="rounded-lg border border-linea px-4 py-2 text-sm font-medium text-ink-700 transition-colors hover:border-ink-500"
-                >
-                  Ya tengo cuenta
-                </a>
-              </div>
+              <a href={`/register?next=${encodeURIComponent(next)}`} class="kodu-btn-primary">Crear cuenta</a>
+              <a href={`/login?next=${encodeURIComponent(next)}`} class="kodu-btn-ghost">Ya tengo cuenta</a>
             </>
           )}
-
-          {estadoUsuario.tipo === 'puede_unirse' && (
-            <AceptarInvitacion client:load token={token} sedeName={resolucion.organizacion.name} />
-          )}
-
-          {estadoUsuario.tipo === 'misma_sede' && (
-            <p class="mx-auto mt-6 max-w-md text-sm text-ink-600">
-              Ya sos parte de {resolucion.organizacion.name}.
-            </p>
-          )}
-
-          {estadoUsuario.tipo === 'otra_organizacion' && (
-            <p class="mx-auto mt-6 max-w-md text-sm text-ink-600">
-              Tu cuenta ya pertenece a {estadoUsuario.nombre}. Su administrador te tiene que sacar de
-              ahí antes de que puedas sumarte a otra.
-            </p>
-          )}
-
-          {estadoUsuario.tipo === 'demo' && (
-            <p class="mx-auto mt-6 max-w-md text-sm text-ink-600">
-              La cuenta de demo no puede aceptar invitaciones.
-            </p>
-          )}
-        </>
-      )
-    }
-  </div>
+        </Fragment>
+      </PantallaAviso>
+    )
+  }
 </BaseLayout>

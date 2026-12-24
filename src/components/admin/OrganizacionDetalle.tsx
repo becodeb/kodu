@@ -349,7 +349,7 @@ export default function OrganizacionDetalle(props: Props) {
             </div>
           ) : (
             <>
-              <h1 className="font-display text-2xl font-bold text-ink-900">{org.name}</h1>
+              <h1 className="font-display text-[2rem] leading-[1.05] tracking-[-0.03em] text-ink-900">{org.name}</h1>
               <button type="button" onClick={() => setEditandoNombre(true)} className="kodu-btn-ghost px-2 py-1 text-xs">
                 Renombrar
               </button>
@@ -390,7 +390,7 @@ export default function OrganizacionDetalle(props: Props) {
           className={
             org.archivada
               ? 'kodu-btn-primary text-sm'
-              : 'rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-100'
+              : 'kodu-btn-peligro'
           }
         >
           {org.archivada ? 'Reactivar' : 'Archivar'}
@@ -399,7 +399,7 @@ export default function OrganizacionDetalle(props: Props) {
 
       {org.kind === 'NETWORK' && (
         <section className="kodu-card p-4">
-          <h2 className="text-sm font-semibold text-ink-900">Sedes</h2>
+          <h2 className="text-lg font-bold text-ink-900">Sedes</h2>
           {org.sedes.length === 0 ? (
             <p className="mt-3 text-sm text-ink-500">Todavía no tiene ninguna sede.</p>
           ) : (
@@ -420,7 +420,7 @@ export default function OrganizacionDetalle(props: Props) {
       )}
 
       <section className="kodu-card p-4">
-        <h2 className="text-sm font-semibold text-ink-900">Dominios</h2>
+        <h2 className="text-lg font-bold text-ink-900">Dominios</h2>
         <p className="mt-1 text-xs text-ink-500">
           {org.kind === 'NETWORK'
             ? 'Un dominio de red no une a nadie solo: quien entra por él elige su sede.'
@@ -464,7 +464,7 @@ export default function OrganizacionDetalle(props: Props) {
 
       {org.kind === 'CAMPUS' && (
         <section className="kodu-card p-4">
-          <h2 className="text-sm font-semibold text-ink-900">Emails autorizados</h2>
+          <h2 className="text-lg font-bold text-ink-900">Emails autorizados</h2>
           <p className="mt-1 text-xs text-ink-500">Sumá a un docente por su email, aunque su dominio no esté autorizado.</p>
 
           {org.listaBlanca.length > 0 && (
@@ -502,7 +502,7 @@ export default function OrganizacionDetalle(props: Props) {
 
       <section className="kodu-card p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-ink-900">Admins</h2>
+          <h2 className="text-lg font-bold text-ink-900">Admins</h2>
           <button type="button" onClick={() => setPromoviendo(true)} className="kodu-btn-ghost px-2 py-1 text-xs">
             + Promover
           </button>
@@ -540,7 +540,7 @@ export default function OrganizacionDetalle(props: Props) {
 
       {org.kind === 'CAMPUS' && (
         <section className="kodu-card p-4">
-          <h2 className="text-sm font-semibold text-ink-900">Docentes</h2>
+          <h2 className="text-lg font-bold text-ink-900">Docentes</h2>
           <div className="mt-3">
             <MiembrosLista
               miembros={miembros}

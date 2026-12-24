@@ -37,23 +37,21 @@ function hrefConRango(valor: number): string {
 ---
 
 <AdminLayout title="Resumen" description="El estado general de la plataforma, de un vistazo.">
-  {
-    !sinActividadNunca && (
-      <div class="admin-entra mb-4 flex items-center justify-end gap-0.5 rounded-lg bg-sutil p-0.5 text-sm" role="group" aria-label="Elegir ventana de tiempo">
+  <Fragment slot="acciones">
+    {!sinActividadNunca && (
+      <div class="flex items-center gap-0.5 rounded-[10px] bg-sutil p-1" role="group" aria-label="Elegir ventana de tiempo">
         {RANGOS_RESUMEN.map((valor) => (
           <a
             href={hrefConRango(valor)}
             aria-current={rango === valor ? 'true' : undefined}
-            class={`rounded-md px-3 py-1.5 transition-colors ${
-              rango === valor ? 'bg-superficie text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'
-            }`}
+            class:list={['kodu-filtro', rango === valor && 'bg-superficie text-ink-900 shadow-sm']}
           >
             {valor} días
           </a>
         ))}
       </div>
-    )
-  }
+    )}
+  </Fragment>
 
   {
     sinActividadNunca ? (
@@ -67,10 +65,10 @@ function hrefConRango(valor: number): string {
 
   {
     !sinActividadNunca && (
-      <div class="mt-8 grid gap-6 lg:grid-cols-3">
-        <div class="kodu-card min-w-0 p-5 lg:col-span-1">
-          <h2 class="font-display text-base font-bold text-ink-900">Quién más consume</h2>
-          <p class="mt-0.5 text-xs text-ink-500">Últimos {resumen.kpis.rango} días.</p>
+      <div class="mt-10 grid gap-x-10 gap-y-10 lg:grid-cols-3">
+        <div class="min-w-0">
+          <h2 class="text-lg font-bold text-ink-900">Quién más consume</h2>
+          <p class="mt-0.5 text-sm text-ink-500">Últimos {resumen.kpis.rango} días.</p>
           {resumen.topDocentes.length === 0 ? (
             <p class="mt-4 text-sm text-ink-500">Nadie usó la IA en los últimos {resumen.kpis.rango} días.</p>
           ) : (
@@ -89,9 +87,9 @@ function hrefConRango(valor: number): string {
           )}
         </div>
 
-        <div class="kodu-card min-w-0 p-5 lg:col-span-1">
-          <h2 class="font-display text-base font-bold text-ink-900">En qué motor se fue</h2>
-          <p class="mt-0.5 text-xs text-ink-500">Últimos {resumen.kpis.rango} días{resumen.porMotor.hayMas ? ' · los 6 con más tokens' : ''}.</p>
+        <div class="min-w-0">
+          <h2 class="text-lg font-bold text-ink-900">En qué motor se fue</h2>
+          <p class="mt-0.5 text-sm text-ink-500">Últimos {resumen.kpis.rango} días{resumen.porMotor.hayMas ? ' · los 6 con más tokens' : ''}.</p>
           {resumen.porMotor.top.length === 0 ? (
             <p class="mt-4 text-sm text-ink-500">Sin consumo en los últimos {resumen.kpis.rango} días.</p>
           ) : (
@@ -124,9 +122,9 @@ function hrefConRango(valor: number): string {
           )}
         </div>
 
-        <div class="kodu-card min-w-0 p-5 lg:col-span-1">
-          <h2 class="font-display text-base font-bold text-ink-900">Últimos recursos</h2>
-          <p class="mt-0.5 text-xs text-ink-500">Los 6 más nuevos.</p>
+        <div class="min-w-0">
+          <h2 class="text-lg font-bold text-ink-900">Últimos recursos</h2>
+          <p class="mt-0.5 text-sm text-ink-500">Los 6 más nuevos.</p>
           {resumen.recursosRecientes.length === 0 ? (
             <p class="mt-4 text-sm text-ink-500">Todavía no se generó ningún recurso.</p>
           ) : (
@@ -149,9 +147,9 @@ function hrefConRango(valor: number): string {
           )}
         </div>
 
-        <div class="kodu-card min-w-0 p-5 lg:col-span-3" data-mas-circulan>
-          <h2 class="font-display text-base font-bold text-ink-900">Lo que más circula</h2>
-          <p class="mt-0.5 text-xs text-ink-500">
+        <div class="min-w-0 border-t border-linea pt-8 lg:col-span-3" data-mas-circulan>
+          <h2 class="text-lg font-bold text-ink-900">Lo que más circula</h2>
+          <p class="mt-0.5 text-sm text-ink-500">
             Recursos con más visitas al link público y copias de otros docentes, desde que se empezó a contar.
           </p>
           {masCirculan.length === 0 ? (

@@ -30,6 +30,17 @@ interface Props {
 }
 
 const { ruta, resumen, grupos, variante } = Astro.props;
+// En escritorio va sobre el azul noche de la barra lateral; el cajón del
+// celular es una hoja clara.
+const deNoche = variante === 'escritorio';
+
+function claseItem(href: string): string {
+  const base = 'flex items-center gap-2.5 rounded-lg px-3 transition-colors';
+  if (deNoche) {
+    return `${base} py-1.5 font-semibold ${activo(href) ? 'bg-[#3b2ce7] text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'}`;
+  }
+  return `${base} py-2 ${activo(href) ? 'bg-brand-50 font-semibold text-brand-700' : 'text-ink-700 hover:bg-sutil'}`;
+}
 
 function activo(href: string): boolean {
   if (href === '/admin') return ruta === '/admin';
@@ -59,14 +70,12 @@ function svgDe(icono: string): string {
 }
 ---
 
-<nav aria-label={`Secciones del panel${variante === 'movil' ? ', menú de celular' : ''}`} class="space-y-6 text-sm">
+<nav aria-label={`Secciones del panel${variante === 'movil' ? ', menú de celular' : ''}`} class:list={['text-sm', deNoche ? 'space-y-3' : 'space-y-6']}>
   <a
     href={resumen.href}
     title={resumen.titulo}
     aria-current={activo(resumen.href) ? 'page' : undefined}
-    class={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-medium transition-colors ${
-      activo(resumen.href) ? 'bg-brand-50 text-brand-700' : 'text-ink-700 hover:bg-sutil'
-    }`}
+    class={claseItem(resumen.href)}
   >
     <svg
       viewBox="0 0 24 24"
@@ -87,7 +96,7 @@ function svgDe(icono: string): string {
   {
     grupos.map((grupo) => (
       <div>
-        <p class="mb-1.5 px-3 text-xs text-ink-500">{grupo.nombre}</p>
+        <p class:list={['px-3 text-xs', deNoche ? 'mb-0.5 text-white/65' : 'mb-1.5 text-ink-500']}>{grupo.nombre}</p>
         <ul class="space-y-0.5">
           {grupo.items.map((item) => (
             <li>
@@ -95,9 +104,7 @@ function svgDe(icono: string): string {
                 href={item.href}
                 title={item.titulo}
                 aria-current={activo(item.href) ? 'page' : undefined}
-                class={`flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors ${
-                  activo(item.href) ? 'bg-brand-50 font-medium text-brand-700' : 'text-ink-700 hover:bg-sutil'
-                }`}
+                class={claseItem(item.href)}
               >
                 <svg
                   viewBox="0 0 24 24"

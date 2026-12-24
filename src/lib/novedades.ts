@@ -54,6 +54,91 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'rediseno-segunda-parte',
+    fecha: '2026-12-24',
+    titulo: 'La interfaz nueva llega al resto de Kodu',
+    resumen: 'Mi plan, Mi cuenta, Precios, Mi organización y el panel de administración se suman al rediseño.',
+    pr: 75,
+    novedades: [
+      {
+        id: 'plan-nuevo',
+        titulo: 'Mi plan muestra tu saldo en grande',
+        descripcion:
+          'Los créditos que te quedan son lo primero que se ve. Al lado está el plan Individual, con cuántos recursos nuevos alcanza por mes.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-24/plan',
+          ...CAPTURA,
+          alt: 'Mi plan: antes tres tarjetas angostas; ahora el saldo en grande sobre azul, la oferta del plan Individual al lado y los movimientos y pagos debajo.',
+        },
+      },
+      {
+        id: 'cuenta-nueva',
+        titulo: 'Mi cuenta, un ajuste por renglón',
+        descripcion:
+          'A la izquierda dice qué es cada ajuste y a la derecha están los campos.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-24/cuenta',
+          ...CAPTURA,
+          alt: 'Mi cuenta: antes cuatro tarjetas; ahora renglones con el nombre del ajuste a la izquierda y los campos a la derecha.',
+        },
+      },
+      {
+        id: 'precios-nuevos',
+        titulo: 'Precios más fáciles de comparar',
+        descripcion:
+          'La licencia que le corresponde a tu matrícula se pinta de azul mientras movés el deslizador, y lo que incluyen todas está una sola vez.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-24/precios',
+          ...CAPTURA,
+          alt: 'Precios: antes cada licencia repetía la misma lista; ahora las tarjetas muestran el precio mensual y el del ciclo, y la que corresponde está en azul.',
+        },
+      },
+      {
+        id: 'organizacion-nueva',
+        titulo: 'Mi organización, por secciones',
+        descripcion:
+          'El nombre de la institución y el acceso a Plan y facturación están arriba. Después vienen las invitaciones, el consumo y los docentes.',
+        categoria: 'instituciones',
+        comparacion: {
+          base: '/novedades/2026-12-24/organizacion',
+          ...CAPTURA,
+          alt: 'Mi organización: ahora el nombre del colegio está en grande sobre azul, con el botón Plan y facturación al lado.',
+        },
+      },
+      {
+        id: 'panel-nuevo',
+        titulo: 'El panel de administración tiene un solo menú',
+        descripcion:
+          'Las secciones del panel ocupan el menú del costado, en vez de sumarse como un segundo menú.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-24/panel',
+          ...CAPTURA,
+          alt: 'Resumen del panel: antes había dos menús uno al lado del otro; ahora hay uno solo, azul oscuro.',
+        },
+        detalles: [
+          'En Docentes, cada persona ocupa un renglón parejo aunque el nombre o el email sean largos.',
+          'El gráfico del resumen ya no sale vacío en los equipos que tienen activado "reducir movimiento".',
+        ],
+      },
+      {
+        id: 'avisos-nuevos',
+        titulo: 'Invitaciones y avisos con dibujo',
+        descripcion:
+          'Las invitaciones, la confirmación del email y el alta de instituciones explican qué pasó y qué hacer, con un dibujo al lado.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-24/avisos',
+          ...CAPTURA,
+          alt: 'Contratar Kodu para una institución sin haber ingresado: antes una tarjeta chica; ahora un dibujo de una escuela sobre azul y los botones al lado.',
+        },
+      },
+    ],
+  },
+  {
     id: 'rediseno',
     fecha: '2026-12-23',
     titulo: 'Kodu tiene una interfaz nueva',

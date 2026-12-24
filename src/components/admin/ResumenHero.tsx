@@ -115,10 +115,10 @@ function KpiTile({ href, etiqueta, valor, sufijo, secundario, activar }: KpiTile
   return (
     <a
       href={href}
-      className="admin-entra kodu-card flex flex-col gap-0.5 px-4 py-3 transition-colors hover:border-ink-500"
+      className="admin-entra flex flex-col gap-1 bg-superficie px-5 py-4 transition-colors hover:bg-sutil"
     >
-      <span className="text-xs text-ink-500">{etiqueta}</span>
-      <span className="font-display text-2xl text-ink-900 tabular-nums">
+      <span className="text-sm text-ink-500">{etiqueta}</span>
+      <span className="font-display text-[1.75rem] leading-tight tracking-[-0.03em] text-ink-900 tabular-nums">
         {contado.toLocaleString('es-AR')}
         {sufijo && <span className="ml-1 text-sm font-normal text-ink-500">{sufijo}</span>}
       </span>
@@ -172,7 +172,7 @@ export default function ResumenHero({ kpis, porDia }: Props) {
 
   return (
     <section>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="kodu-card grid grid-cols-2 gap-px overflow-hidden bg-linea sm:grid-cols-3 xl:grid-cols-6">
         <KpiTile href="/admin/usuarios" etiqueta="Docentes" valor={kpis.docentesTotal} activar={entrado} />
         <KpiTile
           href="/admin/usuarios"
@@ -191,10 +191,10 @@ export default function ResumenHero({ kpis, porDia }: Props) {
         <KpiTile href="/gallery" etiqueta="En la galería" valor={kpis.publicadosEnGaleria} activar={entrado} />
         <a
           href="/admin/uso"
-          className="admin-entra kodu-card flex flex-col gap-0.5 px-4 py-3 transition-colors hover:border-ink-500"
+          className="admin-entra flex flex-col gap-1 bg-superficie px-5 py-4 transition-colors hover:bg-sutil"
         >
-          <span className="text-xs text-ink-500">Costo ({kpis.rango} días)</span>
-          <span className="font-display text-2xl text-ink-900 tabular-nums">{kpis.costoRangoDisplay}</span>
+          <span className="text-sm text-ink-500">Costo ({kpis.rango} días)</span>
+          <span className="font-display text-[1.75rem] leading-tight tracking-[-0.03em] text-ink-900 tabular-nums">{kpis.costoRangoDisplay}</span>
           <span className="text-xs text-ink-500">
             {kpis.deltaCostoRango.porcentaje === null
               ? `${formatearTokensCompacto(kpis.tokensRango)} tokens`
@@ -206,7 +206,7 @@ export default function ResumenHero({ kpis, porDia }: Props) {
       <div className="admin-entra-demorado kodu-card mt-6 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-ink-900">Últimos {kpis.rango} días</h2>
+            <h2 className="text-lg font-bold text-ink-900">Últimos {kpis.rango} días</h2>
             <p className="text-sm text-ink-500">Tocá o enfocá una columna para ver el día exacto.</p>
           </div>
           <div className="flex gap-0.5 rounded-lg bg-sutil p-0.5 text-sm" role="group" aria-label="Elegir serie del gráfico">
@@ -239,7 +239,7 @@ export default function ResumenHero({ kpis, porDia }: Props) {
               {porDia.map((dia, indice) => {
                 const valor = valores[indice]!;
                 const alturaFinal = max > 0 ? (valor / max) * AREA_ALTO : 0;
-                const altura = entrado || prefiereMenosMovimiento() ? alturaFinal : 0;
+                const altura = entrado ? alturaFinal : 0;
                 const x = indice * paso + (paso - anchoBarra) / 2;
                 const y = AREA_BOTTOM - altura;
                 const esActivo = activo === indice;
@@ -251,7 +251,7 @@ export default function ResumenHero({ kpis, porDia }: Props) {
                       width={anchoBarra}
                       height={altura}
                       rx={3}
-                      className="fill-brand-600 transition-[height,y]"
+                      className="fill-brand-600 transition-[height,y] motion-reduce:transition-none"
                       style={{ transitionDuration: '620ms', transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)', transitionDelay: `${Math.min(indice * 10, 260)}ms` }}
                       fillOpacity={esActivo ? 1 : 0.85}
                     />

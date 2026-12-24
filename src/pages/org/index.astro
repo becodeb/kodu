@@ -159,7 +159,7 @@ function urlConSede(sede: string | null, mesParam?: string): string {
 ---
 
 <BaseLayout title="Mi organización">
-  <div class="space-y-6">
+  <div>
     <EncabezadoPagina title="Mi organización" tamano="normal">
       {alcance.esSuperadmin && detalle !== null && (
         <a href="/org" class="mt-2 inline-block text-sm text-ink-500 hover:text-brand-600">
@@ -229,30 +229,32 @@ function urlConSede(sede: string | null, mesParam?: string): string {
         </div>
       ) : (
         <>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="flex flex-wrap items-center gap-2 text-sm text-ink-500">
-              <span class="text-lg font-semibold text-ink-900">{detalle.name}</span>
-              <span>· {esRed ? 'Red de colegios' : 'Colegio'}</span>
-              {detalle.archivada && <span class="text-red-600">· Archivada</span>}
+          {/* La institución, en grande y sobre el azul: con red y sedes, saber
+              en cuál estás parado es lo primero. */}
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-[#3b2ce7] p-6 text-white sm:px-8 sm:py-7">
+            <p class="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] text-white/90">
+              <span class="font-display text-2xl leading-tight tracking-[-0.02em] text-white sm:text-[1.75rem]">{detalle.name}</span>
+              <span>{esRed ? 'Red de colegios' : 'Colegio'}</span>
+              {detalle.archivada && <span class="font-semibold text-white">· Archivada</span>}
             </p>
             {/* odd/tasks/planes-y-cobros.md (T6): licencia y pagos — vive en
                 la RAÍZ. Sólo el link para quien la gestiona. */}
             {puedeFacturacion && (
               <a
                 href={organizationId ? `/org/plan?sede=${organizationId}` : '/org/plan'}
-                class="text-sm text-brand-600 hover:underline"
+                class="kodu-btn bg-white text-[#1b1454] hover:bg-white/90"
               >
-                Plan y facturación →
+                Plan y facturación
               </a>
             )}
           </div>
 
           {redDetalle && (
-            <nav class="flex flex-wrap gap-2 border-b border-linea pb-3 text-sm">
+            <nav class="mt-5 flex flex-wrap gap-2" aria-label="Sedes">
               <a
                 href={urlConSede(redDetalle.id)}
                 aria-current={esRed ? 'page' : undefined}
-                class={`rounded-lg border px-3 py-1.5 ${esRed ? 'border-brand-300 bg-sutil text-brand-700' : 'border-linea text-ink-700 hover:border-ink-500'}`}
+                class:list={['kodu-chip', esRed && 'border-brand-600 bg-brand-600 text-white']}
               >
                 Toda la red
               </a>
@@ -260,7 +262,7 @@ function urlConSede(sede: string | null, mesParam?: string): string {
                 <a
                   href={urlConSede(sede.id)}
                   aria-current={!esRed && detalle!.id === sede.id ? 'page' : undefined}
-                  class={`rounded-lg border px-3 py-1.5 ${!esRed && detalle!.id === sede.id ? 'border-brand-300 bg-sutil text-brand-700' : 'border-linea text-ink-700 hover:border-ink-500'}`}
+                  class:list={['kodu-chip', !esRed && detalle!.id === sede.id && 'border-brand-600 bg-brand-600 text-white']}
                 >
                   {sede.name}
                 </a>
@@ -268,8 +270,8 @@ function urlConSede(sede: string | null, mesParam?: string): string {
             </nav>
           )}
 
-          <section>
-            <h2 class="mb-3 text-sm font-semibold text-ink-900">Cómo se suman los docentes</h2>
+          <section class="mt-10">
+            <h2 class="mb-4 text-xl font-bold text-ink-900">Cómo se suman los docentes</h2>
             {esRed ? (
               <div class="kodu-card p-4">
                 <h3 class="text-sm font-semibold text-ink-900">Dominios de la red</h3>
@@ -300,10 +302,10 @@ function urlConSede(sede: string | null, mesParam?: string): string {
             )}
           </section>
 
-          <section class="kodu-card p-4">
+          <section class="mt-12 border-t border-linea pt-8">
             <div class="mb-3 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 class="text-sm font-semibold text-ink-900">Consumo</h2>
+                <h2 class="text-xl font-bold text-ink-900">Consumo</h2>
                 <p class="mt-1 text-sm text-ink-700">
                   {consumo!.total.docentesActivos <= docentesTotales ? (
                     <>
@@ -339,17 +341,17 @@ function urlConSede(sede: string | null, mesParam?: string): string {
             </div>
 
             <div class="mb-6">
-              <h3 class="mb-2 text-xs font-semibold tracking-wide text-ink-500 uppercase">Últimos 6 meses</h3>
+              <h3 class="mb-2 text-sm font-semibold text-ink-700">Últimos 6 meses</h3>
               <GraficoUsoOrg puntos={serie} />
             </div>
 
             {consumo!.porCampus && (
               <div class="mb-6">
-                <h3 class="mb-2 text-xs font-semibold tracking-wide text-ink-500 uppercase">Por sede</h3>
+                <h3 class="mb-2 text-sm font-semibold text-ink-700">Por sede</h3>
 
                 <div class="hidden overflow-x-auto sm:block">
                   <table class="w-full min-w-[480px] text-left text-sm">
-                    <thead class="border-b border-linea text-xs text-ink-500 uppercase">
+                    <thead class="border-b border-linea text-sm text-ink-500">
                       <tr>
                         <th class="py-2 pr-3 font-medium">Sede</th>
                         <th class="py-2 px-3 text-right font-medium">Recursos nuevos</th>
@@ -394,14 +396,14 @@ function urlConSede(sede: string | null, mesParam?: string): string {
               </div>
             )}
 
-            <h3 class="mb-2 text-xs font-semibold tracking-wide text-ink-500 uppercase">Por docente</h3>
+            <h3 class="mb-2 text-sm font-semibold text-ink-700">Por docente</h3>
             {consumo!.porDocente.length === 0 ? (
               <p class="text-sm text-ink-500">Sin consumo registrado este mes.</p>
             ) : (
               <>
                 <div class="hidden overflow-x-auto sm:block">
                   <table class="w-full min-w-[560px] text-left text-sm">
-                    <thead class="border-b border-linea text-xs text-ink-500 uppercase">
+                    <thead class="border-b border-linea text-sm text-ink-500">
                       <tr>
                         <th class="py-2 pr-3 font-medium">Docente</th>
                         {consumo!.porCampus && <th class="py-2 px-3 font-medium">Sede</th>}
@@ -487,8 +489,8 @@ function urlConSede(sede: string | null, mesParam?: string): string {
 
           {/* La lista de docentes es la parte más larga de la página: va al final. */}
           {esRed && (
-            <section class="kodu-card p-4">
-              <h2 class="text-sm font-semibold text-ink-900">Admins de la red</h2>
+            <section class="mt-12 border-t border-linea pt-8">
+              <h2 class="text-xl font-bold text-ink-900">Admins de la red</h2>
               <p class="mt-1 text-xs text-ink-500">
                 {puedeFacturacion
                   ? 'Quien tiene facturación ve el plan y los pagos de la institución y puede repartir ese permiso.'
@@ -506,8 +508,8 @@ function urlConSede(sede: string | null, mesParam?: string): string {
           )}
 
           {masCirculan.length > 0 && (
-            <section class="kodu-card p-4" data-mas-circulan>
-              <h2 class="text-sm font-semibold text-ink-900">Lo que más circula</h2>
+            <section class="mt-12 border-t border-linea pt-8" data-mas-circulan>
+              <h2 class="text-xl font-bold text-ink-900">Lo que más circula</h2>
               <p class="mt-0.5 text-xs text-ink-500">
                 Lo que tus docentes publicaron en la galería y más se abre y se copia.
               </p>
@@ -530,8 +532,8 @@ function urlConSede(sede: string | null, mesParam?: string): string {
             </section>
           )}
 
-          <section class="kodu-card p-4">
-            <h2 class="text-sm font-semibold text-ink-900">Docentes</h2>
+          <section class="mt-12 border-t border-linea pt-8">
+            <h2 class="text-xl font-bold text-ink-900">Docentes</h2>
             {esRed ? (
               <p class="mt-3 text-sm text-ink-500">Elegí una sede (arriba) para administrar sus docentes.</p>
             ) : (

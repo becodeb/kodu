@@ -1,21 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PantallaAviso from '../components/PantallaAviso.astro';
 
 // Pública: a esta altura la sesión ya se cerró.
 ---
 
 <BaseLayout title="Cuenta borrada">
-  <div class="kodu-card mx-auto mt-8 max-w-lg p-8 text-center sm:mt-16" data-cuenta-borrada>
-    <h1 class="font-display text-xl font-bold text-ink-900">Borramos tu cuenta</h1>
-    <p class="mx-auto mt-3 max-w-md text-sm text-ink-600">
-      Tus recursos, tus reglas y tus ideas ya no están en Kodu, y cerramos tu sesión en todos los dispositivos. Si
-      algún día querés volver, podés crear una cuenta nueva con el mismo email.
-    </p>
-    <a
-      href="/"
-      class="mt-6 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-    >
-      Ir al inicio
-    </a>
+  <div data-cuenta-borrada>
+    <PantallaAviso title="Borramos tu cuenta" dibujo="listo">
+      <p>
+        Tus recursos, tus reglas y tus ideas ya no están en Kodu, y cerramos tu sesión en todos los dispositivos. Si
+        algún día querés volver, podés crear una cuenta nueva con el mismo email.
+      </p>
+      <a slot="acciones" href="/" class="kodu-btn-primary">Ir al inicio</a>
+    </PantallaAviso>
   </div>
 </BaseLayout>
