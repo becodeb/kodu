@@ -90,7 +90,8 @@ async function main(): Promise<void> {
       // Las tarjetas de abajo hidratan al verse (client:visible): sólo
       // esperamos la isla del destacado.
       await page.locator('[data-destacado] astro-island:not([ssr])').waitFor({ state: 'attached' });
-      await page.locator('[data-destacado] [data-copiar-recurso]').click();
+      await page.locator('[data-destacado]').getByRole('button', { name: /^Opciones de/ }).click();
+      await page.getByRole('menuitem', { name: 'Hacer una copia' }).click();
       await page.waitForURL(/\/app\/project\/[0-9a-f-]+$/);
       const idNuevo = page.url().split('/').pop()!;
       assert.ok(![original.id, copia.id, p2.id].includes(idNuevo));

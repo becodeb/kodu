@@ -244,16 +244,6 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
                 <h3 id={idTitulo} className="text-base leading-snug font-bold text-ink-900">
                   {rule.title}
                 </h3>
-                <p className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                  <span
-                    className={`rounded-full px-2 py-0.5 font-semibold ${
-                      rule.isGlobal ? 'bg-brand-50 text-brand-700' : 'bg-sutil text-ink-700'
-                    }`}
-                  >
-                    {rule.isGlobal ? 'Institucional' : 'Personal'}
-                  </span>
-                  <span className="text-ink-500">{rule.isActive ? 'Activa' : 'Apagada'}</span>
-                </p>
               </div>
               <button
                 type="button"
@@ -318,7 +308,7 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
       <section aria-labelledby="mis-reglas">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <h2 id="mis-reglas" className="text-xl font-bold text-ink-900">
-            Mis reglas <span className="font-medium text-ink-500">· {mine.length}</span>
+            Mis reglas
           </h2>
           {!formAbierto && mine.length > 0 && (
             <button type="button" onClick={() => abrirForm()} className="kodu-btn-primary ml-auto">
@@ -435,47 +425,17 @@ export default function RulesManager({ initialRules, isAdmin }: RulesManagerProp
         )}
       </section>
 
-      <section aria-labelledby="reglas-institucionales">
+      {/* El docente no las ve: son instrucciones técnicas para la IA que no
+          puede cambiar. Se siguen aplicando siempre. */}
+      {isAdmin && <section aria-labelledby="reglas-institucionales">
         <h2 id="reglas-institucionales" className="text-xl font-bold text-ink-900">
           Reglas institucionales <span className="font-medium text-ink-500">· {global.length}</span>
         </h2>
         <p className="mt-1 mb-4 max-w-2xl text-sm text-ink-500">
-          {isAdmin
-            ? 'Las editás vos como administrador; se inyectan en todas las conversaciones de la red.'
-            : 'Las define el equipo administrador y se aplican siempre. Las ves para saber con qué criterios trabaja la IA.'}
+          Las editás vos como administrador; se inyectan en todas las conversaciones de la red.
         </p>
-        {isAdmin ? (
-          <ul className="grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, isAdmin))}</ul>
-        ) : (
-          /* Para el docente quedan plegadas: son instrucciones técnicas para
-             la IA ("autoportante", CDN, iframe) que no puede cambiar, y
-             abiertas ocupaban más que sus propias reglas. Siguen a un clic,
-             para quien quiera saber con qué criterios trabaja Kodu. */
-          global.length > 0 && (
-            <details className="group" data-reglas-institucionales>
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-700 hover:underline [&::-webkit-details-marker]:hidden">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="transition-transform group-open:rotate-90"
-                >
-                  <path d="m9 6 6 6-6 6" />
-                </svg>
-                <span className="group-open:hidden">Ver las {global.length} reglas</span>
-                <span className="hidden group-open:inline">Ocultar las reglas</span>
-              </summary>
-              <ul className="mt-4 grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, isAdmin))}</ul>
-            </details>
-          )
-        )}
-      </section>
+        <ul className="grid gap-4 md:grid-cols-2">{global.map((rule) => renderRule(rule, true))}</ul>
+      </section>}
     </div>
   );
 }

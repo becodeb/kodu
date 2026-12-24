@@ -11,6 +11,7 @@
 
 /** Los que manda el navegador: cosas del editor que no pasan por el servidor. */
 export const EVENTOS_DEL_NAVEGADOR = [
+  'compartir_abierto',
   'enlace_copiado',
   'enlace_compartido',
   'qr_abierto',

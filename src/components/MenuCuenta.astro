@@ -1,6 +1,4 @@
 ---
-import { formatearCreditos } from '../lib/format/creditos.ts';
-
 /**
  * El menú de la cuenta: todo lo que es ajuste (organización, cuenta, reglas,
  * tema, salir) y no un lugar al que uno va todos los días. Se dibuja dos veces
@@ -12,15 +10,12 @@ interface Props {
   nombre: string;
   email: string;
   variante: 'lateral' | 'riel' | 'movil';
-  saldoCreditos: number | null;
-  plan: { nombre: string; href: string } | null;
-  hrefPrecios: string;
   conOrganizacion: boolean;
   conPanel: boolean;
   soloClaro?: boolean;
 }
 
-const { nombre, email, variante, saldoCreditos, plan, hrefPrecios, conOrganizacion, conPanel, soloClaro = false } = Astro.props;
+const { nombre, email, variante, conOrganizacion, conPanel, soloClaro = false } = Astro.props;
 const movil = variante === 'movil';
 const item = 'block rounded-lg px-3 py-2 text-ink-700 hover:bg-sutil hover:text-ink-900';
 ---
@@ -60,17 +55,10 @@ const item = 'block rounded-lg px-3 py-2 text-ink-700 hover:bg-sutil hover:text-
     </div>
     <div class="my-1 h-px bg-linea"></div>
 
-    {movil && saldoCreditos !== null && (
-      <a href="/app/plan" class={item}>Te quedan {formatearCreditos(saldoCreditos)} créditos</a>
-    )}
-    {movil && plan && (
-      <a href={plan.href} class={item}>Plan {plan.nombre} · sin límite de créditos</a>
-    )}
     {conOrganizacion && <a href="/org" class={item}>Mi organización</a>}
     {movil && conPanel && <a href="/admin" class={item}>Administración</a>}
     <a href="/app/cuenta" class={item}>Mi cuenta</a>
-    {movil && <a href="/app/rules" class={item}>Reglas de la IA</a>}
-    <a href={hrefPrecios} class={item}>Precios</a>
+    <a href="/app/rules" class={item}>Reglas de la IA</a>
     <a href="/changelog" class={item}>Novedades</a>
 
     <button

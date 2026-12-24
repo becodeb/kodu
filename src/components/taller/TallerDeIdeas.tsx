@@ -501,10 +501,6 @@ export default function TallerDeIdeas(props: { sesion: SesionTaller; enCurso: bo
           </svg>
           {NOMBRE_TALLER}
         </a>
-        <p className="truncate text-sm font-semibold text-ink-500 max-sm:hidden">
-          {props.sesion.mode === 'TOPIC' ? 'Tengo el tema' : 'Ya tengo la idea'}
-        </p>
-
         {!soloLectura && !pedido && (
           <div className="ml-auto flex items-center gap-2.5 text-sm text-ink-500">
             {numeroDePregunta <= PREGUNTAS_ESPERADAS

@@ -2,7 +2,7 @@
  * Formateo de un costo en USD para mostrarlo (design.md §2 — "Display is a
  * separate concern from storage"). Sin ninguna dependencia de servidor a
  * propósito: este módulo lo importa tanto código de página (server) como una
- * isla de React (`IndicadorConsumo.tsx`, cliente), así que nunca puede
+ * isla de React, así que nunca puede
  * arrastrar `src/lib/db.ts` ni el cliente de Prisma generado — eso rompería
  * el bundle del navegador (motor de consultas, resolución del adaptador de
  * base, etc.). Por diseño recibe `string | number`, nunca `Prisma.Decimal`:

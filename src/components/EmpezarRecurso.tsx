@@ -4,7 +4,7 @@ import { medir } from '../lib/client/medir.ts';
 import { guardarPedidoDirecto } from '../lib/client/pedido-directo.ts';
 import { tituloDesdePedido } from '../lib/client/titulo-pedido.ts';
 import { NOMBRE_TALLER } from '../lib/taller/prompt.ts';
-import { GRADOS, STARTERS } from './workspace/starters.ts';
+import { GRADOS } from './workspace/starters.ts';
 
 /**
  * Del tema al recurso sin pasar por ningún otro lado: un tema, el grado y a
@@ -12,28 +12,13 @@ import { GRADOS, STARTERS } from './workspace/starters.ts';
  * Taller queda a mano para quien prefiere pensarlo antes.
  */
 
-const TIPOS = [
-  { id: 'libre', label: 'Que elija Kodu' },
-  { id: 'quiz', label: 'Quiz' },
-  { id: 'simulador', label: 'Simulador' },
-  { id: 'tarjetas', label: 'Tarjetas' },
-] as const;
-
-type Tipo = (typeof TIPOS)[number]['id'];
-
-function armarPedido(tipo: Tipo, tema: string, grado: string): string {
-  const starter = STARTERS.find((candidato) => candidato.id === tipo);
-  if (starter) {
-    const porDefecto = Object.fromEntries(starter.campos.map((campo) => [campo.id, campo.valorInicial ?? '']));
-    return starter.armarPrompt({ ...porDefecto, tema, grado });
-  }
+function armarPedido(tema: string, grado: string): string {
   return `Una herramienta interactiva sobre ${tema}, para ${grado}. Elegí el formato que mejor ayude a entenderlo haciendo, no sólo leyendo.`;
 }
 
 export default function EmpezarRecurso({ titulo, conTaller = true }: { titulo: string; conTaller?: boolean }) {
   const [tema, setTema] = useState('');
   const [grado, setGrado] = useState('');
-  const [tipo, setTipo] = useState<Tipo>('libre');
   const [creando, setCreando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,7 +38,7 @@ export default function EmpezarRecurso({ titulo, conTaller = true }: { titulo: s
       return;
     }
     medir('inicio_rapido');
-    guardarPedidoDirecto(resultado.data.project.id, armarPedido(tipo, temaLimpio, grado));
+    guardarPedidoDirecto(resultado.data.project.id, armarPedido(temaLimpio, grado));
     window.location.href = resultado.data.redirect;
   }
 
@@ -61,7 +46,7 @@ export default function EmpezarRecurso({ titulo, conTaller = true }: { titulo: s
     <form onSubmit={(event) => void crear(event)} className="rounded-3xl bg-brand-50 p-6 sm:p-8" data-empezar>
       <h2 className="font-display text-2xl leading-tight tracking-[-0.02em] text-ink-900 sm:text-[1.75rem]">{titulo}</h2>
       <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink-700">
-        Con el tema y el grado alcanza. Kodu lo arma en unos minutos y después le cambiás lo que quieras.
+        Kodu lo arma en unos minutos y después le cambiás lo que quieras.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-3">
@@ -87,28 +72,6 @@ export default function EmpezarRecurso({ titulo, conTaller = true }: { titulo: s
           </select>
         </div>
       </div>
-
-      <fieldset className="mt-4">
-        <legend className="kodu-label">¿Qué armamos?</legend>
-        <div className="flex flex-wrap gap-2">
-          {TIPOS.map((opcion) => (
-            <label
-              key={opcion.id}
-              className="cursor-pointer rounded-full border border-linea bg-superficie px-3.5 py-2 text-sm font-semibold text-ink-700 transition-colors hover:border-brand-300 has-checked:border-brand-600 has-checked:bg-brand-600 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-brand-500 has-focus-visible:ring-offset-2"
-            >
-              <input
-                type="radio"
-                name="empezar-tipo"
-                value={opcion.id}
-                checked={tipo === opcion.id}
-                onChange={() => setTipo(opcion.id)}
-                className="sr-only"
-              />
-              {opcion.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button type="submit" disabled={creando} className="kodu-btn-primary px-5 py-2.5">

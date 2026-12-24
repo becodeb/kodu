@@ -3,7 +3,6 @@ import { apiRequest } from '../../lib/client/api.ts';
 import { guardarPedidoDirecto } from '../../lib/client/pedido-directo.ts';
 import { armarRespuestas } from '../../lib/taller/ficha.ts';
 import { APERTURAS, type ModoTaller } from '../../lib/taller/prompt.ts';
-import EmpezarRecurso from '../EmpezarRecurso.tsx';
 
 /**
  * Las dos puertas del Taller de ideas (odd/tasks/taller-de-ideas.md).
@@ -105,10 +104,9 @@ const PUERTAS: Array<{ modo: ModoTaller; titulo: string; frase: string; ejemplo:
   { modo: 'IDEA', titulo: 'Ya tengo la idea', frase: 'La completan juntos, con detalle.', ejemplo: 'Ej.: una balanza para comparar pesos', dibujo: <DibujoIdea /> },
 ];
 
-export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
+export default function PuertasTaller() {
   const [respuestas, setRespuestas] = useState<Record<ModoTaller, string>>({ TOPIC: '', IDEA: '' });
   const [pendiente, setPendiente] = useState<ModoTaller | null>(null);
-  const [directo, setDirecto] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function entrar(event: FormEvent, modo: ModoTaller) {
@@ -187,24 +185,6 @@ export default function PuertasTaller(props: { mostrarAtajo?: boolean }) {
           {error}
         </p>
       )}
-
-      {props.mostrarAtajo &&
-        (directo ? (
-          <div className="mt-6">
-            <EmpezarRecurso titulo="Crear directo" conTaller={false} />
-          </div>
-        ) : (
-          <p className="mt-5 text-[15px] text-ink-500">
-            ¿Ya sabés exactamente qué pedir?{' '}
-            <button
-              type="button"
-              onClick={() => setDirecto(true)}
-              className="font-semibold text-brand-600 underline-offset-2 hover:underline"
-            >
-              Crear directo
-            </button>
-          </p>
-        ))}
     </div>
   );
 }

@@ -78,6 +78,7 @@ async function main(): Promise<void> {
 
     // 6.
     await page.goto(`${BASE_URL}/app/cuenta`);
+    await page.locator('[data-cambiar-clave] summary').click();
     const botones = page.locator('[data-ver-contrasena]');
     await botones.first().waitFor();
     assert.ok((await botones.count()) >= 2, 'nueva y repetir deberían tener "Mostrar"');

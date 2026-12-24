@@ -1,13 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Workspace from '../../../components/workspace/Workspace.tsx';
-import IndicadorConsumo from '../../../components/workspace/IndicadorConsumo.tsx';
 import BannerAdmin from '../../../components/admin/BannerAdmin.astro';
 import { prisma } from '../../../lib/db.ts';
 import { getEnv, hasResendApiKey } from '../../../lib/env.ts';
 import { findWorkspaceProjectForActor, portadaDesactualizada } from '../../../lib/projects.ts';
 import { motorVerificador, normalizarMotor } from '../../../lib/ai/catalogo.ts';
-import { costoPorProyecto, nivelDeConsumo } from '../../../lib/ai/usage.ts';
 import { leerAppSettings } from '../../../lib/settings.ts';
 import { resolverCapacidades } from '../../../lib/ai/capacidades.ts';
 import { checklistActual } from '../../../lib/ai/checklist-db.ts';
@@ -73,11 +71,10 @@ const messages = await prisma.chatMessage.findMany({
     // de cada versión acá, sólo al elegir.
     chosenVariantIndex: true,
     variants: { select: { index: true }, orderBy: { index: 'asc' } },
-    // odd/tasks/ahorro-tokens.md (T5): sólo lo que la carita/pregunta
-    // inline necesitan — nunca el pedido en texto ni nada de T4 que no sea
+    // odd/tasks/ahorro-tokens.md (T5): sólo lo que la pregunta
+    // inline necesita — nunca el pedido en texto ni nada de T4 que no sea
     // feedback, ese vive sólo en el export de admin.
-    resultHtmlFingerprint: true,
-    aiTrace: { select: { faceRating: true, inlineQuestionKind: true, inlineQuestionAnswer: true } },
+    aiTrace: { select: { inlineQuestionKind: true, inlineQuestionAnswer: true } },
   },
 });
 
@@ -128,13 +125,6 @@ const verificadorActivo = (await motorVerificador()) !== null;
 // del servidor — este prop sólo dice si el modo global está prendido.
 const pulidoActivo = settings.generationMode === 'haiku-pulido' && !(await esCuentaGratuita(user));
 
-// El consumo del recurso (design.md — "The workspace cost indicator"): se
-// calcula acá, en el frontmatter, no en el cliente — así se refresca cuando
-// la página se refresca y no anda pidiendo datos aparte. Ausente entero
-// cuando no hay ningún turno registrado (nunca un indicador en "0").
-const consumoDelRecurso = await costoPorProyecto(project.id);
-const nivelDeConsumoDelRecurso = nivelDeConsumo(consumoDelRecurso.tokens);
-
 // T18 (round 4, "checklist del docente"): el checklist VIGENTE del proyecto
 // (T16, `checklistActual`), para que "Esto es lo que probé" tenga algo que
 // mostrar apenas se abre la página, sin esperar a un turno nuevo. `[]`
@@ -155,9 +145,8 @@ const capacidadesEditor: CapacidadesEditor = {
   puedePedirVersiones: capacidades.puedePedirVersiones,
 };
 
-// odd/tasks/taller-de-ideas.md: si este recurso salió del Taller de ideas, la
-// charla queda a un click ("Ver cómo pensamos esta idea"), y mientras el hilo
-// siga vacío el pedido final se manda solo al abrir. Sólo para el dueño: las
+// odd/tasks/taller-de-ideas.md: si este recurso salió del Taller de ideas,
+// mientras el hilo siga vacío el pedido final se manda solo al abrir. Sólo para el dueño: las
 // charlas del Taller no las ve nadie más, ni un admin.
 const ideaDeOrigen =
   user.id === project.userId
@@ -182,50 +171,20 @@ const espera = {
 ---
 
 <BaseLayout title={project.title} description={project.description ?? undefined} pantallaCompleta>
-  {/* El editor ocupa toda la ventana: esta franja es su encabezado. En el
-      celular la flecha es la única salida (ahí no hay barra de abajo). */}
-  <div class="flex h-12 shrink-0 items-center gap-3 px-3 lg:h-14 lg:px-5">
-    <a href="/app" class="kodu-btn-icono -ml-1.5 lg:hidden" aria-label="Volver a Mis recursos">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m15 18-6-6 6-6" />
-      </svg>
-    </a>
-    <h1 class="min-w-0 truncate font-display text-lg tracking-[-0.02em] text-ink-900">
-      {project.title}
-    </h1>
-
-    {ideaDeOrigen && (
-      <a
-        href={`/app/taller/${ideaDeOrigen.id}`}
-        class="shrink-0 text-sm whitespace-nowrap text-brand-600 hover:underline max-sm:hidden"
-      >
-        Ver cómo pensamos esta idea
-      </a>
-    )}
-
-    {/* No dentro de ChatPanel: el indicador vive en la miga de pan, a
-        distancia de la columna donde está la atención (design.md). Ausente
-        por completo cuando el recurso todavía no gastó nada. */}
-    {consumoDelRecurso.tokens > 0 && (
-      <IndicadorConsumo
-        client:load
-        tokens={consumoDelRecurso.tokens}
-        nivel={nivelDeConsumoDelRecurso}
-      />
-    )}
-  </div>
+  {/* El nombre a la vista (y editable) está en la barra del editor. */}
+  <h1 class="sr-only">{project.title}</h1>
 
   {/* M8 (design.md §7): sólo cuando el admin no es el dueño. Un docente en
       su propio recurso — incluida la demo — nunca la ve. */}
   {actuaComoAdminAjeno && (
-    <div class="shrink-0 px-3 lg:px-5"><BannerAdmin ownerName={project.user.name} backHref={`/admin/usuarios/${project.userId}`} /></div>
+    <div class="shrink-0 px-3 pt-3 lg:px-5"><BannerAdmin ownerName={project.user.name} backHref={`/admin/usuarios/${project.userId}`} /></div>
   )}
 
   {/* odd/tasks/planes-y-cobros.md (T3): sólo lectura por estado de licencia
       -- distinto texto para quien administra la institución vs. un docente
       miembro cualquiera (decisión del dueño). */}
   {soloLectura && (
-    <div class="mx-3 mb-3 shrink-0 rounded-xl bg-brand-50 p-4 text-sm text-ink-700 lg:mx-5">
+    <div class="mx-3 mt-3 shrink-0 rounded-xl bg-brand-50 p-4 text-sm text-ink-700 lg:mx-5">
       <p class="font-medium text-ink-900">{mensajeAccesoIa(accesoIa)}</p>
       {accesoIa.esAdminOrg && (
         <a href="/org/plan" class="kodu-btn kodu-btn-primary mt-3 inline-flex">Contratar</a>
@@ -266,13 +225,10 @@ const espera = {
             chosenVariant: message.chosenVariantIndex ?? 1,
           }
         : {}),
-      canGiveFeedback: message.resultHtmlFingerprint !== null,
-      faceRating: message.aiTrace?.faceRating ?? null,
       ...(message.aiTrace?.inlineQuestionKind && !message.aiTrace?.inlineQuestionAnswer
         ? { feedbackPrompt: message.aiTrace.inlineQuestionKind as 'FUNCIONA' | 'VISUAL' }
         : {}),
     }))}
-    assets={project.assets}
     siteUrl={siteUrl}
     authorName={user.name}
     capacidades={capacidadesEditor}

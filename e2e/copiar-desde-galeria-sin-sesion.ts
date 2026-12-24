@@ -7,9 +7,9 @@ import { hashPassword } from '../src/lib/auth/password.ts';
 import { abrirNavegador, BASE_URL } from './harness.ts';
 
 /**
- * "Duplicar" en la galería sin sesión: el pedido no se pierde en el login.
+ * "Hacer mi copia" en la galería sin sesión: el pedido no se pierde en el login.
  *
- *  1. Sin sesión, "Duplicar" lleva a /login con next=/gallery?copiar=<id>, y
+ *  1. Sin sesión, "Hacer mi copia" lleva a /login con next=/gallery?copiar=<id>, y
  *     el link "Registrate" conserva ese next.
  *  2. Al ingresar, vuelve a la galería, la copia se hace sola y se abre en el
  *     editor: una sola copia, del recurso elegido.
@@ -48,16 +48,16 @@ async function main(): Promise<void> {
     // 1.
     await page.goto(`${BASE_URL}/gallery`);
     const tarjeta = page.locator('li', { has: page.getByRole('heading', { name: TITULO }) });
-    const duplicar = tarjeta.getByRole('button', { name: 'Duplicar' });
+    const duplicar = tarjeta.getByRole('button', { name: 'Hacer mi copia' });
     await duplicar.scrollIntoViewIfNeeded();
     // Hidrata al verse (client:visible): antes de eso el clic no hace nada.
-    await tarjeta.locator('astro-island:not([ssr])', { has: page.getByRole('button', { name: 'Duplicar' }) }).waitFor({ state: 'attached' });
+    await tarjeta.locator('astro-island:not([ssr])', { has: page.getByRole('button', { name: 'Hacer mi copia' }) }).waitFor({ state: 'attached' });
     await duplicar.click();
     await page.waitForURL(/\/login\?next=/);
     assert.equal(new URL(page.url()).searchParams.get('next'), `/gallery?copiar=${publicado.id}`);
     const registrate = await page.getByRole('link', { name: 'Registrate' }).getAttribute('href');
     assert.equal(registrate, `/register?next=${encodeURIComponent(`/gallery?copiar=${publicado.id}`)}`);
-    console.log('✔ 1. sin sesión, Duplicar lleva al login sin perder el recurso elegido');
+    console.log('✔ 1. sin sesión, copiar lleva al login sin perder el recurso elegido');
 
     // 2.
     await page.locator('#email').fill(visitante.email);

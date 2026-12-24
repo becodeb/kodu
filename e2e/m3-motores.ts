@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
-import { abrirNavegador, BASE_URL, conTema, iniciarSesion } from './harness.ts';
+import { abrirOpciones, abrirNavegador, BASE_URL, conTema, iniciarSesion } from './harness.ts';
 import { invalidarCatalogo, motoresParaDocente } from '../src/lib/ai/catalogo.ts';
 
 /**
@@ -11,7 +11,7 @@ import { invalidarCatalogo, motoresParaDocente } from '../src/lib/ai/catalogo.ts
  * proveedor en /admin/proveedores, CRUD de motores en /admin/motores y lo
  * que ve el docente (specs/ai-model-catalog/spec.md,
  * specs/ai-provider-catalog/spec.md). Desde nov 2026 el docente no elige
- * motor: en el chat sólo hay un interruptor "Modo rápido", y el catálogo se
+ * motor: en el chat sólo hay un "Modo rápido" en "⋯", y el catálogo se
  * comprueba por `motoresParaDocente`.
  *
  * Reescrito íntegro por catalogo-de-proveedores (design.md §10): el motor ya
@@ -500,7 +500,7 @@ async function main(): Promise<void> {
     // 10. Lo que ve el docente (nov 2026): ya no elige motor. Aunque el
     //     catálogo tenga varios motores "para el docente" (este recién
     //     creado incluido), el chat no muestra selector, ni el nombre del
-    //     motor, ni su providerModel: sólo el interruptor "Modo rápido",
+    //     motor, ni su providerModel: sólo "Modo rápido" (en "⋯"),
     //     que se maneja entero con teclado.
     const contextoDocente = await browser.newContext();
     const pageDocente = await contextoDocente.newPage();
@@ -513,8 +513,8 @@ async function main(): Promise<void> {
     const { project } = (await creado.json()) as { project: { id: string } };
 
     await pageDocente.goto(`${BASE_URL}/app/project/${project.id}`, { waitUntil: 'domcontentloaded' });
-    const modoRapido = pageDocente.getByRole('switch', { name: /Modo rápido/ });
-    await modoRapido.waitFor();
+    const modoRapido = pageDocente.getByRole('menuitemcheckbox', { name: /Modo rápido/ });
+    await pageDocente.getByPlaceholder('Preguntale a Kodu…').waitFor();
 
     invalidarCatalogo();
     assert.ok(
@@ -528,16 +528,16 @@ async function main(): Promise<void> {
     assert.equal(await pageDocente.getByText(NOMBRE_MOTOR).count(), 0, 'el editor no debería mostrar nombres de motores');
     console.log('✔ con varios motores en el catálogo, el docente no ve selector, ni nombres, ni providerModel');
 
-    // Con teclado: foco en el interruptor y Espacio lo prende y lo apaga. La
-    // isla puede tardar en hidratarse, así que el primer cambio se reintenta.
-    await esperarHasta(async () => {
+    // Con teclado: se llega a la opción y Espacio la prende y la apaga.
+    for (const esperado of ['true', 'false']) {
+      await abrirOpciones(pageDocente);
       await modoRapido.focus();
       await pageDocente.keyboard.press('Space');
-      return (await modoRapido.getAttribute('aria-checked')) === 'true';
-    });
-    await pageDocente.keyboard.press('Space');
-    await esperarHasta(async () => (await modoRapido.getAttribute('aria-checked')) === 'false');
-    console.log('✔ el interruptor "Modo rápido" se maneja con teclado (Espacio)');
+      await abrirOpciones(pageDocente);
+      assert.equal(await modoRapido.getAttribute('aria-checked'), esperado);
+      await pageDocente.keyboard.press('Escape');
+    }
+    console.log('✔ "Modo rápido" se maneja con teclado (Espacio)');
 
     // 11. Deshabilitarlo lo saca del catálogo del docente (Requirement "Ordering,
     //     enable/disable, single default" — ya no es default, así que se puede).
@@ -583,7 +583,7 @@ async function main(): Promise<void> {
       await prisma.project.update({ where: { id: idProyecto }, data: { aiModelId: motorCreado.id } });
       await conTema(pageDocente, tema);
       await pageDocente.goto(`${BASE_URL}/app/project/${idProyecto}`, { waitUntil: 'domcontentloaded' });
-      await modoRapido.waitFor();
+      await pageDocente.getByPlaceholder('Preguntale a Kodu…').waitFor();
       // El aviso viejo lo disparaba un useEffect al hidratar: se le da un
       // momento para aparecer antes de afirmar que no está.
       await pageDocente.waitForTimeout(1_500);

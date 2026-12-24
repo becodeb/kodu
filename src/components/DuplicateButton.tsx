@@ -9,7 +9,7 @@ interface DuplicateButtonProps {
   copiarAlCargar?: boolean;
 }
 
-/** "Duplicar en mi cuenta" de la galería (SPEC §5.3). */
+/** "Hacer mi copia" de la galería (SPEC §5.3). */
 export default function DuplicateButton({ projectId, isLoggedIn, copiarAlCargar = false }: DuplicateButtonProps) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +53,7 @@ export default function DuplicateButton({ projectId, isLoggedIn, copiarAlCargar 
   return (
     <>
       <button type="button" onClick={duplicate} disabled={pending} className="kodu-btn-ghost px-2.5 py-1.5 text-xs">
-        {pending ? 'Duplicando…' : 'Duplicar'}
+        {pending ? 'Copiando…' : 'Hacer mi copia'}
       </button>
       {error && (
         <span role="alert" className="text-xs text-red-600">

@@ -8,7 +8,7 @@ import {
   type OrdenMiembros,
 } from '../../lib/orgs/filtrarMiembros.ts';
 import InsigniaFacturacion from './InsigniaFacturacion.tsx';
-import MenuAcciones, { type AccionMenu } from './MenuAcciones.tsx';
+import MenuAcciones, { type AccionMenu } from '../MenuAcciones.tsx';
 
 /**
  * Deliberadamente MÁS CHICO que `OrganizacionResumen` (gestion.ts): esto sólo

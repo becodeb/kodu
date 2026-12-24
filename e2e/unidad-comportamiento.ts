@@ -30,7 +30,7 @@ function vacio(): DatosComportamiento {
 const usuario = (id: string, dias: number) => ({ id, nombre: `Docente ${id}`, createdAt: hace(dias) });
 const turno = (userId: string, projectId: string, extra: Partial<DatosComportamiento['turnos'][number]> = {}) => ({
   userId, projectId, createdAt: hace(5), esAjuste: false, fallo: false, duracionMs: null, pedido: 'un juego de fracciones',
-  deshecho: false, defecto: false, codigoEditado: false, carita: null, ...extra,
+  deshecho: false, defecto: false, codigoEditado: false, ...extra,
 });
 const evento = (nombre: string, userId: string, extra: Partial<DatosComportamiento['eventos'][number]> = {}) => ({
   nombre, userId, projectId: null, detalle: null, createdAt: hace(3), ...extra,
@@ -111,13 +111,13 @@ prueba('las correcciones cuentan ajustes por recurso y señales', () => {
     turno('a', 'p1', { defecto: true }),
     turno('a', 'p1', { esAjuste: true, pedido: 'No funciona el botón', deshecho: true }),
     turno('a', 'p1', { esAjuste: true, pedido: 'Cambiá el color del fondo' }),
-    turno('a', 'p2', { carita: 'BAD' }),
+    turno('a', 'p2'),
     turno('a', 'p2', { esAjuste: true, pedido: 'poné mi escuela', createdAt: hace(200) }),
   ];
   const { correcciones } = armarInforme(datos, 90, AHORA).informe;
   assert.equal(correcciones.turnos, 4);
   assert.equal(correcciones.recursosAjustados, 1);
-  assert.deepEqual([correcciones.seQuejaron, correcciones.deshechos, correcciones.caritas.malas], [1, 1, 1]);
+  assert.deepEqual([correcciones.seQuejaron, correcciones.deshechos], [1, 1]);
   assert.deepEqual(correcciones.temas.map((tema) => tema.nombre).sort(), ['Algo no funciona', 'Colores y diseño']);
 });
 

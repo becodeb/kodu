@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
-import { abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
+import { abrirOpciones, abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
 import { iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
 import { invalidarCatalogo, motoresParaDocente } from '../src/lib/ai/catalogo.ts';
 import type { BrowserContext, Page, Request } from 'playwright';
@@ -325,21 +325,22 @@ async function main(): Promise<void> {
     // ───────────────────────────────────────────────────────────
     // Escena B — dos motores elegibles: desde nov 2026 (236c337) el docente
     // ya no elige motor, así que el selector tampoco aparece; en su lugar
-    // está el interruptor de "Modo rápido".
+    // está "Modo rápido", en "⋯".
     // ───────────────────────────────────────────────────────────
     await fijarSelectableByTeacher(adminPage, modelGeneradorId, true);
 
     await docentePage.reload({ waitUntil: 'domcontentloaded' });
     await docentePage.getByPlaceholder('Preguntale a Kodu…').waitFor();
 
-    const modoRapido = docentePage.getByRole('switch', { name: /Modo rápido/ });
-    await modoRapido.waitFor();
+    await abrirOpciones(docentePage);
+    await docentePage.getByRole('menuitemcheckbox', { name: /Modo rápido/ }).waitFor();
+    await docentePage.keyboard.press('Escape');
     assert.equal(
       await docentePage.locator('#selector-motor').count(),
       0,
       'con dos motores elegibles el selector tampoco existe: el docente ya no elige motor',
     );
-    console.log('✔ escena B: con dos motores elegibles no hay selector de motor, sólo el interruptor de "Modo rápido"');
+    console.log('✔ escena B: con dos motores elegibles no hay selector de motor, sólo "Modo rápido"');
 
     // ───────────────────────────────────────────────────────────
     // Escena C — sin ningún motor verificador: tras un turno de generación

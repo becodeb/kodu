@@ -5,7 +5,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import type { Page } from 'playwright';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
-import { abrirNavegador, BASE_URL, conTema, iniciarSesion } from './harness.ts';
+import { abrirCompartir, abrirNavegador, abrirOpciones, BASE_URL, conTema, iniciarSesion } from './harness.ts';
 
 /**
  * Verificación del cambio publicacion-likes-y-motores: la invariante de
@@ -20,7 +20,7 @@ import { abrirNavegador, BASE_URL, conTema, iniciarSesion } from './harness.ts';
  *     apagado durante, prendido después.
  *  3. Una captura forzada a fallar deja el switch apagado y la base sin
  *     publicar — la regresión del éxito silencioso.
- *  4. Borrar la portada despublica, con el aviso correspondiente.
+ *  4. Borrar la portada (por la API) despublica.
  *  5. El diálogo de creación no tiene ni el toggle viejo ni "pestaña Ficha".
  *  6. Ida y vuelta de like, incluida la carrera del doble click.
  *  7. Orden por más-likeado primero, con el desempate por updatedAt.
@@ -28,7 +28,7 @@ import { abrirNavegador, BASE_URL, conTema, iniciarSesion } from './harness.ts';
  *  9. Marcador de portada vieja: aparece tras una edición, se va con una
  *     nueva captura, y una recarga inmediata después de capturar NO es
  *     "vieja" (la prueba de la tolerancia de 5s).
- * 10. El popover de consumo no menciona ni "US$" ni "$" para el docente.
+ * 10. El editor no muestra montos ni consumo al docente.
  * 11. Los items 6, 8 y 9 se repiten en tema oscuro.
  *
  * Corre con: npx tsx e2e/m9-publicacion-y-likes.ts
@@ -85,8 +85,8 @@ async function crearProyecto(page: Page, titulo?: string): Promise<{ id: string 
 
 /** Espera a que el switch de publicar esté habilitado (el iframe ya renderizó). */
 async function esperarSwitchListo(page: Page) {
-  // Por su nombre accesible ("Publicar" / "Publicando…"), no por la
-  // posición en la barra: la barra se reacomoda en el celular.
+  // Vive en "Compartir", con nombre accesible "Publicar…" / "Publicando…".
+  await abrirCompartir(page);
   const checkbox = page.getByRole('checkbox', { name: /^Publica/ });
   await checkbox.waitFor();
   await esperarHasta(async () => !(await checkbox.isDisabled()));
@@ -187,17 +187,17 @@ async function main(): Promise<void> {
     await contextoFalla.close();
 
     // ───────────────────────────────────────────────────────────
-    // 4. Borrar la portada despublica, con el aviso correspondiente — es la
+    // 4. Borrar la portada despublica — es la
     //    segunda puerta al mismo estado que la invariante prohíbe.
     // ───────────────────────────────────────────────────────────
     await pageA.goto(`${BASE_URL}/app/project/${proyectoP2.id}`, { waitUntil: 'domcontentloaded' });
-    await pageA.getByRole('button', { name: 'Quitar' }).click();
-    await pageA.getByText('Portada borrada. El recurso salió de la galería.').waitFor({ timeout: 10_000 });
+    const borrado = await pageA.request.delete(`${BASE_URL}/api/projects/${proyectoP2.id}/screenshot`, { data: {} });
+    assert.equal(borrado.status(), 200);
     const proyectoP2TrasBorrar = await prisma.project.findUniqueOrThrow({ where: { id: proyectoP2.id } });
     assert.equal(proyectoP2TrasBorrar.screenshotUrl, null);
     assert.equal(proyectoP2TrasBorrar.screenshotAt, null);
     assert.equal(proyectoP2TrasBorrar.isInGallery, false, 'borrar la portada de un recurso publicado debe despublicarlo');
-    console.log('✔ 4. Borrar la portada despublica el recurso y avisa que salió de la galería');
+    console.log('✔ 4. Borrar la portada despublica el recurso');
 
     // ───────────────────────────────────────────────────────────
     // 5. Un recurso recién creado abre directo en el chat: la ficha previa
@@ -372,66 +372,66 @@ async function main(): Promise<void> {
       const proyecto = await crearProyecto(pageA, `Recurso E2E M9 portada vieja ${CORRIDA}`);
       await pageA.goto(`${BASE_URL}/app/project/${proyecto.id}`, { waitUntil: 'domcontentloaded' });
 
-      // Primera captura: arranca en "Sacar portada" (sin cover todavía).
-      const botonPortada = pageA.getByRole('button', {
-        name: /Sacar portada|Cambiar portada|Actualizar portada|Capturando…/,
-      });
-      await botonPortada.waitFor();
-      assert.equal((await botonPortada.textContent())?.trim(), 'Sacar portada');
-      await botonPortada.click();
-      await esperarHasta(async () => (await botonPortada.textContent())?.trim() === 'Cambiar portada', 30_000);
+      // La portada vive en "⋯": el nombre de la opción dice en qué estado está.
+      const nombre = /^(Sacar|Cambiar|Actualizar) (la )?portada|^Sacando la portada/;
+      const leerOpcion = async (): Promise<string> => {
+        await abrirOpciones(pageA);
+        const texto = (await pageA.getByRole('menuitem', { name: nombre }).textContent()) ?? '';
+        await pageA.keyboard.press('Escape');
+        return texto;
+      };
+      const elegirPortada = async (): Promise<void> => {
+        // Se habilita cuando el recurso terminó de cargar en la vista previa.
+        await esperarHasta(async () => {
+          await abrirOpciones(pageA);
+          const opcion = pageA.getByRole('menuitem', { name: nombre });
+          if ((await opcion.getAttribute('aria-disabled')) !== 'true') {
+            await opcion.click();
+            return true;
+          }
+          await pageA.keyboard.press('Escape');
+          return false;
+        });
+      };
+
+      assert.match(await leerOpcion(), /^Sacar portada/);
+      await elegirPortada();
+      await esperarHasta(async () => (await leerOpcion()).startsWith('Cambiar portada'), 30_000);
       console.log('✔ 9a. Sin portada: "Sacar portada"; tras la primera captura: "Cambiar portada"');
 
       // La prueba de tolerancia: recargar YA MISMO no debe leerse como vieja.
       await pageA.reload({ waitUntil: 'domcontentloaded' });
-      const botonTrasReload = pageA.getByRole('button', {
-        name: /Sacar portada|Cambiar portada|Actualizar portada|Capturando…/,
-      });
-      await botonTrasReload.waitFor();
-      assert.equal(
-        (await botonTrasReload.textContent())?.trim(),
-        'Cambiar portada',
+      assert.match(
+        await leerOpcion(),
+        /^Cambiar portada/,
         'una recarga inmediatamente después de capturar NO debe leerse como portada vieja (tolerancia de 5s)',
-      );
-      assert.equal(
-        await pageA.locator('button:has-text("Cambiar portada") span.bg-brand-600').count(),
-        0,
-        'no debe haber ningún punto de "vieja" recién capturado',
       );
       console.log('✔ 9b. Recargar justo después de capturar no marca la portada como vieja (tolerancia de 5s)');
 
-      // Editar el código a mano marca la portada como vieja. El texto del
-      // botón, cuando está vieja, lleva ADEMÁS el `sr-only` "La portada
-      // quedó desactualizada." pegado atrás (mismo <button>): se compara con
-      // `startsWith`, no con igualdad exacta.
-      await pageA.getByRole('tab', { name: 'Código' }).click();
+      // Editar el código a mano marca la portada como vieja.
+      await abrirOpciones(pageA);
+      await pageA.getByRole('menuitem', { name: 'Ver el código' }).click();
       const editor = pageA.locator('.cm-content');
       await editor.waitFor({ timeout: 10_000 });
       await editor.click();
       await pageA.keyboard.press('End');
       await pageA.keyboard.type(' ');
+      await esperarHasta(async () => (await leerOpcion()).startsWith('Actualizar portada'));
+      console.log('✔ 9c. Una edición manual marca la portada como vieja: "Actualizar portada"');
 
-      const botonEnCodigo = pageA.getByRole('button', {
-        name: /Sacar portada|Cambiar portada|Actualizar portada|Capturando…/,
-      });
-      await esperarHasta(async () => (await botonEnCodigo.textContent())?.startsWith('Actualizar portada') ?? false);
-      assert.equal(await botonEnCodigo.locator('span.bg-brand-600').count(), 1, 'debe aparecer el punto de "vieja"');
-      console.log('✔ 9c. Una edición manual marca la portada como vieja: "Actualizar portada" + el punto');
-
-      // Capturar de nuevo la limpia.
-      await botonEnCodigo.click();
-      await esperarHasta(async () => (await botonEnCodigo.textContent())?.trim() === 'Cambiar portada', 30_000);
-      assert.equal(await botonEnCodigo.locator('span.bg-brand-600').count(), 0, 'el punto debe desaparecer');
-      console.log('✔ 9d. Una nueva captura vuelve a "Cambiar portada" y el punto desaparece');
+      // Capturar de nuevo la limpia (y vuelve del código al recurso para la foto).
+      await elegirPortada();
+      await esperarHasta(async () => (await leerOpcion()).startsWith('Cambiar portada'), 30_000);
+      console.log('✔ 9d. Una nueva captura vuelve a "Cambiar portada"');
     }
 
     await probarPortadaVieja();
 
     // ───────────────────────────────────────────────────────────
-    // 10. El popover de consumo no menciona ni "US$" ni "$" para el docente.
+    // 10. El editor no muestra ni montos ni "consumo" al docente.
     // ───────────────────────────────────────────────────────────
     async function probarSinUsd(): Promise<void> {
-      const proyecto = await crearProyecto(pageA, `Recurso E2E M9 consumo ${CORRIDA}`);
+      const proyecto = await crearProyecto(pageA, `Recurso E2E M9 gasto ${CORRIDA}`);
       const motor = await prisma.aiModel.findFirst({ where: { enabled: true } });
       assert.ok(motor, 'debería haber al menos un motor sembrado');
       await prisma.tokenUsage.create({
@@ -447,21 +447,13 @@ async function main(): Promise<void> {
       });
 
       await pageA.goto(`${BASE_URL}/app/project/${proyecto.id}`, { waitUntil: 'domcontentloaded' });
-      const botonConsumo = pageA.getByRole('button', { name: /^Consumo (bajo|medio|alto)$/ });
-      await botonConsumo.waitFor();
-      const popover = pageA.locator('[role="status"]');
-      await esperarHasta(async () => {
-        await botonConsumo.hover();
-        return (await popover.count()) > 0;
-      });
-      const textoPopover = (await popover.textContent()) ?? '';
-      assert.match(textoPopover, /tokens/i);
-      assert.ok(!textoPopover.includes('US$'), 'el popover no debe mostrar "US$"');
-      assert.ok(!textoPopover.includes('$'), 'el popover no debe mostrar ningún "$"');
+      await pageA.getByLabel('Título del recurso').waitFor();
+      const texto = await pageA.locator('body').innerText();
+      assert.doesNotMatch(texto, /US\$|\$\s?\d|consumo|tokens/i);
     }
 
     await probarSinUsd();
-    console.log('✔ 10. El popover de consumo habla de tokens, nunca de US$ ni de $');
+    console.log('✔ 10. El editor no habla de tokens, consumo ni plata');
 
     // ───────────────────────────────────────────────────────────
     // 11. Los items 6, 8 y 9 se repiten en tema oscuro — son las tres cosas

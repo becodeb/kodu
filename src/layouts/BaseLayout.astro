@@ -192,19 +192,15 @@ const enlacePlanInstitucional = esPotencialTitularDeFacturacion ? '/org/plan' : 
 const conBarraLateral = Boolean(user) && !bare && !portada;
 const riel = !panel && (wide || pantallaCompleta);
 const destinos = [
-  { href: '/app', texto: 'Mis recursos', corto: 'Recursos', activo: enMisRecursos, icono: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', enMovil: true },
-  { href: '/app/taller', texto: 'Taller de ideas', corto: 'Taller', activo: ruta.startsWith('/app/taller'), icono: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z', enMovil: true },
-  { href: '/gallery', texto: 'Galería', corto: 'Galería', activo: ruta.startsWith('/gallery'), icono: 'M3 9l2-5h14l2 5M3 9v11h18V9M3 9h18M9 20v-6h6v6', enMovil: true },
-  { href: '/app/rules', texto: 'Reglas de la IA', corto: 'Reglas', activo: ruta.startsWith('/app/rules'), icono: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', enMovil: false },
+  { href: '/app', texto: 'Mis recursos', corto: 'Recursos', activo: enMisRecursos, icono: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+  { href: '/app/taller', texto: 'Taller de ideas', corto: 'Taller', activo: ruta.startsWith('/app/taller'), icono: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z' },
+  { href: '/gallery', texto: 'Galería', corto: 'Galería', activo: ruta.startsWith('/gallery'), icono: 'M3 9l2-5h14l2 5M3 9v11h18V9M3 9h18M9 20v-6h6v6' },
 ];
 const planDeLaBarra = nombrePlanInstitucional ? { nombre: nombrePlanInstitucional, href: enlacePlanInstitucional } : null;
 const propsMenu = user
   ? {
       nombre: user.name,
       email: user.email,
-      saldoCreditos,
-      plan: planDeLaBarra,
-      hrefPrecios,
       conOrganizacion: esPotencialAdminDeOrganizacion,
       conPanel: user.role === 'ADMIN',
       soloClaro,
@@ -384,7 +380,7 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
             no va la barra de abajo, vuelven con su propia flecha. */}
         {!pantallaCompleta && !compactMobile && (
           <nav aria-label="Navegación principal, celular" class="kodu-pestanas fixed inset-x-0 bottom-0 z-40 flex border-t border-linea bg-superficie px-2 lg:hidden">
-            {destinos.filter((destino) => destino.enMovil).map((destino) => (
+            {destinos.map((destino) => (
               <a href={destino.href} aria-current={destino.activo ? 'page' : undefined} class="kodu-pestana">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d={destino.icono} />
