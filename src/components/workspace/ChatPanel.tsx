@@ -5,11 +5,10 @@ import StreamedText from './StreamedText.tsx';
 import StarterDialog from './StarterDialog.tsx';
 import EsperaCreacion, { type DatosDeEspera } from './EsperaCreacion.tsx';
 import SiguientePaso from './SiguientePaso.tsx';
-import ModoRapido from './ModoRapido.tsx';
 import { AJUSTES_SUGERIDOS, STARTERS, type AjusteSugerido, type Starter } from './starters.ts';
 import { mensajeParaDeshacer } from '../../lib/client/undo.ts';
 import { mensajeParaVersiones } from '../../lib/client/versiones.ts';
-import { FeedbackTurno, PreguntaFeedback, type FaceRating, type RespuestaPregunta } from './FeedbackTurno.tsx';
+import { PreguntaFeedback, type RespuestaPregunta } from './PreguntaFeedback.tsx';
 import {
   type AiPhase,
   type VersionEnCurso,
@@ -28,7 +27,8 @@ interface ChatPanelProps {
   /** Sólo mientras se crea el recurso: cuánto tarda y que se puede ir. */
   espera: (DatosDeEspera & { projectId: string; threadId: string }) | null;
   /** Sólo con el recurso recién creado: qué hacer con él. */
-  recienCreado: { publicUrl: string; titulo: string } | null;
+  recienCreado: boolean;
+  onCompartir: () => void;
   /** En el celular, pasa a la pestaña del recurso. */
   onVerRecurso: () => void;
   onDetener: () => void;
@@ -39,15 +39,9 @@ interface ChatPanelProps {
   /** Nombre del otro proveedor cuando el elegido falló y se puede redirigir. */
   /** Llega cuando la demo agota su tope (M7): un link real a /register. */
   registerUrl: string | null;
-  /** El `id` del `AiModel` vigente. */
-  /** Modo rápido (Haiku) en vez de elegir motor. */
-  rapido: boolean;
-  onRapidoChange: (rapido: boolean) => void;
   threads: WorkspaceThread[];
   activeThreadId: string;
   onThreadChange: (threadId: string) => void;
-  onNewThread: () => void;
-  assets: WorkspaceAsset[];
   pendingAssets: WorkspaceAsset[];
   uploading: boolean;
   onAttach: (files: File[]) => void;
@@ -68,9 +62,7 @@ interface ChatPanelProps {
   versionesEnCurso: VersionEnCurso[] | null;
   /** T9: elige la versión `index` del mensaje `messageId`. */
   onElegirVersion: (messageId: string, index: number) => void;
-  /** odd/tasks/ahorro-tokens.md (T5): carita + pregunta inline. */
-  onFaceRating: (messageId: string, rating: FaceRating) => void;
-  onFaceComment: (messageId: string, comment: string) => void;
+  /** odd/tasks/ahorro-tokens.md (T5): pregunta inline. */
   onPreguntaFeedback: (messageId: string, respuesta: RespuestaPregunta) => void;
   onNoPreguntarMasFeedback: () => void;
 }
@@ -183,7 +175,7 @@ export default function ChatPanel(props: ChatPanelProps) {
   // Autoscroll mientras llega el stream.
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [props.messages.length, props.streamingText, props.recienCreado !== null]);
+  }, [props.messages.length, props.streamingText, props.recienCreado]);
 
   /** Deja el pedido escrito en el cuadro, con el cursor al final, para mandarlo o completarlo. */
   function cargarAjuste(ajuste: AjusteSugerido) {
@@ -303,29 +295,23 @@ export default function ChatPanel(props: ChatPanelProps) {
           setDraft(prompt);
         }}
       />
-      <header className="flex h-13 shrink-0 items-center gap-2 border-b border-linea px-3">
-        <select
-          value={props.activeThreadId}
-          onChange={(event) => props.onThreadChange(event.target.value)}
-          className="min-w-0 flex-1 truncate rounded-lg bg-transparent px-1.5 py-1.5 text-sm font-semibold text-ink-900 hover:bg-sutil focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-          aria-label="Hilo de conversación"
-        >
-          {props.threads.map((thread) => (
-            <option key={thread.id} value={thread.id}>
-              {thread.title}
-            </option>
-          ))}
-        </select>
-
-        <button
-          type="button"
-          onClick={props.onNewThread}
-          className="kodu-btn-ghost shrink-0 px-2.5 py-1.5 text-xs"
-          title="Empezar una conversación nueva sin perder el código"
-        >
-          + Nuevo chat
-        </button>
-      </header>
+      {/* Con una sola conversación no hay nada que elegir. */}
+      {props.threads.length > 1 && (
+        <header className="flex h-12 shrink-0 items-center border-b border-linea px-3">
+          <select
+            value={props.activeThreadId}
+            onChange={(event) => props.onThreadChange(event.target.value)}
+            className="min-w-0 flex-1 truncate rounded-lg bg-transparent px-1.5 py-1.5 text-sm font-semibold text-ink-900 hover:bg-sutil focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            aria-label="Conversación"
+          >
+            {props.threads.map((thread) => (
+              <option key={thread.id} value={thread.id}>
+                {thread.title}
+              </option>
+            ))}
+          </select>
+        </header>
+      )}
 
       <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
         {props.messages.length === 0 && !props.isStreaming && (
@@ -364,7 +350,7 @@ export default function ChatPanel(props: ChatPanelProps) {
                 </ul>
               </>
             ) : (
-              /* El recurso ya existe (un duplicado, o "+ Nuevo chat"): lo que
+              /* El recurso ya existe (un duplicado, u otro chat): lo que
                  sirve es pedirle un cambio, no arrancar otro de cero. */
               <>
                 <div>
@@ -464,17 +450,6 @@ export default function ChatPanel(props: ChatPanelProps) {
                 />
               )}
 
-              {/* odd/tasks/ahorro-tokens.md (T5): sólo en un turno
-                  "assistant" vigente que de verdad cambió el recurso — un
-                  turno de sólo texto, o uno deshecho, no ofrece nada acá. */}
-              {message.role !== 'user' && message.canGiveFeedback && !deshecho && (
-                <FeedbackTurno
-                  faceRating={message.faceRating}
-                  onRate={(rating) => props.onFaceRating(message.id, rating)}
-                  onComment={(comment) => props.onFaceComment(message.id, comment)}
-                />
-              )}
-
               {message.feedbackPrompt && (
                 <PreguntaFeedback
                   tipo={message.feedbackPrompt}
@@ -505,7 +480,7 @@ export default function ChatPanel(props: ChatPanelProps) {
         )}
 
         {props.recienCreado && (
-          <SiguientePaso {...props.recienCreado} onAjuste={cargarAjuste} onVerRecurso={props.onVerRecurso} />
+          <SiguientePaso onCompartir={props.onCompartir} onAjuste={cargarAjuste} onVerRecurso={props.onVerRecurso} />
         )}
 
         {props.error && (
@@ -544,21 +519,6 @@ export default function ChatPanel(props: ChatPanelProps) {
             desde={props.turnoDesde}
             onDetener={props.onDetener}
           />
-        )}
-
-        {props.assets.length > 0 && (
-          <details className="text-xs text-ink-500">
-            <summary className="cursor-pointer">
-              {props.assets.length} archivo(s) disponibles para la IA
-            </summary>
-            <ul className="mt-1 space-y-0.5">
-              {props.assets.map((asset) => (
-                <li key={asset.id}>
-                  {asset.filename}
-                </li>
-              ))}
-            </ul>
-          </details>
         )}
 
         {/* Vista previa de lo que se va a mandar. Con las imágenes se ve la
@@ -688,9 +648,6 @@ export default function ChatPanel(props: ChatPanelProps) {
               <span className="sr-only">Varias versiones</span>
             </button>
           )}
-
-          {/* Nov 2026: el docente ya no elige motor, sólo modo rápido o normal. */}
-          <ModoRapido activo={props.rapido} onChange={props.onRapidoChange} />
 
           <button
             type="submit"

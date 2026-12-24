@@ -11,7 +11,6 @@ import { BASE_URL } from './harness.ts';
  *
  *  1. Que otro docente lo copie suma una copia (sin tocar `updatedAt`).
  *  2. Que la autora copie lo suyo no suma.
- *  3. La galería y "Mis recursos" de la autora muestran las copias.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/contador-copias.ts
  */
@@ -53,14 +52,6 @@ async function main(): Promise<void> {
     fila = await leer();
     assert.equal(fila.copias, 1);
     console.log('✔ 2. copiar lo propio no suma');
-
-    // 3.
-    const galeria = await (await fetch(`${BASE_URL}/gallery`)).text();
-    const tarjeta = galeria.slice(galeria.indexOf(`Quiz copiado ${SUFIJO}`));
-    assert.match(tarjeta.slice(0, 4000), /data-copias/);
-    const app = await (await fetch(`${BASE_URL}/app`, { headers: { Cookie: cookieAutora } })).text();
-    assert.match(app, /Otros docentes lo copiaron 1 vez|1 copia\b/);
-    console.log('✔ 3. la galería y Mis recursos muestran las copias');
 
     console.log('\n✔ e2e/contador-copias.ts: todos los escenarios pasaron');
   } finally {

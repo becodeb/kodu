@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { abrirNavegador, BASE_URL } from './harness.ts';
+import { MATERIAS, NIVELES } from '../src/lib/clasificacion.ts';
 
 /**
  * Galería con muchos recursos: se muestran de a 24 y "Ver más" suma la
@@ -13,8 +14,8 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
  *  2. "Ver más" suma otra tanda y pasa el foco a la primera tarjeta nueva.
  *  3. Buscar un recurso que estaba fuera de la primera tanda lo encuentra, y
  *     sin texto se vuelve a la primera tanda.
- *  4. "Más nuevos" pone primero lo último publicado; "Más gustados" vuelve
- *     al orden de siempre.
+ *  4. Elegir materia y nivel deja sólo los que coinciden, y "Borrar filtros"
+ *     vuelve a la primera tanda.
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/galeria-ver-mas.ts
  */
@@ -37,8 +38,9 @@ async function main(): Promise<void> {
         title: i === 0 ? `Escondido ${SUFIJO}` : `Tanda ${SUFIJO} ${i}`,
         slug: `tanda-${SUFIJO}-${i}`,
         isInGallery: true,
-        // El escondido es el más copiado: "Más copiados" lo tiene que traer primero.
-        copias: i === 0 ? 999_999 : 0,
+        // El escondido es el único de su materia y su nivel entre los de esta prueba.
+        subject: i === 0 ? MATERIAS.at(-1) : MATERIAS[0],
+        level: i === 0 ? NIVELES.at(-1) : NIVELES[0],
         updatedAt: new Date(base - (CANTIDAD - i) * 1000 * (i === 0 ? 1000 : 1)),
       },
     });
@@ -77,18 +79,15 @@ async function main(): Promise<void> {
     console.log('✔ 3. la búsqueda encuentra lo que no se veía; sin texto vuelve a la primera tanda');
 
     // 4.
-    const primera = () => page.locator('[data-comunidad]:not([hidden]) h3').first().textContent();
-    const primeraPorGusto = await primera();
-    await page.getByRole('button', { name: 'Más nuevos' }).click();
-    assert.equal((await primera())?.trim(), `Tanda ${SUFIJO} ${CANTIDAD - 1}`);
+    await page.getByLabel('Filtrar por materia').selectOption(MATERIAS.at(-1)!);
+    await page.getByLabel('Filtrar por nivel').selectOption(NIVELES.at(-1)!);
+    const titulos = await page.locator('[data-comunidad]:not([hidden]) h3').allTextContents();
+    assert.ok(titulos.some((t) => t.trim() === `Escondido ${SUFIJO}`));
+    assert.ok(!titulos.some((t) => t.includes(`Tanda ${SUFIJO}`)));
+    await page.getByLabel('Filtrar por materia').selectOption('');
+    await page.getByLabel('Filtrar por nivel').selectOption('');
     assert.equal(await visibles(), 24);
-    await page.getByRole('button', { name: 'Más gustados' }).click();
-    assert.equal(await primera(), primeraPorGusto);
-    await page.getByRole('button', { name: 'Más copiados' }).click();
-    assert.equal((await primera())?.trim(), `Escondido ${SUFIJO}`);
-    await page.getByRole('button', { name: 'Más gustados' }).click();
-    assert.equal(await primera(), primeraPorGusto);
-    console.log('✔ 4. "Más nuevos" y "Más copiados" reordenan; "Más gustados" vuelve al orden de siempre');
+    console.log('✔ 4. materia y nivel filtran, y sin elegir nada vuelve la primera tanda');
 
     console.log('\n✔ e2e/galeria-ver-mas.ts: todos los escenarios pasaron');
   } finally {

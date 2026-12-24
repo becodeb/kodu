@@ -86,43 +86,36 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
 >
   <EncabezadoPagina
     title="Recursos para inspirarte"
-    description="Tocá un recurso para probarlo a pantalla completa, o duplicalo para adaptarlo a tu clase."
+    description="Tocá uno para probarlo. Si te sirve, hacé tu copia y cambiale lo que quieras."
   />
 
-  {/* Buscar, nivel y materia juntos: son la misma pregunta ("¿qué hay para mi
-      clase?"). En el celular las materias van en una tira que se desliza: en
-      renglones se comían media pantalla antes del primer recurso. */}
-  <div class="mb-10 flex flex-col gap-4" data-filtros>
-    <div class="flex flex-wrap items-center gap-3">
-      <label class="flex h-12 min-w-0 flex-[1_1_20rem] items-center gap-3 rounded-xl border border-linea bg-superficie px-4 text-ink-500 focus-within:border-brand-500">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <span class="sr-only">Buscar en la galería</span>
-        <input
-          type="search"
-          placeholder="Buscar por tema, materia o docente"
-          class="min-w-0 flex-1 bg-transparent text-base text-ink-900 outline-none placeholder:text-ink-500"
-          data-buscar
-        />
-      </label>
-      {nivelesConRecursos.length > 1 && (
-        <div role="group" aria-label="Filtrar por nivel" class="flex h-12 gap-1 rounded-xl bg-sutil p-1 max-sm:w-full max-sm:*:flex-1">
-          <button type="button" class="kodu-filtro" aria-pressed="true" data-nivel-filtro="">Todos</button>
-          {nivelesConRecursos.map((nivel) => (
-            <button type="button" class="kodu-filtro" aria-pressed="false" data-nivel-filtro={nivel}>{nivel}</button>
-          ))}
-        </div>
-      )}
-    </div>
+  {/* Buscar, materia y nivel juntos y en un renglón: son la misma pregunta
+      ("¿qué hay para mi clase?"). */}
+  <div class="mb-10 flex flex-wrap gap-3" data-filtros>
+    <label class="flex h-12 min-w-0 flex-[1_1_20rem] items-center gap-3 rounded-xl border border-linea bg-superficie px-4 text-ink-500 focus-within:border-brand-500 max-sm:basis-full">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <span class="sr-only">Buscar en la galería</span>
+      <input
+        type="search"
+        placeholder="Buscar por tema o docente"
+        class="min-w-0 flex-1 bg-transparent text-base text-ink-900 outline-none placeholder:text-ink-500"
+        data-buscar
+      />
+    </label>
     {materiasConRecursos.length > 1 && (
-      <div role="group" aria-label="Filtrar por materia" class="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] sm:flex-wrap">
-        <button type="button" class="kodu-chip" aria-pressed="true" data-materia-filtro="">Todas las materias</button>
-        {materiasConRecursos.map((materia) => (
-          <button type="button" class="kodu-chip" aria-pressed="false" data-materia-filtro={materia}>{materia}</button>
-        ))}
-      </div>
+      <select class="kodu-input h-12 w-auto min-w-0 rounded-xl text-[15px] max-sm:flex-1" aria-label="Filtrar por materia" data-materia-filtro>
+        <option value="">Materia</option>
+        {materiasConRecursos.map((materia) => <option value={materia}>{materia}</option>)}
+      </select>
+    )}
+    {nivelesConRecursos.length > 1 && (
+      <select class="kodu-input h-12 w-auto min-w-0 rounded-xl text-[15px] max-sm:flex-1" aria-label="Filtrar por nivel" data-nivel-filtro>
+        <option value="">Nivel</option>
+        {nivelesConRecursos.map((nivel) => <option value={nivel}>{nivel}</option>)}
+      </select>
     )}
   </div>
 
@@ -133,21 +126,10 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
     aria-labelledby="ejemplos-title"
     data-seccion
   >
-    <div class="flex items-center gap-3.5">
-      <img
-        src="/brand/kodu-icono.png"
-        alt=""
-        width="44"
-        height="44"
-        class="h-11 w-11 shrink-0 rounded-[13px] shadow-[0_4px_12px_rgb(0_0_0/0.2)]"
-      />
-      <div>
-        <h2 id="ejemplos-title" class="text-[1.375rem] font-bold text-ink-900">Ejemplos de Kodu</h2>
-        <p class="mt-0.5 text-[15px] text-ink-700">
-          Hechos por el equipo de Kodu para inspirarte. Probalos o duplicalos para adaptarlos.
-        </p>
-      </div>
-    </div>
+    <h2 id="ejemplos-title" class="flex items-center gap-3 text-[1.375rem] font-bold text-ink-900">
+      <img src="/brand/kodu-icono.png" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-[11px]" />
+      Ejemplos de Kodu
+    </h2>
 
     <ul class="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {/* El primero va al doble: es el modelo 3D, lo que más sorprende. */}
@@ -187,25 +169,7 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   </section>
 
   <section class="mt-14" aria-labelledby="comunidad-title" data-seccion>
-    <div class="flex flex-wrap items-center gap-3.5">
-      <div class="min-w-0 flex-[1_1_18rem]">
-        <h2 id="comunidad-title" class="text-[1.375rem] font-bold text-ink-900">De la comunidad</h2>
-        <p class="mt-0.5 text-[15px] text-ink-500">
-          Lo que publicaron docentes de la red{projects.length > 1 && (
-            <span data-orden-texto> · primero, los que más gustaron</span>
-          )}.
-        </p>
-      </div>
-      {/* Por "me gusta" lo nuevo arranca con cero y queda al fondo: "Más
-          nuevos" deja ver lo último que se publicó. */}
-      {projects.length > 1 && (
-        <div role="group" aria-label="Ordenar los recursos de la comunidad" class="flex shrink-0 gap-1 rounded-[10px] bg-sutil p-1">
-          <button type="button" class="kodu-filtro" aria-pressed="true" data-orden="gustados">Más gustados</button>
-          <button type="button" class="kodu-filtro" aria-pressed="false" data-orden="nuevos">Más nuevos</button>
-          <button type="button" class="kodu-filtro" aria-pressed="false" data-orden="copiados">Más copiados</button>
-        </div>
-      )}
-    </div>
+    <h2 id="comunidad-title" class="text-[1.375rem] font-bold text-ink-900">De otros docentes</h2>
 
     {
       projects.length === 0 ? (
@@ -226,9 +190,6 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
               id={`recurso-${project.slug}`}
               data-item
               data-comunidad
-              data-indice={indice}
-              data-fecha={project.updatedAt.getTime()}
-              data-copias={project.copias}
               hidden={indice >= POR_TANDA}
               data-texto={textoBuscable(project.title, project.description, project.subject, project.level, project.user.name)}
               data-materia={project.subject ?? ''}
@@ -267,20 +228,6 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
                   {inicial(project.user.name)}
                 </span>
                 <span class="min-w-0 truncate text-sm text-ink-500">{project.user.name}</span>
-                {project.copias > 0 && (
-                  <span
-                    class="flex shrink-0 items-center gap-1 text-sm text-ink-500"
-                    title={`Otros docentes lo copiaron ${project.copias === 1 ? '1 vez' : `${project.copias} veces`}`}
-                    data-copias
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="11" height="11" rx="2" />
-                      <path d="M5 15V5a2 2 0 0 1 2-2h8" />
-                    </svg>
-                    <span class="sr-only">Copias:</span>
-                    {project.copias.toLocaleString('es-AR')}
-                  </span>
-                )}
                 <span class="relative z-10 ml-auto">
                   <BotonLike
                     client:visible
@@ -342,20 +289,20 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   // se combinan (los tres tienen que coincidir). De la comunidad se muestran
   // de a una tanda; "Ver más" suma la siguiente.
   const buscar = document.querySelector<HTMLInputElement>('[data-buscar]');
-  let items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
   const secciones = [...document.querySelectorAll<HTMLElement>('[data-seccion]')];
   const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]');
-  const botonesMateria = [...document.querySelectorAll<HTMLButtonElement>('[data-materia-filtro]')];
-  const botonesNivel = [...document.querySelectorAll<HTMLButtonElement>('[data-nivel-filtro]')];
+  const selectorMateria = document.querySelector<HTMLSelectElement>('select[data-materia-filtro]');
+  const selectorNivel = document.querySelector<HTMLSelectElement>('select[data-nivel-filtro]');
   const verMas = document.querySelector<HTMLButtonElement>('[data-ver-mas]');
   const quedan = document.querySelector<HTMLElement>('[data-quedan]');
   const porTanda = Number(verMas?.dataset.porTanda ?? 24);
-  let materia = '';
-  let nivel = '';
   let limite = porTanda;
 
   const aplicar = () => {
     const texto = normalizarBusqueda(buscar?.value ?? '');
+    const materia = selectorMateria?.value ?? '';
+    const nivel = selectorNivel?.value ?? '';
     const activo = texto !== '' || materia !== '' || nivel !== '';
     let visibles = 0;
     let deLaComunidad = 0;
@@ -380,16 +327,6 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
     if (sinResultados) sinResultados.hidden = visibles > 0;
   };
 
-  const conectar = (botones: HTMLButtonElement[], clave: 'materiaFiltro' | 'nivelFiltro', fijar: (valor: string) => void) => {
-    for (const boton of botones) {
-      boton.addEventListener('click', () => {
-        fijar(boton.dataset[clave] ?? '');
-        for (const otro of botones) otro.setAttribute('aria-pressed', String(otro === boton));
-        desdeElPrincipio();
-      });
-    }
-  };
-
   // Cambiar la búsqueda o un filtro vuelve a la primera tanda.
   const desdeElPrincipio = () => {
     limite = porTanda;
@@ -406,53 +343,20 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
     nueva?.querySelector<HTMLAnchorElement>('a')?.focus();
   });
 
-  // Orden de la comunidad: se reacomodan las tarjetas en la grilla (el
-  // servidor ya las mandó por "me gusta"; `data-indice` guarda ese orden).
-  const grilla = document.querySelector<HTMLElement>('[data-grilla-comunidad]');
-  const botonesOrden = [...document.querySelectorAll<HTMLButtonElement>('[data-orden]')];
-  const textoOrden = document.querySelector<HTMLElement>('[data-orden-texto]');
-  for (const boton of botonesOrden) {
-    boton.addEventListener('click', () => {
-      const orden = boton.dataset.orden;
-      for (const otro of botonesOrden) otro.setAttribute('aria-pressed', String(otro === boton));
-      if (textoOrden) {
-        textoOrden.textContent =
-          orden === 'nuevos' ? ' · primero, los más nuevos' : orden === 'copiados' ? ' · primero, los que más docentes copiaron' : ' · primero, los que más gustaron';
-      }
-      const tarjetas = [...(grilla?.querySelectorAll<HTMLElement>('[data-comunidad]') ?? [])];
-      const indice = (t: HTMLElement) => Number(t.dataset.indice);
-      tarjetas.sort((a, b) =>
-        orden === 'nuevos'
-          ? Number(b.dataset.fecha) - Number(a.dataset.fecha)
-          : orden === 'copiados'
-            ? Number(b.dataset.copias) - Number(a.dataset.copias) || indice(a) - indice(b)
-            : indice(a) - indice(b),
-      );
-      grilla?.append(...tarjetas);
-      items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
-      desdeElPrincipio();
-    });
-  }
-
   buscar?.addEventListener('input', desdeElPrincipio);
+  selectorMateria?.addEventListener('change', desdeElPrincipio);
+  selectorNivel?.addEventListener('change', desdeElPrincipio);
   document.querySelector('[data-limpiar-filtros]')?.addEventListener('click', () => {
     if (buscar) buscar.value = '';
-    materia = '';
-    nivel = '';
-    for (const grupo of [botonesMateria, botonesNivel]) {
-      grupo.forEach((boton, indice) => boton.setAttribute('aria-pressed', String(indice === 0)));
-    }
+    if (selectorMateria) selectorMateria.value = '';
+    if (selectorNivel) selectorNivel.value = '';
     desdeElPrincipio();
     buscar?.focus();
   });
-  conectar(botonesMateria, 'materiaFiltro', (valor) => (materia = valor));
-  conectar(botonesNivel, 'nivelFiltro', (valor) => (nivel = valor));
 
-  // "Ver en la galería" del editor llega con ?orden=nuevos#recurso-<slug>:
-  // se aplica ese orden, se abren tandas hasta que la tarjeta se vea y se la
-  // marca un momento, para que el docente encuentre lo que acaba de publicar.
-  const ordenPedido = new URLSearchParams(location.search).get('orden');
-  botonesOrden.find((boton) => boton.dataset.orden === ordenPedido && ordenPedido !== 'gustados')?.click();
+  // "Ver en la galería" del editor llega con #recurso-<slug>: se abren tandas
+  // hasta que la tarjeta se vea y se la marca un momento, para que el docente
+  // encuentre lo que acaba de publicar.
   const buscado = location.hash.startsWith('#recurso-')
     ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
     : null;

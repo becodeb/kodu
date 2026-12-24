@@ -114,7 +114,7 @@ async function main(): Promise<void> {
       prisma.chatMessage.count({ where: { role: 'user', thread: { projectId } } });
     const crearDesdeElBoton = async (page: Page, pedido: string): Promise<string> => {
       await page.getByRole('button', { name: 'Crear recurso' }).first().click();
-      await page.getByLabel('Ya sé lo que quiero').fill(pedido);
+      await page.getByLabel('Qué querés crear', { exact: true }).fill(pedido);
       await page.getByRole('dialog').getByRole('button', { name: 'Crear mi recurso' }).click();
       await page.waitForURL(/\/app\/project\//);
       return page.url().split('/').pop()!;

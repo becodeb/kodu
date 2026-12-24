@@ -17,26 +17,25 @@ const user = Astro.locals.user!;
 const accesoIa = await resolverAccesoIa(user);
 const bloqueada = !accesoIa.allowed && user.role !== 'ADMIN';
 
-// El docente ve sus reglas + las institucionales (estas últimas de sólo lectura
-// salvo que sea ADMIN).
+// Las institucionales sólo las ve quien las edita: el superadmin.
 const rules = bloqueada
   ? []
   : await prisma.customRule.findMany({
-      where: { OR: [{ userId: user.id }, { isGlobal: true }] },
+      where: user.role === 'ADMIN' ? { OR: [{ userId: user.id }, { isGlobal: true }] } : { userId: user.id, isGlobal: false },
       orderBy: [{ isGlobal: 'asc' }, { createdAt: 'asc' }],
       select: { id: true, title: true, content: true, isGlobal: true, isActive: true },
     });
 ---
 
-<BaseLayout title="Reglas y contexto">
+<BaseLayout title="Reglas de la IA">
   {bloqueada ? (
     <CuentaPersonal acceso={accesoIa} />
   ) : (
     <>
       <EncabezadoPagina
-        title="Reglas y contexto"
+        title="Reglas de la IA"
         tamano="normal"
-        description="Criterios que Kodu tiene en cuenta en cada pedido, para que no los tengas que repetir: nivel, tono, accesibilidad, formato de las consignas."
+        description="Lo que Kodu tiene en cuenta siempre, para que no lo tengas que repetir."
       />
 
       <RulesManager client:load initialRules={rules} isAdmin={user.role === 'ADMIN'} />

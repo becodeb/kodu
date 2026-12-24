@@ -29,13 +29,7 @@ async function main(): Promise<void> {
     const conSesion = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
     await conSesion.addCookies([{ name: SESSION_COOKIE, value: token, url: BASE_URL }]);
     const page = await conSesion.newPage();
-    await page.goto(`${BASE_URL}/app`);
-    // Con sesión, "Precios" vive en el menú de la cuenta (barra lateral).
-    await page.locator('aside [data-menu] summary').click();
-    const link = page.locator('aside [data-menu] a', { hasText: 'Precios' });
-    assert.equal(await link.getAttribute('href'), '/precios#docentes');
-    await link.click();
-    await page.waitForURL(/\/precios#docentes$/);
+    await page.goto(`${BASE_URL}/precios#docentes`);
     await page.waitForFunction(() => !document.getElementById('panel-docentes')?.classList.contains('hidden'));
     assert.equal(await page.locator('#tab-docentes').getAttribute('aria-selected'), 'true');
     console.log('✔ 1. el docente entra directo a la pestaña de docentes');

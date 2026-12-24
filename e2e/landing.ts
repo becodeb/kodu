@@ -68,9 +68,9 @@ try {
   assert.equal(await page.locator('#organelle-name').innerText(),'Mitocondria');
   await page.goto(base+'/gallery');
   assert.equal(await page.getByRole('heading',{name:'La célula animal',exact:true}).count(),1);
-  await page.getByRole('button',{name:'Duplicar',exact:true}).first().scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('astro-island')).some(el => el.textContent?.includes('Duplicar') && !el.hasAttribute('ssr')));
-  await page.getByRole('button',{name:'Duplicar',exact:true}).first().click();
+  await page.getByRole('button',{name:'Hacer mi copia',exact:true}).first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('astro-island')).some(el => el.textContent?.includes('Hacer mi copia') && !el.hasAttribute('ssr')));
+  await page.getByRole('button',{name:'Hacer mi copia',exact:true}).first().click();
   await page.waitForURL('**/login?**');
   const guest = await page.request.post(base+'/api/projects/'+CELULA_EJEMPLO_ID+'/duplicate',{headers:{Origin:base}});
   assert.equal(guest.status(),401);

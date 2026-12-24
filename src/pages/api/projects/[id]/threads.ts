@@ -99,8 +99,7 @@ export const GET: APIRoute = async ({ params, url, locals }) => {
         chosenVariantIndex: true,
         variants: { select: { index: true }, orderBy: { index: 'asc' } },
         // odd/tasks/ahorro-tokens.md (T5): mismo criterio que project/[id].astro.
-        resultHtmlFingerprint: true,
-        aiTrace: { select: { faceRating: true, inlineQuestionKind: true, inlineQuestionAnswer: true } },
+        aiTrace: { select: { inlineQuestionKind: true, inlineQuestionAnswer: true } },
       },
     }),
     checklistActual(project.id),
@@ -140,8 +139,6 @@ export const GET: APIRoute = async ({ params, url, locals }) => {
             chosenVariant: message.chosenVariantIndex ?? 1,
           }
         : {}),
-      canGiveFeedback: message.resultHtmlFingerprint !== null,
-      faceRating: message.aiTrace?.faceRating ?? null,
       ...(message.aiTrace?.inlineQuestionKind && !message.aiTrace?.inlineQuestionAnswer
         ? { feedbackPrompt: message.aiTrace.inlineQuestionKind as 'FUNCIONA' | 'VISUAL' }
         : {}),

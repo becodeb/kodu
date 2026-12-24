@@ -278,19 +278,15 @@ async function main(): Promise<void> {
     await frenteFrame.locator('[data-marca="ab-2"]').waitFor({ state: 'attached', timeout: 10_000 });
     console.log('✔ escena B (2/4): … y después, el recurso terminado');
 
-    // T5: el self-test/checklist que se perdieron corren solos al reabrir —
-    // "Esto es lo que probé" es la marca visible de que el checklist +
-    // autoprueba corrieron sobre ESTE HTML.
-    await pagina2.getByText(/Esto es lo que probé/).waitFor({ state: 'visible', timeout: 30_000 });
-    console.log('✔ escena B (3/4): el self-test reanudado corrió ("Esto es lo que probé" apareció)');
-
+    // T5: el self-test/checklist que se perdieron corren solos al reabrir. Si
+    // todo pasa no se muestra nada, así que la señal es la marca en la base.
     const mensajeTurno2 = await esperarHasta(async () => {
       const mensajes = await mensajesDelHilo(proyectoAB.threadId);
       const ultimo = mensajes.filter((m) => m.role === 'assistant').at(-1);
       return ultimo?.postChecksAt ? ultimo : null;
-    }, 15_000);
+    }, 45_000);
     assert.ok(mensajeTurno2.postChecksAt, 'el marcador postChecksAt tiene que quedar puesto tras el pipeline reanudado');
-    console.log('✔ escena B (3b/4): postChecksAt quedó marcado en la base');
+    console.log('✔ escena B (3/4): postChecksAt quedó marcado en la base');
 
     await pagina2.close();
 

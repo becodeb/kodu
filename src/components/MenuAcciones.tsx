@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
- * Menú "⋯" de una fila (patrón WAI-ARIA "menu button").
+ * Menú "⋯" de una fila, una tarjeta o el editor (patrón WAI-ARIA "menu button").
  *
  * Se posiciona con `position: fixed` a partir del rectángulo del botón, no
  * `absolute` dentro de la fila: así ni un contenedor con `overflow` ni el borde
@@ -16,6 +17,12 @@ export interface AccionMenu {
   id: string;
   etiqueta: string;
   onSelect?: () => void;
+  /** Es un enlace: se abre en otra pestaña. */
+  href?: string;
+  /** Opción que se prende y se apaga: muestra una tilde cuando está activa. */
+  marcada?: boolean;
+  /** Segunda línea, chica, para lo que el nombre solo no explica. */
+  detalle?: string;
   /** Se ve pero no hace nada (sigue enfocable, para que se pueda leer el `titulo`). */
   deshabilitada?: boolean;
   /** Explica por qué está deshabilitada. */
@@ -24,18 +31,21 @@ export interface AccionMenu {
   peligrosa?: boolean;
   /** Línea separadora arriba (para aislar la acción destructiva). */
   separada?: boolean;
+  /** En pantallas grandes la misma acción ya está a la vista. */
+  soloCelular?: boolean;
 }
 
 interface Props {
   /** Nombre accesible del botón, p. ej. "Acciones para Ana Pérez". */
   etiqueta: string;
   acciones: AccionMenu[];
+  className?: string;
 }
 
 const MARGEN = 8;
 const SEPARACION = 4;
 
-export default function MenuAcciones({ etiqueta, acciones }: Props) {
+export default function MenuAcciones({ etiqueta, acciones, className = '' }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [posicion, setPosicion] = useState<{ top: number; left: number } | null>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -66,7 +76,7 @@ export default function MenuAcciones({ etiqueta, acciones }: Props) {
   const posicionado = posicion !== null;
   useEffect(() => {
     if (!abierto || !posicionado) return;
-    const primero = menu.current?.querySelector<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])');
+    const primero = menu.current?.querySelector<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])');
     (primero ?? menu.current)?.focus({ preventScroll: true });
   }, [abierto, posicionado]);
 
@@ -113,7 +123,7 @@ export default function MenuAcciones({ etiqueta, acciones }: Props) {
       cerrar(false);
       return;
     }
-    const items = Array.from(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+    const items = Array.from(menu.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? []);
     if (items.length === 0) return;
     const actual = items.indexOf(document.activeElement as HTMLElement);
     let destino: number | null = null;
@@ -142,7 +152,7 @@ export default function MenuAcciones({ etiqueta, acciones }: Props) {
         aria-controls={abierto ? idMenu : undefined}
         aria-label={etiqueta}
         onClick={() => (abierto ? cerrar(true) : setAbierto(true))}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-sutil hover:text-ink-900 aria-expanded:bg-sutil aria-expanded:text-ink-900"
+        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-sutil hover:text-ink-900 aria-expanded:bg-sutil aria-expanded:text-ink-900 max-sm:h-10 max-sm:w-10 ${className}`}
       >
         <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <circle cx="8" cy="3" r="1.4" />
@@ -151,7 +161,8 @@ export default function MenuAcciones({ etiqueta, acciones }: Props) {
         </svg>
       </button>
 
-      {abierto && (
+      {/* Al <body>: si no, los botones de la tarjeta de abajo quedan encima. */}
+      {abierto && createPortal(
         <div
           ref={menu}
           id={idMenu}
@@ -163,25 +174,51 @@ export default function MenuAcciones({ etiqueta, acciones }: Props) {
           className="kodu-card fixed z-50 w-60 max-w-[calc(100vw-16px)] p-1 text-left shadow-lg focus:outline-none"
         >
           {acciones.map((accion) => (
-            <div key={accion.id} role="none">
+            <div key={accion.id} role="none" className={accion.soloCelular ? 'sm:hidden' : undefined}>
               {accion.separada && <div role="separator" className="my-1 border-t border-linea" />}
-              <button
-                type="button"
-                role="menuitem"
-                tabIndex={-1}
-                aria-disabled={accion.deshabilitada ? true : undefined}
-                title={accion.titulo}
-                onClick={() => elegir(accion)}
-                className={`block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-sutil focus:bg-sutil focus:outline-none aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-transparent ${
-                  accion.peligrosa ? 'text-red-600' : 'text-ink-700'
-                }`}
-              >
-                {accion.etiqueta}
-              </button>
+              <Opcion accion={accion} onElegir={() => elegir(accion)} />
             </div>
           ))}
-        </div>
+        </div>,
+        document.body,
       )}
     </>
+  );
+}
+
+function Opcion({ accion, onElegir }: { accion: AccionMenu; onElegir: () => void }) {
+  const conTilde = accion.marcada !== undefined;
+  const comunes = {
+    role: conTilde ? 'menuitemcheckbox' : 'menuitem',
+    'aria-checked': conTilde ? accion.marcada : undefined,
+    tabIndex: -1,
+    'aria-disabled': accion.deshabilitada ? true : undefined,
+    title: accion.titulo,
+    onClick: onElegir,
+    className: `flex w-full items-start gap-3 rounded-md px-3 py-2 text-left text-sm hover:bg-sutil focus:bg-sutil focus:outline-none aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-transparent ${
+      accion.peligrosa ? 'text-red-600' : 'text-ink-700'
+    }`,
+  } as const;
+  const contenido = (
+    <>
+      <span className="min-w-0 flex-1">
+        {accion.etiqueta}
+        {accion.detalle && <span className="mt-0.5 block text-xs text-ink-500">{accion.detalle}</span>}
+      </span>
+      {accion.marcada && (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-brand-600">
+          <path d="m5 12 5 5 9-10" />
+        </svg>
+      )}
+    </>
+  );
+  return accion.href ? (
+    <a href={accion.href} target="_blank" rel="noopener noreferrer" {...comunes}>
+      {contenido}
+    </a>
+  ) : (
+    <button type="button" {...comunes}>
+      {contenido}
+    </button>
   );
 }

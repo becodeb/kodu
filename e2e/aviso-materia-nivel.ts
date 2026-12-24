@@ -5,10 +5,10 @@ import { chromium } from 'playwright';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { createSessionToken, SESSION_COOKIE } from '../src/lib/auth/session.ts';
-import { BASE_URL } from './harness.ts';
+import { abrirCompartir, BASE_URL } from './harness.ts';
 
 /**
- * Recurso publicado sin materia o nivel: el editor avisa, porque sin esos
+ * Recurso publicado sin materia o nivel: "Compartir" avisa, porque sin esos
  * datos los filtros de la galería no lo encuentran.
  *
  *  1. Publicado sin nivel: aparece el aviso "Elegí el nivel…".
@@ -39,6 +39,7 @@ async function main(): Promise<void> {
 
     // 1.
     await page.goto(`${BASE_URL}/app/project/${publicado.id}`);
+    await abrirCompartir(page);
     await aviso.waitFor({ timeout: 15_000 });
     assert.match((await aviso.textContent()) ?? '', /Elegí el nivel/);
     console.log('✔ 1. publicado sin nivel: el editor avisa');
@@ -56,8 +57,8 @@ async function main(): Promise<void> {
 
     // 3.
     await page.goto(`${BASE_URL}/app/project/${privado.id}`);
-    await page.getByLabel('Nivel del recurso').waitFor();
-    await page.waitForTimeout(800);
+    await abrirCompartir(page);
+    assert.equal(await page.getByLabel('Nivel del recurso').count(), 0, 'sin publicar no se piden datos de la galería');
     assert.equal(await aviso.count(), 0);
     console.log('✔ 3. un recurso privado no muestra el aviso');
 

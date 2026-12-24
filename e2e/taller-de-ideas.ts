@@ -424,17 +424,15 @@ await prueba('con el recurso creado, la charla queda de sólo lectura', async ()
   assert.equal((await docente.patch(`/api/taller/${sesionId}`, { data: { finalPrompt: 'x' } })).status(), 409);
 });
 
-await prueba('el editor trae el pedido para mandarlo solo y el link a la charla', async () => {
+await prueba('el editor trae el pedido para mandarlo solo y nadie más lo recibe', async () => {
   const html = await (await docente.get(`/app/project/${projectId}`)).text();
-  assert.ok(html.includes('Ver cómo pensamos esta idea'));
-  assert.ok(html.includes(`/app/taller/${sesionId}`));
   // Astro serializa las props de la isla: el pedido y la imagen viajan ahí.
   assert.ok(html.includes('pedidoInicial'));
   assert.ok(html.includes('pesas de colores'));
 
-  // Un admin mirando el recurso ajeno no recibe el pedido ni el link.
+  // Un admin mirando el recurso ajeno no recibe el pedido.
   const htmlAdmin = await (await admin.get(`/app/project/${projectId}`)).text();
-  assert.ok(!htmlAdmin.includes('Ver cómo pensamos esta idea'));
+  assert.ok(!htmlAdmin.includes('pesas de colores'));
 });
 
 await prueba('la puerta "ya tengo una idea" abre con su propia pregunta', async () => {

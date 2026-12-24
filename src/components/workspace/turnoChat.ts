@@ -86,8 +86,6 @@ export function cerrarTurnoEnMensajes(
         : {}),
       // odd/tasks/ahorro-tokens.md (T5): mismo criterio que expone
       // threads.ts tras recargar.
-      canGiveFeedback: cambioElHtml,
-      faceRating: null,
       ...(event.feedbackPrompt ? { feedbackPrompt: event.feedbackPrompt } : {}),
     },
   ];

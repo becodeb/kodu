@@ -4,13 +4,13 @@ import { randomUUID } from 'node:crypto';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { createSessionToken, SESSION_COOKIE } from '../src/lib/auth/session.ts';
-import { abrirNavegador, BASE_URL, esperarHidratacion } from './harness.ts';
+import { abrirCompartir, abrirNavegador, abrirOpciones, BASE_URL, esperarHidratacion } from './harness.ts';
 
 /**
  * Medición de uso y panel /admin/comportamiento.
  *
  *  1. Navegar como docente registra páginas y el editor, una vez por minuto.
- *  2. En el editor, la pestaña Código, el QR y "Copiar URL" se registran.
+ *  2. En el editor, "Ver el código", "Compartir", el QR y "Copiar link" se registran.
  *     Irse con la IA trabajando, también.
  *  3. Un pedido sin navegador (curl, chequeo de salud) no cuenta.
  *  4. Un docente sin créditos que entra o quiere crear queda como bloqueado.
@@ -70,10 +70,12 @@ async function main(): Promise<void> {
     console.log('✔ 1. las páginas se registran una sola vez por minuto');
 
     await esperarHidratacion(pagina);
-    await pagina.getByRole('tab', { name: 'Código' }).click();
-    await pagina.locator('[data-compartir-link]').click();
-    await pagina.getByRole('button', { name: /QR/ }).first().click();
-    for (const name of ['pestana_codigo', 'enlace_copiado', 'qr_abierto']) {
+    await abrirOpciones(pagina);
+    await pagina.getByRole('menuitem', { name: 'Ver el código' }).click();
+    await abrirCompartir(pagina);
+    await pagina.locator('[data-copiar-link]').click();
+    await pagina.locator('[data-abrir-qr]').click();
+    for (const name of ['pestana_codigo', 'compartir_abierto', 'enlace_copiado', 'qr_abierto']) {
       assert.equal(await esperarEvento({ userId: activa.id, name }), 1, name);
     }
     const conRecurso = await prisma.usageEvent.findFirstOrThrow({ where: { userId: activa.id, name: 'qr_abierto' } });

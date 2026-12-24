@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import DialogoQr from './DialogoQr.tsx';
 import { AJUSTES_RECIEN_CREADO, type AjusteSugerido } from './starters.ts';
 import { medir } from '../../lib/client/medir.ts';
 
@@ -9,14 +7,11 @@ import { medir } from '../../lib/client/medir.ts';
  * pantalla no proponía nada. Desaparece con el segundo pedido.
  */
 export default function SiguientePaso(props: {
-  publicUrl: string;
-  titulo: string;
+  onCompartir: () => void;
   onAjuste: (ajuste: AjusteSugerido) => void;
   /** En el celular el recurso está en la otra pestaña. */
   onVerRecurso: () => void;
 }) {
-  const [enClase, setEnClase] = useState(false);
-
   return (
     <section aria-labelledby="como-seguimos" className="rounded-2xl border border-linea p-4" data-siguiente-paso>
       <h2 id="como-seguimos" className="font-display text-lg text-ink-900">
@@ -31,7 +26,7 @@ export default function SiguientePaso(props: {
         <button
           type="button"
           onClick={() => {
-            setEnClase(true);
+            props.onCompartir();
             medir('siguiente_clase');
           }}
           className="kodu-btn-primary px-3.5 py-2 text-sm max-lg:border max-lg:border-linea max-lg:bg-superficie max-lg:text-ink-900"
@@ -57,9 +52,6 @@ export default function SiguientePaso(props: {
           </li>
         ))}
       </ul>
-
-      {/* Montado sólo abierto: el visor ya tiene el suyo y repetiría los ids. */}
-      {enClase && <DialogoQr abierto onCerrar={() => setEnClase(false)} publicUrl={props.publicUrl} titulo={props.titulo} />}
     </section>
   );
 }

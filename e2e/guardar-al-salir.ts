@@ -5,7 +5,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import type { Page } from 'playwright';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { createSessionToken, SESSION_COOKIE } from '../src/lib/auth/session.ts';
-import { abrirNavegador, BASE_URL } from './harness.ts';
+import { abrirNavegador, abrirOpciones, BASE_URL } from './harness.ts';
 
 /**
  * Una edición a mano del código no se pierde al salir del editor enseguida.
@@ -34,7 +34,8 @@ function html(kb: number): string {
 
 async function editarAlFinal(page: Page, projectId: string, marca: string): Promise<void> {
   await page.goto(`${BASE_URL}/app/project/${projectId}`);
-  await page.getByRole('tab', { name: 'Código' }).click();
+  await abrirOpciones(page);
+  await page.getByRole('menuitem', { name: 'Ver el código' }).click();
   const editor = page.locator('.cm-content');
   await editor.waitFor({ timeout: 15_000 });
   await editor.click();

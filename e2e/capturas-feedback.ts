@@ -8,7 +8,7 @@ import { iniciarMockProveedor, PUERTO_POR_DEFECTO } from './mock-proveedor.ts';
 
 /**
  * odd/tasks/ahorro-tokens.md (T5): capturas de pantalla (desktop + mobile)
- * con la carita de feedback Y la pregunta inline visibles a la vez — las
+ * con la pregunta de feedback visible — las
  * dos aparecen juntas bajo el mensaje de la primera generación de un
  * recurso. Script de un solo uso, no parte de la batería de e2e normal.
  *
@@ -81,7 +81,7 @@ async function main(): Promise<void> {
     await iniciarSesion(page, { email: DOCENTE_EMAIL, password: DOCENTE_PASSWORD });
 
     const creado = await page.request.post(`${BASE_URL}/api/projects`, {
-      data: { title: 'Capturas — carita y pregunta' },
+      data: { title: 'Capturas — pregunta' },
     });
     assert.equal(creado.status(), 200, `alta del proyecto: ${creado.status()} ${await creado.text()}`);
     const { project } = (await creado.json()) as { project: { id: string; threadId: string } };
@@ -112,15 +112,15 @@ async function main(): Promise<void> {
     );
 
     // El turno ya terminó (el fetch de arriba esperó el stream completo) —
-    // alcanza con recargar para que el chat traiga la carita y la pregunta
+    // alcanza con recargar para que el chat traiga la pregunta
     // desde `project/[id].astro`, igual que al reabrir el proyecto.
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('text=¿Funciona bien?', { timeout: 15_000 });
 
     // Chromium headless clampea la altura real del viewport a ~500px sin
     // importar lo que se pida acá (trampa conocida) — `fullPage: true`
-    // evita depender de esa altura: captura todo el documento, carita y
-    // pregunta incluidas, sin importar dónde caiga el corte del viewport.
+    // evita depender de esa altura: captura todo el documento, la
+    // pregunta incluida, sin importar dónde caiga el corte del viewport.
     await page.screenshot({ path: 'experimentos/feedback-capturas/desktop-1280x800.png', fullPage: true });
     console.log('✔ captura desktop guardada');
 

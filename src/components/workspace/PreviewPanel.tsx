@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { MATERIAS, NIVELES } from '../../lib/clasificacion.ts';
 import { reescribirScriptsCdn } from '../../lib/cdn-proxy.ts';
 import { CAPTURE_REQUEST, CAPTURE_RESULT, buildPreviewDocument, type OpcionesCaptura } from '../../lib/preview.ts';
 import { aplicarKitConRedDeSeguridad, temaDe } from '../../lib/ai/kit.ts';
@@ -7,9 +6,6 @@ import { contarChecklistOk, type ItemChecklistConEstado } from '../../lib/client
 import { textoCantidadProblemas, type EstadoPanelVerificador } from '../../lib/client/verificador.ts';
 import { esRecursoInicial } from '../../lib/ai/versiones.ts';
 import type { AiPhase } from '../../lib/workspace-types.ts';
-
-import DialogoQr from './DialogoQr.tsx';
-import { medir } from '../../lib/client/medir.ts';
 
 const CodeEditor = lazy(() => import('./CodeEditor.tsx'));
 
@@ -19,6 +15,15 @@ const PARTIAL_RENDER_MIN_MS = 1_000;
  *  carga el documento) ya haya pintado antes de mostrar el frame. */
 const PARTIAL_SWAP_DELAY_MS = 150;
 
+export interface EstadoCaptura {
+  /** El recurso ya se dibujó y se lo puede fotografiar. */
+  listo: boolean;
+  capturando: boolean;
+  /** Desde que se pide publicar hasta que termina toda la secuencia. */
+  publicando: boolean;
+  error: string | null;
+}
+
 interface PreviewPanelProps {
   html: string;
   /** HTML parcial del turno en curso (T3), ya decodificado pero SIN el kit
@@ -26,26 +31,18 @@ interface PreviewPanelProps {
    *  `null` cuando no hay ningún turno escribiendo código. */
   partialHtml: string | null;
   onHtmlChange: (html: string) => void;
-  publicUrl: string;
-  title: string;
-  description: string;
-  subject: string;
-  level: string;
-  onMetaChange: (meta: { title?: string; description?: string; subject?: string; level?: string }) => void;
-  isInGallery: boolean;
-  /** Sólo despublica. Publicar entra por la secuencia de captura de abajo. */
-  onDespublicar: () => void;
-  /** Vacía el guardado pendiente antes de capturar (design §3.2): si no, la
-   *  portada retrata código que todavía no se guardó. */
-  onAntesDePublicar: () => Promise<void>;
-  screenshotUrl: string | null;
   /** `publicar: true` = la captura fue pedida para publicar. */
   onScreenshot: (dataUrl: string, opciones?: { publicar?: boolean }) => Promise<void>;
-  onDeleteScreenshot: () => void;
-  /** El recurso cambió después de la última portada (design §6). */
-  portadaVieja: boolean;
-  saving: boolean;
-  notice: string | null;
+  /** Muestra el código en lugar del recurso. */
+  verCodigo: boolean;
+  onCerrarCodigo: () => void;
+  /**
+   * Portada y publicación se piden desde la barra y el cuadro "Compartir"
+   * (Workspace.tsx), pero la foto sale de este iframe: acá se entrega la
+   * función que la saca, una sola vez al montar, y se avisa en qué anda.
+   */
+  onPedirCapturaListo: (pedir: (opciones?: { publicar?: boolean }) => void) => void;
+  onEstadoCaptura: (estado: EstadoCaptura) => void;
   /**
    * T12 (round 3, "Autoprueba + autocorrección"): la autoprueba automática
    * de este recurso siguió encontrando problemas después de las 2 rondas de
@@ -99,8 +96,6 @@ interface PreviewPanelProps {
    *  como "en construcción" (ver `CapaGenerando`). */
   aiPhase: AiPhase;
 }
-
-type Tab = 'preview' | 'code';
 
 /** La etiqueta que acompaña a la vista previa mientras la IA trabaja. */
 function textoFaseGenerando(fase: AiPhase): string {
@@ -217,14 +212,8 @@ const COLOR_ESTADO_CHECKLIST: Record<ItemChecklistConEstado['estado'], string> =
   sinProbar: 'text-ink-500',
 };
 
-const TABS: Array<[Tab, string]> = [
-  ['preview', 'Vista previa'],
-  ['code', 'Código'],
-];
-
-/** Panel derecho: visor, editor de código y ficha del recurso. */
+/** Panel derecho: el recurso, o su código. */
 function PreviewPanel(props: PreviewPanelProps) {
-  const [tab, setTab] = useState<Tab>('preview');
   const [capturing, setCapturing] = useState(false);
   // Cuál de los dos gatillos (portada sola, o portada-para-publicar) disparó
   // la captura en curso: los dos comparten el mismo iframe, así que sólo uno
@@ -236,18 +225,6 @@ function PreviewPanel(props: PreviewPanelProps) {
   // "Publicando…", sin importar en qué paso de la cadena esté.
   const [publicando, setPublicando] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [qrAbierto, setQrAbierto] = useState(false);
-  // En el celular, "Copiar URL" abre el menú de compartir del teléfono
-  // (WhatsApp, Classroom, mail…): ahí copiar y después ir a pegar son dos
-  // pasos de más. Se decide después de montar para no desfasar la hidratación.
-  const [puedeCompartir, setPuedeCompartir] = useState(false);
-  useEffect(() => {
-    setPuedeCompartir(typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches);
-  }, []);
-  // Descarga y QR van por ruta relativa: así salen del mismo origen que el
-  // editor aunque PUBLIC_SITE_URL apunte a otro dominio.
-  const rutaPublica = useMemo(() => new URL(props.publicUrl).pathname, [props.publicUrl]);
   // El iframe renderizó al menos una vez con el HTML actual. Sin esto la
   // captura puede salir de un documento en blanco.
   const [listo, setListo] = useState(false);
@@ -613,185 +590,38 @@ function PreviewPanel(props: PreviewPanelProps) {
     }, 15_000);
   }
 
-  async function copyUrl() {
-    if (puedeCompartir) {
-      try {
-        await navigator.share({ title: props.title, url: props.publicUrl });
-        medir('enlace_compartido');
-        return;
-      } catch (error) {
-        // Cerrar el menú sin elegir nada no es un error; cualquier otra falla
-        // cae a copiar, que siempre sirve.
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(props.publicUrl);
-      medir('enlace_copiado');
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1_800);
-    } catch {
-      setCopied(false);
-    }
-  }
+  const pedirCapturaRef = useRef(pedirCaptura);
+  pedirCapturaRef.current = pedirCaptura;
+  const { onPedirCapturaListo, onEstadoCaptura } = props;
+  const avisarRef = useRef({ onPedirCapturaListo, onEstadoCaptura });
+  avisarRef.current = { onPedirCapturaListo, onEstadoCaptura };
+  useEffect(() => {
+    avisarRef.current.onPedirCapturaListo((opciones) => pedirCapturaRef.current(opciones));
+  }, []);
+  useEffect(() => {
+    avisarRef.current.onEstadoCaptura({ listo, capturando: capturing, publicando, error: captureError });
+  }, [listo, capturing, publicando, captureError]);
+
+  // "Esto es lo que probé" sólo aparece si algo puede fallar: cuando todo
+  // anda no hay nada para hacer con esa lista.
+  const checklistConFallas = props.checklist.some((item) => item.estado === 'falla');
+  const hayAvisos = props.autopruebaAdvertencia || checklistConFallas || props.verificador.fase !== 'inactivo';
 
   return (
     <section className="flex h-full min-h-0 w-full flex-col bg-sutil">
-      <header className="flex flex-wrap items-center gap-1.5 border-b border-linea bg-superficie px-3 py-2 sm:gap-2 lg:min-h-13">
-        <div className="order-1 flex rounded-lg bg-sutil p-0.5" role="tablist">
-          {TABS.map(([value, label]) => (
-            <button type="button"
-              key={value}
-              role="tab"
-              aria-selected={tab === value}
-              onClick={() => {
-                setTab(value);
-                if (value === 'code' && tab !== 'code') medir('pestana_codigo');
-              }}
-              className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3 ${
-                tab === value ? 'bg-superficie text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-
-        {/* Portada y publicación viven acá arriba, al alcance de la mano y no
-            escondidas en otra pestaña: son las dos cosas que uno toca justo
-            cuando termina de mirar el recurso. En el celular no entran las
-            cuatro en un renglón: "Copiar URL" y "Abrir" suben al lado de las
-            pestañas y portada + publicar quedan en el renglón de abajo. */}
-        <div className="order-3 flex w-full flex-wrap items-center gap-1.5 sm:order-2 sm:ml-auto sm:w-auto">
-          <button
-            type="button"
-            onClick={() => pedirCaptura()}
-            disabled={capturing}
-            className="relative rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 transition-colors hover:bg-sutil disabled:opacity-60"
-            title={
-              props.portadaVieja
-                ? 'El recurso cambió después de la última portada.'
-                : 'Guarda una foto de la vista previa como portada de la galería'
-            }
-          >
-            {capturing && !capturingParaPublicar
-              ? 'Capturando…'
-              : props.portadaVieja
-                ? 'Actualizar portada'
-                : props.screenshotUrl
-                  ? 'Cambiar portada'
-                  : 'Sacar portada'}
-            {props.portadaVieja && (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 rounded-full bg-brand-600"
-                />
-                <span className="sr-only">La portada quedó desactualizada.</span>
-              </>
-            )}
-          </button>
-
-          {props.screenshotUrl && (
-            <button
-              type="button"
-              onClick={props.onDeleteScreenshot}
-              className="px-1 text-[13px] text-ink-500 underline underline-offset-2 hover:text-red-600"
-            >
-              Quitar
-            </button>
-          )}
-
-          <label
-            className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 hover:bg-sutil"
-            title={props.isInGallery ? 'Publicado en la galería' : 'Publicar en la galería institucional'}
-          >
-            <input
-              type="checkbox"
-              checked={props.isInGallery}
-              disabled={publicando || (!props.isInGallery && !listo)}
-              aria-busy={publicando}
-              onChange={(event) => {
-                if (event.target.checked) {
-                  setPublicando(true);
-                  void props.onAntesDePublicar().then(() => pedirCaptura({ publicar: true }));
-                } else {
-                  props.onDespublicar();
-                }
-              }}
-              className="sr-only"
-            />
-            <span
-              aria-hidden="true"
-              className={`flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                props.isInGallery ? 'bg-brand-600' : 'bg-ink-500/45'
-              }`}
-            >
-              <span
-                className={`h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${
-                  props.isInGallery ? 'translate-x-3' : 'translate-x-0'
-                }`}
-              />
-            </span>
-            {/* Visible también en el celular: sin el texto, el interruptor
-                quedaba suelto (no se entendía qué prendía) y sin nombre para
-                lectores de pantalla. */}
-            <span>{publicando ? 'Publicando…' : 'Publicar'}</span>
-          </label>
-
-          {/* En el celular va en este renglón: arriba, al lado de las
-              pestañas, ya no entraba. */}
-          <BotonDescargar href={`${rutaPublica}/descargar`} className="ml-auto sm:hidden" />
-        </div>
-
-        {/* Abrir, QR y descargar son íconos con su nombre al pasar por encima;
-            el botón lleno es el que más se usa al terminar: llevar el link. */}
-        <div className="order-2 ml-auto flex items-center gap-1 sm:order-3 sm:ml-0 sm:border-l sm:border-linea sm:pl-2">
-          <a
-            href={props.publicUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Abrir en otra pestaña"
-            aria-label="Abrir"
-            className="kodu-btn-icono"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
-            </svg>
-          </a>
-          {/* Para proyectar en clase: en el celular no hace falta. */}
-          <button
-            type="button"
-            onClick={() => {
-              setQrAbierto(true);
-              medir('qr_abierto');
-            }}
-            title="Mostrar un código QR para que los chicos entren con el celular"
-            aria-label="Mostrar código QR"
-            data-abrir-qr
-            className="kodu-btn-icono max-sm:hidden"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="M14 14h3v3M21 14v.01M14 21h7M21 17v4" />
-            </svg>
-          </button>
-          <BotonDescargar href={`${rutaPublica}/descargar`} className="max-sm:hidden" />
-          <button type="button" onClick={copyUrl} className="kodu-btn-primary ml-1 px-3.5 py-2 text-[13px]" data-compartir-link>
-            {copied ? '¡Copiada!' : puedeCompartir ? 'Compartir' : 'Copiar URL'}
+      {props.verCodigo && (
+        <div className="flex h-12 shrink-0 items-center gap-3 border-b border-linea bg-superficie px-4">
+          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-ink-900">Código del recurso</p>
+          <button type="button" onClick={props.onCerrarCodigo} className="kodu-btn-ghost px-3 py-1.5 text-sm" data-cerrar-codigo>
+            Volver al recurso
           </button>
         </div>
-      </header>
-
-      <DialogoQr abierto={qrAbierto} onCerrar={() => setQrAbierto(false)} publicUrl={props.publicUrl} titulo={props.title} />
+      )}
 
       <div ref={contenedorVistaRef} className="relative min-h-0 flex-1">
-        {/* El iframe queda SIEMPRE montado y a tamaño completo; las otras
-            pestañas se dibujan ENCIMA, opacas. Dos motivos:
-             - desmontarlo reiniciaba el recurso al cambiar de pestaña (adiós al
+        {/* El iframe queda SIEMPRE montado y a tamaño completo; el
+            código se dibuja ENCIMA, opaco. Dos motivos:
+             - desmontarlo reiniciaba el recurso al ver el código (adiós al
                quiz que el docente estaba probando a medias);
              - esconderlo con `display:none` le saca el layout, y entonces la
                captura sale de 0×0. Tapado conserva sus medidas y se puede
@@ -808,7 +638,7 @@ function PreviewPanel(props: PreviewPanelProps) {
           className={`absolute inset-0 h-full w-full border-0 bg-superficie ${
             parcialListoParaMostrar ? 'pointer-events-none opacity-0' : ''
           }`}
-          inert={tab !== 'preview' || parcialListoParaMostrar}
+          inert={props.verCodigo || parcialListoParaMostrar}
         />
 
         {/* T3: doble búfer para la vista previa que se arma mientras la IA
@@ -834,7 +664,7 @@ function PreviewPanel(props: PreviewPanelProps) {
               className={`absolute inset-0 h-full w-full border-0 bg-superficie ${
                 esFrente ? '' : 'pointer-events-none opacity-0'
               }`}
-              inert={tab !== 'preview' || !esFrente}
+              inert={props.verCodigo || !esFrente}
             />
           );
         })}
@@ -847,7 +677,7 @@ function PreviewPanel(props: PreviewPanelProps) {
           />
         )}
 
-        {tab === 'code' && (
+        {props.verCodigo && (
           <div className="absolute inset-0 z-10 overflow-auto bg-sutil">
             <Suspense
               fallback={<p className="p-4 text-sm text-ink-500">Cargando editor de código…</p>}
@@ -859,22 +689,9 @@ function PreviewPanel(props: PreviewPanelProps) {
 
       </div>
 
-      {/* Nombre y descripcion se editan acá, a la vista, en vez de vivir en una
-          pestaña aparte: son dos campos, no una pantalla. */}
-      <footer className="border-t border-linea bg-superficie px-3 py-2">
-        {captureError && (
-          <p role="alert" className="mb-2 rounded-lg bg-red-50 px-3 py-1.5 text-xs text-red-700">
-            {captureError}{' '}
-            <button
-              type="button"
-              onClick={() => setCaptureError(null)}
-              className="underline hover:text-red-800"
-            >
-              Entendido
-            </button>
-          </p>
-        )}
-
+      {/* Sólo si hay algo para avisar: si no, el recurso llega hasta abajo. */}
+      {hayAvisos && (
+      <footer className="border-t border-linea bg-superficie px-3 pt-2">
         {/* T12 ("Autoprueba + autocorrección"): discreto a propósito — no es
             un error del docente ni bloquea nada, sólo una señal de que
             conviene mirar el recurso con más atención. Sin botón de cerrar:
@@ -886,13 +703,11 @@ function PreviewPanel(props: PreviewPanelProps) {
         )}
 
         {/* T18 (round 4, "checklist del docente"): "Esto es lo que probé" —
-            discreto y PLEGADO por default (design decisions de la tarea: no
-            tapa la vista previa), pero visible por default, sin bandera —
-            sólo dice lo que se probó. Ausente entero sin checklist (nunca
-            "0 de 0"). `<details>` da abrir/cerrar accesible por teclado sin
+            discreto, PLEGADO por default (no tapa la vista previa) y sólo
+            cuando alguna prueba falló. `<details>` da abrir/cerrar accesible por teclado sin
             armar el manejo de foco a mano — mismo patrón que la lista de
             adjuntos de ChatPanel. */}
-        {props.checklist.length > 0 && (
+        {checklistConFallas && (
           <details className="mb-2 rounded-lg bg-sutil px-3 py-1.5 text-xs text-ink-600">
             {/* Sin marcador propio: el triángulo nativo de `<summary>` ya es
                 accesible y con foco visible en los tres navegadores, mismo
@@ -1013,104 +828,11 @@ function PreviewPanel(props: PreviewPanelProps) {
           </div>
         )}
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <input
-            value={props.title}
-            maxLength={120}
-            aria-label="Título del recurso"
-            placeholder="Nombre del recurso"
-            onChange={(event) => props.onMetaChange({ title: event.target.value })}
-            className="w-full rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-ink-900 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none sm:w-44 xl:w-56"
-          />
-
-          <input
-            value={props.description}
-            maxLength={400}
-            aria-label="Descripción del recurso"
-            placeholder="Descripción: qué enseña y para qué grado"
-            onChange={(event) => props.onMetaChange({ description: event.target.value })}
-            className="w-full min-w-0 flex-1 truncate rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm text-ink-700 transition-colors hover:border-linea focus:border-brand-500 focus:bg-superficie focus:outline-none"
-          />
-
-          {/* Materia y nivel: lo que usan los filtros de la galería. */}
-          <div className="flex shrink-0 gap-2">
-            <select
-              value={props.subject}
-              aria-label="Materia del recurso"
-              onChange={(event) => props.onMetaChange({ subject: event.target.value })}
-              className={`rounded-lg border ${props.isInGallery && !props.subject ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1.5 text-[13px] text-ink-700 focus:border-brand-500 focus:outline-none sm:max-w-32`}
-            >
-              <option value="">Materia</option>
-              {MATERIAS.map((materia) => (
-                <option key={materia} value={materia}>
-                  {materia}
-                </option>
-              ))}
-            </select>
-            <select
-              value={props.level}
-              aria-label="Nivel del recurso"
-              onChange={(event) => props.onMetaChange({ level: event.target.value })}
-              className={`rounded-lg border ${props.isInGallery && !props.level ? 'border-amber-600' : 'border-linea'} bg-superficie px-2 py-1.5 text-[13px] text-ink-700 focus:border-brand-500 focus:outline-none sm:max-w-32`}
-            >
-              <option value="">Nivel</option>
-              {NIVELES.map((nivel) => (
-                <option key={nivel} value={nivel}>
-                  {nivel}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <span className="shrink-0 text-[13px] text-ink-500">
-            {props.saving ? 'Guardando…' : props.notice}
-          </span>
-          {/* Publicado: un atajo para verlo como lo ven los demás docentes. */}
-          {props.isInGallery && (
-            <a
-              href={`/gallery?orden=nuevos#recurso-${rutaPublica.split('/').pop()}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 text-[13px] font-medium text-brand-600 hover:underline"
-              data-ver-en-galeria
-            >
-              Ver en la galería
-            </a>
-          )}
-        </div>
-
-        {props.isInGallery && (!props.subject || !props.level) && (
-          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-800" role="status" data-falta-materia-nivel>
-            {!props.subject && !props.level
-              ? 'Elegí la materia y el nivel'
-              : !props.subject
-                ? 'Elegí la materia'
-                : 'Elegí el nivel'}{' '}
-            para que otros docentes encuentren este recurso con los filtros de la galería.
-          </p>
-        )}
       </footer>
+      )}
 
     </section>
   );
 }
 
 export default PreviewPanel;
-
-/** Un solo .html con todo adentro (src/lib/descarga.ts): para el aula sin internet o el pendrive. */
-function BotonDescargar({ href, className }: { href: string; className: string }) {
-  return (
-    <a
-      href={href}
-      download
-      title="Descargar un archivo que se abre sin internet"
-      aria-label="Descargar para usar sin internet"
-      data-descargar-recurso
-      className={`kodu-btn-icono ${className}`}
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-      </svg>
-    </a>
-  );
-}

@@ -100,11 +100,10 @@ async function main(): Promise<void> {
     await page.locator('astro-island:not([ssr]) [data-empezar]').waitFor();
     await formulario.getByLabel('Tema').fill('fracciones equivalentes');
     await formulario.getByLabel('Grado o año').selectOption('5.º grado');
-    await formulario.getByText('Quiz').click();
     await formulario.getByRole('button', { name: 'Crear mi recurso' }).click();
     await page.waitForURL(/\/app\/project\//);
     const projectId = page.url().split('/').pop()!;
-    await page.getByText('Un quiz de 5 preguntas de opción múltiple sobre fracciones equivalentes, para 5.º grado.').waitFor();
+    await page.getByText('Una herramienta interactiva sobre fracciones equivalentes, para 5.º grado.').waitFor();
     assert.equal((await prisma.project.findUniqueOrThrow({ where: { id: projectId } })).title, 'Fracciones equivalentes');
     assert.equal(await page.getByRole('dialog').count(), 0, 'no tiene que abrirse ningún cuadro encima');
     console.log('✔ 1. del tema al recurso, con título propio y sin cuadros en el medio');
@@ -153,15 +152,16 @@ async function main(): Promise<void> {
     const siguiente = page.locator('[data-siguiente-paso]');
     await siguiente.waitFor();
     await siguiente.getByRole('button', { name: 'Usarlo en clase' }).click();
-    await siguiente.locator('[data-dialogo-qr][open]').waitFor();
-    await siguiente.getByRole('button', { name: 'Cerrar' }).click();
+    const compartir = page.locator('[data-dialogo-compartir][open]');
+    await compartir.waitFor();
+    await compartir.getByRole('button', { name: 'Cerrar' }).click();
     await siguiente.getByRole('button', { name: 'Más fácil' }).click();
     const cuadro = page.getByPlaceholder('Preguntale a Kodu…');
     assert.match(await cuadro.inputValue(), /^Hacelo más fácil/);
     mock.programarRespuestaCondicional(() => true, { texto: 'Listo.', llamarHerramienta: false });
     await cuadro.press('Enter');
     await siguiente.waitFor({ state: 'detached' });
-    console.log('✔ 5. "Tu recurso está listo": QR, ajuste escrito y desaparece con el segundo pedido');
+    console.log('✔ 5. "Tu recurso está listo": compartir, ajuste escrito y desaparece con el segundo pedido');
 
     // 6 y 8.
     const vacio = await page.request.post(`${BASE_URL}/api/projects`, { data: {}, headers: { Origin: BASE_URL } });

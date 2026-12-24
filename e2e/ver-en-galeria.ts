@@ -4,14 +4,14 @@ import { randomUUID } from 'node:crypto';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { createSessionToken, SESSION_COOKIE } from '../src/lib/auth/session.ts';
-import { abrirNavegador, BASE_URL } from './harness.ts';
+import { abrirCompartir, abrirNavegador, BASE_URL } from './harness.ts';
 
 /**
  * "Ver en la galería" desde el editor.
  *
- *  1. Un recurso publicado muestra el link (a /gallery?orden=nuevos#recurso-<slug>);
+ *  1. Un recurso publicado muestra el link (a /gallery#recurso-<slug>);
  *     uno privado, no.
- *  2. La galería con ?orden=nuevos aplica "Más nuevos" y marca la tarjeta del hash.
+ *  2. La galería marca la tarjeta del hash.
  *  3. Si la tarjeta del hash está más allá de la primera tanda, se abren
  *     tandas hasta mostrarla.
  *
@@ -47,23 +47,25 @@ async function main(): Promise<void> {
 
     // 1.
     await page.goto(`${BASE_URL}/app/project/${publicado.id}`);
+    await abrirCompartir(page);
     const link = page.locator('[data-ver-en-galeria]');
     await link.waitFor({ timeout: 20_000 });
-    assert.equal(await link.getAttribute('href'), `/gallery?orden=nuevos#recurso-${publicado.slug}`);
+    assert.equal(await link.getAttribute('href'), `/gallery#recurso-${publicado.slug}`);
     await page.goto(`${BASE_URL}/app/project/${privado.id}`);
-    await page.getByLabel('Título del recurso').waitFor();
+    await abrirCompartir(page);
     assert.equal(await page.locator('[data-ver-en-galeria]').count(), 0);
     console.log('✔ 1. el link aparece sólo en un recurso publicado');
 
     // 2.
-    await page.goto(`${BASE_URL}/gallery?orden=nuevos#recurso-${publicado.slug}`);
-    assert.equal(await page.locator('[data-orden="nuevos"]').getAttribute('aria-pressed'), 'true');
+    await page.goto(`${BASE_URL}/gallery#recurso-${publicado.slug}`);
     const tarjeta = page.locator(`#recurso-${publicado.slug}`);
     await tarjeta.waitFor({ state: 'visible' });
     assert.equal(await tarjeta.getAttribute('data-resaltado'), '');
-    console.log('✔ 2. la galería aplica "Más nuevos" y marca la tarjeta');
+    console.log('✔ 2. la galería marca la tarjeta');
 
     // 3.
+    // Por otra página: si sólo cambia el hash, el navegador no recarga.
+    await page.goto('about:blank');
     await page.goto(`${BASE_URL}/gallery#recurso-${viejo.slug}`);
     const lejana = page.locator(`#recurso-${viejo.slug}`);
     await lejana.waitFor({ state: 'visible' });

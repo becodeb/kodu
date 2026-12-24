@@ -54,6 +54,81 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'todo-mas-simple',
+    fecha: '2026-12-24',
+    titulo: 'Todo más simple',
+    resumen: 'Menos botones y menos texto en cada pantalla: queda a la vista lo que usás siempre y el resto está en un solo menú.',
+    pr: 80,
+    novedades: [
+      {
+        id: 'simple-editor',
+        titulo: 'El editor, en una sola barra',
+        descripcion:
+          'El recurso ocupa casi toda la pantalla. Arriba quedan el título, “Ver como alumno” y “Compartir”; lo que se usa cada tanto está en los tres puntos.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-24/simple-editor',
+          ...CAPTURA,
+          alt: 'El editor de un recurso: antes tres barras con pestañas, portada, descarga, materia y nivel; ahora una sola barra con el título, Ver como alumno y Compartir.',
+        },
+        detalles: [
+          '“Compartir” junta todo: el link, WhatsApp, el código QR para proyectar, publicar en la galería, descargar sin internet y el código para tu aula virtual.',
+          'Tres puntos: empezar otro chat, la portada, el modo rápido y ver el código.',
+          'La lista de pruebas de Kodu aparece sólo si algo no anduvo bien.',
+          'Salieron las caritas y el indicador de consumo.',
+        ],
+      },
+      {
+        id: 'simple-crear',
+        titulo: 'Crear es una sola pregunta',
+        descripcion:
+          'Escribís qué querés y listo. Si todavía no lo tenés claro, desde ahí mismo lo pensás con Kodu en el Taller.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-24/simple-crear',
+          ...CAPTURA,
+          alt: 'El cuadro para crear un recurso: antes dos tarjetas para elegir un camino; ahora un campo de texto y un botón.',
+        },
+      },
+      {
+        id: 'simple-inicio',
+        titulo: 'Mis recursos, sin ruido',
+        descripcion:
+          'Cada recurso tiene un solo menú con ver, copiar y borrar. El buscador aparece cuando tenés más de cuatro.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-24/simple-inicio',
+          ...CAPTURA,
+          alt: 'Mis recursos: antes cada tarjeta tenía varios íconos y la lista tenía filtros y orden; ahora un solo menú por tarjeta y un buscador.',
+        },
+      },
+      {
+        id: 'simple-galeria',
+        titulo: 'La galería se filtra en un renglón',
+        descripcion:
+          'Buscador, materia y nivel, uno al lado del otro. El botón para llevarte un recurso ahora dice “Hacer mi copia”.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-24/simple-galeria',
+          ...CAPTURA,
+          alt: 'La galería: antes los niveles y las materias ocupaban dos filas de botones; ahora un buscador y dos listas en el mismo renglón.',
+        },
+      },
+      {
+        id: 'simple-cuenta',
+        titulo: 'Un menú más corto',
+        descripcion:
+          '“Reglas de la IA” pasó al menú de tu cuenta, con Mi cuenta y Novedades. Mi plan se abre tocando tus créditos, y cambiar la contraseña está plegado hasta que lo necesitás.',
+        categoria: 'cuenta',
+        comparacion: {
+          base: '/novedades/2026-12-24/simple-cuenta',
+          ...CAPTURA,
+          alt: 'Mi cuenta: antes el formulario de contraseña siempre abierto y cuatro destinos en el menú; ahora tres destinos y la contraseña plegada.',
+        },
+      },
+    ],
+  },
+  {
     id: 'sin-vueltas-en-falso',
     fecha: '2026-12-24',
     titulo: 'Sin recursos repetidos ni charlas vacías',

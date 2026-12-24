@@ -94,7 +94,7 @@ async function main(): Promise<void> {
     // 4. Cuenta de Google.
     const cookieG = await cookieDe(deGoogle);
     const htmlG = await (await pedir('GET', '/app/cuenta', undefined, cookieG)).text();
-    assert.match(htmlG, /Crear una contraseña/);
+    assert.match(htmlG, /Crear contraseña/);
     const creada = await pedir('POST', '/api/cuenta/contrasena', { nueva: NUEVA }, cookieG);
     assert.equal(creada.status, 200);
     assert.equal(((await creada.json()) as { creada?: boolean }).creada, true);

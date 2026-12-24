@@ -280,8 +280,15 @@ async function enviarTurnoPorUi(page: Page, projectId: string, mensaje: string):
   await botonEnviar.waitFor({ state: 'visible', timeout: 45_000 });
 }
 
-/** El `<summary>` "Esto es lo que probé · N de TOTAL" — siempre visible,
- *  esté plegado o desplegado. Para hacer click (abrir/cerrar). */
+/** Si todo pasa no hay nada que contarle al docente: ni lista ni aviso. */
+async function sinAvisos(page: Page, motivo: string): Promise<void> {
+  await page.waitForTimeout(1_000);
+  assert.equal(await resumenChecklist(page).count(), 0, motivo);
+  assert.equal(await page.locator('text=Probamos el recurso y algo puede no funcionar bien.').count(), 0, motivo);
+}
+
+/** El `<summary>` "Esto es lo que probé · N de TOTAL" — sólo cuando alguna
+ *  prueba falla. Para hacer click (abrir/cerrar). */
 function resumenChecklist(page: Page) {
   return page.locator('summary', { hasText: 'Esto es lo que probé' });
 }
@@ -382,41 +389,13 @@ async function main(): Promise<void> {
     assert.equal(usosA, 3, 'TokenUsage: checklist + turno principal + la ronda de corrección');
     console.log('✔ escena A (2/4): Project.currentHtml sano, checklist de 3 ítems persistido, 1 instantánea, 3 TokenUsage');
 
-    await esperarResumenChecklist(docentePage, '3 de 3');
-    assert.equal(
-      await docentePage.locator('text=Probamos el recurso y algo puede no funcionar bien.').count(),
-      0,
-      'sin aviso discreto: se corrigió bien a la primera',
-    );
-    await resumenChecklist(docentePage).click();
-    for (const item of ITEMS_T12) {
-      await docentePage.locator('li', { hasText: item.texto }).waitFor({ timeout: 5_000 });
-    }
-    console.log('✔ escena A (3/4): UI "Esto es lo que probé · 3 de 3", los 3 ítems visibles al desplegar, sin aviso');
-
-    // T18 (punto 4): capturas del estado plegado y desplegado, desktop y
-    // 360px — se miran a mano antes de dar por buena la UI.
-    await docentePage.setViewportSize({ width: 1280, height: 800 });
-    await docentePage.waitForTimeout(150);
-    await resumenChecklist(docentePage).click(); // vuelve a plegar
-    await docentePage.screenshot({ path: '/tmp/kodu-checklist-desktop-plegado.png' });
-    await resumenChecklist(docentePage).click(); // despliega
-    await docentePage.screenshot({ path: '/tmp/kodu-checklist-desktop-desplegado.png' });
-
-    await docentePage.setViewportSize({ width: 360, height: 780 });
-    await docentePage.getByRole('tab', { name: 'Recurso' }).click();
-    await docentePage.waitForTimeout(150);
-    await resumenChecklist(docentePage).click(); // pliega (venía desplegado)
-    await docentePage.screenshot({ path: '/tmp/kodu-checklist-360-plegado.png' });
-    await resumenChecklist(docentePage).click(); // despliega
-    await docentePage.screenshot({ path: '/tmp/kodu-checklist-360-desplegado.png' });
-    await docentePage.setViewportSize({ width: 1280, height: 800 });
-    console.log('✔ escena A (4/4): capturas guardadas en /tmp/kodu-checklist-*.png');
+    await sinAvisos(docentePage, 'se corrigió bien a la primera');
+    console.log('✔ escena A (3/4): todo pasa, así que no se muestra ninguna lista ni aviso');
 
     // ───────────────────────────────────────────────────────────
     // Escena A2 — turno de AJUSTE sobre el MISMO proyecto: bloque de
     // ajuste (no el de creación), CERO pedidos de checklist, la autoprueba
-    // vuelve a correr, y tras recargar el checklist se ve "sin probar".
+    // vuelve a correr, y tras recargar tampoco aparece ningún aviso.
     // ───────────────────────────────────────────────────────────
     mock.llamadas.length = 0;
     mock.programarRespuesta({ texto: '', html: htmlConPruebas('a2', { c2Bug: false }), chunkDelayMs: 5, chunkBytes: 20_000 });
@@ -437,18 +416,12 @@ async function main(): Promise<void> {
     console.log('✔ escena A2 (1/3): CERO pedidos de checklist, el bloque de AJUSTE cita los 3 ítems');
 
     await frenteFrame(docentePage).locator('[data-marca="a2"]').waitFor({ state: 'attached', timeout: 10_000 });
-    await esperarResumenChecklist(docentePage, '3 de 3');
-    console.log('✔ escena A2 (2/3): la autoprueba volvió a correr sobre el HTML del ajuste — "3 de 3" de nuevo');
+    await sinAvisos(docentePage, 'el ajuste también pasa sus pruebas');
+    console.log('✔ escena A2 (2/3): el ajuste pasa sus pruebas, sin avisos');
 
     await docentePage.reload({ waitUntil: 'load' });
-    await esperarResumenChecklist(docentePage, '0 de 3');
-    await resumenChecklist(docentePage).click();
-    assert.equal(
-      await docentePage.locator('text=Se prueba después de cada cambio').count(),
-      3,
-      'tras recargar, sin ninguna autoprueba corrida todavía en ESTA pestaña, los 3 ítems tienen que verse "sin probar"',
-    );
-    console.log('✔ escena A2 (3/3): tras recargar, el checklist se ve (servidor) en estado "sin probar todavía"');
+    await sinAvisos(docentePage, 'recargar no inventa fallas');
+    console.log('✔ escena A2 (3/3): tras recargar, sin avisos');
 
     // ───────────────────────────────────────────────────────────
     // Escena B — todas las pruebas pasan a la primera: cero correcciones.
@@ -461,13 +434,8 @@ async function main(): Promise<void> {
     await enviarTurnoPorUi(docentePage, proyectoB.id, 'Armame tres desafíos sanos (T12-ESCENA-B)');
 
     assert.equal(mock.llamadas.length, 2, 'sano a la primera: checklist + turno principal, CERO correcciones');
-    await esperarResumenChecklist(docentePage, '3 de 3');
-    assert.equal(
-      await docentePage.locator('text=Probamos el recurso y algo puede no funcionar bien.').count(),
-      0,
-      'sin aviso: nunca hizo falta corregir nada',
-    );
-    console.log('✔ escena B: sano a la primera, checklist "3 de 3", cero correcciones, sin aviso');
+    await sinAvisos(docentePage, 'nunca hizo falta corregir nada');
+    console.log('✔ escena B: sano a la primera, cero correcciones, sin aviso');
 
     // ───────────────────────────────────────────────────────────
     // Escena C — recurso VIEJO sin window.__koduPruebas: cero
@@ -481,19 +449,8 @@ async function main(): Promise<void> {
     await enviarTurnoPorUi(docentePage, proyectoC.id, 'Armame la tabla del 8 (T12-ESCENA-C)');
 
     assert.equal(mock.llamadas.length, 2, 'recurso sin __koduPruebas: checklist + turno principal, CERO correcciones');
-    await esperarResumenChecklist(docentePage, '0 de 3');
-    await resumenChecklist(docentePage).click();
-    assert.equal(
-      await docentePage.locator('text=Sin prueba automática').count(),
-      3,
-      'los 3 ítems tienen que verse "sin prueba automática" (pruebas: null, no falla)',
-    );
-    assert.equal(
-      await docentePage.locator('text=Probamos el recurso y algo puede no funcionar bien.').count(),
-      0,
-      'un recurso sano sin checklist propio no dispara el aviso de autoprueba',
-    );
-    console.log('✔ escena C: recurso sin __koduPruebas → "0 de 3", los 3 ítems "sin prueba automática", sin aviso');
+    await sinAvisos(docentePage, 'un recurso sano sin checklist propio no dispara el aviso');
+    console.log('✔ escena C: recurso sin __koduPruebas, sin aviso');
 
     // ───────────────────────────────────────────────────────────
     // Escena D — sigue fallando después de corregir: cuando lo ÚNICO que

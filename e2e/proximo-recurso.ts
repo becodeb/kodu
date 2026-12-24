@@ -7,11 +7,10 @@ import { createSessionToken, SESSION_COOKIE } from '../src/lib/auth/session.ts';
 import { BASE_URL } from './harness.ts';
 
 /**
- * "Para tu próximo recurso" en Mis recursos.
+ * "¿Qué tema sigue?" en Mis recursos.
  *
- *  1. Con un solo recurso aparece, con el Taller y los ejemplos de Kodu.
- *  2. Si ese recurso es la copia de un ejemplo, ese ejemplo no se repite.
- *  3. Con dos o más recursos no aparece (ya está la lista).
+ *  1. Con un solo recurso aparece el formulario para crear el siguiente.
+ *  2. Con dos o más recursos no aparece (ya está la lista).
  *
  * Ejecutar: KODU_BASE_URL=http://localhost:4322 npx tsx e2e/proximo-recurso.ts
  */
@@ -30,25 +29,17 @@ async function main(): Promise<void> {
 
   try {
     // 1.
-    const unico = await prisma.project.create({ data: { userId: docente.id, title: 'Mapa de ríos', slug: `rios-${SUFIJO}` } });
-    let parte = seccion(await app());
+    await prisma.project.create({ data: { userId: docente.id, title: 'Mapa de ríos', slug: `rios-${SUFIJO}`, currentHtml: '<h1>Ríos</h1>' } });
+    const parte = seccion(await app());
     assert.ok(parte, 'con un recurso debería aparecer la sección');
-    assert.match(parte!, /href="\/app\/taller"/);
-    assert.match(parte!, /La célula animal/);
-    assert.match(parte!, /Funciones que podés explorar/);
-    console.log('✔ 1. con un recurso, aparece con el Taller y los ejemplos');
+    assert.match(parte!, /¿Qué tema sigue\?/);
+    assert.match(parte!, /Crear mi recurso/);
+    console.log('✔ 1. con un recurso, aparece el formulario para el siguiente');
 
     // 2.
-    await prisma.project.update({ where: { id: unico.id }, data: { title: 'La célula animal (copia)' } });
-    parte = seccion(await app());
-    assert.doesNotMatch(parte!, /La célula animal</);
-    assert.match(parte!, /Funciones que podés explorar/);
-    console.log('✔ 2. no repite el ejemplo que ya copió');
-
-    // 3.
     await prisma.project.create({ data: { userId: docente.id, title: 'Otro', slug: `otro-${SUFIJO}` } });
     assert.equal(seccion(await app()), null);
-    console.log('✔ 3. con dos recursos no aparece');
+    console.log('✔ 2. con dos recursos no aparece');
 
     console.log('\n✔ e2e/proximo-recurso.ts: todos los escenarios pasaron');
   } finally {

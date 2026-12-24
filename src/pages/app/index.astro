@@ -10,7 +10,7 @@ import VistaPrevia from '../../components/VistaPrevia.astro';
 import AvisoRenovacion from '../../components/billing/AvisoRenovacion.astro';
 import { prisma } from '../../lib/db.ts';
 import { haceTiempo } from '../../lib/format/fecha.ts';
-import { textoCopias, textoVisitas } from '../../lib/visitas.ts';
+import { textoVisitas } from '../../lib/visitas.ts';
 import { registrarEvento } from '../../lib/uso/registrar.ts';
 import { textoBuscable } from '../../lib/format/busqueda.ts';
 import { resolverAccesoIa } from '../../lib/orgs/acceso.ts';
@@ -75,7 +75,6 @@ const projects = bloqueada
         updatedAt: true,
         lastAdminActionAt: true,
         visitas: true,
-        copias: true,
       },
     });
 
@@ -116,12 +115,11 @@ const primerNombre = user.name.trim().split(/\s+/)[0] ?? user.name;
 /**
  * El último recurso tocado va destacado arriba ("Seguí donde lo dejaste") y no
  * se repite en la grilla: dos tarjetas que llevan al mismo lugar en la misma
- * pantalla son ruido. Mientras se busca o se filtra, la grilla sí lo incluye
+ * pantalla son ruido. Mientras se busca, la grilla sí lo incluye
  * (el script de abajo lo muestra) para que la búsqueda no "pierda" un recurso.
  */
 const [destacado] = projects;
-const conFiltros = projects.length > 4;
-const enLaGaleria = projects.filter((project) => project.isInGallery).length;
+const conBuscador = projects.length > 4;
 
 /**
  * Quien dejó un recurso creándose y volvió: ¿sigue en eso, o ya terminó y
@@ -158,11 +156,7 @@ const nadaCreado =
 
   <EncabezadoPagina
     title={`Hola, ${primerNombre}`}
-    description={projects.length === 0
-      ? 'Acá van a quedar las herramientas que crees para tus clases.'
-      : ideas.length > 0
-        ? 'Seguí donde lo dejaste, o retomá una idea que quedó en camino.'
-        : 'Seguí donde lo dejaste. Tocá cualquier recurso para seguir editándolo.'}
+    description={projects.length === 0 ? undefined : 'Seguí donde lo dejaste.'}
   />
 
   {nadaCreado && (
@@ -214,15 +208,6 @@ const nadaCreado =
               {textoVisitas(destacado.visitas)} al link
             </span>
           )}
-          {destacado.copias > 0 && (
-            <span class="inline-flex items-center gap-2 text-sm text-ink-600" title="Veces que otros docentes lo copiaron desde la galería" data-copias>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="11" height="11" rx="2" />
-                <path d="M5 15V5a2 2 0 0 1 2-2h8" />
-              </svg>
-              Otros docentes lo copiaron {destacado.copias === 1 ? '1 vez' : `${destacado.copias.toLocaleString('es-AR')} veces`}
-            </span>
-          )}
           {editadoPorAdministracion(destacado.lastAdminActionAt) && (
             <span class="text-xs text-brand-600">
               Editado por administración · {haceTiempo(destacado.lastAdminActionAt)}
@@ -236,19 +221,7 @@ const nadaCreado =
               </svg>
             </span>
             <span class="relative z-10 ml-auto flex items-center">
-              <a
-                href={`/p/${destacado.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Abrir el link público de ${destacado.title}`}
-                title="Abrir el link público"
-                class="grid h-9 w-9 place-items-center rounded-lg text-ink-600 transition-colors hover:bg-superficie hover:text-ink-900 max-sm:h-10 max-sm:w-10"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
-              </a>
-              <ProjectCardActions client:visible projectId={destacado.id} title={destacado.title} copiable />
+              <ProjectCardActions client:visible projectId={destacado.id} title={destacado.title} verHref={`/p/${destacado.slug}`} copiable />
             </span>
           </span>
         </span>
@@ -297,37 +270,16 @@ const nadaCreado =
             </li>
           ))}
         </ul>
-        <a href="/app/taller" class="mt-3 self-start text-sm font-semibold text-brand-700 hover:underline">Pensar una idea nueva</a>
       </aside>
     )}
   </section>
 
-  {/* Con un solo recurso, debajo del destacado quedaba la pantalla vacía.
-      Es el momento de mostrar qué más se puede armar y cómo seguir. */}
-  {projects.length === 1 && (
-    <section class="mt-10" aria-labelledby="tu-proximo-recurso" data-proximo-recurso>
-      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 id="tu-proximo-recurso" class="text-xl font-bold text-ink-900">Para tu próximo recurso</h2>
-        <a href="/app/taller" class="text-sm font-semibold text-brand-700 hover:underline">Pensalo con el Taller de ideas →</a>
-      </div>
-      {!nadaCreado && (
-        <div class="mt-4 mb-10">
-          <EmpezarRecurso client:visible titulo="¿Qué tema sigue?" conTaller={false} />
-        </div>
-      )}
-      <ul class="mt-4 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
-        {/* Si su único recurso es la copia de un ejemplo, ese no se repite. */}
-        {ejemplos.filter((ejemplo) => !projects[0].title.startsWith(ejemplo.titulo)).map((ejemplo) => (
-          <li class="kodu-ficha group relative flex flex-col">
-            <a href={ejemplo.url} target="_blank" rel="noopener noreferrer" class="flex flex-1 flex-col after:absolute after:inset-0">
-              <VistaPrevia src={ejemplo.imagen} alt={ejemplo.alt} chico class="kodu-tapa" />
-              <span class="pt-3.5 text-sm text-ink-500">{ejemplo.area}</span>
-              <span class="pt-0.5 text-[17px] font-bold text-ink-900 group-hover:text-brand-700">{ejemplo.titulo}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+  {/* Con un solo recurso, debajo del destacado quedaba la pantalla vacía:
+      es el momento de invitar a crear el segundo. */}
+  {projects.length === 1 && !nadaCreado && (
+    <div class="mt-10" data-proximo-recurso>
+      <EmpezarRecurso client:visible titulo="¿Qué tema sigue?" conTaller={false} />
+    </div>
   )}
 
   {projects.length > 1 && (
@@ -335,55 +287,29 @@ const nadaCreado =
       <h2 id="todos-tus-recursos" class="text-xl font-bold text-ink-900">
         Todos tus recursos <span class="font-medium text-ink-500">· {projects.length}</span>
       </h2>
-      <div class="mt-4 flex flex-wrap items-center gap-3" hidden={!conFiltros}>
+      {conBuscador && (
+        <label class="mt-4 flex h-11 items-center gap-2.5 rounded-[10px] border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500 sm:max-w-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="sr-only">Buscar en mis recursos</span>
+          <input
+            type="search"
+            placeholder="Buscar en mis recursos"
+            class="min-w-0 flex-1 bg-transparent text-[15px] text-ink-900 outline-none placeholder:text-ink-500"
+            data-buscar
+          />
+        </label>
+      )}
 
-        {conFiltros && (
-          <>
-            <label class="flex h-11 min-w-0 flex-[1_1_16rem] items-center gap-2.5 rounded-[10px] border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500 max-sm:basis-full sm:max-w-sm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <span class="sr-only">Buscar en mis recursos</span>
-              <input
-                type="search"
-                placeholder="Buscar en mis recursos"
-                class="min-w-0 flex-1 bg-transparent text-[15px] text-ink-900 outline-none placeholder:text-ink-500"
-                data-buscar
-              />
-            </label>
-            <div role="group" aria-label="Filtrar recursos" class="flex gap-1 rounded-[10px] bg-sutil p-1 max-sm:w-full max-sm:*:flex-1" data-filtros>
-              <button type="button" data-filtro="todos" aria-pressed="true" class="kodu-filtro">Todos</button>
-              <button type="button" data-filtro="galeria" aria-pressed="false" class="kodu-filtro">
-                Galería · {enLaGaleria}
-              </button>
-              <button type="button" data-filtro="privado" aria-pressed="false" class="kodu-filtro">
-                Privados · {projects.length - enLaGaleria}
-              </button>
-            </div>
-            <label class="flex h-11 items-center text-sm text-ink-500 max-sm:w-full sm:ml-auto">
-              <span class="sr-only">Ordenar</span>
-              <select data-orden-recursos class="h-11 rounded-[10px] border border-linea bg-superficie px-3 text-sm font-semibold text-ink-700 max-sm:w-full focus:border-brand-500 focus:outline-none" aria-label="Ordenar recursos">
-                <option value="recientes">Últimos editados</option>
-                <option value="visitas">Más visitados</option>
-                <option value="nombre">Nombre (A–Z)</option>
-              </select>
-            </label>
-          </>
-        )}
-      </div>
-
-      <ul class="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3" data-grilla>
+      <ul class="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((project, indice) => (
           <li
             class="kodu-ficha group relative flex flex-col"
             data-recurso
             data-recurso-id={project.id}
-            data-estado={project.isInGallery ? 'galeria' : 'privado'}
             data-texto={textoBuscable(project.title, project.description)}
-            data-indice={indice}
-            data-visitas={project.visitas}
-            data-titulo={project.title}
             data-es-destacado={indice === 0 ? '' : undefined}
             hidden={indice === 0}
           >
@@ -400,9 +326,6 @@ const nadaCreado =
                 class="kodu-tapa"
               />
               <span class="block pt-3.5 text-[17px] leading-snug font-bold text-ink-900 group-hover:text-brand-700">{project.title}</span>
-              {project.description && (
-                <span class="mt-1 line-clamp-2 block text-[15px] leading-relaxed text-ink-500">{project.description}</span>
-              )}
             </a>
 
             {editadoPorAdministracion(project.lastAdminActionAt) && (
@@ -413,28 +336,12 @@ const nadaCreado =
 
             <div class="mt-auto flex items-center gap-1 pt-2">
               <span class="min-w-0 flex-1 text-sm text-ink-500">
-                <span
-                  class={`mr-1.5 inline-block h-2 w-2 rounded-full align-[1px] ${project.isInGallery ? 'bg-brand-600' : 'border-[1.5px] border-ink-500'}`}
-                  aria-hidden="true"
-                />
-                {project.isInGallery ? 'En la galería' : 'Privado'} · {haceTiempo(project.updatedAt)}
+                {haceTiempo(project.updatedAt)}
+                {project.isInGallery && <> · En la galería</>}
                 {project.visitas > 0 && <> · {textoVisitas(project.visitas)}</>}
-                {project.copias > 0 && <> · {textoCopias(project.copias)}</>}
               </span>
-              <a
-                href={`/p/${project.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Abrir el link público de ${project.title}`}
-                title="Abrir el link público"
-                class="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-lg text-ink-500 transition-colors hover:bg-sutil hover:text-ink-900"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
-              </a>
               <span class="relative z-10">
-                <ProjectCardActions client:visible projectId={project.id} title={project.title} copiable />
+                <ProjectCardActions client:visible projectId={project.id} title={project.title} verHref={`/p/${project.slug}`} copiable />
               </span>
             </div>
           </li>
@@ -470,85 +377,22 @@ const nadaCreado =
 <script>
   import { normalizarBusqueda } from '../../lib/format/busqueda.ts';
 
-  // Búsqueda y filtro de "Todos tus recursos", sin ir al servidor: la lista
-  // entera ya está en la página. Mientras hay un filtro puesto, el destacado
-  // de arriba se esconde y su tarjeta aparece en la grilla.
-  const grilla = document.querySelector<HTMLElement>('[data-grilla]');
+  // Búsqueda en "Todos tus recursos", sin ir al servidor: la lista entera ya
+  // está en la página. Mientras se busca, el destacado de arriba se esconde y
+  // su tarjeta aparece en la grilla.
+  const tarjetas = [...document.querySelectorAll<HTMLElement>('[data-recurso]')];
   const buscar = document.querySelector<HTMLInputElement>('[data-buscar]');
-  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
   const destacado = document.querySelector<HTMLElement>('[data-destacado]');
   const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]');
-  const selectorOrden = document.querySelector<HTMLSelectElement>('[data-orden-recursos]');
-  const CLAVE_ORDEN = 'kodu:orden-mis-recursos';
 
-  if (grilla && buscar) {
-    let filtro = 'todos';
-    let orden = 'recientes';
-
-    // Reordena las tarjetas en el DOM (así el orden de tabulación sigue al
-    // visual). "Últimos editados" vuelve al orden en que llegaron.
-    const ordenar = () => {
-      const tarjetas = [...grilla.querySelectorAll<HTMLElement>('[data-recurso]')];
-      const indice = (t: HTMLElement) => Number(t.dataset.indice ?? 0);
-      tarjetas.sort((a, b) => {
-        if (orden === 'visitas') return Number(b.dataset.visitas ?? 0) - Number(a.dataset.visitas ?? 0) || indice(a) - indice(b);
-        if (orden === 'nombre') return (a.dataset.titulo ?? '').localeCompare(b.dataset.titulo ?? '', 'es', { sensitivity: 'base' });
-        return indice(a) - indice(b);
-      });
-      grilla.append(...tarjetas);
-    };
-
-    const aplicar = () => {
-      const texto = normalizarBusqueda(buscar.value);
-      const activo = texto !== '' || filtro !== 'todos' || orden !== 'recientes';
-      let visibles = 0;
-
-      for (const tarjeta of grilla.querySelectorAll<HTMLElement>('[data-recurso]')) {
-        const coincide =
-          (filtro === 'todos' || tarjeta.dataset.estado === filtro) &&
-          (texto === '' || (tarjeta.dataset.texto ?? '').includes(texto));
-        const mostrar = coincide && (activo || !tarjeta.hasAttribute('data-es-destacado'));
-        tarjeta.hidden = !mostrar;
-        if (mostrar) visibles++;
-      }
-
-      if (destacado) destacado.hidden = activo;
-      if (sinResultados) sinResultados.hidden = visibles > 0;
-    };
-
-    buscar.addEventListener('input', aplicar);
-    selectorOrden?.addEventListener('change', () => {
-      orden = selectorOrden.value;
-      // Se recuerda en este navegador: quien ordena por nombre suele querer
-      // encontrarlos siempre así, no volver a elegirlo cada vez que entra.
-      try {
-        localStorage.setItem(CLAVE_ORDEN, orden);
-      } catch {
-        // Modo privado o almacenamiento lleno: se ordena igual, sin recordarlo.
-      }
-      ordenar();
-      aplicar();
-    });
-
-    // El orden que eligió la última vez, si sigue siendo una opción válida.
-    let guardado: string | null = null;
-    try {
-      guardado = localStorage.getItem(CLAVE_ORDEN);
-    } catch {
-      guardado = null;
+  buscar?.addEventListener('input', () => {
+    const texto = normalizarBusqueda(buscar.value);
+    let visibles = 0;
+    for (const tarjeta of tarjetas) {
+      tarjeta.hidden = texto === '' ? tarjeta.hasAttribute('data-es-destacado') : !(tarjeta.dataset.texto ?? '').includes(texto);
+      if (!tarjeta.hidden) visibles++;
     }
-    if (selectorOrden && guardado && guardado !== 'recientes' && [...selectorOrden.options].some((o) => o.value === guardado)) {
-      selectorOrden.value = guardado;
-      orden = guardado;
-      ordenar();
-      aplicar();
-    }
-    for (const boton of botones) {
-      boton.addEventListener('click', () => {
-        filtro = boton.dataset.filtro ?? 'todos';
-        for (const otro of botones) otro.setAttribute('aria-pressed', String(otro === boton));
-        aplicar();
-      });
-    }
-  }
+    if (destacado) destacado.hidden = texto !== '';
+    if (sinResultados) sinResultados.hidden = visibles > 0;
+  });
 </script>

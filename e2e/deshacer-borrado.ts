@@ -10,7 +10,7 @@ import { abrirNavegador, BASE_URL } from './harness.ts';
 /**
  * "Deshacer" después de borrar un recurso en Mis recursos.
  *
- *  1. Al confirmar el borrado la tarjeta desaparece (también su copia en la
+ *  1. Al borrar la tarjeta desaparece (también su copia en la
  *     grilla) y aparece "Borraste … · Deshacer"; deshacer la devuelve y el
  *     recurso sigue en la base pasado el plazo.
  *  2. Si nadie deshace, al vencer el plazo se borra y la página se recarga.
@@ -26,11 +26,11 @@ const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: proc
 const SUFIJO = randomUUID().slice(0, 8);
 
 async function borrarDesde(page: Page, tarjeta: string): Promise<void> {
-  const boton = page.locator(`${tarjeta} button[aria-label^="Borrar"]`);
+  const boton = page.locator(`${tarjeta} button[aria-label^="Opciones de"]`);
   await boton.scrollIntoViewIfNeeded();
   await page.locator(`${tarjeta} astro-island:not([ssr])`).first().waitFor({ state: 'attached' });
   await boton.click();
-  await boton.click();
+  await page.getByRole('menuitem', { name: 'Borrar' }).click();
 }
 
 async function main(): Promise<void> {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { hashPassword } from '../src/lib/auth/password.ts';
-import { abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
+import { abrirOpciones, abrirNavegador, BASE_URL, iniciarSesion } from './harness.ts';
 import { cadenaDeMotores, invalidarCatalogo } from '../src/lib/ai/catalogo.ts';
 import { cifrar } from '../src/lib/crypto/secretos.ts';
 
@@ -84,7 +84,7 @@ async function main(): Promise<void> {
     console.log('✔ el recurso se asigna al motor por defecto sembrado (MiniMax M3) al abrirse');
 
     // Nov 2026: el docente ya no elige motor. En el chat no hay selector de
-    // motor (aunque haya varios elegibles en el catálogo): hay un interruptor
+    // motor (aunque haya varios elegibles en el catálogo): en "⋯" hay un
     // "Modo rápido" que se guarda en este navegador.
     await page.getByPlaceholder('Preguntale a Kodu…').waitFor();
     assert.equal(
@@ -92,25 +92,21 @@ async function main(): Promise<void> {
       0,
       'el docente ya no elige motor: el selector no debería existir en el DOM',
     );
-    const modoRapido = page.getByRole('switch', { name: /Modo rápido/ });
-    await modoRapido.waitFor();
+    const modoRapido = page.getByRole('menuitemcheckbox', { name: /Modo rápido/ });
+    await abrirOpciones(page);
     assert.equal(await modoRapido.getAttribute('aria-checked'), 'false', 'el modo rápido arranca apagado');
-    console.log('✔ en el chat no hay selector de motor; está el interruptor "Modo rápido", apagado');
+    console.log('✔ en el chat no hay selector de motor; en "⋯" está "Modo rápido", apagado');
 
-    // La isla puede tardar un instante en hidratarse: se reintenta el click
-    // hasta que el interruptor reaccione.
-    await esperarHasta(async () => {
-      if ((await modoRapido.getAttribute('aria-checked')) !== 'true') await modoRapido.click();
-      return (await modoRapido.getAttribute('aria-checked')) === 'true';
-    });
-    await page.getByText('Responde más rápido').waitFor();
+    await modoRapido.click();
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await esperarHasta(async () => (await modoRapido.getAttribute('aria-checked')) === 'true');
+    await abrirOpciones(page);
+    assert.equal(await modoRapido.getAttribute('aria-checked'), 'true');
     console.log('✔ el modo rápido se prende y queda guardado al recargar');
 
     await modoRapido.click();
-    await esperarHasta(async () => (await modoRapido.getAttribute('aria-checked')) === 'false');
-    await page.getByText('Kodu elige el motor que mejor resultado da.').waitFor();
+    await abrirOpciones(page);
+    assert.equal(await modoRapido.getAttribute('aria-checked'), 'false');
+    await page.keyboard.press('Escape');
     console.log('✔ apagarlo vuelve al modo normal, en el que Kodu elige el motor');
 
     // 2. Un docente manda un mensaje: el turno recorre la cadena de motores

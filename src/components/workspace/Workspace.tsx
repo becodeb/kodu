@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ChatPanel from './ChatPanel.tsx';
-import PreviewPanel from './PreviewPanel.tsx';
+import PreviewPanel, { type EstadoCaptura } from './PreviewPanel.tsx';
+import BarraEditor from './BarraEditor.tsx';
+import DialogoCompartir, { type MetaDelRecurso } from './DialogoCompartir.tsx';
+import type { AccionMenu } from '../MenuAcciones.tsx';
 import type { DatosDeEspera } from './EsperaCreacion.tsx';
 import { accionesDeFeedback } from './feedbackTurno.ts';
 import { useGuardadoProyecto } from './useGuardadoProyecto.ts';
@@ -38,7 +41,6 @@ interface WorkspaceProps {
   threads: WorkspaceThread[];
   activeThreadId: string;
   messages: WorkspaceMessage[];
-  assets: WorkspaceAsset[];
   siteUrl: string;
   /** Nombre del docente, para previsualizar la tarjeta de la galería. */
   authorName: string;
@@ -155,7 +157,6 @@ export default function Workspace(props: WorkspaceProps) {
   const [activeThreadId, setActiveThreadId] = useState(props.activeThreadId);
   const [messages, setMessages] = useState(props.messages);
 
-  const [assets, setAssets] = useState(props.assets);
   const [pendingAssets, setPendingAssets] = useState<WorkspaceAsset[]>([]);
   const [uploading, setUploading] = useState(false);
 
@@ -236,6 +237,11 @@ export default function Workspace(props: WorkspaceProps) {
   const [pendingPostChecks, setPendingPostChecks] = useState(props.pendingPostChecks);
   /** Un solo intento por candidato — recargar la página es lo que reintenta. */
   const intentoPostChecksRef = useRef<string | null>(null);
+
+  const [compartirAbierto, setCompartirAbierto] = useState(false);
+  const [verCodigo, setVerCodigo] = useState(false);
+  const pedirCapturaRef = useRef<((opciones?: { publicar?: boolean }) => void) | null>(null);
+  const [captura, setCaptura] = useState<EstadoCaptura>({ listo: false, capturando: false, publicando: false, error: null });
 
   const publicUrl = `${props.siteUrl.replace(/\/+$/, '')}/p/${props.project.slug}`;
 
@@ -797,14 +803,7 @@ export default function Workspace(props: WorkspaceProps) {
     );
   }
 
-  /**
-   * odd/tasks/ahorro-tokens.md (T5): carita de feedback. Optimista —
-   * actualiza el estado local de una, y manda el tap al servidor sin
-   * esperarlo (es feedback opcional, nunca algo que valga la pena bloquear
-   * el chat por una red lenta). Un segundo tap sobre la misma carita la
-   * borra (mismo criterio que decide el servidor en `feedback.ts`).
-   */
-  // Carita, comentario y pregunta inline de cada turno: `feedbackTurno.ts`.
+  // La pregunta corta que a veces deja un turno: `feedbackTurno.ts`.
   const feedback = accionesDeFeedback(projectId, setMessages);
 
   async function handleNewThread() {
@@ -846,7 +845,6 @@ export default function Workspace(props: WorkspaceProps) {
       return;
     }
 
-    setAssets((current) => [...current, ...result.data.assets]);
     setPendingAssets((current) => [...current, ...result.data.assets]);
   }
 
@@ -913,23 +911,80 @@ export default function Workspace(props: WorkspaceProps) {
     });
   }
 
-  async function handleDeleteScreenshot() {
-    const result = await apiRequest<{ screenshotUrl: null; despublicado: boolean }>(
-      `/api/projects/${projectId}/screenshot`,
-      'DELETE',
-    );
-    if (result.ok) {
-      setScreenshotUrl(null);
-      if (result.data.despublicado) {
-        setIsInGallery(false);
-        flashNotice('Portada borrada. El recurso salió de la galería.');
-      } else {
-        flashNotice('Captura borrada');
-      }
-    } else {
-      setError(result.error);
+  /** La foto de la portada sale del recurso a la vista: en el celular hay que mostrarlo antes. */
+  function mostrarRecurso() {
+    setVistaMovil('recurso');
+    setVerCodigo(false);
+  }
+
+  function abrirCompartir() {
+    mostrarRecurso();
+    setCompartirAbierto(true);
+    medir('compartir_abierto');
+  }
+
+  function cambiarMeta(meta: MetaDelRecurso) {
+    if (meta.title !== undefined) {
+      setTitle(meta.title);
+      // El PATCH rechaza el título vacío: si lo mandáramos, borrar para
+      // reescribir tiraría un error que el docente no provocó.
+      if (meta.title.trim()) scheduleSave({ title: meta.title });
+    }
+    if (meta.description !== undefined) {
+      setDescription(meta.description);
+      scheduleSave({ description: meta.description });
+    }
+    if (meta.subject !== undefined) {
+      setSubject(meta.subject);
+      scheduleSave({ subject: meta.subject || null });
+    }
+    if (meta.level !== undefined) {
+      setLevel(meta.level);
+      scheduleSave({ level: meta.level || null });
     }
   }
+
+  const acciones: AccionMenu[] = [
+    { id: 'alumno', etiqueta: 'Ver como alumno', href: publicUrl, soloCelular: true },
+    {
+      id: 'chat',
+      etiqueta: 'Empezar otro chat',
+      detalle: 'El recurso queda como está.',
+      deshabilitada: isStreaming,
+      onSelect: () => {
+        setVistaMovil('chat');
+        void handleNewThread();
+      },
+    },
+    {
+      id: 'portada',
+      etiqueta: captura.capturando ? 'Sacando la portada…' : portadaVieja ? 'Actualizar portada' : screenshotUrl ? 'Cambiar portada' : 'Sacar portada',
+      detalle: 'Una foto del recurso como se ve ahora.',
+      deshabilitada: captura.capturando || !captura.listo,
+      onSelect: () => {
+        mostrarRecurso();
+        // Un respiro para que el recurso tenga tamaño antes de la foto.
+        window.setTimeout(() => pedirCapturaRef.current?.(), 60);
+      },
+    },
+    {
+      id: 'rapido',
+      etiqueta: 'Modo rápido',
+      detalle: 'Responde antes, un poco menos prolijo.',
+      marcada: rapido,
+      separada: true,
+      onSelect: () => cambiarRapido(!rapido),
+    },
+    {
+      id: 'codigo',
+      etiqueta: verCodigo ? 'Volver al recurso' : 'Ver el código',
+      onSelect: () => {
+        setVistaMovil('recurso');
+        if (!verCodigo) medir('pestana_codigo');
+        setVerCodigo(!verCodigo);
+      },
+    },
+  ];
 
   const creando = isStreaming && esRecursoInicial(html);
   // Recién creado: un solo pedido en todo el recurso y ya hay algo para mostrar.
@@ -945,7 +1000,39 @@ export default function Workspace(props: WorkspaceProps) {
   return (
     // El alto lo reparte la página (`pantallaCompleta` en BaseLayout): el
     // editor se queda con todo lo que dejan el encabezado y los avisos.
-    <div className="flex min-h-[28rem] flex-1 flex-col lg:px-5 lg:pb-5">
+    <div className="flex min-h-[28rem] flex-1 flex-col">
+      <BarraEditor
+        titulo={title}
+        onTitulo={(titulo) => cambiarMeta({ title: titulo })}
+        estado={saving ? 'Guardando…' : notice}
+        publicUrl={publicUrl}
+        acciones={acciones}
+        onCompartir={abrirCompartir}
+      />
+      {captura.error && !compartirAbierto && (
+        <p role="alert" className="mx-3 mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 lg:mx-5">
+          {captura.error}
+        </p>
+      )}
+      <DialogoCompartir
+        abierto={compartirAbierto}
+        onCerrar={() => setCompartirAbierto(false)}
+        publicUrl={publicUrl}
+        titulo={title}
+        enGaleria={isInGallery}
+        publicando={captura.publicando}
+        puedePublicar={captura.listo && !captura.capturando}
+        onPublicar={(publicar) => {
+          if (publicar) void flushSave().then(() => pedirCapturaRef.current?.({ publicar: true }));
+          else handleDespublicar();
+        }}
+        error={captura.error}
+        descripcion={description}
+        materia={subject}
+        nivel={level}
+        onMetaChange={cambiarMeta}
+      />
+
       {/* Conmutador de pantallas chicas. */}
       <div className="mx-3 mb-2 flex rounded-[10px] bg-sutil p-1 lg:hidden" role="tablist">
         {(
@@ -979,7 +1066,7 @@ export default function Workspace(props: WorkspaceProps) {
             '--ancho-recurso-min': `${ANCHO_RECURSO_MIN}px`,
           } as React.CSSProperties
         }
-        className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden border-t border-linea bg-superficie lg:rounded-2xl lg:border lg:grid-cols-[min(var(--ancho-chat),calc(100%_-_var(--ancho-recurso-min)))_1fr]"
+        className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden border-t border-linea bg-superficie lg:mx-5 lg:mb-5 lg:rounded-2xl lg:border lg:grid-cols-[min(var(--ancho-chat),calc(100%_-_var(--ancho-recurso-min)))_1fr]"
       >
       <div className={`relative min-h-0 min-w-0 ${vistaMovil === 'chat' ? 'flex' : 'hidden'} lg:flex`}>
       <DivisorChat
@@ -994,7 +1081,8 @@ export default function Workspace(props: WorkspaceProps) {
         aiPhase={aiPhase}
         turnoDesde={turnoDesde}
         espera={creando ? { ...props.espera, projectId, threadId: activeThreadId } : null}
-        recienCreado={recienCreado ? { publicUrl, titulo: title } : null}
+        recienCreado={recienCreado}
+        onCompartir={abrirCompartir}
         onVerRecurso={() => setVistaMovil('recurso')}
         onDetener={() => void handleStop()}
         error={error}
@@ -1003,13 +1091,9 @@ export default function Workspace(props: WorkspaceProps) {
           if (failedMessage) void handleSend(failedMessage, true);
         }}
         registerUrl={registerUrl && !isStreaming ? registerUrl : null}
-        rapido={rapido}
-        onRapidoChange={cambiarRapido}
         threads={threads}
         activeThreadId={activeThreadId}
         onThreadChange={(id) => void handleThreadChange(id)}
-        onNewThread={() => void handleNewThread()}
-        assets={assets}
         pendingAssets={pendingAssets}
         uploading={uploading}
         onAttach={(files) => void handleAttach(files)}
@@ -1024,8 +1108,6 @@ export default function Workspace(props: WorkspaceProps) {
         onVersionesChange={handleVersionesChange}
         versionesEnCurso={versionesEnCurso}
         onElegirVersion={(messageId, index) => void handleElegirVersion(messageId, index)}
-        onFaceRating={feedback.onFaceRating}
-        onFaceComment={feedback.onFaceComment}
         onPreguntaFeedback={feedback.onPreguntaFeedback}
         onNoPreguntarMasFeedback={feedback.onNoPreguntarMas}
       />
@@ -1050,42 +1132,13 @@ export default function Workspace(props: WorkspaceProps) {
           cancelarVerificacion(); // T4: mismo criterio.
           scheduleSave({ currentHtml: value });
         }}
-        publicUrl={publicUrl}
-        title={title}
-        description={description}
-        subject={subject}
-        level={level}
-        onMetaChange={(meta) => {
-          if (meta.title !== undefined) {
-            setTitle(meta.title);
-            // El PATCH rechaza el título vacío: si lo mandáramos, borrar para
-            // reescribir tiraría un error que el docente no provocó.
-            if (meta.title.trim()) scheduleSave({ title: meta.title });
-          }
-          if (meta.description !== undefined) {
-            setDescription(meta.description);
-            scheduleSave({ description: meta.description });
-          }
-          if (meta.subject !== undefined) {
-            setSubject(meta.subject);
-            scheduleSave({ subject: meta.subject || null });
-          }
-          if (meta.level !== undefined) {
-            setLevel(meta.level);
-            scheduleSave({ level: meta.level || null });
-          }
-        }}
-        isInGallery={isInGallery}
-        onDespublicar={handleDespublicar}
-        onAntesDePublicar={async () => {
-          await flushSave();
-        }}
-        screenshotUrl={screenshotUrl}
         onScreenshot={handleScreenshot}
-        onDeleteScreenshot={() => void handleDeleteScreenshot()}
-        portadaVieja={portadaVieja}
-        saving={saving}
-        notice={notice}
+        verCodigo={verCodigo}
+        onCerrarCodigo={() => setVerCodigo(false)}
+        onPedirCapturaListo={(pedir) => {
+          pedirCapturaRef.current = pedir;
+        }}
+        onEstadoCaptura={setCaptura}
         // Hallazgo de revisión (motor-claude, pre-deploy): el valor de
         // CONFIGURACIÓN (lo que el servidor ya sabía al cargar la página,
         // no `verificadorDesactivadoRef` — eso es un ref mutable, no

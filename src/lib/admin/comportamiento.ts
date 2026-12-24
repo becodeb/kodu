@@ -49,7 +49,6 @@ export interface DatosComportamiento {
     deshecho: boolean;
     defecto: boolean;
     codigoEditado: boolean;
-    carita: 'GOOD' | 'NEUTRAL' | 'BAD' | null;
   }>;
   /** Todo consumo de IA, incluso el anterior a que existieran las trazas. */
   usosIa: Array<{ userId: string; createdAt: Date }>;
@@ -101,7 +100,6 @@ export interface InformeComportamiento {
     deshechos: number;
     codigoAMano: number;
     fallidos: number;
-    caritas: { buenas: number; neutras: number; malas: number };
     temas: Array<{ nombre: string; pedidos: number; porcentaje: number }>;
   };
   /** `segundosTipicos` = mediana de lo que tarda en crearse un recurso. */
@@ -288,10 +286,10 @@ export function armarInforme(
     deTabla('Reglas propias de la IA', datos.reglas.filter(enRango)),
     deTabla('Deshacer un cambio', turnos.filter((turno) => turno.deshecho)),
     deTabla('Editar el código a mano', turnos.filter((turno) => turno.codigoEditado)),
-    deTabla('Caritas de opinión', turnos.filter((turno) => turno.carita !== null)),
     deEvento('Mirar la galería', 'pagina_galeria'),
     deEvento('Copiar un recurso', 'recurso_copiado'),
     deEvento('Publicar en la galería', 'recurso_publicado'),
+    deEvento('Abrir Compartir', 'compartir_abierto'),
     deEvento('Copiar o compartir el link', 'enlace_copiado', 'enlace_compartido', 'whatsapp'),
     deEvento('Código QR', 'qr_abierto'),
     deEvento('Insertar en el aula virtual', 'codigo_insertar'),
@@ -302,7 +300,7 @@ export function armarInforme(
     deEvento('Pedir aviso al terminar', 'aviso_pedido'),
     deEvento('Usar en clase, recién creado', 'siguiente_clase'),
     deEvento('Ajuste sugerido, recién creado', 'siguiente_ajuste'),
-    deEvento('Mirar la pestaña Código', 'pestana_codigo'),
+    deEvento('Mirar el código', 'pestana_codigo'),
   ]
     .map(({ nombre, filas, medido }): FilaFuncion => {
       const docentes = new Set(filas.map((fila) => fila.userId)).size;
@@ -337,11 +335,6 @@ export function armarInforme(
     deshechos: contar((turno) => turno.deshecho),
     codigoAMano: contar((turno) => turno.codigoEditado),
     fallidos: contar((turno) => turno.fallo),
-    caritas: {
-      buenas: contar((turno) => turno.carita === 'GOOD'),
-      neutras: contar((turno) => turno.carita === 'NEUTRAL'),
-      malas: contar((turno) => turno.carita === 'BAD'),
-    },
     temas: [...porTema.entries()]
       .map(([nombre, pedidos]) => ({ nombre, pedidos, porcentaje: porcentaje(pedidos, ajustes.length) ?? 0 }))
       .sort((a, b) => b.pedidos - a.pedidos),
@@ -514,7 +507,6 @@ async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
         undoneSignal: true,
         suspectedDefect: true,
         codeEditedByTeacherSignal: true,
-        faceRating: true,
       },
     }),
     prisma.tokenUsage.findMany({ where: { user: docente }, select: { userId: true, createdAt: true } }),
@@ -551,7 +543,6 @@ async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
       deshecho: traza.undoneSignal,
       defecto: traza.suspectedDefect,
       codigoEditado: traza.codeEditedByTeacherSignal,
-      carita: traza.faceRating,
     })),
     usosIa,
     ideas,

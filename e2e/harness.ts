@@ -56,3 +56,17 @@ export async function esperarHidratacion(page: Page, timeout = 15_000): Promise<
     timeout,
   });
 }
+
+/** Abre el "⋯" del editor. La isla puede tardar en hidratar: se reintenta. */
+export async function abrirOpciones(page: Page): Promise<void> {
+  await esperarHidratacion(page);
+  await page.getByRole('button', { name: 'Más opciones' }).click();
+  await page.getByRole('menu', { name: 'Más opciones' }).waitFor();
+}
+
+/** Abre el "Compartir" del editor, que reúne el link, el QR y la galería. */
+export async function abrirCompartir(page: Page): Promise<void> {
+  await esperarHidratacion(page);
+  await page.locator('[data-compartir]').click();
+  await page.locator('[data-dialogo-compartir][open]').waitFor();
+}

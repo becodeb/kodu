@@ -167,15 +167,18 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
           <h2 id="cuenta-clave" className="text-lg font-bold text-ink-900">
             {conContrasena ? 'Contraseña' : 'Crear una contraseña'}
           </h2>
-          <p className="mt-1 text-sm text-ink-500">
-            {conContrasena
-              ? 'Para cambiarla, primero confirmá la que usás hoy.'
-              : 'Tu cuenta entra con Google. Si querés, creá una contraseña para entrar también con tu email.'}
-          </p>
+          {!conContrasena && (
+            <p className="mt-1 text-sm text-ink-500">Entrás con Google. Con una contraseña podés entrar también con tu email.</p>
+          )}
         </div>
         {soloLectura ? (
           <p className="text-sm text-ink-500">La cuenta de demo no tiene contraseña propia.</p>
         ) : (
+          /* Plegado: se cambia muy cada tanto y eran tres campos siempre a la vista. */
+          <details className="group" data-cambiar-clave>
+          <summary className="kodu-btn-ghost w-fit cursor-pointer list-none group-open:hidden [&::-webkit-details-marker]:hidden">
+            {conContrasena ? 'Cambiar contraseña' : 'Crear contraseña'}
+          </summary>
           <form onSubmit={guardarClave} className="max-w-md space-y-4">
             {conContrasena && (
               <div>
@@ -212,6 +215,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
               {guardandoClave ? 'Guardando…' : conContrasena ? 'Cambiar contraseña' : 'Crear contraseña'}
             </button>
           </form>
+          </details>
         )}
       </section>
 
@@ -222,8 +226,7 @@ export default function CuentaPropia({ nombreInicial, email, tieneContrasena, so
               Sesiones abiertas
             </h2>
             <p className="mt-1 text-sm text-ink-500">
-              ¿Dejaste Kodu abierto en una compu de la escuela? Cerrá la sesión en todos los otros dispositivos; en
-              este seguís adentro.
+              ¿Dejaste Kodu abierto en una compu de la escuela?
             </p>
           </div>
           <div className="space-y-4">
