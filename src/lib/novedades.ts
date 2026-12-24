@@ -64,7 +64,7 @@ export const entregas: Entrega[] = [
         id: 'medicion-de-uso',
         titulo: 'Qué medimos y qué no',
         descripcion:
-          'Cuando usás Kodu queda registrado qué páginas abrís y qué funciones usás, como copiar el link, mostrar el QR o descargar un recurso. Lo ve sólo la administración de Kodu.',
+          'Cuando usás Kodu queda registrado qué páginas abrís y qué funciones usás, como copiar el link, mostrar el QR o salir mientras la IA todavía trabaja. Lo ve sólo la administración de Kodu.',
         categoria: 'cuenta',
         detalles: [
           'No se guarda tu IP ni tu navegador, y no se comparte con otras empresas.',

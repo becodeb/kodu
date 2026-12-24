@@ -17,6 +17,8 @@ export const EVENTOS_DEL_NAVEGADOR = [
   'whatsapp',
   'codigo_insertar',
   'pestana_codigo',
+  /** Cerró o dejó el editor con la IA todavía trabajando. */
+  'salio_esperando',
 ] as const;
 
 export type EventoDelNavegador = (typeof EVENTOS_DEL_NAVEGADOR)[number];

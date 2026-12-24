@@ -29,7 +29,7 @@ function vacio(): DatosComportamiento {
 }
 const usuario = (id: string, dias: number) => ({ id, nombre: `Docente ${id}`, createdAt: hace(dias) });
 const turno = (userId: string, projectId: string, extra: Partial<DatosComportamiento['turnos'][number]> = {}) => ({
-  userId, projectId, createdAt: hace(5), esAjuste: false, fallo: false, pedido: 'un juego de fracciones',
+  userId, projectId, createdAt: hace(5), esAjuste: false, fallo: false, duracionMs: null, pedido: 'un juego de fracciones',
   deshecho: false, defecto: false, codigoEditado: false, carita: null, ...extra,
 });
 const evento = (nombre: string, userId: string, extra: Partial<DatosComportamiento['eventos'][number]> = {}) => ({
@@ -59,14 +59,14 @@ prueba('el embudo es acumulado: cada paso exige los anteriores', () => {
   const datos = vacio();
   datos.usuarios = [usuario('a', 10), usuario('b', 10), usuario('c', 10), usuario('viejo', 200)];
   datos.proyectos = [
-    { id: 'pa', userId: 'a', createdAt: hace(9), isInGallery: false, visitas: 4 },
-    { id: 'pb', userId: 'b', createdAt: hace(9), isInGallery: false, visitas: 0 },
+    { id: 'pa', userId: 'a', createdAt: hace(9), isInGallery: false, visitas: 4, vacio: false },
+    { id: 'pb', userId: 'b', createdAt: hace(9), isInGallery: false, visitas: 0, vacio: false },
   ];
   datos.usosIa = [
-    { userId: 'a', projectId: 'pa', createdAt: hace(9) },
-    { userId: 'a', projectId: 'pa', createdAt: hace(2) },
+    { userId: 'a', createdAt: hace(9) },
+    { userId: 'a', createdAt: hace(2) },
     // c charló en el Taller pero nunca creó: usó la IA, no pasa del primer paso.
-    { userId: 'c', projectId: null, createdAt: hace(9) },
+    { userId: 'c', createdAt: hace(9) },
   ];
   const { informe } = armarInforme(datos, 30, AHORA);
   assert.deepEqual(informe.embudo.map((paso) => paso.docentes), [3, 2, 1, 1, 1]);
@@ -98,9 +98,8 @@ prueba('no dice "nadie lo usa" de algo que se mide hace menos de una semana', ()
 prueba('un recurso sin visitas pero abierto por su dueño cuenta como usado; el vacío, no', () => {
   const datos = vacio();
   datos.usuarios = [usuario('a', 10)];
-  const proyecto = (id: string) => ({ id, userId: 'a', createdAt: hace(5), isInGallery: false, visitas: 0 });
+  const proyecto = (id: string) => ({ id, userId: 'a', createdAt: hace(5), isInGallery: false, visitas: 0, vacio: id === 'vacio' });
   datos.proyectos = [proyecto('proyectado'), proyecto('guardado'), proyecto('vacio')];
-  datos.usosIa = ['proyectado', 'guardado'].map((projectId) => ({ userId: 'a', projectId, createdAt: hace(5) }));
   datos.eventos = [evento('recurso_abierto', 'a', { projectId: 'proyectado' })];
   const { recursos } = armarInforme(datos, 90, AHORA).informe;
   assert.deepEqual([recursos.creados, recursos.vacios, recursos.terminados, recursos.guardados], [3, 1, 2, 1]);
@@ -128,6 +127,15 @@ prueba('avisa cuando muchas cuentas nuevas no hacen nada, y no con dos casos', (
   assert.match(armarInforme(datos, 90, AHORA).informe.hallazgos[0]!.titulo, /5 de 5 cuentas nuevas no hicieron nada/);
   datos.usuarios = datos.usuarios.slice(0, 2);
   assert.deepEqual(armarInforme(datos, 90, AHORA).informe.hallazgos, []);
+});
+
+prueba('la espera es la mediana de crear, sin contar ajustes, y avisa si es larga', () => {
+  const datos = vacio();
+  datos.turnos = [100, 240, 251, 300, 458].map((s) => turno('a', `p${s}`, { duracionMs: s * 1000 }));
+  datos.turnos.push(turno('a', 'p100', { esAjuste: true, duracionMs: 5_000 }));
+  const { espera, hallazgos } = armarInforme(datos, 90, AHORA).informe;
+  assert.deepEqual([espera.segundosTipicos, espera.creaciones], [251, 5]);
+  assert.ok(hallazgos.some((hallazgo) => hallazgo.titulo === 'Crear un recurso tarda 4 min 11 s'));
 });
 
 prueba('temas, motivos y rango', () => {
