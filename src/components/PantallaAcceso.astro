@@ -1,0 +1,44 @@
+---
+import { ejemplos } from '../lib/ejemplos.ts';
+
+/**
+ * Las pantallas de acceso (ingresar, crear cuenta, recuperar): el formulario a
+ * la izquierda y, en pantallas anchas, un recurso de verdad a la derecha. Quien
+ * todavía no entró ve qué se hace adentro mientras completa dos campos.
+ */
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const [celula, funciones] = ejemplos;
+---
+
+<div class="lg:grid lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-2">
+  <div class="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-10 sm:py-16">
+    <h1 class="font-display text-[2rem] leading-[1.05] tracking-[-0.03em] text-balance text-ink-900 sm:text-[2.5rem]">{title}</h1>
+    {description && <p class="mt-3 text-base leading-relaxed text-ink-500">{description}</p>}
+    <div class="mt-8"><slot /></div>
+  </div>
+
+  <aside class="relative hidden overflow-hidden bg-[#3b2ce7] text-white lg:block">
+    <div class="flex h-full flex-col p-12 xl:p-16">
+      <p class="max-w-md font-display text-[2rem] leading-[1.1] tracking-[-0.03em] text-balance xl:text-[2.5rem]">
+        Vos ponés la idea. Kodu arma el recurso.
+      </p>
+      <p class="mt-4 max-w-sm text-base leading-relaxed text-white/85">
+        Modelos 3D, simuladores y juegos que tus estudiantes abren con un enlace.
+      </p>
+    </div>
+    <img
+      src={funciones.imagen}
+      alt=""
+      class="absolute right-[-14%] bottom-[-3%] w-[56%] rounded-2xl"
+    />
+    <img
+      src={celula.imagen}
+      alt={celula.alt}
+      class="absolute bottom-[9%] left-12 w-[60%] xl:left-16 rounded-2xl shadow-[0_30px_60px_rgb(15_8_80/0.45)]"
+    />
+  </aside>
+</div>

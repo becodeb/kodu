@@ -136,16 +136,16 @@ const faqs = [
   }`}
   bleed
 >
-  <section class="border-b border-linea bg-superficie">
+  <section class="bg-brand-50">
     <div class="mx-auto max-w-4xl px-4 py-12 text-center sm:py-16">
-      <h1 class="font-display text-3xl leading-tight tracking-[-0.02em] text-ink-900 uppercase sm:text-5xl">
+      <h1 class="font-display text-[2.25rem] leading-[1.02] tracking-[-0.035em] text-balance text-ink-900 sm:text-[3.5rem]">
         Precios simples para docentes y colegios
       </h1>
       <p class="mx-auto mt-4 max-w-xl text-base text-ink-500 sm:text-lg">
         Un costo fijo si sos una institución, o créditos si venís solo. Sin letra chica.
       </p>
 
-      <div class="mt-8 inline-flex rounded-lg border border-linea bg-sutil p-1" role="tablist" aria-label="Para quién es el precio">
+      <div class="mt-8 inline-flex rounded-xl bg-superficie p-1" role="tablist" aria-label="Para quién es el precio">
         <button type="button" id="tab-instituciones" class="audiencia-tab rounded-md px-4 py-2 text-sm font-semibold" aria-selected="true" role="tab">
           Para instituciones
         </button>
@@ -175,7 +175,7 @@ const faqs = [
     </div>
 
     <div class="mt-6 flex justify-center">
-      <div class="inline-flex rounded-lg border border-linea bg-sutil p-1">
+      <div class="inline-flex rounded-xl bg-sutil p-1">
         <button type="button" id="tab-mensual" class="intervalo-tab whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold" aria-pressed="true">
           Mensual
         </button>
@@ -193,7 +193,7 @@ const faqs = [
     <div class="mt-8 grid gap-4 lg:grid-cols-4" id="bandas-grid">
       {
         bandasData.map((b) => (
-          <div class="kodu-card banda-card flex flex-col p-5" data-band-key={b.key}>
+          <div class="kodu-card banda-card flex flex-col p-6" data-band-key={b.key}>
             <h3 class="font-display text-lg text-ink-900">{b.name}</h3>
             <p class="text-xs text-ink-500">
               {b.minStudents}
@@ -210,7 +210,7 @@ const faqs = [
             <p class="precio-ciclo-total hidden text-xs text-ink-500">
               {formateador.format(b.cyclePriceArs)} el ciclo completo
             </p>
-            <ul class="mt-4 flex-1 space-y-1.5 text-sm text-ink-700">
+            <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
               {bulletsInstitucion.map((bullet) => (
                 <li class="flex gap-2">
                   <span class="text-brand-600" aria-hidden="true">✓</span>
@@ -229,11 +229,11 @@ const faqs = [
         ))
       }
 
-      <div class="kodu-card banda-card flex flex-col p-5" data-band-key="HABLEMOS">
+      <div class="kodu-card banda-card flex flex-col p-6" data-band-key="HABLEMOS">
         <h3 class="font-display text-lg text-ink-900">Red o más de 1.500 alumnos</h3>
         <p class="text-xs text-ink-500">Matrícula grande o varias sedes</p>
         <p class="mt-4 font-display text-3xl text-ink-900">Hablemos</p>
-        <ul class="mt-4 flex-1 space-y-1.5 text-sm text-ink-700">
+        <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
           <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Precio a medida</li>
           <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Varias sedes y dominios</li>
           <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Factura C</li>
@@ -253,7 +253,7 @@ const faqs = [
     {
       individual && (
         <div class="mb-6 flex justify-center">
-          <div class="inline-flex rounded-lg border border-linea bg-sutil p-1">
+          <div class="inline-flex rounded-xl bg-sutil p-1">
             <button type="button" id="tab-ind-mensual" class="intervalo-ind-tab rounded-md px-4 py-2 text-sm font-semibold" aria-pressed="true">
               Mensual
             </button>
@@ -273,7 +273,7 @@ const faqs = [
           <div class="kodu-card flex flex-col p-5">
             <h3 class="font-display text-lg text-ink-900">Gratis</h3>
             <p class="mt-4 font-display text-3xl text-ink-900">$0</p>
-            <ul class="mt-4 flex-1 space-y-1.5 text-sm text-ink-700">
+            <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(free.welcomeCredits)} créditos de bienvenida</li>
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(free.monthlyCredits)} créditos por mes</li>
             </ul>
@@ -295,7 +295,7 @@ const faqs = [
                 <span class="text-sm font-sans font-normal text-ink-500">/año</span>
               </p>
             )}
-            <ul class="mt-4 flex-1 space-y-1.5 text-sm text-ink-700">
+            <ul class="mt-5 flex-1 space-y-2 text-[15px] text-ink-700">
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Todo lo de Gratis, más…</li>
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> {formatearCreditos(individual.monthlyCredits)} créditos por mes</li>
               <li class="flex gap-2"><span class="text-brand-600" aria-hidden="true">✓</span> Factura C</li>
@@ -315,10 +315,10 @@ const faqs = [
   <!-- ───────────────────────── Comparación ───────────────────────── -->
   <section class="border-y border-linea bg-lienzo">
     <div class="mx-auto max-w-5xl px-4 py-12">
-      <h2 class="font-display text-2xl text-ink-900 uppercase">Comparar todo</h2>
-      <div class="mt-6 overflow-x-auto">
+      <h2 class="font-display text-2xl text-ink-900 tracking-[-0.02em] sm:text-[2rem]">Comparar todo</h2>
+      <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Comparación de planes">
         <table class="w-full min-w-[640px] text-left text-sm">
-          <thead class="border-b border-linea text-xs text-ink-500 uppercase">
+          <thead class="border-b border-linea text-sm text-ink-500">
             <tr>
               <th class="py-2 pr-3 font-medium">Plan</th>
               <th class="py-2 px-3 font-medium">A quién sirve</th>
@@ -366,7 +366,7 @@ const faqs = [
 
   <!-- ───────────────────────── FAQ ───────────────────────── -->
   <section class="mx-auto max-w-3xl px-4 py-12">
-    <h2 class="font-display text-2xl text-ink-900 uppercase">Preguntas frecuentes</h2>
+    <h2 class="font-display text-2xl text-ink-900 tracking-[-0.02em] sm:text-[2rem]">Preguntas frecuentes</h2>
     <div class="mt-6 divide-y divide-linea">
       {
         faqs.map((faq) => (

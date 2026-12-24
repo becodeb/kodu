@@ -280,36 +280,31 @@ export default function ChatPanel(props: ChatPanelProps) {
           setDraft(prompt);
         }}
       />
-      <header className="space-y-2 border-b border-linea p-2 lg:space-y-3 lg:p-3">
-        <div className="flex items-center gap-2">
-          <select
-            value={props.activeThreadId}
-            onChange={(event) => props.onThreadChange(event.target.value)}
-            className="kodu-input py-1.5 text-xs"
-            aria-label="Hilo de conversación"
-          >
-            {props.threads.map((thread) => (
-              <option key={thread.id} value={thread.id}>
-                {thread.title}
-              </option>
-            ))}
-          </select>
+      <header className="flex h-13 shrink-0 items-center gap-2 border-b border-linea px-3">
+        <select
+          value={props.activeThreadId}
+          onChange={(event) => props.onThreadChange(event.target.value)}
+          className="min-w-0 flex-1 truncate rounded-lg bg-transparent px-1.5 py-1.5 text-sm font-semibold text-ink-900 hover:bg-sutil focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          aria-label="Hilo de conversación"
+        >
+          {props.threads.map((thread) => (
+            <option key={thread.id} value={thread.id}>
+              {thread.title}
+            </option>
+          ))}
+        </select>
 
-          <button
-            type="button"
-            onClick={props.onNewThread}
-            className="kodu-btn-ghost shrink-0 px-2.5 py-1.5 text-xs"
-            title="Empezar una conversación nueva sin perder el código"
-          >
-            + Nuevo chat
-          </button>
-        </div>
-
-        {/* Nov 2026: el docente ya no elige motor, sólo modo rápido o normal. */}
-        <ModoRapido activo={props.rapido} onChange={props.onRapidoChange} />
+        <button
+          type="button"
+          onClick={props.onNewThread}
+          className="kodu-btn-ghost shrink-0 px-2.5 py-1.5 text-xs"
+          title="Empezar una conversación nueva sin perder el código"
+        >
+          + Nuevo chat
+        </button>
       </header>
 
-      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
         {props.messages.length === 0 && !props.isStreaming && (
           /* El docente que abre esto por primera vez no sabe qué se le puede
              pedir a la IA ni con cuánto detalle. En vez de explicárselo, se le
@@ -398,8 +393,8 @@ export default function ChatPanel(props: ChatPanelProps) {
               <article
                 className={
                   (message.role === 'user'
-                    ? 'rounded-xl bg-brand-600 px-3 py-2 text-sm whitespace-pre-wrap text-white'
-                    : 'rounded-xl bg-sutil px-3 py-2 text-sm whitespace-pre-wrap text-ink-900') +
+                    ? 'rounded-2xl rounded-br-md bg-brand-600 px-3.5 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white'
+                    : 'rounded-2xl rounded-bl-md bg-sutil px-3.5 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-ink-900') +
                   (deshecho ? ' opacity-50' : '')
                 }
               >
@@ -479,7 +474,7 @@ export default function ChatPanel(props: ChatPanelProps) {
         {/* La burbuja aparece recién cuando hay algo que leer. Mientras tanto el
             estado vive abajo, sobre el blanco, y no como una caja gris vacía. */}
         {props.isStreaming && props.streamingText.length > 0 && (
-          <article className="mr-6 rounded-xl bg-sutil px-3 py-2 text-sm whitespace-pre-wrap text-ink-900">
+          <article className="mr-6 rounded-2xl rounded-bl-md bg-sutil px-3.5 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-ink-900">
             <StreamedText text={props.streamingText} render={renderRich} />
           </article>
         )}
@@ -520,7 +515,7 @@ export default function ChatPanel(props: ChatPanelProps) {
         )}
       </div>
 
-      <form onSubmit={submit} className="space-y-2 border-t border-linea p-3">
+      <form onSubmit={submit} className="space-y-2 p-3 pt-1">
         {/* El estado acompaña todo el turno, al lado de donde se escribe. */}
         {props.aiPhase !== 'idle' && (
           <AiStatus
@@ -598,6 +593,9 @@ export default function ChatPanel(props: ChatPanelProps) {
           </p>
         )}
 
+        {/* El campo y sus botones son una sola caja: escribir, adjuntar y
+            mandar son el mismo gesto. */}
+        <div className="rounded-2xl border border-linea bg-superficie transition-colors focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100">
         <textarea
           ref={textareaRef}
           onPaste={onPaste}
@@ -607,10 +605,10 @@ export default function ChatPanel(props: ChatPanelProps) {
           rows={3}
           disabled={props.isStreaming}
           placeholder="Preguntale a Kodu…"
-          className="kodu-input resize-none"
+          className="block w-full resize-none rounded-2xl bg-transparent px-4 pt-3 pb-1 text-[15px] leading-relaxed text-ink-900 placeholder:text-ink-500 focus:outline-none disabled:cursor-not-allowed"
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 p-2">
           <input
             ref={fileRef}
             type="file"
@@ -623,10 +621,17 @@ export default function ChatPanel(props: ChatPanelProps) {
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={props.uploading || props.isStreaming}
-            className="kodu-btn-ghost px-3 py-2 text-sm"
+            className="kodu-btn-icono disabled:opacity-60"
             title="Adjuntar imágenes o PDFs"
+            aria-label={props.uploading ? 'Subiendo…' : 'Adjuntar'}
           >
-            {props.uploading ? 'Subiendo…' : 'Adjuntar'}
+            {props.uploading ? (
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+            ) : (
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m21 11.5-8.8 8.8a5.5 5.5 0 0 1-7.8-7.8l8.8-8.8a3.7 3.7 0 0 1 5.2 5.2l-8.8 8.8a1.8 1.8 0 0 1-2.6-2.6l8.1-8.1" />
+              </svg>
+            )}
           </button>
 
           {/* T9/T2 ("Varias versiones al crear un recurso", opt-in por
@@ -664,13 +669,17 @@ export default function ChatPanel(props: ChatPanelProps) {
             </button>
           )}
 
+          {/* Nov 2026: el docente ya no elige motor, sólo modo rápido o normal. */}
+          <ModoRapido activo={props.rapido} onChange={props.onRapidoChange} />
+
           <button
             type="submit"
             disabled={props.isStreaming || draft.trim().length === 0}
-            className="kodu-btn-primary flex-1"
+            className="kodu-btn-primary ml-auto px-4 py-2"
           >
             {props.isStreaming ? 'Generando…' : 'Enviar'}
           </button>
+        </div>
         </div>
       </form>
     </section>

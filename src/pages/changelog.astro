@@ -22,7 +22,6 @@ const totalComparaciones = entregas.reduce((t, e) => t + e.novedades.filter((n) 
   description="Qué cambió en Kodu, con capturas de antes y después para ver cada mejora de un vistazo."
 >
   <EncabezadoPagina
-    eyebrow="Novedades"
     title="Qué cambió en Kodu"
     description={`Cada mejora, con capturas de antes y después. Arrastrá la línea sobre las ${totalComparaciones} capturas para comparar.`}
   />
@@ -47,7 +46,7 @@ const totalComparaciones = entregas.reduce((t, e) => t + e.novedades.filter((n) 
           data-fecha={entrega.fecha}
           class="grid gap-6 lg:grid-cols-[12rem_1fr] lg:gap-10"
         >
-          <div class="lg:sticky lg:top-24 lg:self-start">
+          <div class="lg:sticky lg:top-10 lg:self-start">
             {/* La fecha va sólo en la primera entrega de cada día: con muchas
                 entregas el mismo día, repetida en cada una era puro ruido. */}
             <p class="text-sm font-semibold text-ink-900" data-rotulo-fecha hidden={indice > 0 && entregas[indice - 1].fecha === entrega.fecha}>

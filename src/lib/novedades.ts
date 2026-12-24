@@ -54,6 +54,118 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'rediseno',
+    fecha: '2026-12-23',
+    titulo: 'Kodu tiene una interfaz nueva',
+    resumen: 'Cambiamos dónde está cada cosa y cómo se ve: un menú al costado, los recursos en primer plano y más lugar para trabajar.',
+    pr: 74,
+    novedades: [
+      {
+        id: 'mis-recursos-nuevo',
+        titulo: 'Un menú al costado y tus recursos adelante',
+        descripcion:
+          'Mis recursos, Taller de ideas, Galería y Reglas de la IA ahora están siempre a mano en el menú del costado, y "Crear recurso" es el único botón amarillo. El último recurso que editaste abre la página, y las portadas ocupan toda la tarjeta.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-23/mis-recursos',
+          ...CAPTURA,
+          alt: 'Mis recursos: antes el menú estaba arriba y las tarjetas tenían marco; ahora hay un menú azul oscuro al costado y las portadas se ven completas.',
+        },
+        detalles: [
+          'Tus créditos y tu cuenta están al pie del menú. Ahí adentro están Precios, Novedades y el modo oscuro.',
+          'Los recursos sin portada tienen una provisoria con un dibujo de su materia.',
+        ],
+      },
+      {
+        id: 'editor-nuevo',
+        titulo: 'El editor aprovecha toda la pantalla',
+        descripcion:
+          'El menú se achica a íconos y le deja el lugar a la conversación y a la vista previa. Adjuntar, Modo rápido y Enviar quedaron juntos en el mismo cuadro donde escribís.',
+        categoria: 'editor',
+        comparacion: {
+          base: '/novedades/2026-12-23/editor-rediseno',
+          ...CAPTURA,
+          alt: 'Editor: antes tenía el menú arriba y el modo rápido sobre la conversación; ahora ocupa todo el alto y el modo rápido está en el cuadro para escribir.',
+        },
+        detalles: [
+          'Abrir, QR y Descargar son íconos; Copiar URL es el botón destacado.',
+        ],
+      },
+      {
+        id: 'galeria-nueva',
+        titulo: 'Galería con un ejemplo grande',
+        descripcion:
+          'El buscador, el nivel y las materias están juntos arriba, y el primer ejemplo de Kodu se ve en grande.',
+        categoria: 'galeria',
+        comparacion: {
+          base: '/novedades/2026-12-23/galeria-rediseno',
+          ...CAPTURA,
+          alt: 'Galería: antes tres ejemplos iguales con marco; ahora un ejemplo grande y los otros dos al lado.',
+        },
+      },
+      {
+        id: 'taller-nuevo',
+        titulo: 'Tus ideas del Taller, en una lista',
+        descripcion:
+          'Cada idea ocupa un renglón, con su estado y el botón para seguirla.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-23/taller',
+          ...CAPTURA,
+          alt: 'Taller de ideas: antes las ideas eran tarjetas debajo de un título centrado; ahora son renglones con su estado y el botón Seguir.',
+        },
+      },
+      {
+        id: 'celular-nuevo',
+        titulo: 'En el celular, el menú está abajo',
+        descripcion:
+          'Recursos, Taller, Galería y el botón para crear quedan al alcance del pulgar.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-23/celular',
+          ...CAPTURA,
+          alt: 'Mis recursos en el celular: ahora hay una barra abajo con Recursos, Taller, Galería y el botón amarillo para crear.',
+        },
+      },
+      {
+        id: 'portada-nueva',
+        titulo: 'Portada nueva',
+        descripcion:
+          'La página de inicio muestra desde arriba un recurso que se puede probar, sobre el azul de Kodu.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-23/portada',
+          ...CAPTURA,
+          alt: 'Portada de Kodu: antes blanca y con el título centrado; ahora azul, con el título a la izquierda y el recurso de ejemplo debajo.',
+        },
+      },
+      {
+        id: 'ingreso-nuevo',
+        titulo: 'Ingresar y crear cuenta',
+        descripcion:
+          'El formulario comparte la pantalla con recursos reales, para que quien llega por primera vez vea qué se puede hacer.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-23/ingreso',
+          ...CAPTURA,
+          alt: 'Ingresar: antes una tarjeta en el centro; ahora el formulario a la izquierda y recursos de ejemplo sobre azul a la derecha.',
+        },
+      },
+      {
+        id: 'oscuro-nuevo',
+        titulo: 'Modo oscuro',
+        descripcion:
+          'Los grises del modo oscuro ahora tienen un tono violeta y acompañan al menú.',
+        categoria: 'estetica',
+        comparacion: {
+          base: '/novedades/2026-12-23/oscuro',
+          ...CAPTURA,
+          alt: 'Mis recursos en modo oscuro, antes y después.',
+        },
+      },
+    ],
+  },
+  {
     id: 'borrar-cuenta',
     fecha: '2026-12-15',
     titulo: 'Podés borrar tu cuenta desde Mi cuenta',

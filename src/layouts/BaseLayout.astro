@@ -20,14 +20,21 @@ import { prisma } from '../lib/db.ts';
 import { ensureGrants, balance } from '../lib/billing/creditos-servicio.ts';
 import { resolverAccesoIa } from '../lib/orgs/acceso.ts';
 import NewProjectButton from '../components/NewProjectButton.tsx';
+import MenuCuenta from '../components/MenuCuenta.astro';
 
 interface Props {
   title?: string;
   description?: string;
   /** Oculta el header. */
   bare?: boolean;
-  /** Layout ancho, para el editor de recursos. */
+  /** Layout ancho (Taller, panel): la barra lateral se achica a un riel de íconos. */
   wide?: boolean;
+  /**
+   * El editor de recursos: ocupa la ventana entera, sin márgenes, con la barra
+   * lateral en riel. La página es una columna y su último hijo se queda con
+   * todo el alto que sobra.
+   */
+  pantallaCompleta?: boolean;
   /** Sin contenedor: cada sección maneja su propio ancho (home). */
   bleed?: boolean;
   /**
@@ -46,9 +53,8 @@ interface Props {
   sinAccesoEnBarra?: boolean;
   /**
    * Portada pública: la barra suma los atajos a sus secciones ("Cómo
-   * funciona", "Instituciones"). Es la MISMA barra que en el resto del sitio
-   * (antes la portada tenía la suya, con otros enlaces y otros botones), así
-   * que pasar de la portada a la galería ya no cambia el menú de lugar.
+   * funciona", "Instituciones") y va sobre el azul del encabezado. Los
+   * enlaces y los botones están en el mismo lugar que en el resto del sitio.
    */
   portada?: boolean;
   /**
@@ -63,6 +69,7 @@ const {
   description = 'Plataforma educativa de creación de recursos didácticos asistida por IA.',
   bare = false,
   wide = false,
+  pantallaCompleta = false,
   bleed = false,
   compactMobile = false,
   sinAccesoEnBarra = false,
@@ -169,6 +176,34 @@ const nombrePlanInstitucional = planInstitucional ? (planInstitucional.parent?.n
 // la institución.
 const enlacePlanInstitucional = esPotencialTitularDeFacturacion ? '/org/plan' : '/app/plan';
 
+/**
+ * Dic 2026: con sesión, la navegación es una barra lateral (y pestañas abajo
+ * en el celular). Antes todo vivía en una barra de arriba donde el Taller de
+ * ideas ni figuraba: sólo se llegaba por el logo o por el diálogo de crear.
+ * La portada y todo lo que se ve sin sesión conservan la barra de arriba.
+ */
+const conBarraLateral = Boolean(user) && !bare && !portada;
+const riel = wide || pantallaCompleta;
+const destinos = [
+  { href: '/app', texto: 'Mis recursos', corto: 'Recursos', activo: enMisRecursos, icono: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', enMovil: true },
+  { href: '/app/taller', texto: 'Taller de ideas', corto: 'Taller', activo: ruta.startsWith('/app/taller'), icono: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z', enMovil: true },
+  { href: '/gallery', texto: 'Galería', corto: 'Galería', activo: ruta.startsWith('/gallery'), icono: 'M3 9l2-5h14l2 5M3 9v11h18V9M3 9h18M9 20v-6h6v6', enMovil: true },
+  { href: '/app/rules', texto: 'Reglas de la IA', corto: 'Reglas', activo: ruta.startsWith('/app/rules'), icono: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', enMovil: false },
+];
+const planDeLaBarra = nombrePlanInstitucional ? { nombre: nombrePlanInstitucional, href: enlacePlanInstitucional } : null;
+const propsMenu = user
+  ? {
+      nombre: user.name,
+      email: user.email,
+      saldoCreditos,
+      plan: planDeLaBarra,
+      hrefPrecios,
+      conOrganizacion: esPotencialAdminDeOrganizacion,
+      conPanel: user.role === 'ADMIN',
+      soloClaro,
+    }
+  : null;
+
 // Los scrapers de WhatsApp y compañía necesitan la URL absoluta, y tiene que
 // salir de PUBLIC_SITE_URL: detrás del proxy, Astro.url cree que el sitio es
 // http:// y una imagen http en una página https no la levanta ningún scraper.
@@ -214,247 +249,152 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
     </script>
   </head>
   <body class="min-h-screen">
-    {
-      !bare && (
-        <header class="kodu-elev sticky top-0 z-40 border-b border-linea bg-superficie">
-          {/* Tres botones de destino agrupados en una cápsula, y a la derecha
-              una sola acción principal ("Crear recurso"). Todo lo que es
-              ajuste o cuenta (organización, reglas, tema, salir) vive en el
-              menú del avatar: la barra se queda con los lugares a los que uno
-              va y con lo único que uno viene a hacer. */}
-          <nav
-            aria-label="Navegación principal"
-            class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:gap-4 sm:py-2.5 lg:gap-6"
-          >
-            {/* Con sesión, el logo lleva al Taller de ideas: la portada pública
-                (/) es la de alguien sin cuenta y, vista ya adentro, parecía
-                que te había cerrado la sesión. */}
-            <a
-              href={user ? '/app/taller' : '/'}
-              class="flex shrink-0 items-center"
-              aria-label={user ? 'Kodu, ir al Taller de ideas' : 'Kodu, ir al inicio'}
-            >
-              {/* Dos versiones del logo: la azul sobre fondo claro y la "tiza"
-                  sobre fondo oscuro (la azul casi no se veía sobre el carbón).
-                  El CSS de global.css muestra una u otra según data-theme. */}
-              <img
-                src="/brand/kodu-logo.webp"
-                alt="Kodu"
-                width="420"
-                height="158"
-                class="kodu-logo-claro h-8 w-auto max-sm:hidden"
-              />
-              <img
-                src="/brand/kodu-logo-tiza.webp"
-                alt="Kodu"
-                width="420"
-                height="158"
-                class="kodu-logo-oscuro h-8 w-auto max-sm:hidden"
-              />
-              {/* En el celular, sólo el ícono: el logo entero no deja lugar a
-                  los tres destinos y al botón de crear. */}
-              <img src="/brand/kodu-icono.png" alt="Kodu" width="32" height="32" class="h-8 w-8 sm:hidden" />
-            </a>
+    {!bare && !conBarraLateral && (
+      <header class:list={['sticky top-0 z-40', portada ? 'kodu-barra-portada' : 'border-b border-linea bg-superficie']}>
+        <nav aria-label="Navegación principal" class="mx-auto flex h-16 max-w-[77.5rem] items-center gap-3 px-4 sm:gap-8 sm:px-6">
+          <a href="/" class="flex shrink-0 items-center" aria-label="Kodu, ir al inicio">
+            {/* Dos versiones del logo: la azul sobre claro y la "tiza" sobre
+                oscuro. La portada es siempre azul, así que va siempre la tiza. */}
+            {!portada && (
+              <img src="/brand/kodu-logo.webp" alt="Kodu" width="420" height="158" class="kodu-logo-claro h-8 w-auto" />
+            )}
+            <img src="/brand/kodu-logo-tiza.webp" alt="Kodu" width="420" height="158" class:list={['h-8 w-auto', !portada && 'kodu-logo-oscuro']} />
+          </a>
+          <div class="flex min-w-0 items-center gap-1 max-sm:ml-auto">
+            {portada && <a href="#como-funciona" class="kodu-nav-link max-md:hidden">Cómo funciona</a>}
+            <a href="/gallery" class="kodu-nav-link" aria-current={ruta.startsWith('/gallery') ? 'page' : undefined}>Galería</a>
+            <a href={hrefPrecios} class="kodu-nav-link" aria-current={ruta.startsWith('/precios') ? 'page' : undefined}>Precios</a>
+            {portada && <a href="#instituciones" class="kodu-nav-link max-lg:hidden">Instituciones</a>}
+          </div>
+          <div class="flex shrink-0 items-center gap-2 sm:ml-auto">
+            {user ? (
+              <a href="/app" class="kodu-btn-oro">Ir a mis recursos</a>
+            ) : sinAccesoEnBarra ? null : (
+              <>
+                <a href="/login" class="kodu-nav-link">Ingresar</a>
+                {/* En el celular no entra: el login enlaza al registro y cada
+                    página ya tiene su propia invitación a empezar. */}
+                <a href="/register" class:list={[portada ? 'kodu-btn-oro' : 'kodu-btn-primary', 'whitespace-nowrap max-sm:hidden']}>
+                  {portada ? 'Empezar gratis' : 'Crear cuenta'}
+                </a>
+              </>
+            )}
+          </div>
+        </nav>
+      </header>
+    )}
 
-            {/* odd/tasks/planes-y-cobros.md (T6): a 360px los destinos pueden no
-                entrar en una línea — `min-w-0` + `overflow-x-auto` contienen el
-                scroll DENTRO de la cápsula en vez de ensanchar la página. */}
-            <div class="kodu-nav-grupo min-w-0 overflow-x-auto [scrollbar-width:none]">
-              {portada && !user && (
-                <a href="#como-funciona" class="kodu-nav-link max-md:hidden">
-                  Cómo funciona
-                </a>
-              )}
-              <a
-                href="/gallery"
-                class="kodu-nav-link"
-                aria-current={ruta.startsWith('/gallery') ? 'page' : undefined}
-              >
-                Galería
-              </a>
-              {user && (
-                <a
-                  href="/app"
-                  class="kodu-nav-link"
-                  aria-current={enMisRecursos ? 'page' : undefined}
-                >
-                  <span class="max-sm:hidden">Mis recursos</span>
-                  <span class="sm:hidden">Recursos</span>
-                </a>
-              )}
-              {/* odd/tasks/planes-y-cobros.md (T6): precios públicos, visible
-                  para todos — con o sin sesión, docente u organización. */}
-              <a
-                href={hrefPrecios}
-                class={`kodu-nav-link ${user ? "max-sm:hidden" : ""}`}
-                aria-current={ruta.startsWith('/precios') ? 'page' : undefined}
-              >
-                Precios
-              </a>
-              {portada && !user && (
-                <a href="#instituciones" class="kodu-nav-link max-lg:hidden">
-                  Instituciones
-                </a>
-              )}
+    {conBarraLateral && propsMenu && (
+      <>
+        {/* Escritorio: la barra lateral. En riel (editor, charla del Taller,
+            panel) quedan los íconos con su nombre corto, y el ancho es para
+            lo que se está haciendo. */}
+        <aside class:list={['kodu-lateral fixed inset-y-0 left-0 z-40 hidden flex-col bg-noche text-white lg:flex', riel ? 'w-[5.25rem] px-2 py-4' : 'w-60 px-3 py-5']}>
+          <a href="/app" class:list={['flex shrink-0 items-center', riel ? 'justify-center' : 'px-2.5']} aria-label="Kodu, ir a Mis recursos">
+            {riel ? (
+              <img src="/brand/kodu-marca-tiza.webp" alt="" class="h-9 w-auto" />
+            ) : (
+              <img src="/brand/kodu-logo-tiza.webp" alt="" width="420" height="158" class="h-9 w-auto" />
+            )}
+          </a>
+
+          {puedeCrear && (
+            <div class:list={[riel ? 'mt-5 flex justify-center' : 'mt-6']}>
+              <NewProjectButton client:load forma={riel ? 'icono' : 'ancho'} />
             </div>
+          )}
 
-            <div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
-              {saldoCreditos !== null && (
-                <a
-                  href="/app/plan"
-                  aria-current={ruta.startsWith('/app/plan') ? 'page' : undefined}
-                  class="flex items-center gap-2 rounded-lg border border-linea px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink-700 transition-colors hover:border-ink-500 hover:text-ink-900 max-md:hidden"
-                >
-                  <span class="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true" />
-                  {formatearCreditos(saldoCreditos)} créditos
-                </a>
-              )}
-              {nombrePlanInstitucional && (
-                <a
-                  href={enlacePlanInstitucional}
-                  title={`Tu institución cubre el uso de Kodu: no tenés límite de créditos.`}
-                  aria-label={`Plan ${nombrePlanInstitucional}: sin límite de créditos`}
-                  aria-current={ruta.startsWith(enlacePlanInstitucional) ? 'page' : undefined}
-                  class="flex max-w-[15rem] items-center gap-2 rounded-lg border border-linea px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink-700 transition-colors hover:border-ink-500 hover:text-ink-900 max-md:hidden"
-                >
-                  {/* Infinito: la marca de "sin límite", en el lugar donde
-                      una cuenta personal ve su saldo. */}
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-brand-600">
-                    <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z" />
-                  </svg>
-                  <span class="truncate">Plan {nombrePlanInstitucional}</span>
-                </a>
-              )}
-              {user?.role === 'ADMIN' && (
-                /* Sólo para el superadmin: otro tipo de destino, con borde y
-                   punto, distinto de los botones de la cápsula. */
-                <a
-                  href="/admin"
-                  aria-current={ruta.startsWith('/admin') ? 'page' : undefined}
-                  class={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-sm font-semibold ${
-                    ruta.startsWith('/admin')
-                      ? 'border-brand-300 text-brand-700'
-                      : 'border-linea text-ink-700 hover:border-ink-500'
-                  }`}
-                >
-                  <span class="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true" />
-                  <span class="max-sm:hidden">Panel</span>
-                  <span class="sr-only sm:hidden">Panel de administración</span>
-                </a>
-              )}
-              {puedeCrear && <NewProjectButton client:load />}
-              {user ? (
-                <details class="relative" data-menu>
-                  <summary
-                    class="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-linea p-1 text-ink-700 sm:pr-2 transition-colors hover:border-ink-500"
-                    aria-label={`Menú de cuenta: ${user.name}`}
-                  >
-                    <span
-                      class="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white"
-                      aria-hidden="true"
-                    >
-                      {user.name.trim().charAt(0).toUpperCase()}
-                    </span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="max-sm:hidden">
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </summary>
-
-                  <div class="kodu-card absolute right-0 z-50 mt-2 w-64 overflow-hidden p-1 text-sm shadow-lg">
-                    <div class="px-3 py-2">
-                      <p class="truncate font-semibold text-ink-900">{user.name}</p>
-                      <p class="truncate text-xs text-ink-500">{user.email}</p>
-                    </div>
-
-                    <div class="my-1 h-px bg-linea" />
-
-                    {saldoCreditos !== null && (
-                      /* En pantallas chicas el saldo no entra en la barra. */
-                      <a href="/app/plan" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil md:hidden">
-                        Te quedan {formatearCreditos(saldoCreditos)} créditos
-                      </a>
-                    )}
-                    {nombrePlanInstitucional && (
-                      <a href={enlacePlanInstitucional} class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil md:hidden">
-                        Plan {nombrePlanInstitucional} · sin límite de créditos
-                      </a>
-                    )}
-                    {/* En el celular "Precios" no entra en la cápsula de la barra. */}
-                    <a href={hrefPrecios} class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil sm:hidden">
-                      Precios
-                    </a>
-                    {esPotencialAdminDeOrganizacion && (
-                      <a href="/org" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil">
-                        Mi organización
-                      </a>
-                    )}
-                    <a href="/app/cuenta" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil">
-                      Mi cuenta
-                    </a>
-                    <a href="/app/rules" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil">
-                      Reglas de la IA
-                    </a>
-                    <a href="/changelog" class="block rounded-md px-3 py-2 text-ink-700 hover:bg-sutil">
-                      Novedades
-                    </a>
-
-                    <button
-                      type="button"
-                      data-toggle-tema
-                      hidden={soloClaro}
-                      class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-ink-700 hover:bg-sutil"
-                    >
-                      Modo oscuro
-                      <span
-                        aria-hidden="true"
-                        class="flex h-5 w-9 shrink-0 items-center rounded-full bg-linea p-0.5 transition-colors"
-                        data-riel
-                      >
-                        <span
-                          class="h-4 w-4 rounded-full bg-superficie shadow-sm transition-transform"
-                          data-perilla
-                        />
-                      </span>
-                    </button>
-
-                    <div class="my-1 h-px bg-linea" />
-
-                    <form method="POST" action="/api/auth/logout">
-                      <button
-                        type="submit"
-                        class="w-full rounded-md px-3 py-2 text-left text-ink-700 hover:bg-sutil"
-                      >
-                        Salir
-                      </button>
-                    </form>
-                  </div>
-                </details>
-              ) : sinAccesoEnBarra ? null : (
-                <>
-                  <a href="/login" class="px-1 text-sm font-semibold whitespace-nowrap text-ink-700 hover:text-brand-600">
-                    Ingresar
-                  </a>
-                  {/* En el celular no entran los destinos, "Ingresar" y este
-                      botón: queda "Ingresar" (el login enlaza al registro) y
-                      cada página ya tiene su propia invitación a empezar. */}
-                  <a href="/register" class="kodu-btn-primary py-2 whitespace-nowrap max-sm:hidden">
-                    {portada ? 'Empezar gratis' : 'Crear cuenta'}
-                  </a>
-                </>
-              )}
-            </div>
+          <nav aria-label="Navegación principal" class="mt-5 flex flex-col gap-1">
+            {destinos.map((destino) => (
+              <a href={destino.href} aria-current={destino.activo ? 'page' : undefined} class:list={['kodu-destino', riel && 'kodu-destino-riel']}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={destino.icono} />
+                </svg>
+                {riel ? destino.corto : destino.texto}
+              </a>
+            ))}
+            {user?.role === 'ADMIN' && (
+              <a href="/admin" aria-current={ruta.startsWith('/admin') ? 'page' : undefined} class:list={['kodu-destino', riel && 'kodu-destino-riel']}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 20v-7M12 20V4M19 20v-10" />
+                </svg>
+                Panel
+              </a>
+            )}
           </nav>
-        </header>
-      )
-    }
 
-    <main
-      class={bleed
-        ? ''
-        : `mx-auto px-4 ${compactMobile ? 'py-3 lg:py-8' : 'py-8'} ${wide ? 'max-w-[110rem]' : 'max-w-6xl'}`}
-    >
-      <slot />
-    </main>
+          <div class="mt-auto flex flex-col gap-2 pt-4">
+            {saldoCreditos !== null && (
+              <a href="/app/plan" aria-current={ruta.startsWith('/app/plan') ? 'page' : undefined} class:list={['kodu-saldo', riel && 'kodu-saldo-riel']}>
+                <strong class="tabular-nums">{formatearCreditos(saldoCreditos)}</strong> créditos
+              </a>
+            )}
+            {planDeLaBarra && (
+              <a
+                href={planDeLaBarra.href}
+                title="Tu institución cubre el uso de Kodu: no tenés límite de créditos."
+                aria-label={`Plan ${planDeLaBarra.nombre}: sin límite de créditos`}
+                aria-current={ruta.startsWith(planDeLaBarra.href) ? 'page' : undefined}
+                class:list={['kodu-saldo', riel && 'kodu-saldo-riel']}
+              >
+                {riel ? 'Sin límite' : <span class="truncate">Plan {planDeLaBarra.nombre}</span>}
+              </a>
+            )}
+            <MenuCuenta {...propsMenu} variante={riel ? 'riel' : 'lateral'} />
+          </div>
+        </aside>
+
+        {/* Celular y tablet: una franja con la marca y la cuenta, y los
+            destinos abajo, al alcance del pulgar. */}
+        <header class="sticky top-0 z-40 flex h-14 items-center gap-3 bg-noche px-4 text-white lg:hidden">
+          <a href="/app" class="flex items-center" aria-label="Kodu, ir a Mis recursos">
+            <img src="/brand/kodu-logo-tiza.webp" alt="" width="420" height="158" class="h-7 w-auto" />
+          </a>
+          <div class="ml-auto flex items-center gap-2">
+            {saldoCreditos !== null && (
+              <a href="/app/plan" class="rounded-full bg-white/12 px-3 py-1.5 text-[13px] whitespace-nowrap">
+                <strong class="tabular-nums">{formatearCreditos(saldoCreditos)}</strong> créditos
+              </a>
+            )}
+            <MenuCuenta {...propsMenu} variante="movil" />
+          </div>
+        </header>
+        {/* El editor y la charla necesitan el alto entero para escribir: ahí
+            no va la barra de abajo, vuelven con su propia flecha. */}
+        {!pantallaCompleta && !compactMobile && (
+          <nav aria-label="Navegación principal, celular" class="kodu-pestanas fixed inset-x-0 bottom-0 z-40 flex border-t border-linea bg-superficie px-2 lg:hidden">
+            {destinos.filter((destino) => destino.enMovil).map((destino) => (
+              <a href={destino.href} aria-current={destino.activo ? 'page' : undefined} class="kodu-pestana">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={destino.icono} />
+                </svg>
+                {destino.corto}
+              </a>
+            ))}
+            {puedeCrear && (
+              <div class="grid flex-1 place-items-center">
+                <NewProjectButton client:load forma="pestana" />
+              </div>
+            )}
+          </nav>
+        )}
+      </>
+    )}
+
+    <div class:list={[conBarraLateral && (riel ? 'lg:pl-[5.25rem]' : 'lg:pl-60')]}>
+      <main
+        class:list={[
+          pantallaCompleta
+            ? 'flex h-[calc(100dvh-3.5rem)] flex-col lg:h-dvh'
+            : bleed
+              ? ''
+              : ['mx-auto px-4 sm:px-6', compactMobile ? 'py-3 lg:py-6' : 'pt-7 pb-16 lg:pt-10 lg:pb-24', wide ? 'max-w-[110rem]' : 'max-w-[77.5rem]', conBarraLateral && !riel && 'lg:px-10'],
+          conBarraLateral && !pantallaCompleta && !compactMobile && 'max-lg:pb-28',
+        ]}
+      >
+        <slot />
+      </main>
+    </div>
 
     <script is:inline>
       (function () {
@@ -463,25 +403,28 @@ const canonical = new URL(rutaCanonica, getEnv().PUBLIC_SITE_URL).href;
         // reusa para el menú de acciones de cada fila de la tabla de
         // docentes, y este mismo script tiene que cerrar cualquiera de ellos.
         var menus = document.querySelectorAll('[data-menu]');
-        var boton = document.querySelector('[data-toggle-tema]');
-        var riel = boton && boton.querySelector('[data-riel]');
-        var perilla = boton && boton.querySelector('[data-perilla]');
+        // Dos menús de cuenta (barra lateral y celular), dos interruptores.
+        var botones = document.querySelectorAll('[data-toggle-tema]');
 
         function pintar() {
-          if (!boton) return;
           var oscuro = root.getAttribute('data-theme') === 'dark';
-          riel.classList.toggle('bg-brand-600', oscuro);
-          riel.classList.toggle('bg-linea', !oscuro);
-          perilla.style.transform = oscuro ? 'translateX(1rem)' : 'translateX(0)';
-          boton.setAttribute('aria-pressed', String(oscuro));
+          botones.forEach(function (boton) {
+            var riel = boton.querySelector('[data-riel]');
+            riel.classList.toggle('bg-brand-600', oscuro);
+            riel.classList.toggle('bg-linea', !oscuro);
+            boton.querySelector('[data-perilla]').style.transform = oscuro ? 'translateX(1rem)' : 'translateX(0)';
+            boton.setAttribute('aria-pressed', String(oscuro));
+          });
         }
 
-        if (boton) boton.addEventListener('click', function () {
-          var oscuro = root.getAttribute('data-theme') === 'dark';
-          if (oscuro) root.removeAttribute('data-theme');
-          else root.setAttribute('data-theme', 'dark');
-          try { localStorage.setItem('kodu-tema', oscuro ? 'light' : 'dark'); } catch (e) {}
-          pintar();
+        botones.forEach(function (boton) {
+          boton.addEventListener('click', function () {
+            var oscuro = root.getAttribute('data-theme') === 'dark';
+            if (oscuro) root.removeAttribute('data-theme');
+            else root.setAttribute('data-theme', 'dark');
+            try { localStorage.setItem('kodu-tema', oscuro ? 'light' : 'dark'); } catch (e) {}
+            pintar();
+          });
         });
 
         // El <details> no se cierra solo al hacer clic afuera.

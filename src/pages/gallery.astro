@@ -85,37 +85,30 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
   description="Recursos didácticos interactivos compartidos por docentes de la red."
 >
   <EncabezadoPagina
-    eyebrow="Galería"
     title="Recursos para inspirarte"
     description="Tocá un recurso para probarlo a pantalla completa, o duplicalo para adaptarlo a tu clase."
-  >
-    <label slot="acciones" class="flex h-11 w-full min-w-0 items-center gap-2 rounded-xl border border-linea bg-superficie px-3.5 text-ink-500 focus-within:border-brand-500">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
-      </svg>
-      <span class="sr-only">Buscar en la galería</span>
-      <input
-        type="search"
-        placeholder="Buscar por tema, materia o docente"
-        class="min-w-0 flex-1 bg-transparent text-[15px] text-ink-900 outline-none placeholder:text-ink-500"
-        data-buscar
-      />
-    </label>
-  </EncabezadoPagina>
+  />
 
-  {(materiasConRecursos.length > 1 || nivelesConRecursos.length > 1) && (
-    <div class="-mt-2 mb-8 flex flex-wrap items-center gap-x-5 gap-y-3" data-filtros>
-      {materiasConRecursos.length > 1 && (
-        <div role="group" aria-label="Filtrar por materia" class="flex flex-wrap gap-2">
-          <button type="button" class="kodu-chip" aria-pressed="true" data-materia-filtro="">Todas las materias</button>
-          {materiasConRecursos.map((materia) => (
-            <button type="button" class="kodu-chip" aria-pressed="false" data-materia-filtro={materia}>{materia}</button>
-          ))}
-        </div>
-      )}
+  {/* Buscar, nivel y materia juntos: son la misma pregunta ("¿qué hay para mi
+      clase?"). En el celular las materias van en una tira que se desliza: en
+      renglones se comían media pantalla antes del primer recurso. */}
+  <div class="mb-10 flex flex-col gap-4" data-filtros>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex h-12 min-w-0 flex-[1_1_20rem] items-center gap-3 rounded-xl border border-linea bg-superficie px-4 text-ink-500 focus-within:border-brand-500">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="sr-only">Buscar en la galería</span>
+        <input
+          type="search"
+          placeholder="Buscar por tema, materia o docente"
+          class="min-w-0 flex-1 bg-transparent text-base text-ink-900 outline-none placeholder:text-ink-500"
+          data-buscar
+        />
+      </label>
       {nivelesConRecursos.length > 1 && (
-        <div role="group" aria-label="Filtrar por nivel" class="flex gap-1 rounded-[10px] bg-sutil p-1 sm:ml-auto">
+        <div role="group" aria-label="Filtrar por nivel" class="flex h-12 gap-1 rounded-xl bg-sutil p-1 max-sm:w-full max-sm:*:flex-1">
           <button type="button" class="kodu-filtro" aria-pressed="true" data-nivel-filtro="">Todos</button>
           {nivelesConRecursos.map((nivel) => (
             <button type="button" class="kodu-filtro" aria-pressed="false" data-nivel-filtro={nivel}>{nivel}</button>
@@ -123,12 +116,20 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
         </div>
       )}
     </div>
-  )}
+    {materiasConRecursos.length > 1 && (
+      <div role="group" aria-label="Filtrar por materia" class="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none] sm:flex-wrap">
+        <button type="button" class="kodu-chip" aria-pressed="true" data-materia-filtro="">Todas las materias</button>
+        {materiasConRecursos.map((materia) => (
+          <button type="button" class="kodu-chip" aria-pressed="false" data-materia-filtro={materia}>{materia}</button>
+        ))}
+      </div>
+    )}
+  </div>
 
   {/* Los ejemplos de Kodu van en su propia vitrina, teñida y con la K del
       logo, para que nunca se confundan con lo que publicaron los docentes. */}
   <section
-    class="rounded-3xl border border-brand-100 bg-brand-50/60 p-5 sm:p-7"
+    class="rounded-3xl bg-brand-50 p-5 sm:p-8"
     aria-labelledby="ejemplos-title"
     data-seccion
   >
@@ -141,17 +142,18 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
         class="h-11 w-11 shrink-0 rounded-[13px] shadow-[0_4px_12px_rgb(0_0_0/0.2)]"
       />
       <div>
-        <h2 id="ejemplos-title" class="text-xl font-bold text-ink-900">Ejemplos de Kodu</h2>
-        <p class="mt-0.5 text-sm text-ink-700">
+        <h2 id="ejemplos-title" class="text-[1.375rem] font-bold text-ink-900">Ejemplos de Kodu</h2>
+        <p class="mt-0.5 text-[15px] text-ink-700">
           Hechos por el equipo de Kodu para inspirarte. Probalos o duplicalos para adaptarlos.
         </p>
       </div>
     </div>
 
-    <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {ejemplos.map((ejemplo) => (
+    <ul class="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {/* El primero va al doble: es el modelo 3D, lo que más sorprende. */}
+      {ejemplos.map((ejemplo, indice) => (
         <li
-          class="kodu-card kodu-elev kodu-alza relative flex flex-col overflow-hidden rounded-[18px]"
+          class:list={['kodu-ficha group relative flex flex-col', indice === 0 && 'sm:col-span-2 lg:row-span-2']}
           data-item
           data-texto={textoBuscable(ejemplo.titulo, ejemplo.area, ejemplo.descripcion, 'kodu')}
           data-materia={ejemplo.materia}
@@ -165,42 +167,30 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
             rel="noopener noreferrer"
             class="flex flex-1 flex-col after:absolute after:inset-0"
           >
-            <VistaPrevia src={ejemplo.imagen} alt={ejemplo.alt} carga="eager" />
-            <span class="px-4.5 pt-4 text-[13px] font-semibold text-brand-600">{ejemplo.area}</span>
-            <h3 class="px-4.5 pt-1 text-lg leading-snug font-bold text-ink-900">{ejemplo.titulo}</h3>
+            <VistaPrevia src={ejemplo.imagen} alt={ejemplo.alt} carga="eager" class="kodu-tapa" />
+            <span class="pt-3.5 text-sm text-ink-600">{ejemplo.area}</span>
+            <h3 class:list={['pt-0.5 leading-snug font-bold text-ink-900 group-hover:text-brand-700', indice === 0 ? 'text-2xl' : 'text-lg']}>{ejemplo.titulo}</h3>
+            {indice === 0 && <span class="mt-1 text-base text-ink-700">{ejemplo.descripcion}</span>}
           </a>
-          <div class="mt-auto flex items-center gap-2 px-4.5 pt-3.5 pb-4">
-            {/* La marca de Kodu va siempre sobre blanco: la K azul se pierde
-                sobre el azul de la marca. */}
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#ffffff] py-1 pr-2.5 pl-2 text-xs font-bold text-[#3b2ce7] shadow-[0_1px_3px_rgb(0_0_0/0.2)]">
-              <img src="/brand/kodu-marca.png" alt="" width="10" height="14" class="h-3.5 w-auto" />
-              Kodu
-            </span>
             {ejemplo.id === CELULA_EJEMPLO_ID && (
-              <span class="relative z-10 ml-auto">
+              <div class="relative z-10 pt-3">
                 {copiarAlVolver === CELULA_EJEMPLO_ID ? (
                   <DuplicateButton client:load projectId={CELULA_EJEMPLO_ID} isLoggedIn={Boolean(user)} copiarAlCargar />
                 ) : (
                   <DuplicateButton client:visible projectId={CELULA_EJEMPLO_ID} isLoggedIn={Boolean(user)} />
                 )}
-              </span>
+              </div>
             )}
-          </div>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="mt-12" aria-labelledby="comunidad-title" data-seccion>
+  <section class="mt-14" aria-labelledby="comunidad-title" data-seccion>
     <div class="flex flex-wrap items-center gap-3.5">
-      <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] bg-sutil text-ink-700" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-      </span>
-      <div class="min-w-0 flex-1">
-        <h2 id="comunidad-title" class="text-xl font-bold text-ink-900">De la comunidad</h2>
-        <p class="mt-0.5 text-sm text-ink-500">
+      <div class="min-w-0 flex-[1_1_18rem]">
+        <h2 id="comunidad-title" class="text-[1.375rem] font-bold text-ink-900">De la comunidad</h2>
+        <p class="mt-0.5 text-[15px] text-ink-500">
           Lo que publicaron docentes de la red{projects.length > 1 && (
             <span data-orden-texto> · primero, los que más gustaron</span>
           )}.
@@ -229,10 +219,10 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
           )}
         </EstadoVacio>
       ) : (
-        <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-grilla-comunidad>
+        <ul class="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3" data-grilla-comunidad>
           {projects.map((project, indice) => (
             <li
-              class="kodu-card kodu-alza relative flex flex-col overflow-hidden rounded-2xl"
+              class="kodu-ficha group relative flex flex-col rounded-[14px]"
               id={`recurso-${project.slug}`}
               data-item
               data-comunidad
@@ -254,32 +244,32 @@ const etiquetaClasificacion = (materia: string | null, nivel: string | null) =>
                   src={project.screenshotUrl}
                   alt={`Vista previa de ${project.title}`}
                   chico
-                  vacio="Sin captura"
                   titulo={project.title}
                   materia={project.subject}
+                  class="kodu-tapa"
                 />
                 {(project.subject || project.level) && (
-                  <span class="block px-4 pt-3.5 text-[13px] font-semibold text-brand-600">
+                  <span class="block pt-3.5 text-sm text-ink-500">
                     {etiquetaClasificacion(project.subject, project.level)}
                   </span>
                 )}
-                <h3 class:list={['block px-4 font-bold text-ink-900', project.subject || project.level ? 'pt-1' : 'pt-3.5']}>{project.title}</h3>
+                <h3 class:list={['block text-[17px] leading-snug font-bold text-ink-900 group-hover:text-brand-700', project.subject || project.level ? 'pt-0.5' : 'pt-3.5']}>{project.title}</h3>
                 {project.description && (
-                  <span class="mt-1 line-clamp-2 block px-4 text-sm text-ink-500">{project.description}</span>
+                  <span class="mt-1 line-clamp-2 block text-[15px] leading-relaxed text-ink-500">{project.description}</span>
                 )}
               </a>
 
-              <div class="mt-auto flex items-center gap-2 pt-3 pr-3 pb-3 pl-4">
+              <div class="mt-auto flex items-center gap-2 pt-3">
                 <span
-                  class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sutil text-[11px] font-bold text-ink-700"
+                  class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sutil text-xs font-bold text-ink-700"
                   aria-hidden="true"
                 >
                   {inicial(project.user.name)}
                 </span>
-                <span class="min-w-0 truncate text-[13px] text-ink-500">{project.user.name}</span>
+                <span class="min-w-0 truncate text-sm text-ink-500">{project.user.name}</span>
                 {project.copias > 0 && (
                   <span
-                    class="flex shrink-0 items-center gap-1 text-[13px] text-ink-500"
+                    class="flex shrink-0 items-center gap-1 text-sm text-ink-500"
                     title={`Otros docentes lo copiaron ${project.copias === 1 ? '1 vez' : `${project.copias} veces`}`}
                     data-copias
                   >

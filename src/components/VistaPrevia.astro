@@ -4,17 +4,16 @@ import { tonoDePortada } from '../lib/portada-provisoria.ts';
 /**
  * La vista previa de un recurso en una tarjeta (galería, Mis recursos).
  *
- * La captura se toma con el tamaño de la vista previa del editor, así que
- * cada recurso tiene una proporción distinta. Antes se recortaba con
- * `object-cover` en una caja de alto fijo y se veía una franja cualquiera del
- * recurso. Ahora la caja tiene siempre 16:10 y la captura entra ENTERA
- * (`object-contain`), adentro de una ventanita de navegador: si la
- * proporción no coincide, sobra un margen blanco, nunca se corta nada.
+ * Siempre 16:10 y de borde a borde. La captura se toma con el tamaño de la
+ * vista previa del editor, así que cada recurso tiene su proporción: se alinea
+ * ARRIBA, donde está el título del recurso, y si sobra alto se corta por
+ * abajo. (Antes entraba entera dentro de una ventanita de navegador: quedaba
+ * tan chica que no se entendía qué era, y las oscuras traían franjas blancas.)
  */
 interface Props {
   src: string | null;
   alt: string;
-  /** Marco más chico, para tarjetas angostas. */
+  /** Tapa con letra más chica, para tarjetas angostas. */
   chico?: boolean;
   /** Texto cuando el recurso todavía no tiene captura. */
   vacio?: string;
@@ -22,52 +21,35 @@ interface Props {
   /** Sin captura: se arma una tapa provisoria con el título y el tono de la materia. */
   titulo?: string;
   materia?: string | null;
+  class?: string;
 }
 
-const { src, alt, chico = false, vacio = 'Sin vista previa todavía', carga = 'lazy', titulo, materia } = Astro.props;
+const { src, alt, chico = false, vacio, carga = 'lazy', titulo, materia, class: clase } = Astro.props;
 const tono = titulo ? tonoDePortada(materia, titulo) : null;
 ---
 
-{/* `overflow-hidden` no es decorativo: sin él, una caja con aspect-ratio
-    crece hasta el alto de su contenido (una captura cuadrada la estiraba). */}
-<span class={`block aspect-[16/10] overflow-hidden bg-sutil ${chico ? 'px-3 pt-3' : 'px-3.5 pt-3.5'}`}>
-  {/* Blanco a propósito (no `bg-superficie`): es el papel del recurso, que
-      casi siempre es claro; en modo oscuro un margen gris lo haría ver sucio. */}
-  <span
-    class="flex h-full flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-linea bg-[#ffffff] shadow-[0_8px_22px_rgb(0_0_0/0.18)]"
-  >
-    <span aria-hidden="true" class="flex h-5 shrink-0 items-center gap-1.5 border-b border-linea bg-superficie px-2.5">
-      <span class="h-1.5 w-1.5 rounded-full bg-linea"></span>
-      <span class="h-1.5 w-1.5 rounded-full bg-linea"></span>
-      <span class="h-1.5 w-1.5 rounded-full bg-linea"></span>
-    </span>
-    {
-      src ? (
-        <img src={src} alt={alt} loading={carga} class="min-h-0 w-full flex-1 object-contain" />
-      ) : tono ? (
-        <span
-          class="relative flex flex-1 flex-col justify-center overflow-hidden px-[8%]"
-          style={`background-color: ${tono.fondo}; color: ${tono.tinta};`}
-        >
-          {/* Puntitos de cuaderno, del mismo color que la tinta. */}
-          <span
-            aria-hidden="true"
-            class="absolute inset-0 opacity-[0.18]"
-            style="background-image: radial-gradient(currentColor 1px, transparent 1.2px); background-size: 14px 14px;"
-          />
-          {materia && (
-            <span class={`relative font-semibold uppercase tracking-wider ${chico ? 'text-[10px]' : 'text-xs'}`}>{materia}</span>
-          )}
-          <span
-            class={`relative mt-1 line-clamp-3 font-display leading-tight ${chico ? 'text-xl' : 'text-3xl'}`}
-          >
-            {titulo}
-          </span>
-          <span class={`absolute bottom-2 right-3 opacity-70 ${chico ? 'text-[10px]' : 'text-xs'}`}>{vacio}</span>
+<span class:list={['relative block aspect-[16/10] overflow-hidden bg-sutil', clase]}>
+  {
+    src ? (
+      <img src={src} alt={alt} loading={carga} class="absolute inset-0 h-full w-full object-cover object-left-top" />
+    ) : tono ? (
+      <span class="absolute inset-0 flex flex-col p-[7%] text-white" style={`background: ${tono.fondo}; --fondo: ${tono.fondo};`}>
+        <svg
+          viewBox="0 0 160 100"
+          preserveAspectRatio="xMaxYMax slice"
+          class="absolute inset-0 h-full w-full"
+          style={`color: ${tono.trazo}; opacity: 0.55;`}
+          aria-hidden="true"
+          set:html={tono.dibujo}
+        />
+        {materia && <span class="relative text-[13px] font-semibold">{materia}</span>}
+        <span class:list={['relative mt-auto line-clamp-3 max-w-[85%] font-display leading-[1.08] tracking-[-0.02em] text-balance', chico ? 'text-[1.375rem]' : 'text-[2rem]']}>
+          {titulo}
         </span>
-      ) : (
-        <span class="grid flex-1 place-items-center bg-sutil text-xs text-ink-500">{vacio}</span>
-      )
-    }
-  </span>
+        {vacio && <span class="sr-only">{vacio}</span>}
+      </span>
+    ) : (
+      <span class="absolute inset-0 grid place-items-center text-sm text-ink-500">{vacio ?? 'Sin vista previa todavía'}</span>
+    )
+  }
 </span>
