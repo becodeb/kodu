@@ -5,6 +5,7 @@ import FichaDialog from './FichaDialog.tsx';
 import { accionesDeFeedback } from './feedbackTurno.ts';
 import { useGuardadoProyecto } from './useGuardadoProyecto.ts';
 import { useTituloPestana } from '../useTituloPestana.ts';
+import { medir } from '../../lib/client/medir.ts';
 import DivisorChat from './DivisorChat.tsx';
 import { ANCHO_RECURSO_MIN } from '../../lib/client/ancho-chat.ts';
 import { usePreferenciasEditor } from './usePreferenciasEditor.ts';
@@ -157,6 +158,14 @@ export default function Workspace(props: WorkspaceProps) {
   const [aiPhase, setAiPhase] = useState<AiPhase>('idle');
   const [error, setError] = useState<string | null>(null);
   useTituloPestana(`${title.trim() || 'Recurso sin título'} · Kodu`, isStreaming, error);
+
+  // ¿Se cansan de esperar? El recurso se termina igual en el servidor.
+  useEffect(() => {
+    if (!isStreaming) return;
+    const alSalir = () => medir('salio_esperando');
+    window.addEventListener('pagehide', alSalir);
+    return () => window.removeEventListener('pagehide', alSalir);
+  }, [isStreaming]);
 
   /**
    * HTML parcial del recurso mientras la IA todavía lo está escribiendo (T3,

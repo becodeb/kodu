@@ -4,6 +4,7 @@ import {
   informeDeComportamiento,
   parsearRangoComportamiento,
   RANGOS_COMPORTAMIENTO,
+  textoEspera,
 } from '../../lib/admin/comportamiento.ts';
 
 /**
@@ -13,7 +14,7 @@ import {
  */
 const rango = parsearRangoComportamiento(Astro.url.searchParams.get('rango'));
 const { informe, cuentasQuietas } = await informeDeComportamiento(rango);
-const { embudo, correcciones, recursos, visitantes, bloqueos } = informe;
+const { embudo, espera, correcciones, recursos, visitantes, bloqueos } = informe;
 
 const CUENTAS_A_MOSTRAR = 10;
 const cuando = rango === 0 ? 'desde siempre' : `en los últimos ${rango} días`;
@@ -204,14 +205,16 @@ const senales = [
         <dl class="mt-4 space-y-2 text-sm">
           {[
             ['Creados', recursos.creados],
-            ['Quedaron vacíos: nunca le pidieron nada a la IA', recursos.vacios],
-            ['Hechos con la IA que nadie compartió, publicó ni abrió', recursos.guardados],
+            ['Quedaron vacíos', recursos.vacios],
+            ['Terminados que nadie compartió, publicó ni abrió', recursos.guardados],
             ['Con visitas en el link público', recursos.conVisitas],
             ['Visitas en total', recursos.visitas],
+            ['Lo que tarda en crearse uno, típicamente', espera.segundosTipicos === null ? 'Sin datos' : textoEspera(espera.segundosTipicos)],
+            ['Se fueron mientras la IA trabajaba', espera.seFueron],
           ].map(([nombre, valor]) => (
             <div class="flex items-baseline justify-between gap-3">
               <dt class="text-ink-900">{nombre}</dt>
-              <dd class="shrink-0 text-ink-500 tabular-nums">{n(Number(valor))}</dd>
+              <dd class="shrink-0 text-ink-500 tabular-nums">{typeof valor === 'number' ? n(valor) : valor}</dd>
             </div>
           ))}
         </dl>

@@ -1,6 +1,7 @@
 import { prisma } from '../db.ts';
 import { normalizarTexto } from '../feedback/clasificador.ts';
 import { mediana } from './uso.ts';
+import { DEFAULT_HTML } from '../ai/versiones.ts';
 
 /**
  * Cómo usan Kodu los docentes: dónde se traban, qué no usan, qué le corrigen a
@@ -35,7 +36,7 @@ const GRACIA_CUENTA_NUEVA_MS = DIA_MS;
 
 export interface DatosComportamiento {
   usuarios: Array<{ id: string; nombre: string; createdAt: Date }>;
-  proyectos: Array<{ id: string; userId: string; createdAt: Date; isInGallery: boolean; visitas: number }>;
+  proyectos: Array<{ id: string; userId: string; createdAt: Date; isInGallery: boolean; visitas: number; vacio: boolean }>;
   /** Un turno = un pedido del docente a la IA (sin correcciones ni verificaciones automáticas). */
   turnos: Array<{
     userId: string;
@@ -43,6 +44,7 @@ export interface DatosComportamiento {
     createdAt: Date;
     esAjuste: boolean;
     fallo: boolean;
+    duracionMs: number | null;
     pedido: string;
     deshecho: boolean;
     defecto: boolean;
@@ -50,7 +52,7 @@ export interface DatosComportamiento {
     carita: 'GOOD' | 'NEUTRAL' | 'BAD' | null;
   }>;
   /** Todo consumo de IA, incluso el anterior a que existieran las trazas. */
-  usosIa: Array<{ userId: string; projectId: string | null; createdAt: Date }>;
+  usosIa: Array<{ userId: string; createdAt: Date }>;
   ideas: Array<{ userId: string; createdAt: Date }>;
   reglas: Array<{ userId: string; createdAt: Date }>;
   adjuntos: Array<{ userId: string; createdAt: Date }>;
@@ -102,6 +104,8 @@ export interface InformeComportamiento {
     caritas: { buenas: number; neutras: number; malas: number };
     temas: Array<{ nombre: string; pedidos: number; porcentaje: number }>;
   };
+  /** `segundosTipicos` = mediana de lo que tarda en crearse un recurso. */
+  espera: { segundosTipicos: number | null; creaciones: number; seFueron: number };
   recursos: { creados: number; vacios: number; terminados: number; guardados: number; conVisitas: number; visitas: number };
   bloqueos: Array<{ motivo: string; docentes: number; veces: number }>;
   hallazgos: Hallazgo[];
@@ -114,6 +118,15 @@ export interface CuentaQuieta {
   dias: number;
   volvio: boolean;
   bloqueada: boolean;
+}
+
+const ESPERA_LARGA_S = 120;
+
+/** "45 segundos", "4 min 11 s". */
+export function textoEspera(segundos: number): string {
+  if (segundos < 60) return `${segundos} segundos`;
+  const resto = segundos % 60;
+  return `${Math.floor(segundos / 60)} min${resto > 0 ? ` ${resto} s` : ''}`;
 }
 
 function porcentaje(parte: number, total: number): number | null {
@@ -201,7 +214,6 @@ export function armarInforme(
   const conIdeas = new Set(datos.ideas.map((idea) => idea.userId));
   const bloqueados = new Set<string>();
   const proyectosUsados = new Set<string>();
-  const proyectosConIa = new Set<string>();
 
   for (const proyecto of datos.proyectos) {
     crearon.add(proyecto.userId);
@@ -213,7 +225,6 @@ export function armarInforme(
   }
   for (const uso of datos.usosIa) {
     usaronIa.add(uso.userId);
-    if (uso.projectId) proyectosConIa.add(uso.projectId);
     marcarDia(uso.userId, uso.createdAt);
   }
   for (const evento of datos.eventos) {
@@ -332,11 +343,19 @@ export function armarInforme(
       .sort((a, b) => b.pedidos - a.pedidos),
   };
 
+  const duraciones = turnos.flatMap((turno) => (!turno.esAjuste && turno.duracionMs !== null ? [turno.duracionMs] : []));
+  const duracionTipica = mediana(duraciones);
+  const espera: InformeComportamiento['espera'] = {
+    segundosTipicos: duracionTipica === null ? null : Math.round(duracionTipica / 1000),
+    creaciones: duraciones.length,
+    seFueron: eventos.filter((evento) => evento.nombre === 'salio_esperando').length,
+  };
+
   // ── Qué pasa con los recursos ──
-  const terminados = proyectos.filter((proyecto) => proyectosConIa.has(proyecto.id));
+  const terminados = proyectos.filter((proyecto) => !proyecto.vacio);
   const recursos: InformeComportamiento['recursos'] = {
     creados: proyectos.length,
-    vacios: proyectos.filter((proyecto) => !proyectosConIa.has(proyecto.id) && !proyectosUsados.has(proyecto.id)).length,
+    vacios: proyectos.length - terminados.length,
     terminados: terminados.length,
     guardados: terminados.filter((proyecto) => !proyectosUsados.has(proyecto.id)).length,
     conVisitas: proyectos.filter((proyecto) => proyecto.visitas > 0).length,
@@ -376,6 +395,7 @@ export function armarInforme(
     },
     funciones,
     correcciones,
+    espera,
     recursos,
     bloqueos,
   };
@@ -414,6 +434,14 @@ function sacarHallazgos(informe: Omit<InformeComportamiento, 'hallazgos'>): Hall
         sugerencia: `Llegan a "${peor.desde}" y ahí frenan. Hay que mirar qué ven en ese momento.`,
       });
     }
+  }
+
+  const { segundosTipicos, creaciones } = informe.espera;
+  if (segundosTipicos !== null && creaciones >= MUESTRA_MINIMA && segundosTipicos >= ESPERA_LARGA_S) {
+    hallazgos.push({
+      titulo: `Crear un recurso tarda ${textoEspera(segundosTipicos)}`,
+      sugerencia: 'Es mucho para esperar frente a la pantalla. Conviene acortarlo o mostrar mejor cómo avanza.',
+    });
   }
 
   if (recursos.terminados >= MUESTRA_MINIMA && recursos.guardados / recursos.terminados >= 0.5) {
@@ -460,12 +488,15 @@ const RETENCION_DIAS = 400;
 
 async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
   const docente = { role: 'DOCENTE', isDemo: false, deletedAt: null } as const;
-  const [usuarios, proyectos, trazas, usosIa, ideas, reglas, adjuntos, eventos, anonimas, primero] = await Promise.all([
+  const [usuarios, proyectos, vacios, trazas, usosIa, ideas, reglas, adjuntos, eventos, anonimas, primero] = await Promise.all([
     prisma.user.findMany({ where: docente, select: { id: true, name: true, createdAt: true } }),
     prisma.project.findMany({
       where: { user: docente },
       select: { id: true, userId: true, createdAt: true, isInGallery: true, visitas: true },
     }),
+    // Por el HTML y no por el consumo: hasta septiembre el consumo no guardaba
+    // a qué recurso pertenecía, y esos recursos parecerían vacíos sin serlo.
+    prisma.project.findMany({ where: { user: docente, currentHtml: { in: [DEFAULT_HTML, ''] } }, select: { id: true } }),
     prisma.aiTrace.findMany({
       where: { user: docente, turnKind: { in: ['GENERATION', 'ADJUSTMENT'] }, ...(desde ? { createdAt: { gte: desde } } : {}) },
       select: {
@@ -474,6 +505,7 @@ async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
         createdAt: true,
         turnKind: true,
         editOutcome: true,
+        durationMs: true,
         requestText: true,
         undoneSignal: true,
         suspectedDefect: true,
@@ -481,7 +513,7 @@ async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
         faceRating: true,
       },
     }),
-    prisma.tokenUsage.findMany({ where: { user: docente }, select: { userId: true, projectId: true, createdAt: true } }),
+    prisma.tokenUsage.findMany({ where: { user: docente }, select: { userId: true, createdAt: true } }),
     prisma.ideaSession.findMany({ where: { user: docente }, select: { userId: true, createdAt: true } }),
     prisma.customRule.findMany({ where: { user: docente }, select: { userId: true, createdAt: true } }),
     prisma.projectAsset.findMany({
@@ -500,15 +532,17 @@ async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
     prisma.usageEvent.aggregate({ _min: { createdAt: true } }),
   ]);
 
+  const idsVacios = new Set(vacios.map((proyecto) => proyecto.id));
   return {
     usuarios: usuarios.map((usuario) => ({ id: usuario.id, nombre: usuario.name, createdAt: usuario.createdAt })),
-    proyectos,
+    proyectos: proyectos.map((proyecto) => ({ ...proyecto, vacio: idsVacios.has(proyecto.id) })),
     turnos: trazas.map((traza) => ({
       userId: traza.userId,
       projectId: traza.projectId,
       createdAt: traza.createdAt,
       esAjuste: traza.turnKind === 'ADJUSTMENT',
       fallo: traza.editOutcome === 'FAILED',
+      duracionMs: traza.durationMs,
       pedido: traza.requestText,
       deshecho: traza.undoneSignal,
       defecto: traza.suspectedDefect,

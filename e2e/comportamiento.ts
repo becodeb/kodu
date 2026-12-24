@@ -11,6 +11,7 @@ import { abrirNavegador, BASE_URL, esperarHidratacion } from './harness.ts';
  *
  *  1. Navegar como docente registra páginas y el editor, una vez por minuto.
  *  2. En el editor, la pestaña Código, el QR y "Copiar URL" se registran.
+ *     Irse con la IA trabajando, también.
  *  3. Un pedido sin navegador (curl, chequeo de salud) no cuenta.
  *  4. Un docente sin créditos que entra o quiere crear queda como bloqueado.
  *  5. El recorrido de un administrador no se registra.
@@ -78,6 +79,18 @@ async function main(): Promise<void> {
     const conRecurso = await prisma.usageEvent.findFirstOrThrow({ where: { userId: activa.id, name: 'qr_abierto' } });
     assert.equal(conRecurso.projectId, proyecto.id);
     console.log('✔ 2. lo que pasa en el editor se registra con su recurso');
+
+    // La IA no contesta nunca y el docente se va: queda registrado.
+    await pagina.reload();
+    await esperarHidratacion(pagina);
+    await pagina.route('**/api/chat/stream', () => {});
+    await pagina.locator('textarea').first().fill('Un juego de fracciones para cuarto grado');
+    await pagina.keyboard.press('Enter');
+    await pagina.waitForFunction(() => document.title.startsWith('Generando'));
+    assert.equal(await prisma.usageEvent.count({ where: { userId: activa.id, name: 'salio_esperando' } }), 0);
+    await pagina.goto(`${BASE_URL}/gallery`);
+    assert.equal(await esperarEvento({ userId: activa.id, name: 'salio_esperando' }), 1);
+    console.log('✔ 2b. irse mientras la IA trabaja se registra');
 
     const antes = await prisma.usageEvent.count({ where: { name: 'pagina_portada' } });
     await (await fetch(`${BASE_URL}/`)).text();
