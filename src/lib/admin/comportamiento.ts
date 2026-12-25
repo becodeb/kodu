@@ -1,3 +1,4 @@
+import type { Prisma } from '../../generated/prisma/client.ts';
 import { prisma } from '../db.ts';
 import { normalizarTexto } from '../feedback/clasificador.ts';
 import { mediana } from './uso.ts';
@@ -10,7 +11,7 @@ import { DEFAULT_HTML } from '../ai/versiones.ts';
  *
  * `cargarDatos` lee la base y `armarInforme` es pura (se prueba con fixtures en
  * `e2e/unidad-comportamiento.ts`). Siempre quedan afuera la demo, los
- * administradores y las cuentas borradas.
+ * administradores, las cuentas borradas y las del equipo.
  *
  * Dos fuentes con historias distintas: lo que ya dejaba rastro en otras tablas
  * vale desde siempre; lo que sale de `UsageEvent` recién se mide desde el
@@ -483,8 +484,18 @@ function sacarHallazgos(informe: Omit<InformeComportamiento, 'hallazgos'>): Hall
 
 const RETENCION_DIAS = 400;
 
+/**
+ * Las cuentas del equipo (confirmado por Becode el 25-dic-2026) se reconocen
+ * por el email. No se borran ni pierden nada: sólo no cuentan como docentes acá.
+ */
+const EMAIL_PROPIO = [
+  { email: { contains: 'becod', mode: 'insensitive' } },
+  { email: { contains: 'kodu', mode: 'insensitive' } },
+] satisfies Prisma.UserWhereInput[];
+const CUENTA_DOCENTE = { role: 'DOCENTE', isDemo: false, deletedAt: null } satisfies Prisma.UserWhereInput;
+
 async function cargarDatos(desde: Date | null): Promise<DatosComportamiento> {
-  const docente = { role: 'DOCENTE', isDemo: false, deletedAt: null } as const;
+  const docente = { ...CUENTA_DOCENTE, NOT: { OR: EMAIL_PROPIO } } satisfies Prisma.UserWhereInput;
   const [usuarios, proyectos, vacios, trazas, usosIa, ideas, reglas, adjuntos, eventos, anonimas, primero] = await Promise.all([
     prisma.user.findMany({ where: docente, select: { id: true, name: true, createdAt: true } }),
     prisma.project.findMany({
@@ -558,5 +569,9 @@ export async function informeDeComportamiento(rango: RangoComportamiento, ahora:
   // La limpieza va acá y no en un cron: alcanza con que corra cada tanto.
   await prisma.usageEvent.deleteMany({ where: { createdAt: { lt: new Date(ahora.getTime() - RETENCION_DIAS * DIA_MS) } } });
   const desde = rango === 0 ? null : new Date(ahora.getTime() - rango * DIA_MS);
-  return armarInforme(await cargarDatos(desde), rango, ahora);
+  const [datos, cuentasPropias] = await Promise.all([
+    cargarDatos(desde),
+    prisma.user.count({ where: { ...CUENTA_DOCENTE, OR: EMAIL_PROPIO } }),
+  ]);
+  return { ...armarInforme(datos, rango, ahora), cuentasPropias };
 }
