@@ -29,9 +29,9 @@ type Cuenta = { id: string; email: string; name: string; role: 'DOCENTE' | 'ADMI
 const tokenDe = (cuenta: Cuenta) =>
   createSessionToken({ id: cuenta.id, email: cuenta.email, name: cuenta.name, role: cuenta.role, aiAccessOverride: null, isDemo: false, organizationId: null });
 
-async function crearDocente(nombre: string, datos: { aiAccessOverride?: boolean; createdAt?: Date } = {}): Promise<Cuenta> {
+async function crearDocente(nombre: string, datos: { aiAccessOverride?: boolean; createdAt?: Date } = {}, propia = false): Promise<Cuenta> {
   return prisma.user.create({
-    data: { email: `${nombre}-${SUFIJO}@kodu.local`, name: `${nombre} ${SUFIJO}`, emailVerifiedAt: new Date(), ...datos },
+    data: { email: `${nombre}-${SUFIJO}@${propia ? 'kodu' : 'prueba'}.local`, name: `${nombre} ${SUFIJO}`, emailVerifiedAt: new Date(), ...datos },
     select: { id: true, email: true, name: true, role: true },
   });
 }
@@ -51,6 +51,8 @@ async function main(): Promise<void> {
   const activa = await crearDocente('activa', { aiAccessOverride: true });
   const trabada = await crearDocente('trabada', { aiAccessOverride: false });
   const quieta = await crearDocente('quieta', { createdAt: new Date(Date.now() - 3 * 86_400_000) });
+  // Del equipo, con las mismas condiciones que `quieta`: no tiene que contar.
+  const propia = await crearDocente('propia', { createdAt: new Date(Date.now() - 3 * 86_400_000) }, true);
   const proyecto = await prisma.project.create({
     data: { userId: activa.id, title: `Medido ${SUFIJO}`, slug: `medido-${SUFIJO}`, threads: { create: {} } },
   });
@@ -131,6 +133,8 @@ async function main(): Promise<void> {
     const quietas = await paginaAdmin.locator('[data-cuentas-quietas]').innerText();
     assert.match(quietas, new RegExp(quieta.name));
     assert.doesNotMatch(quietas, new RegExp(activa.name));
+    assert.doesNotMatch(quietas, new RegExp(propia.name));
+    assert.match(await paginaAdmin.locator('[data-cuentas-propias]').innerText(), /propia/);
     const comoDocente = await fetch(`${BASE_URL}/admin/comportamiento`, { headers: cookieTrabada, redirect: 'manual' });
     assert.equal(comoDocente.status, 302);
     console.log('✔ 7. el panel muestra a quien no hizo nada y es sólo para administración');
@@ -147,7 +151,7 @@ async function main(): Promise<void> {
     console.log('\n✔ e2e/comportamiento.ts: todos los escenarios pasaron');
   } finally {
     await navegador.close();
-    await prisma.user.deleteMany({ where: { id: { in: [activa.id, trabada.id, quieta.id] } } });
+    await prisma.user.deleteMany({ where: { id: { in: [activa.id, trabada.id, quieta.id, propia.id] } } });
     await prisma.$disconnect();
   }
 }

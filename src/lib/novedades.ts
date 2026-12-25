@@ -54,6 +54,21 @@ const CAPTURA = { ancho: 1280, alto: 800 };
 
 export const entregas: Entrega[] = [
   {
+    id: 'medir-solo-docentes',
+    fecha: '2026-12-25',
+    titulo: 'Las mediciones cuentan sólo a docentes',
+    resumen: 'Las cuentas del equipo de Kodu ya no se mezclan con las de los docentes al medir el uso.',
+    pr: 81,
+    novedades: [
+      {
+        id: 'cuentas-propias-afuera',
+        titulo: 'Sin nuestras propias cuentas',
+        descripcion: 'El panel de comportamiento de la administración deja afuera las cuentas del equipo y dice cuántas son.',
+        categoria: 'cuenta',
+      },
+    ],
+  },
+  {
     id: 'todo-mas-simple',
     fecha: '2026-12-24',
     titulo: 'Todo más simple',

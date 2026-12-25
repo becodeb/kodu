@@ -13,7 +13,7 @@ import {
  * `lib/admin/comportamiento.ts`; el rango viaja en la URL, como en el resumen.
  */
 const rango = parsearRangoComportamiento(Astro.url.searchParams.get('rango'));
-const { informe, cuentasQuietas } = await informeDeComportamiento(rango);
+const { informe, cuentasQuietas, cuentasPropias } = await informeDeComportamiento(rango);
 const { embudo, espera, correcciones, recursos, visitantes, bloqueos } = informe;
 
 const CUENTAS_A_MOSTRAR = 10;
@@ -237,4 +237,10 @@ const senales = [
       </section>
     </div>
   </div>
+
+  {cuentasPropias > 0 && (
+    <p class="mt-10 text-sm text-ink-500" data-cuentas-propias>
+      No {cuentasPropias === 1 ? 'se cuenta 1 cuenta propia' : `se cuentan ${n(cuentasPropias)} cuentas propias`}: las que tienen “becod” o “kodu” en el email.
+    </p>
+  )}
 </AdminLayout>
